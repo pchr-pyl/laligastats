@@ -8,13 +8,13 @@ pages_build_output_dir = "out"
 [[d1_databases]]
 binding = "DB"
 database_name = "laligastats-db"
-database_id = "00000000-0000-0000-0000-000000000000" # REPLACE_WITH_D1_DATABASE_ID
+database_id = "875fe1da-1159-4e45-82ce-bdfd56774c89"
 
 # Cloudflare KV Namespace Binding (Optional cache for feedback & overview stats)
 # Create with: npx wrangler kv namespace create CACHE_KV
 [[kv_namespaces]]
 binding = "CACHE_KV"
-id = "00000000000000000000000000000000" # REPLACE_WITH_KV_NAMESPACE_ID
+id = "fcb7f7695aa74cbd896d101fe04084ee"
 
 # Required Secrets (NEVER commit real secrets to wrangler.toml)
 # Set in Cloudflare Pages via:
