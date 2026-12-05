@@ -1,0 +1,336 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, Moon, Sun, X, ChevronDown } from "lucide-react";
+import { useAppStore } from "@/store/useAppStore";
+import { t } from "@/lib/i18n";
+import { fetchClubs } from "@/lib/data";
+import type { ClubInfo } from "@/lib/types";
+
+export interface NavbarProps {
+  clubSwitcher?: React.ReactNode;
+}
+
+interface NavItem {
+  href: string;
+  labelKey: string;
+  exact?: boolean;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { href: "/", labelKey: "nav.allClubs", exact: true },
+  { href: "/europe", labelKey: "nav.europe" },
+  { href: "/insights", labelKey: "nav.insights" },
+  { href: "/players-compare", labelKey: "nav.comparePlayers" },
+  { href: "/clubs-compare", labelKey: "nav.compareClubs" },
+  { href: "/tactical-board", labelKey: "nav.tacticalBoard" },
+];
+
+function LaLigaEmblem() {
+  const [imgError, setImgError] = useState(false);
+
+  if (!imgError) {
+    return (
+      <img
+        src="/logos/laliga.svg"
+        alt="La Liga"
+        width={34}
+        height={34}
+        onError={() => setImgError(true)}
+        className="h-[34px] w-[34px] rounded-lg object-contain shrink-0"
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg font-display text-sm font-bold text-white shadow-xs"
+      style={{ backgroundColor: "var(--brand)" }}
+    >
+      LL
+    </span>
+  );
+}
+
+export function Navbar({ clubSwitcher }: NavbarProps) {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const lang = useAppStore((s) => s.lang);
+  const setLang = useAppStore((s) => s.setLang);
+  const theme = useAppStore((s) => s.theme);
+  const toggleTheme = useAppStore((s) => s.toggleTheme);
+
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [clubs, setClubs] = useState<ClubInfo[]>([]);
+
+  useEffect(() => {
+    if (clubSwitcher !== undefined) return;
+    let cancelled = false;
+    fetchClubs()
+      .then((list) => {
+        if (!cancelled && Array.isArray(list)) {
+          const sorted = [...list].sort((a, b) => {
+            if (a.inCurrentSeason !== b.inCurrentSeason) {
+              return a.inCurrentSeason ? -1 : 1;
+            }
+            return a.name.localeCompare(b.name);
+          });
+          setClubs(sorted);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [clubSwitcher]);
+
+  const normalizedPath = pathname.endsWith("/") && pathname !== "/"
+    ? pathname.slice(0, -1)
+    : pathname;
+
+  const isNavActive = (item: NavItem) => {
+    if (item.exact) {
+      return normalizedPath === "/";
+    }
+    return normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`);
+  };
+
+  const currentSlug = clubs.find((c) => normalizedPath === `/${c.slug}`)?.slug ?? "";
+
+  return (
+    <header
+      className="sticky top-0 z-40 border-b backdrop-blur-md transition-colors"
+      style={{
+        backgroundColor: "color-mix(in srgb, var(--surface) 92%, transparent)",
+        borderColor: "var(--border)",
+      }}
+    >
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        {/* Brand Emblem + Title */}
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 shrink-0 focus:outline-none"
+        >
+          <LaLigaEmblem />
+          <div className="leading-tight">
+            <div className="font-display text-[17px] font-bold tracking-tight text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
+              {t(lang, "brand.title")}
+            </div>
+            <div className="hidden text-[11px] font-medium text-[var(--text-muted)] sm:block">
+              {t(lang, "brand.subtitle")}
+            </div>
+          </div>
+        </Link>
+
+        {/* Center Navigation Pills */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden xl:flex items-center gap-1 rounded-full border p-1"
+          style={{
+            backgroundColor: "var(--bg-secondary)",
+            borderColor: "var(--border-light)",
+          }}
+        >
+          {NAV_ITEMS.map((item) => {
+            const active = isNavActive(item);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all whitespace-nowrap"
+                style={
+                  active
+                    ? {
+                        backgroundColor: "var(--brand)",
+                        color: "#ffffff",
+                        boxShadow: "0 1px 3px rgba(255, 75, 68, 0.28)",
+                      }
+                    : {
+                        color: "var(--text-secondary)",
+                      }
+                }
+              >
+                {t(lang, item.labelKey)}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right Controls: Club Switcher + Lang Pill + Theme Button */}
+        <div className="flex items-center gap-2">
+          {clubSwitcher !== undefined ? (
+            <div className="hidden md:block">{clubSwitcher}</div>
+          ) : clubs.length > 0 ? (
+            <div className="relative hidden md:block">
+              <select
+                aria-label={t(lang, "nav.switchClub")}
+                value={currentSlug}
+                onChange={(e) => {
+                  const slug = e.target.value;
+                  if (slug) {
+                    router.push(`/${slug}/`);
+                  }
+                }}
+                className="h-9 max-w-[175px] appearance-none rounded-full border pl-3 pr-8 text-xs font-medium outline-none transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: "var(--bg-secondary)",
+                  borderColor: "var(--border)",
+                  color: "var(--text)",
+                }}
+              >
+                <option value="">{t(lang, "nav.switchClub")}</option>
+                {clubs
+                  .filter((c) => c.inCurrentSeason)
+                  .map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {lang === "th" && c.nameTh ? c.nameTh : c.name}
+                    </option>
+                  ))}
+              </select>
+              <ChevronDown
+                size={14}
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+              />
+            </div>
+          ) : null}
+
+          {/* ไทย / EN Segmented Pill Toggle */}
+          <div
+            role="group"
+            aria-label="Language switch"
+            className="inline-flex items-center rounded-full border p-0.5 text-xs font-semibold"
+            style={{
+              backgroundColor: "var(--bg-secondary)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setLang("th")}
+              className="rounded-full px-2.5 py-1 transition-all cursor-pointer"
+              style={
+                lang === "th"
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand)", boxShadow: "var(--shadow-sm)" }
+                  : { color: "var(--text-muted)" }
+              }
+            >
+              ไทย
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className="rounded-full px-2.5 py-1 transition-all cursor-pointer"
+              style={
+                lang === "en"
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand)", boxShadow: "var(--shadow-sm)" }
+                  : { color: "var(--text-muted)" }
+              }
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Dark / Light Circular Button */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t(lang, "nav.toggleTheme")}
+            title={t(lang, "nav.toggleTheme")}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+              color: "var(--text-secondary)",
+            }}
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border xl:hidden cursor-pointer"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+              color: "var(--text)",
+            }}
+          >
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet Expandable Nav Drawer */}
+      {mobileOpen && (
+        <div
+          className="border-t px-4 py-3 xl:hidden"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "var(--border)",
+          }}
+        >
+          <div className="flex flex-wrap gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const active = isNavActive(item);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                  style={
+                    active
+                      ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                      : {
+                          backgroundColor: "var(--bg-secondary)",
+                          color: "var(--text-secondary)",
+                        }
+                  }
+                >
+                  {t(lang, item.labelKey)}
+                </Link>
+              );
+            })}
+          </div>
+          {clubs.length > 0 && clubSwitcher === undefined && (
+            <div className="mt-3 md:hidden">
+              <select
+                aria-label={t(lang, "nav.switchClub")}
+                value={currentSlug}
+                onChange={(e) => {
+                  const slug = e.target.value;
+                  if (slug) {
+                    setMobileOpen(false);
+                    router.push(`/${slug}/`);
+                  }
+                }}
+                className="h-9 w-full rounded-lg border px-3 text-xs font-medium outline-none"
+                style={{
+                  backgroundColor: "var(--bg-secondary)",
+                  borderColor: "var(--border)",
+                  color: "var(--text)",
+                }}
+              >
+                <option value="">{t(lang, "nav.switchClub")}</option>
+                {clubs
+                  .filter((c) => c.inCurrentSeason)
+                  .map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {lang === "th" && c.nameTh ? c.nameTh : c.name}
+                    </option>
+                  ))}
+              </select>
+            </div>
+          )}
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --bg: #f7f7f8;
+  --bg-secondary: #f1f2f4;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+
+  /* Text Hierarchy */
+  --text: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-disabled: #a1a1aa;
+
+  /* Borders */
+  --border: #e4e4e7;
+  --border-light: #efeff1;
+
+  /* Brand — La Liga Coral-Red */
+  --brand: #ff4b44;
+  --brand-hover: #d9322c;
+  --brand-soft: #fdeae8;
+
+  /* Semantic Status & Chart Tokens */
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+  --chart-neutral: #a1a1aa;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.14);
+
+  /* Tactical Board Studio — Light */
+  --tb-canvas: #eef2f0;
+  --tb-bar: #ffffff;
+  --tb-panel: #f8f9fa;
+  --tb-card: #ffffff;
+  --tb-input: #f1f3f5;
+  --tb-hover: #e9ecef;
+  --tb-border: #dce1e6;
+  --tb-text: #18181b;
+  --tb-accent: #ff4b44;
+  --tb-info: #2563eb;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bg: #0d0a0b;
+  --bg-secondary: #120e10;
+  --surface: #181314;
+  --surface-elevated: #201a1c;
+
+  /* Text Hierarchy */
+  --text: #f5f2f2;
+  --text-secondary: #b8b0b1;
+  --text-muted: #8a8083;
+  --text-disabled: #575054;
+
+  /* Borders */
+  --border: #2c2426;
+  --border-light: #231d1f;
+
+  /* Brand — La Liga Coral-Red (Dark) */
+  --brand: #ff5a52;
+  --brand-hover: #ff726b;
+  --brand-soft: #3a1614;
+
+  /* Semantic Status & Chart Tokens */
+  --success: #22c55e;
+  --success-soft: #14291c;
+  --warning: #f59e0b;
+  --warning-soft: #2e2310;
+  --danger: #f04438;
+  --danger-soft: #331514;
+  --info: #60a5fa;
+  --info-soft: #16233a;
+  --chart-neutral: #7d7578;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.62);
+
+  /* Tactical Board Studio — Dark */
+  --tb-canvas: #0b110f;
+  --tb-bar: #151112;
+  --tb-panel: #191416;
+  --tb-card: #211a1d;
+  --tb-input: #282023;
+  --tb-hover: #30262a;
+  --tb-border: #33292c;
+  --tb-text: #f5f2f2;
+  --tb-accent: #ff5a52;
+  --tb-info: #60a5fa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-sarabun: var(--font-sarabun);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), var(--font-sarabun), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+.font-body {
+  font-family: var(--font-body), var(--font-sarabun), system-ui, sans-serif;
+}
+
+.font-sarabun {
+  font-family: var(--font-sarabun), var(--font-body), system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Card Primitives */
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-elevated {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-disabled);
+}
