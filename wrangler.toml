@@ -1,0 +1,25 @@
+name = "laligastats"
+compatibility_date = "2025-04-01"
+pages_build_output_dir = "out"
+
+# Cloudflare D1 Database Binding
+# Create with: npx wrangler d1 create laligastats-db
+# Migrate with: npx wrangler d1 migrations apply laligastats-db --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "laligastats-db"
+database_id = "00000000-0000-0000-0000-000000000000" # REPLACE_WITH_D1_DATABASE_ID
+
+# Cloudflare KV Namespace Binding (Optional cache for feedback & overview stats)
+# Create with: npx wrangler kv namespace create CACHE_KV
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "00000000000000000000000000000000" # REPLACE_WITH_KV_NAMESPACE_ID
+
+# Required Secrets (NEVER commit real secrets to wrangler.toml)
+# Set in Cloudflare Pages via:
+#   npx wrangler pages secret put ADMIN_TOKEN --project-name laligastats
+#   npx wrangler pages secret put ADMIN_PASSWORD_HASH --project-name laligastats
+# Local development: place ADMIN_TOKEN in `.dev.vars` (gitignored).
+# Note: Admin endpoints are strictly FAIL-CLOSED — if ADMIN_TOKEN is unset or empty,
+# all `/api/admin/*` routes return 503 Service Unavailable and never grant access.
