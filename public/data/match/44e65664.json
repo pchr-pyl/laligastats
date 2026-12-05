@@ -23,7 +23,7 @@
     "manager": "Manuel Pellegrini",
     "lineup": [
       {
-        "name": "Álvaro Valles",
+        "name": "Álvaro Vallés",
         "number": 1,
         "position": "GK",
         "x": 8.0,
@@ -37,68 +37,12 @@
         "subbedOutMin": null
       },
       {
-        "name": "Héctor Bellerín",
-        "number": 2,
-        "position": "DF",
-        "x": 26.0,
-        "y": 14.0,
-        "rating": 6.82,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Marc Bartra",
-        "number": 5,
-        "position": "DF",
-        "x": 23.0,
-        "y": 38.0,
-        "rating": 7.23,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
         "name": "Natan",
         "number": 4,
         "position": "DF",
-        "x": 23.0,
-        "y": 62.0,
-        "rating": 7.44,
-        "goals": 0,
-        "assists": 1,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Romain Perraud",
-        "number": 15,
-        "position": "DF",
         "x": 26.0,
-        "y": 86.0,
-        "rating": 6.81,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": true,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Sergi Altimira",
-        "number": 16,
-        "position": "MF",
-        "x": 44.0,
-        "y": 36.0,
-        "rating": 7.57,
+        "y": 14.0,
+        "rating": 6.95,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -107,26 +51,12 @@
         "subbedOutMin": null
       },
       {
-        "name": "Giovani Lo Celso",
-        "number": 20,
-        "position": "MF",
-        "x": 44.0,
-        "y": 64.0,
-        "rating": 7.48,
-        "goals": 1,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Isco",
+        "name": "Fran Garcia",
         "number": 22,
-        "position": "MF",
-        "x": 66.0,
-        "y": 20.0,
-        "rating": 7.35,
+        "position": "DF",
+        "x": 23.0,
+        "y": 38.0,
+        "rating": 7.11,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -137,12 +67,54 @@
       {
         "name": "Antony",
         "number": 7,
-        "position": "FW",
-        "x": 66.0,
-        "y": 50.0,
-        "rating": 7.18,
+        "position": "MF",
+        "x": 23.0,
+        "y": 62.0,
+        "rating": 7.78,
         "goals": 0,
         "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Héctor Bellerín",
+        "number": 2,
+        "position": "DF",
+        "x": 26.0,
+        "y": 86.0,
+        "rating": 6.78,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Pablo Fornals",
+        "number": 2,
+        "position": "MF",
+        "x": 44.0,
+        "y": 36.0,
+        "rating": 7.44,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Marc Roca",
+        "number": 1,
+        "position": "MF",
+        "x": 44.0,
+        "y": 64.0,
+        "rating": 6.91,
+        "goals": 0,
+        "assists": 1,
         "yellowCard": false,
         "redCard": false,
         "subbedInMin": null,
@@ -151,10 +123,38 @@
       {
         "name": "Abde Ezzalzouli",
         "number": 10,
-        "position": "FW",
+        "position": "MF",
+        "x": 66.0,
+        "y": 20.0,
+        "rating": 6.91,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Isco",
+        "number": 22,
+        "position": "MF",
+        "x": 66.0,
+        "y": 50.0,
+        "rating": 7.38,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Marc Bartra",
+        "number": 5,
+        "position": "DF",
         "x": 66.0,
         "y": 80.0,
-        "rating": 7.4,
+        "rating": 7.26,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -163,21 +163,94 @@
         "subbedOutMin": null
       },
       {
-        "name": "Cucho Hernández",
-        "number": 19,
+        "name": "Troy Parrott",
+        "number": 9,
         "position": "FW",
         "x": 84.0,
         "y": 50.0,
-        "rating": 6.95,
-        "goals": 1,
-        "assists": 1,
+        "rating": 6.6,
+        "goals": 0,
+        "assists": 0,
         "yellowCard": false,
         "redCard": false,
         "subbedInMin": null,
         "subbedOutMin": null
       }
     ],
-    "bench": []
+    "bench": [
+      {
+        "name": "Valentín Gómez",
+        "number": 33,
+        "position": "DF",
+        "rating": 6.77,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 80,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Nelson Deossa",
+        "number": 28,
+        "position": "MF",
+        "rating": 6.73,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 75,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Rodrigo Riquelme",
+        "number": 34,
+        "position": "MF",
+        "rating": 7.29,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 77,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Cucho",
+        "number": 4,
+        "position": "FW",
+        "rating": 7.4,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 65,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Diego Llorente",
+        "number": 38,
+        "position": "DF",
+        "rating": 7.04,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 83,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Facundo Bernal",
+        "number": 14,
+        "position": "MF",
+        "rating": 7.22,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 82,
+        "subbedOutMin": null
+      }
+    ]
   },
   "away": {
     "slug": "barcelona",
@@ -197,7 +270,7 @@
         "position": "GK",
         "x": 8.0,
         "y": 50.0,
-        "rating": 6.94,
+        "rating": 6.95,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -206,56 +279,14 @@
         "subbedOutMin": null
       },
       {
-        "name": "Jules Koundé",
-        "number": 23,
-        "position": "DF",
+        "name": "Lamine Yamal",
+        "number": 10,
+        "position": "MF",
         "x": 26.0,
         "y": 14.0,
-        "rating": 7.53,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Pau Cubarsí",
-        "number": 2,
-        "position": "DF",
-        "x": 23.0,
-        "y": 38.0,
-        "rating": 6.96,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Ronald Araújo",
-        "number": 4,
-        "position": "DF",
-        "x": 23.0,
-        "y": 62.0,
-        "rating": 7.21,
+        "rating": 7.62,
         "goals": 0,
         "assists": 1,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Alejandro Balde",
-        "number": 3,
-        "position": "DF",
-        "x": 26.0,
-        "y": 86.0,
-        "rating": 7.47,
-        "goals": 0,
-        "assists": 2,
         "yellowCard": false,
         "redCard": false,
         "subbedInMin": null,
@@ -265,37 +296,9 @@
         "name": "Pedri",
         "number": 8,
         "position": "MF",
-        "x": 44.0,
-        "y": 36.0,
-        "rating": 8.03,
-        "goals": 2,
-        "assists": 0,
-        "yellowCard": true,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Frenkie de Jong",
-        "number": 21,
-        "position": "MF",
-        "x": 44.0,
-        "y": 64.0,
-        "rating": 7.06,
-        "goals": 0,
-        "assists": 1,
-        "yellowCard": true,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Dani Olmo",
-        "number": 20,
-        "position": "MF",
-        "x": 66.0,
-        "y": 20.0,
-        "rating": 7.87,
+        "x": 23.0,
+        "y": 38.0,
+        "rating": 7.57,
         "goals": 0,
         "assists": 1,
         "yellowCard": false,
@@ -304,14 +307,28 @@
         "subbedOutMin": null
       },
       {
-        "name": "Lamine Yamal",
-        "number": 10,
-        "position": "FW",
-        "x": 66.0,
-        "y": 50.0,
-        "rating": 8.67,
-        "goals": 1,
+        "name": "Gerard Martín",
+        "number": 14,
+        "position": "DF",
+        "x": 23.0,
+        "y": 62.0,
+        "rating": 7.46,
+        "goals": 0,
         "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Pau Cubarsí",
+        "number": 2,
+        "position": "DF",
+        "x": 26.0,
+        "y": 86.0,
+        "rating": 7.94,
+        "goals": 0,
+        "assists": 1,
         "yellowCard": false,
         "redCard": false,
         "subbedInMin": null,
@@ -321,9 +338,23 @@
         "name": "Raphinha",
         "number": 11,
         "position": "FW",
-        "x": 66.0,
-        "y": 80.0,
-        "rating": 8.13,
+        "x": 44.0,
+        "y": 36.0,
+        "rating": 8.03,
+        "goals": 1,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Anthony Gordon",
+        "number": 16,
+        "position": "MF",
+        "x": 44.0,
+        "y": 64.0,
+        "rating": 7.31,
         "goals": 1,
         "assists": 0,
         "yellowCard": false,
@@ -332,13 +363,55 @@
         "subbedOutMin": null
       },
       {
-        "name": "Robert Lewandowski",
-        "number": 9,
-        "position": "FW",
+        "name": "Fermin López",
+        "number": 16,
+        "position": "MF",
+        "x": 66.0,
+        "y": 20.0,
+        "rating": 7.44,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Rodri",
+        "number": 18,
+        "position": "MF",
+        "x": 66.0,
+        "y": 50.0,
+        "rating": 7.29,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "João Cancelo",
+        "number": 20,
+        "position": "DF",
+        "x": 66.0,
+        "y": 80.0,
+        "rating": 7.52,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Eric García",
+        "number": 34,
+        "position": "DF",
         "x": 84.0,
         "y": 50.0,
-        "rating": 7.49,
-        "goals": 1,
+        "rating": 7.22,
+        "goals": 2,
         "assists": 0,
         "yellowCard": false,
         "redCard": false,
@@ -348,82 +421,150 @@
     ],
     "bench": [
       {
-        "name": "Gavi",
-        "number": 6,
-        "position": "MF",
-        "rating": 7.27,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": 62,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Fermín López",
-        "number": 16,
-        "position": "MF",
-        "rating": 7.71,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": 75,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Ferran Torres",
-        "number": 7,
+        "name": "Karim Adeyemi",
+        "number": 20,
         "position": "FW",
-        "rating": 7.52,
+        "rating": 7.39,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
         "redCard": false,
-        "subbedInMin": 79,
+        "subbedInMin": 82,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Dani Olmo",
+        "number": 20,
+        "position": "MF",
+        "rating": 7.74,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 69,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Xavi Espart",
+        "number": 6,
+        "position": "DF",
+        "rating": 7.56,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 76,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Jules Koundé",
+        "number": 23,
+        "position": "DF",
+        "rating": 7.12,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 80,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Marc Bernal",
+        "number": 19,
+        "position": "MF",
+        "rating": 6.98,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 68,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Andreas Christensen",
+        "number": 4,
+        "position": "DF",
+        "rating": 7.04,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 72,
         "subbedOutMin": null
       }
     ]
   },
   "events": [
     {
-      "minute": 17,
+      "minute": 11,
       "extraMinute": null,
       "team": "away",
       "type": "goal",
-      "player": "Pedri",
-      "assistOrSub": "Dani Olmo"
+      "player": "Eric García",
+      "assistOrSub": "Pedri"
+    },
+    {
+      "minute": 17,
+      "extraMinute": null,
+      "team": "home",
+      "type": "goal",
+      "player": "Pablo Fornals",
+      "assistOrSub": "Abde Ezzalzouli"
     },
     {
       "minute": 36,
       "extraMinute": null,
-      "team": "away",
+      "team": "home",
       "type": "goal",
-      "player": "Lamine Yamal",
-      "assistOrSub": "Frenkie de Jong"
+      "player": "Isco",
+      "assistOrSub": "Marc Roca"
     },
     {
-      "minute": 45,
+      "minute": 37,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Pablo Fornals",
+      "assistOrSub": null
+    },
+    {
+      "minute": 40,
+      "extraMinute": null,
+      "team": "away",
+      "type": "yellow",
+      "player": "Gerard Martín",
+      "assistOrSub": null
+    },
+    {
+      "minute": 41,
+      "extraMinute": null,
+      "team": "away",
+      "type": "goal",
+      "player": "Fermin López",
+      "assistOrSub": "Rodri"
+    },
+    {
+      "minute": 48,
       "extraMinute": null,
       "team": "away",
       "type": "goal",
       "player": "Raphinha",
-      "assistOrSub": "Alejandro Balde"
+      "assistOrSub": "Pau Cubarsí"
     },
     {
-      "minute": 49,
+      "minute": 52,
       "extraMinute": null,
       "team": "away",
       "type": "yellow",
-      "player": "Frenkie de Jong",
+      "player": "João Cancelo",
       "assistOrSub": null
     },
     {
-      "minute": 57,
+      "minute": 55,
       "extraMinute": null,
       "team": "home",
       "type": "yellow",
-      "player": "Romain Perraud",
+      "player": "Abde Ezzalzouli",
       "assistOrSub": null
     },
     {
@@ -431,40 +572,16 @@
       "extraMinute": null,
       "team": "away",
       "type": "goal",
-      "player": "Robert Lewandowski",
-      "assistOrSub": "Alejandro Balde"
+      "player": "Eric García",
+      "assistOrSub": "Raphinha"
     },
     {
-      "minute": 67,
+      "minute": 68,
       "extraMinute": null,
       "team": "away",
       "type": "goal",
-      "player": "Pedri",
-      "assistOrSub": "Ronald Araújo"
-    },
-    {
-      "minute": 73,
-      "extraMinute": null,
-      "team": "away",
-      "type": "yellow",
-      "player": "Pedri",
-      "assistOrSub": null
-    },
-    {
-      "minute": 74,
-      "extraMinute": null,
-      "team": "home",
-      "type": "goal",
-      "player": "Giovani Lo Celso",
-      "assistOrSub": "Cucho Hernández"
-    },
-    {
-      "minute": 86,
-      "extraMinute": null,
-      "team": "home",
-      "type": "goal",
-      "player": "Cucho Hernández",
-      "assistOrSub": "Natan"
+      "player": "Anthony Gordon",
+      "assistOrSub": "Lamine Yamal"
     }
   ],
   "stats": [
@@ -472,15 +589,15 @@
       "key": "possession",
       "labelEn": "Possession",
       "labelTh": "ครองบอล",
-      "home": 42.2,
-      "away": 57.8,
+      "home": 36.75,
+      "away": 63.25,
       "format": "percent"
     },
     {
       "key": "shots",
       "labelEn": "Total Shots",
       "labelTh": "โอกาสยิงรวม",
-      "home": 15,
+      "home": 14,
       "away": 23,
       "format": "int"
     },
@@ -488,39 +605,39 @@
       "key": "sot",
       "labelEn": "Shots on Target",
       "labelTh": "ยิงเข้ากรอบ",
-      "home": 7,
-      "away": 9,
+      "home": 5,
+      "away": 11,
       "format": "int"
     },
     {
       "key": "passPct",
       "labelEn": "Pass Accuracy",
       "labelTh": "ความแม่นยำการจ่ายบอล",
-      "home": 84.44,
-      "away": 87.56,
+      "home": 83.35,
+      "away": 88.65,
       "format": "percent"
     },
     {
       "key": "corners",
       "labelEn": "Corners",
       "labelTh": "ลูกเตะมุม",
-      "home": 6,
-      "away": 4,
+      "home": 9,
+      "away": 1,
       "format": "int"
     },
     {
       "key": "fouls",
       "labelEn": "Fouls",
       "labelTh": "ฟาวล์",
-      "home": 8,
-      "away": 16,
+      "home": 12,
+      "away": 17,
       "format": "int"
     },
     {
       "key": "yellowCards",
       "labelEn": "Yellow Cards",
       "labelTh": "ใบเหลือง",
-      "home": 1,
+      "home": 2,
       "away": 2,
       "format": "int"
     },
@@ -528,17 +645,89 @@
       "key": "saves",
       "labelEn": "Goalkeeper Saves",
       "labelTh": "เซฟผู้รักษาประตู",
-      "home": 4,
-      "away": 5,
+      "home": 6,
+      "away": 3,
       "format": "int"
+    },
+    {
+      "key": "fieldTilt",
+      "labelEn": "Field Tilt",
+      "labelTh": "ความกดดันแดนบน (Field Tilt)",
+      "home": 40.59,
+      "away": 59.41,
+      "format": "percent"
+    },
+    {
+      "key": "boxTouches",
+      "labelEn": "Touches in Box",
+      "labelTh": "สัมผัสบอลในกรอบเขตโทษ",
+      "home": 25,
+      "away": 38,
+      "format": "int"
+    },
+    {
+      "key": "duelsWon",
+      "labelEn": "Duels Won",
+      "labelTh": "ชนะการดวล",
+      "home": 49,
+      "away": 65,
+      "format": "int"
+    },
+    {
+      "key": "dribbles",
+      "labelEn": "Successful Dribbles",
+      "labelTh": "เลี้ยงผ่านสำเร็จ",
+      "home": 5,
+      "away": 12,
+      "format": "int"
+    },
+    {
+      "key": "ppda",
+      "labelEn": "PPDA (Pressing Intensity)",
+      "labelTh": "ความเข้มข้นการเพรสซิ่ง (PPDA)",
+      "home": 11.29,
+      "away": 5.86,
+      "format": "decimal"
     }
   ],
   "h2h": {
-    "total": 1,
-    "homeWins": 0,
-    "draws": 0,
-    "awayWins": 1,
+    "total": 23,
+    "homeWins": 2,
+    "draws": 3,
+    "awayWins": 18,
     "recent": [
+      {
+        "date": "2024-12-07",
+        "season": "2024-2025",
+        "homeSlug": "real-betis",
+        "awaySlug": "barcelona",
+        "homeGoals": 2,
+        "awayGoals": 2
+      },
+      {
+        "date": "2025-04-05",
+        "season": "2024-2025",
+        "homeSlug": "barcelona",
+        "awaySlug": "real-betis",
+        "homeGoals": 1,
+        "awayGoals": 1
+      },
+      {
+        "date": "2025-12-06",
+        "season": "2025-2026",
+        "homeSlug": "real-betis",
+        "awaySlug": "barcelona",
+        "homeGoals": 3,
+        "awayGoals": 5
+      },
+      {
+        "date": "2026-05-17",
+        "season": "2025-2026",
+        "homeSlug": "barcelona",
+        "awaySlug": "real-betis",
+        "homeGoals": 3,
+        "awayGoals": 1
+      },
       {
         "date": "2026-10-17",
         "season": "2026-2027",
@@ -552,48 +741,18 @@
   "players": [
     {
       "team": "home",
-      "name": "Álvaro Valles",
+      "name": "Álvaro Vallés",
       "position": "GK",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
-      "shots": 0,
+      "shots": 1,
       "xg": null,
       "keyPasses": 0,
-      "passes": 33,
-      "passPct": 83.67,
+      "passes": 37,
+      "passPct": 88.92,
       "tackles": 0,
       "rating": 6.95
-    },
-    {
-      "team": "home",
-      "name": "Héctor Bellerín",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 2,
-      "passes": 50,
-      "passPct": 81.64,
-      "tackles": 2,
-      "rating": 6.82
-    },
-    {
-      "team": "home",
-      "name": "Marc Bartra",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 2,
-      "passes": 34,
-      "passPct": 79.54,
-      "tackles": 4,
-      "rating": 7.23
     },
     {
       "team": "home",
@@ -601,18 +760,18 @@
       "position": "DF",
       "minutes": 90,
       "goals": 0,
-      "assists": 1,
+      "assists": 0,
       "shots": 1,
       "xg": null,
       "keyPasses": 2,
-      "passes": 31,
-      "passPct": 90.55,
+      "passes": 71,
+      "passPct": 93.79,
       "tackles": 4,
-      "rating": 7.44
+      "rating": 6.95
     },
     {
       "team": "home",
-      "name": "Romain Perraud",
+      "name": "Fran Garcia",
       "position": "DF",
       "minutes": 90,
       "goals": 0,
@@ -620,60 +779,15 @@
       "shots": 1,
       "xg": null,
       "keyPasses": 1,
-      "passes": 74,
-      "passPct": 91.96,
-      "tackles": 0,
-      "rating": 6.81
-    },
-    {
-      "team": "home",
-      "name": "Sergi Altimira",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 2,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 37,
-      "passPct": 88.92,
-      "tackles": 5,
-      "rating": 7.57
-    },
-    {
-      "team": "home",
-      "name": "Giovani Lo Celso",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 1,
-      "assists": 0,
-      "shots": 4,
-      "xg": null,
-      "keyPasses": 2,
-      "passes": 71,
-      "passPct": 93.79,
-      "tackles": 4,
-      "rating": 7.48
-    },
-    {
-      "team": "home",
-      "name": "Isco",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 3,
-      "xg": null,
-      "keyPasses": 1,
       "passes": 50,
       "passPct": 92.96,
       "tackles": 4,
-      "rating": 7.35
+      "rating": 7.11
     },
     {
       "team": "home",
       "name": "Antony",
-      "position": "FW",
+      "position": "MF",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
@@ -683,37 +797,112 @@
       "passes": 48,
       "passPct": 88.85,
       "tackles": 4,
-      "rating": 7.18
+      "rating": 7.78
     },
     {
       "team": "home",
-      "name": "Abde Ezzalzouli",
-      "position": "FW",
+      "name": "Héctor Bellerín",
+      "position": "DF",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
-      "shots": 3,
+      "shots": 1,
       "xg": null,
       "keyPasses": 1,
       "passes": 41,
       "passPct": 84.45,
       "tackles": 5,
-      "rating": 7.4
+      "rating": 6.78
     },
     {
       "team": "home",
-      "name": "Cucho Hernández",
-      "position": "FW",
+      "name": "Pablo Fornals",
+      "position": "MF",
       "minutes": 90,
       "goals": 1,
-      "assists": 1,
+      "assists": 0,
       "shots": 1,
       "xg": null,
-      "keyPasses": 2,
+      "keyPasses": 1,
       "passes": 64,
       "passPct": 84.35,
       "tackles": 1,
-      "rating": 6.95
+      "rating": 7.44
+    },
+    {
+      "team": "home",
+      "name": "Marc Roca",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "shots": 2,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 62,
+      "passPct": 93.93,
+      "tackles": 5,
+      "rating": 6.91
+    },
+    {
+      "team": "home",
+      "name": "Abde Ezzalzouli",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 68,
+      "passPct": 92.56,
+      "tackles": 4,
+      "rating": 6.91
+    },
+    {
+      "team": "home",
+      "name": "Isco",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 0,
+      "passes": 76,
+      "passPct": 91.77,
+      "tackles": 0,
+      "rating": 7.38
+    },
+    {
+      "team": "home",
+      "name": "Marc Bartra",
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 2,
+      "passes": 45,
+      "passPct": 88.25,
+      "tackles": 3,
+      "rating": 7.26
+    },
+    {
+      "team": "home",
+      "name": "Troy Parrott",
+      "position": "FW",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 0,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 61,
+      "passPct": 81.43,
+      "tackles": 2,
+      "rating": 6.6
     },
     {
       "team": "away",
@@ -725,25 +914,55 @@
       "shots": 1,
       "xg": null,
       "keyPasses": 0,
-      "passes": 75,
-      "passPct": 81.02,
+      "passes": 43,
+      "passPct": 92.43,
       "tackles": 0,
-      "rating": 6.94
+      "rating": 6.95
     },
     {
       "team": "away",
-      "name": "Jules Koundé",
+      "name": "Lamine Yamal",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "shots": 2,
+      "xg": null,
+      "keyPasses": 1,
+      "passes": 56,
+      "passPct": 76.02,
+      "tackles": 2,
+      "rating": 7.62
+    },
+    {
+      "team": "away",
+      "name": "Pedri",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 4,
+      "passes": 51,
+      "passPct": 88.77,
+      "tackles": 4,
+      "rating": 7.57
+    },
+    {
+      "team": "away",
+      "name": "Gerard Martín",
       "position": "DF",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
-      "shots": 0,
+      "shots": 1,
       "xg": null,
-      "keyPasses": 1,
-      "passes": 40,
-      "passPct": 88.42,
+      "keyPasses": 2,
+      "passes": 33,
+      "passPct": 80.65,
       "tackles": 5,
-      "rating": 7.53
+      "rating": 7.46
     },
     {
       "team": "away",
@@ -751,104 +970,14 @@
       "position": "DF",
       "minutes": 90,
       "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 0,
-      "passes": 76,
-      "passPct": 91.77,
-      "tackles": 0,
-      "rating": 6.96
-    },
-    {
-      "team": "away",
-      "name": "Ronald Araújo",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
       "assists": 1,
       "shots": 1,
       "xg": null,
-      "keyPasses": 3,
-      "passes": 45,
-      "passPct": 88.25,
-      "tackles": 3,
-      "rating": 7.21
-    },
-    {
-      "team": "away",
-      "name": "Alejandro Balde",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 2,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 5,
-      "passes": 61,
-      "passPct": 81.43,
-      "tackles": 2,
-      "rating": 7.47
-    },
-    {
-      "team": "away",
-      "name": "Pedri",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 2,
-      "assists": 0,
-      "shots": 5,
-      "xg": null,
-      "keyPasses": 2,
-      "passes": 46,
-      "passPct": 88.47,
-      "tackles": 4,
-      "rating": 8.03
-    },
-    {
-      "team": "away",
-      "name": "Frenkie de Jong",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 1,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 73,
-      "passPct": 86.91,
-      "tackles": 1,
-      "rating": 7.06
-    },
-    {
-      "team": "away",
-      "name": "Dani Olmo",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 1,
-      "shots": 3,
-      "xg": null,
-      "keyPasses": 4,
-      "passes": 69,
-      "passPct": 83.2,
-      "tackles": 2,
-      "rating": 7.87
-    },
-    {
-      "team": "away",
-      "name": "Lamine Yamal",
-      "position": "FW",
-      "minutes": 90,
-      "goals": 1,
-      "assists": 0,
-      "shots": 3,
-      "xg": null,
       "keyPasses": 1,
-      "passes": 40,
-      "passPct": 78.76,
-      "tackles": 2,
-      "rating": 8.67
+      "passes": 57,
+      "passPct": 92.17,
+      "tackles": 0,
+      "rating": 7.94
     },
     {
       "team": "away",
@@ -856,1023 +985,610 @@
       "position": "FW",
       "minutes": 90,
       "goals": 1,
-      "assists": 0,
-      "shots": 1,
+      "assists": 1,
+      "shots": 3,
       "xg": null,
-      "keyPasses": 0,
-      "passes": 44,
-      "passPct": 80.71,
-      "tackles": 3,
-      "rating": 8.13
+      "keyPasses": 3,
+      "passes": 63,
+      "passPct": 83.53,
+      "tackles": 5,
+      "rating": 8.03
     },
     {
       "team": "away",
-      "name": "Robert Lewandowski",
-      "position": "FW",
+      "name": "Anthony Gordon",
+      "position": "MF",
       "minutes": 90,
       "goals": 1,
       "assists": 0,
-      "shots": 4,
+      "shots": 3,
       "xg": null,
       "keyPasses": 2,
-      "passes": 41,
-      "passPct": 89.56,
+      "passes": 72,
+      "passPct": 92.28,
+      "tackles": 3,
+      "rating": 7.31
+    },
+    {
+      "team": "away",
+      "name": "Fermin López",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 2,
+      "passes": 74,
+      "passPct": 83.54,
+      "tackles": 4,
+      "rating": 7.44
+    },
+    {
+      "team": "away",
+      "name": "Rodri",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "shots": 3,
+      "xg": null,
+      "keyPasses": 1,
+      "passes": 61,
+      "passPct": 79.6,
       "tackles": 2,
-      "rating": 7.49
+      "rating": 7.29
+    },
+    {
+      "team": "away",
+      "name": "João Cancelo",
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 0,
+      "xg": null,
+      "keyPasses": 1,
+      "passes": 51,
+      "passPct": 84.39,
+      "tackles": 5,
+      "rating": 7.52
+    },
+    {
+      "team": "away",
+      "name": "Eric García",
+      "position": "DF",
+      "minutes": 90,
+      "goals": 2,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 2,
+      "passes": 58,
+      "passPct": 85.57,
+      "tackles": 1,
+      "rating": 7.22
     }
   ],
   "tactical": {
-    "source": "phase1_featured_model",
+    "source": "sofascore",
     "passNetwork": {
       "home": {
         "nodes": [
           {
-            "id": "n1",
-            "name": "Valles",
+            "id": "h1",
+            "name": "Álvaro Vallés",
             "number": 1,
-            "x": 8.0,
-            "y": 50.0,
-            "passes": 56
+            "x": 8.59,
+            "y": 52.68,
+            "passes": 37
           },
           {
-            "id": "n2",
-            "name": "Bellerín",
-            "number": 2,
-            "x": 26.0,
-            "y": 14.0,
-            "passes": 77
-          },
-          {
-            "id": "n3",
-            "name": "Bartra",
-            "number": 5,
-            "x": 23.0,
-            "y": 38.0,
-            "passes": 29
-          },
-          {
-            "id": "n4",
+            "id": "h2",
             "name": "Natan",
             "number": 4,
-            "x": 23.0,
-            "y": 62.0,
-            "passes": 61
+            "x": 18.96,
+            "y": 19.28,
+            "passes": 71
           },
           {
-            "id": "n5",
-            "name": "Perraud",
-            "number": 15,
-            "x": 26.0,
-            "y": 86.0,
-            "passes": 59
-          },
-          {
-            "id": "n6",
-            "name": "Altimira",
-            "number": 16,
-            "x": 44.0,
-            "y": 36.0,
-            "passes": 65
-          },
-          {
-            "id": "n7",
-            "name": "Celso",
-            "number": 20,
-            "x": 44.0,
-            "y": 64.0,
-            "passes": 65
-          },
-          {
-            "id": "n8",
-            "name": "Isco",
+            "id": "h3",
+            "name": "Fran Garcia",
             "number": 22,
-            "x": 66.0,
-            "y": 20.0,
-            "passes": 57
+            "x": 22.35,
+            "y": 42.0,
+            "passes": 50
           },
           {
-            "id": "n9",
+            "id": "h4",
             "name": "Antony",
             "number": 7,
-            "x": 66.0,
-            "y": 50.0,
-            "passes": 57
+            "x": 14.63,
+            "y": 58.19,
+            "passes": 48
           },
           {
-            "id": "n10",
-            "name": "Ezzalzouli",
+            "id": "h5",
+            "name": "Héctor Bellerín",
+            "number": 2,
+            "x": 24.48,
+            "y": 89.48,
+            "passes": 41
+          },
+          {
+            "id": "h6",
+            "name": "Pablo Fornals",
+            "number": 2,
+            "x": 37.01,
+            "y": 34.92,
+            "passes": 64
+          },
+          {
+            "id": "h7",
+            "name": "Marc Roca",
+            "number": 1,
+            "x": 40.4,
+            "y": 61.04,
+            "passes": 62
+          },
+          {
+            "id": "h8",
+            "name": "Abde Ezzalzouli",
             "number": 10,
-            "x": 66.0,
-            "y": 80.0,
-            "passes": 27
+            "x": 59.97,
+            "y": 17.39,
+            "passes": 68
           },
           {
-            "id": "n11",
-            "name": "Hernández",
-            "number": 19,
-            "x": 84.0,
-            "y": 50.0,
-            "passes": 49
+            "id": "h9",
+            "name": "Isco",
+            "number": 22,
+            "x": 60.11,
+            "y": 49.19,
+            "passes": 76
+          },
+          {
+            "id": "h10",
+            "name": "Marc Bartra",
+            "number": 5,
+            "x": 57.17,
+            "y": 81.99,
+            "passes": 45
+          },
+          {
+            "id": "h11",
+            "name": "Troy Parrott",
+            "number": 9,
+            "x": 75.79,
+            "y": 46.85,
+            "passes": 61
           }
         ],
         "edges": [
           {
-            "from": "n9",
-            "to": "n10",
-            "count": 19
-          },
-          {
-            "from": "n1",
-            "to": "n4",
-            "count": 18
-          },
-          {
-            "from": "n6",
-            "to": "n8",
-            "count": 18
-          },
-          {
-            "from": "n6",
-            "to": "n9",
-            "count": 18
-          },
-          {
-            "from": "n7",
-            "to": "n10",
-            "count": 18
-          },
-          {
-            "from": "n2",
-            "to": "n6",
+            "from": "h7",
+            "to": "h9",
             "count": 17
           },
           {
-            "from": "n4",
-            "to": "n5",
+            "from": "h6",
+            "to": "h8",
             "count": 15
           },
           {
-            "from": "n1",
-            "to": "n3",
+            "from": "h9",
+            "to": "h11",
             "count": 14
           },
           {
-            "from": "n3",
-            "to": "n6",
+            "from": "h3",
+            "to": "h6",
+            "count": 14
+          },
+          {
+            "from": "h3",
+            "to": "h4",
             "count": 13
           },
           {
-            "from": "n9",
-            "to": "n11",
+            "from": "h2",
+            "to": "h6",
             "count": 13
           },
           {
-            "from": "n6",
-            "to": "n7",
+            "from": "h6",
+            "to": "h7",
+            "count": 13
+          },
+          {
+            "from": "h6",
+            "to": "h9",
+            "count": 13
+          },
+          {
+            "from": "h2",
+            "to": "h3",
+            "count": 12
+          },
+          {
+            "from": "h8",
+            "to": "h9",
+            "count": 12
+          },
+          {
+            "from": "h1",
+            "to": "h4",
             "count": 11
           },
           {
-            "from": "n8",
-            "to": "n9",
+            "from": "h7",
+            "to": "h10",
+            "count": 11
+          },
+          {
+            "from": "h9",
+            "to": "h10",
+            "count": 11
+          },
+          {
+            "from": "h8",
+            "to": "h11",
+            "count": 11
+          },
+          {
+            "from": "h1",
+            "to": "h3",
             "count": 10
           },
           {
-            "from": "n4",
-            "to": "n6",
+            "from": "h3",
+            "to": "h7",
+            "count": 10
+          },
+          {
+            "from": "h4",
+            "to": "h7",
             "count": 9
           },
           {
-            "from": "n7",
-            "to": "n9",
+            "from": "h1",
+            "to": "h2",
+            "count": 9
+          },
+          {
+            "from": "h5",
+            "to": "h7",
+            "count": 8
+          },
+          {
+            "from": "h2",
+            "to": "h4",
+            "count": 8
+          },
+          {
+            "from": "h4",
+            "to": "h6",
             "count": 7
           },
           {
-            "from": "n2",
-            "to": "n3",
-            "count": 6
-          },
-          {
-            "from": "n5",
-            "to": "n7",
-            "count": 6
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "count": 5
-          },
-          {
-            "from": "n3",
-            "to": "n7",
-            "count": 5
-          },
-          {
-            "from": "n4",
-            "to": "n7",
-            "count": 4
+            "from": "h1",
+            "to": "h6",
+            "count": 7
           }
         ]
       },
       "away": {
         "nodes": [
           {
-            "id": "n1",
-            "name": "García",
+            "id": "a1",
+            "name": "Joan García",
             "number": 1,
-            "x": 92.0,
-            "y": 50.0,
-            "passes": 47
+            "x": 91.76,
+            "y": 48.58,
+            "passes": 43
           },
           {
-            "id": "n2",
-            "name": "Koundé",
-            "number": 23,
-            "x": 74.0,
+            "id": "a2",
+            "name": "Lamine Yamal",
+            "number": 10,
+            "x": 70.95,
             "y": 14.0,
-            "passes": 39
+            "passes": 56
           },
           {
-            "id": "n3",
-            "name": "Cubarsí",
-            "number": 2,
-            "x": 77.0,
-            "y": 38.0,
-            "passes": 40
-          },
-          {
-            "id": "n4",
-            "name": "Araújo",
-            "number": 4,
-            "x": 77.0,
-            "y": 62.0,
-            "passes": 66
-          },
-          {
-            "id": "n5",
-            "name": "Balde",
-            "number": 3,
-            "x": 74.0,
-            "y": 86.0,
-            "passes": 47
-          },
-          {
-            "id": "n6",
+            "id": "a3",
             "name": "Pedri",
             "number": 8,
-            "x": 56.0,
-            "y": 36.0,
-            "passes": 52
+            "x": 72.71,
+            "y": 39.81,
+            "passes": 51
           },
           {
-            "id": "n7",
-            "name": "Jong",
-            "number": 21,
-            "x": 56.0,
-            "y": 64.0,
-            "passes": 78
+            "id": "a4",
+            "name": "Gerard Martín",
+            "number": 14,
+            "x": 74.99,
+            "y": 60.52,
+            "passes": 33
           },
           {
-            "id": "n8",
-            "name": "Olmo",
-            "number": 20,
-            "x": 34.0,
-            "y": 20.0,
-            "passes": 53
+            "id": "a5",
+            "name": "Pau Cubarsí",
+            "number": 2,
+            "x": 70.65,
+            "y": 81.28,
+            "passes": 57
           },
           {
-            "id": "n9",
-            "name": "Yamal",
-            "number": 10,
-            "x": 34.0,
-            "y": 50.0,
-            "passes": 36
-          },
-          {
-            "id": "n10",
+            "id": "a6",
             "name": "Raphinha",
             "number": 11,
-            "x": 34.0,
-            "y": 80.0,
-            "passes": 28
+            "x": 51.07,
+            "y": 39.06,
+            "passes": 63
           },
           {
-            "id": "n11",
-            "name": "Lewandowski",
-            "number": 9,
-            "x": 16.0,
-            "y": 50.0,
-            "passes": 68
+            "id": "a7",
+            "name": "Anthony Gordon",
+            "number": 16,
+            "x": 46.46,
+            "y": 59.29,
+            "passes": 72
+          },
+          {
+            "id": "a8",
+            "name": "Fermin López",
+            "number": 16,
+            "x": 27.95,
+            "y": 16.64,
+            "passes": 74
+          },
+          {
+            "id": "a9",
+            "name": "Rodri",
+            "number": 18,
+            "x": 27.67,
+            "y": 51.38,
+            "passes": 61
+          },
+          {
+            "id": "a10",
+            "name": "João Cancelo",
+            "number": 20,
+            "x": 30.07,
+            "y": 84.27,
+            "passes": 51
+          },
+          {
+            "id": "a11",
+            "name": "Eric García",
+            "number": 34,
+            "x": 12.0,
+            "y": 50.57,
+            "passes": 58
           }
         ],
         "edges": [
           {
-            "from": "n6",
-            "to": "n9",
-            "count": 19
-          },
-          {
-            "from": "n1",
-            "to": "n4",
-            "count": 18
-          },
-          {
-            "from": "n4",
-            "to": "n7",
+            "from": "a9",
+            "to": "a11",
             "count": 15
           },
           {
-            "from": "n6",
-            "to": "n7",
-            "count": 15
-          },
-          {
-            "from": "n3",
-            "to": "n7",
+            "from": "a6",
+            "to": "a7",
             "count": 14
           },
           {
-            "from": "n4",
-            "to": "n6",
+            "from": "a8",
+            "to": "a9",
             "count": 14
           },
           {
-            "from": "n9",
-            "to": "n11",
+            "from": "a7",
+            "to": "a9",
             "count": 12
           },
           {
-            "from": "n2",
-            "to": "n3",
+            "from": "a3",
+            "to": "a4",
             "count": 11
           },
           {
-            "from": "n5",
-            "to": "n7",
+            "from": "a3",
+            "to": "a6",
             "count": 11
           },
           {
-            "from": "n8",
-            "to": "n9",
+            "from": "a6",
+            "to": "a8",
             "count": 11
           },
           {
-            "from": "n2",
-            "to": "n6",
+            "from": "a3",
+            "to": "a11",
+            "count": 11
+          },
+          {
+            "from": "a2",
+            "to": "a3",
             "count": 10
           },
           {
-            "from": "n4",
-            "to": "n5",
+            "from": "a6",
+            "to": "a9",
+            "count": 10
+          },
+          {
+            "from": "a5",
+            "to": "a7",
+            "count": 10
+          },
+          {
+            "from": "a6",
+            "to": "a11",
+            "count": 10
+          },
+          {
+            "from": "a4",
+            "to": "a5",
             "count": 9
           },
           {
-            "from": "n6",
-            "to": "n8",
+            "from": "a1",
+            "to": "a4",
             "count": 9
           },
           {
-            "from": "n7",
-            "to": "n10",
+            "from": "a7",
+            "to": "a10",
+            "count": 9
+          },
+          {
+            "from": "a9",
+            "to": "a10",
+            "count": 9
+          },
+          {
+            "from": "a3",
+            "to": "a7",
+            "count": 9
+          },
+          {
+            "from": "a7",
+            "to": "a11",
+            "count": 9
+          },
+          {
+            "from": "a2",
+            "to": "a7",
+            "count": 9
+          },
+          {
+            "from": "a5",
+            "to": "a6",
+            "count": 9
+          },
+          {
+            "from": "a1",
+            "to": "a3",
             "count": 8
           },
           {
-            "from": "n3",
-            "to": "n6",
-            "count": 7
-          },
-          {
-            "from": "n9",
-            "to": "n10",
-            "count": 7
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "count": 5
-          },
-          {
-            "from": "n7",
-            "to": "n9",
-            "count": 5
-          },
-          {
-            "from": "n1",
-            "to": "n3",
-            "count": 4
+            "from": "a2",
+            "to": "a6",
+            "count": 8
           }
         ]
       }
     },
-    "shots": [
-      {
-        "minute": 6,
-        "team": "home",
-        "player": "Sergi Altimira",
-        "x": 86.71,
-        "y": 24.44,
-        "xg": 0.14,
-        "outcome": "post",
-        "bodyPart": "Right Foot",
-        "situation": "Corner"
+    "shots": [],
+    "xgFlow": [],
+    "momentum": [],
+    "available": true,
+    "defensiveActions": {
+      "home": {
+        "total": 115,
+        "tackles": 32,
+        "interceptions": 10,
+        "clearances": 23,
+        "recoveries": 50,
+        "highTurnovers": 6,
+        "ppda": 11.29,
+        "avgDefLine": 42.13,
+        "zones": [
+          13.89,
+          12.01,
+          5.52,
+          17.47,
+          15.4,
+          5.32,
+          12.24,
+          13.89,
+          4.26
+        ]
       },
-      {
-        "minute": 12,
-        "team": "home",
-        "player": "Sergi Altimira",
-        "x": 72.2,
-        "y": 67.75,
-        "xg": 0.18,
-        "outcome": "blocked",
-        "bodyPart": "Left Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 17,
-        "team": "away",
-        "player": "Pedri",
-        "x": 93.09,
-        "y": 51.31,
-        "xg": 0.39,
-        "outcome": "goal",
-        "bodyPart": "Header",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 19,
-        "team": "home",
-        "player": "Isco",
-        "x": 76.83,
-        "y": 48.0,
-        "xg": 0.3,
-        "outcome": "post",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 19,
-        "team": "home",
-        "player": "Sergi Altimira",
-        "x": 93.71,
-        "y": 66.84,
-        "xg": 0.09,
-        "outcome": "missed",
-        "bodyPart": "Left Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 20,
-        "team": "away",
-        "player": "Frenkie de Jong",
-        "x": 81.25,
-        "y": 65.37,
-        "xg": 0.33,
-        "outcome": "missed",
-        "bodyPart": "Header",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 22,
-        "team": "away",
-        "player": "Dani Olmo",
-        "x": 85.52,
-        "y": 36.4,
-        "xg": 0.25,
-        "outcome": "saved",
-        "bodyPart": "Header",
-        "situation": "Direct FK"
-      },
-      {
-        "minute": 24,
-        "team": "home",
-        "player": "Antony",
-        "x": 84.5,
-        "y": 44.33,
-        "xg": 0.16,
-        "outcome": "saved",
-        "bodyPart": "Right Foot",
-        "situation": "Direct FK"
-      },
-      {
-        "minute": 24,
-        "team": "away",
-        "player": "Pedri",
-        "x": 93.89,
-        "y": 77.92,
-        "xg": 0.24,
-        "outcome": "saved",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 30,
-        "team": "away",
-        "player": "Robert Lewandowski",
-        "x": 89.54,
-        "y": 62.62,
-        "xg": 0.28,
-        "outcome": "missed",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 31,
-        "team": "home",
-        "player": "Sergi Altimira",
-        "x": 73.8,
-        "y": 49.83,
-        "xg": 0.1,
-        "outcome": "blocked",
-        "bodyPart": "Right Foot",
-        "situation": "Corner"
-      },
-      {
-        "minute": 31,
-        "team": "away",
-        "player": "Dani Olmo",
-        "x": 82.84,
-        "y": 35.1,
-        "xg": 0.21,
-        "outcome": "saved",
-        "bodyPart": "Right Foot",
-        "situation": "Corner"
-      },
-      {
-        "minute": 35,
-        "team": "away",
-        "player": "Dani Olmo",
-        "x": 79.55,
-        "y": 76.97,
-        "xg": 0.24,
-        "outcome": "post",
-        "bodyPart": "Header",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 36,
-        "team": "away",
-        "player": "Lamine Yamal",
-        "x": 90.21,
-        "y": 61.58,
-        "xg": 0.48,
-        "outcome": "goal",
-        "bodyPart": "Left Foot",
-        "situation": "Set Piece"
-      },
-      {
-        "minute": 36,
-        "team": "away",
-        "player": "Dani Olmo",
-        "x": 87.21,
-        "y": 60.94,
-        "xg": 0.24,
-        "outcome": "saved",
-        "bodyPart": "Left Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 45,
-        "team": "away",
-        "player": "Raphinha",
-        "x": 95.25,
-        "y": 63.94,
-        "xg": 0.49,
-        "outcome": "goal",
-        "bodyPart": "Header",
-        "situation": "Fast Break"
-      },
-      {
-        "minute": 45,
-        "team": "away",
-        "player": "Pedri",
-        "x": 82.59,
-        "y": 71.79,
-        "xg": 0.26,
-        "outcome": "missed",
-        "bodyPart": "Left Foot",
-        "situation": "Corner"
-      },
-      {
-        "minute": 47,
-        "team": "home",
-        "player": "Sergi Altimira",
-        "x": 81.94,
-        "y": 58.77,
-        "xg": 0.04,
-        "outcome": "saved",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 49,
-        "team": "away",
-        "player": "Lamine Yamal",
-        "x": 72.62,
-        "y": 67.01,
-        "xg": 0.2,
-        "outcome": "missed",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 50,
-        "team": "away",
-        "player": "Lamine Yamal",
-        "x": 92.96,
-        "y": 45.96,
-        "xg": 0.18,
-        "outcome": "missed",
-        "bodyPart": "Left Foot",
-        "situation": "Corner"
-      },
-      {
-        "minute": 58,
-        "team": "home",
-        "player": "Isco",
-        "x": 77.93,
-        "y": 66.94,
-        "xg": 0.13,
-        "outcome": "missed",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 62,
-        "team": "away",
-        "player": "Robert Lewandowski",
-        "x": 92.01,
-        "y": 38.01,
-        "xg": 0.44,
-        "outcome": "goal",
-        "bodyPart": "Header",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 67,
-        "team": "away",
-        "player": "Pedri",
-        "x": 86.6,
-        "y": 47.6,
-        "xg": 0.28,
-        "outcome": "goal",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 67,
-        "team": "home",
-        "player": "Isco",
-        "x": 73.0,
-        "y": 55.34,
-        "xg": 0.17,
-        "outcome": "post",
-        "bodyPart": "Header",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 69,
-        "team": "away",
-        "player": "Frenkie de Jong",
-        "x": 88.4,
-        "y": 71.51,
-        "xg": 0.25,
-        "outcome": "saved",
-        "bodyPart": "Left Foot",
-        "situation": "Direct FK"
-      },
-      {
-        "minute": 74,
-        "team": "home",
-        "player": "Giovani Lo Celso",
-        "x": 93.82,
-        "y": 58.73,
-        "xg": 0.62,
-        "outcome": "goal",
-        "bodyPart": "Right Foot",
-        "situation": "Open Play"
-      },
-      {
-        "minute": 85,
-        "team": "away",
-        "player": "Raphinha",
-        "x": 74.7,
-        "y": 55.45,
-        "xg": 0.18,
-        "outcome": "saved",
-        "bodyPart": "Header",
-        "situation": "Direct FK"
-      },
-      {
-        "minute": 86,
-        "team": "home",
-        "player": "Cucho Hernández",
-        "x": 93.5,
-        "y": 50.79,
-        "xg": 0.53,
-        "outcome": "goal",
-        "bodyPart": "Left Foot",
-        "situation": "Set Piece"
-      },
-      {
-        "minute": 89,
-        "team": "home",
-        "player": "Sergi Altimira",
-        "x": 81.59,
-        "y": 31.28,
-        "xg": 0.18,
-        "outcome": "post",
-        "bodyPart": "Left Foot",
-        "situation": "Corner"
-      },
-      {
-        "minute": 92,
-        "team": "away",
-        "player": "Frenkie de Jong",
-        "x": 84.7,
-        "y": 29.9,
-        "xg": 0.14,
-        "outcome": "saved",
-        "bodyPart": "Header",
-        "situation": "Direct FK"
+      "away": {
+        "total": 110,
+        "tackles": 31,
+        "interceptions": 9,
+        "clearances": 18,
+        "recoveries": 52,
+        "highTurnovers": 10,
+        "ppda": 5.86,
+        "avgDefLine": 54.56,
+        "zones": [
+          11.25,
+          11.62,
+          7.23,
+          13.49,
+          16.37,
+          8.06,
+          12.23,
+          13.92,
+          5.83
+        ]
       }
-    ],
-    "xgFlow": [
-      {
-        "minute": 0,
-        "homeXg": 0.0,
-        "awayXg": 0.0
+    },
+    "territory": {
+      "home": {
+        "defThirdPct": 36.28,
+        "midThirdPct": 39.3,
+        "finalThirdPct": 24.42,
+        "leftFlankPct": 31.75,
+        "centerPct": 29.71,
+        "rightFlankPct": 38.54,
+        "zones": [
+          11.52,
+          12.48,
+          7.75,
+          10.78,
+          11.67,
+          7.26,
+          13.98,
+          15.15,
+          9.41
+        ]
       },
-      {
-        "minute": 6,
-        "homeXg": 0.14,
-        "awayXg": 0.0
-      },
-      {
-        "minute": 12,
-        "homeXg": 0.32,
-        "awayXg": 0.0
-      },
-      {
-        "minute": 17,
-        "homeXg": 0.32,
-        "awayXg": 0.39
-      },
-      {
-        "minute": 19,
-        "homeXg": 0.62,
-        "awayXg": 0.39
-      },
-      {
-        "minute": 19,
-        "homeXg": 0.71,
-        "awayXg": 0.39
-      },
-      {
-        "minute": 20,
-        "homeXg": 0.71,
-        "awayXg": 0.72
-      },
-      {
-        "minute": 22,
-        "homeXg": 0.71,
-        "awayXg": 0.97
-      },
-      {
-        "minute": 24,
-        "homeXg": 0.87,
-        "awayXg": 0.97
-      },
-      {
-        "minute": 24,
-        "homeXg": 0.87,
-        "awayXg": 1.21
-      },
-      {
-        "minute": 30,
-        "homeXg": 0.87,
-        "awayXg": 1.49
-      },
-      {
-        "minute": 31,
-        "homeXg": 0.97,
-        "awayXg": 1.49
-      },
-      {
-        "minute": 31,
-        "homeXg": 0.97,
-        "awayXg": 1.7
-      },
-      {
-        "minute": 35,
-        "homeXg": 0.97,
-        "awayXg": 1.94
-      },
-      {
-        "minute": 36,
-        "homeXg": 0.97,
-        "awayXg": 2.42
-      },
-      {
-        "minute": 36,
-        "homeXg": 0.97,
-        "awayXg": 2.66
-      },
-      {
-        "minute": 45,
-        "homeXg": 0.97,
-        "awayXg": 3.15
-      },
-      {
-        "minute": 45,
-        "homeXg": 0.97,
-        "awayXg": 3.41
-      },
-      {
-        "minute": 47,
-        "homeXg": 1.01,
-        "awayXg": 3.41
-      },
-      {
-        "minute": 49,
-        "homeXg": 1.01,
-        "awayXg": 3.61
-      },
-      {
-        "minute": 50,
-        "homeXg": 1.01,
-        "awayXg": 3.79
-      },
-      {
-        "minute": 58,
-        "homeXg": 1.14,
-        "awayXg": 3.79
-      },
-      {
-        "minute": 62,
-        "homeXg": 1.14,
-        "awayXg": 4.23
-      },
-      {
-        "minute": 67,
-        "homeXg": 1.14,
-        "awayXg": 4.51
-      },
-      {
-        "minute": 67,
-        "homeXg": 1.31,
-        "awayXg": 4.51
-      },
-      {
-        "minute": 69,
-        "homeXg": 1.31,
-        "awayXg": 4.76
-      },
-      {
-        "minute": 74,
-        "homeXg": 1.93,
-        "awayXg": 4.76
-      },
-      {
-        "minute": 85,
-        "homeXg": 1.93,
-        "awayXg": 4.94
-      },
-      {
-        "minute": 86,
-        "homeXg": 2.46,
-        "awayXg": 4.94
-      },
-      {
-        "minute": 89,
-        "homeXg": 2.64,
-        "awayXg": 4.94
-      },
-      {
-        "minute": 92,
-        "homeXg": 2.64,
-        "awayXg": 5.08
+      "away": {
+        "defThirdPct": 29.11,
+        "midThirdPct": 37.41,
+        "finalThirdPct": 33.48,
+        "leftFlankPct": 34.94,
+        "centerPct": 31.72,
+        "rightFlankPct": 33.34,
+        "zones": [
+          10.17,
+          13.07,
+          11.7,
+          9.23,
+          11.87,
+          10.62,
+          9.71,
+          12.47,
+          11.16
+        ]
       }
-    ],
-    "momentum": [
-      {
-        "minute": 3,
-        "value": 1.49
-      },
-      {
-        "minute": 6,
-        "value": 3.84
-      },
-      {
-        "minute": 9,
-        "value": -13.77
-      },
-      {
-        "minute": 12,
-        "value": 9.88
-      },
-      {
-        "minute": 15,
-        "value": 7.37
-      },
-      {
-        "minute": 18,
-        "value": -3.39
-      },
-      {
-        "minute": 21,
-        "value": -8.4
-      },
-      {
-        "minute": 24,
-        "value": -12.96
-      },
-      {
-        "minute": 27,
-        "value": -15.26
-      },
-      {
-        "minute": 30,
-        "value": -32.36
-      },
-      {
-        "minute": 33,
-        "value": -27.99
-      },
-      {
-        "minute": 36,
-        "value": -41.99
-      },
-      {
-        "minute": 39,
-        "value": -36.07
-      },
-      {
-        "minute": 42,
-        "value": -50.0
-      },
-      {
-        "minute": 45,
-        "value": -22.51
-      },
-      {
-        "minute": 48,
-        "value": -46.79
-      },
-      {
-        "minute": 51,
-        "value": -15.29
-      },
-      {
-        "minute": 54,
-        "value": -31.93
-      },
-      {
-        "minute": 57,
-        "value": -3.2
-      },
-      {
-        "minute": 60,
-        "value": -15.17
-      },
-      {
-        "minute": 63,
-        "value": -3.65
-      },
-      {
-        "minute": 66,
-        "value": -9.4
-      },
-      {
-        "minute": 69,
-        "value": 14.42
-      },
-      {
-        "minute": 72,
-        "value": -12.72
-      },
-      {
-        "minute": 75,
-        "value": -15.25
-      },
-      {
-        "minute": 78,
-        "value": -17.48
-      },
-      {
-        "minute": 81,
-        "value": -24.39
-      },
-      {
-        "minute": 84,
-        "value": -20.16
-      },
-      {
-        "minute": 87,
-        "value": -19.27
-      },
-      {
-        "minute": 90,
-        "value": -21.27
-      }
-    ]
+    },
+    "fieldTilt": {
+      "home": 40.59,
+      "away": 59.41
+    },
+    "passAcc": {
+      "home": 83.35,
+      "away": 88.65
+    },
+    "boxTouches": {
+      "home": 25,
+      "away": 38
+    },
+    "duelsWon": {
+      "home": 49,
+      "away": 65
+    },
+    "dribbles": {
+      "home": 5,
+      "away": 12
+    }
   }
 }

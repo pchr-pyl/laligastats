@@ -20,7 +20,7 @@
     "goals": 4,
     "xg": null,
     "formation": "4-2-3-1",
-    "manager": "Ernesto Valverde",
+    "manager": "Ernesto Valverde (II)",
     "lineup": [
       {
         "name": "Unai Simón",
@@ -37,26 +37,12 @@
         "subbedOutMin": null
       },
       {
-        "name": "Andoni Gorosabel",
-        "number": 2,
+        "name": "Aymeric Laporte",
+        "number": 17,
         "position": "DF",
         "x": 26.0,
         "y": 14.0,
-        "rating": 7.49,
-        "goals": 0,
-        "assists": 1,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Dani Vivian",
-        "number": 3,
-        "position": "DF",
-        "x": 23.0,
-        "y": 38.0,
-        "rating": 7.57,
+        "rating": 7.33,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -65,15 +51,29 @@
         "subbedOutMin": null
       },
       {
-        "name": "Aitor Paredes",
-        "number": 4,
-        "position": "DF",
+        "name": "Iñaki Williams",
+        "number": 9,
+        "position": "FW",
+        "x": 23.0,
+        "y": 38.0,
+        "rating": 7.58,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Álex Berenguer",
+        "number": 32,
+        "position": "MF",
         "x": 23.0,
         "y": 62.0,
-        "rating": 7.37,
+        "rating": 7.54,
         "goals": 0,
-        "assists": 1,
-        "yellowCard": false,
+        "assists": 0,
+        "yellowCard": true,
         "redCard": false,
         "subbedInMin": null,
         "subbedOutMin": null
@@ -86,20 +86,6 @@
         "y": 86.0,
         "rating": 6.77,
         "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Iñigo Ruiz de Galarreta",
-        "number": 16,
-        "position": "MF",
-        "x": 44.0,
-        "y": 36.0,
-        "rating": 7.36,
-        "goals": 0,
         "assists": 1,
         "yellowCard": false,
         "redCard": false,
@@ -107,42 +93,14 @@
         "subbedOutMin": null
       },
       {
-        "name": "Mikel Jauregizar",
-        "number": 23,
+        "name": "Roberto Navarro",
+        "number": 25,
         "position": "MF",
         "x": 44.0,
-        "y": 64.0,
-        "rating": 6.9,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": true,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Oihan Sancet",
-        "number": 8,
-        "position": "MF",
-        "x": 66.0,
-        "y": 20.0,
-        "rating": 7.17,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Iñaki Williams",
-        "number": 9,
-        "position": "FW",
-        "x": 66.0,
-        "y": 50.0,
-        "rating": 7.34,
-        "goals": 2,
-        "assists": 0,
+        "y": 36.0,
+        "rating": 7.28,
+        "goals": 1,
+        "assists": 1,
         "yellowCard": false,
         "redCard": false,
         "subbedInMin": null,
@@ -151,11 +109,39 @@
       {
         "name": "Nico Williams",
         "number": 10,
-        "position": "FW",
-        "x": 66.0,
-        "y": 80.0,
-        "rating": 8.25,
+        "position": "MF",
+        "x": 44.0,
+        "y": 64.0,
+        "rating": 7.4,
         "goals": 1,
+        "assists": 1,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Peio Canales",
+        "number": 7,
+        "position": "MF",
+        "x": 66.0,
+        "y": 20.0,
+        "rating": 6.51,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Beñat Gerenabarrena",
+        "number": 4,
+        "position": "MF",
+        "x": 66.0,
+        "y": 50.0,
+        "rating": 6.84,
+        "goals": 0,
         "assists": 0,
         "yellowCard": false,
         "redCard": false,
@@ -163,21 +149,108 @@
         "subbedOutMin": null
       },
       {
-        "name": "Gorka Guruzeta",
-        "number": 12,
-        "position": "FW",
+        "name": "Hugo Rincón",
+        "number": 8,
+        "position": "DF",
+        "x": 66.0,
+        "y": 80.0,
+        "rating": 7.45,
+        "goals": 2,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Oihan Sancet",
+        "number": 8,
+        "position": "MF",
         "x": 84.0,
         "y": 50.0,
-        "rating": 6.91,
-        "goals": 1,
-        "assists": 1,
+        "rating": 7.23,
+        "goals": 0,
+        "assists": 0,
         "yellowCard": false,
         "redCard": false,
         "subbedInMin": null,
         "subbedOutMin": null
       }
     ],
-    "bench": []
+    "bench": [
+      {
+        "name": "Aitor Paredes",
+        "number": 4,
+        "position": "DF",
+        "rating": 6.96,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 81,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Yeray Álvarez",
+        "number": 25,
+        "position": "DF",
+        "rating": 7.21,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 84,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Iñigo Ruiz de Galarreta",
+        "number": 16,
+        "position": "MF",
+        "rating": 7.08,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 66,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Jesús Areso",
+        "number": 8,
+        "position": "DF",
+        "rating": 6.64,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 77,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Mikel Jauregizar",
+        "number": 23,
+        "position": "MF",
+        "rating": 7.26,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 68,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Johaneko Louis-Jean",
+        "number": 36,
+        "position": "DF",
+        "rating": 7.06,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 76,
+        "subbedOutMin": null
+      }
+    ]
   },
   "away": {
     "slug": "getafe",
@@ -188,8 +261,8 @@
     "color": "#005999",
     "goals": 0,
     "xg": null,
-    "formation": "4-4-2",
-    "manager": "José Bordalás",
+    "formation": "5-4-1",
+    "manager": "José Bordalás (II)",
     "lineup": [
       {
         "name": "David Soria",
@@ -197,7 +270,7 @@
         "position": "GK",
         "x": 8.0,
         "y": 50.0,
-        "rating": 6.92,
+        "rating": 7.59,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -206,12 +279,12 @@
         "subbedOutMin": null
       },
       {
-        "name": "Juan Iglesias",
-        "number": 21,
-        "position": "DF",
+        "name": "Martin Satriano",
+        "number": 19,
+        "position": "MF",
         "x": 26.0,
         "y": 14.0,
-        "rating": 7.16,
+        "rating": 7.28,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -220,25 +293,11 @@
         "subbedOutMin": null
       },
       {
-        "name": "Djené Dakonam",
-        "number": 2,
+        "name": "Djené",
+        "number": 4,
         "position": "DF",
         "x": 23.0,
         "y": 38.0,
-        "rating": 6.72,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Omar Alderete",
-        "number": 15,
-        "position": "DF",
-        "x": 23.0,
-        "y": 62.0,
         "rating": 6.99,
         "goals": 0,
         "assists": 0,
@@ -248,12 +307,40 @@
         "subbedOutMin": null
       },
       {
-        "name": "Diego Rico",
-        "number": 16,
-        "position": "DF",
+        "name": "Nemanja Gudelj",
+        "number": 3,
+        "position": "MF",
+        "x": 23.0,
+        "y": 62.0,
+        "rating": 6.97,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Ramón Terrats",
+        "number": 17,
+        "position": "MF",
         "x": 26.0,
         "y": 86.0,
-        "rating": 6.68,
+        "rating": 6.86,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Andrés García",
+        "number": 25,
+        "position": "MF",
+        "x": 44.0,
+        "y": 36.0,
+        "rating": 6.56,
         "goals": 0,
         "assists": 0,
         "yellowCard": true,
@@ -262,12 +349,12 @@
         "subbedOutMin": null
       },
       {
-        "name": "Luis Milla",
-        "number": 5,
-        "position": "MF",
-        "x": 52.0,
-        "y": 14.0,
-        "rating": 7.3,
+        "name": "Johan Mojica",
+        "number": 35,
+        "position": "DF",
+        "x": 44.0,
+        "y": 64.0,
+        "rating": 6.66,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -276,12 +363,40 @@
         "subbedOutMin": null
       },
       {
-        "name": "Mauro Arambarri",
+        "name": "Enes Ünal",
+        "number": 28,
+        "position": "FW",
+        "x": 66.0,
+        "y": 20.0,
+        "rating": 7.43,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Orel Mangala",
+        "number": 18,
+        "position": "MF",
+        "x": 66.0,
+        "y": 50.0,
+        "rating": 7.24,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Francho Serrano",
         "number": 8,
         "position": "MF",
-        "x": 48.0,
-        "y": 38.0,
-        "rating": 7.22,
+        "x": 66.0,
+        "y": 80.0,
+        "rating": 6.45,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -290,54 +405,12 @@
         "subbedOutMin": null
       },
       {
-        "name": "Christantus Uche",
-        "number": 6,
+        "name": "Mario Martín",
+        "number": 12,
         "position": "MF",
-        "x": 48.0,
-        "y": 62.0,
-        "rating": 6.83,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Carles Pérez",
-        "number": 17,
-        "position": "FW",
-        "x": 52.0,
-        "y": 86.0,
-        "rating": 7.04,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Borja Mayoral",
-        "number": 9,
-        "position": "FW",
-        "x": 78.0,
-        "y": 36.0,
-        "rating": 7.61,
-        "goals": 0,
-        "assists": 0,
-        "yellowCard": false,
-        "redCard": false,
-        "subbedInMin": null,
-        "subbedOutMin": null
-      },
-      {
-        "name": "Juanmi",
-        "number": 24,
-        "position": "FW",
-        "x": 78.0,
-        "y": 64.0,
-        "rating": 7.21,
+        "x": 84.0,
+        "y": 50.0,
+        "rating": 7.37,
         "goals": 0,
         "assists": 0,
         "yellowCard": false,
@@ -346,56 +419,153 @@
         "subbedOutMin": null
       }
     ],
-    "bench": []
+    "bench": [
+      {
+        "name": "Kiko Femenía",
+        "number": 19,
+        "position": "DF",
+        "rating": 6.68,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 80,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Zaid Romero",
+        "number": 20,
+        "position": "DF",
+        "rating": 7.23,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 83,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Ivan Azón",
+        "number": 14,
+        "position": "FW",
+        "rating": 7.1,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 74,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Sebastián Boselli",
+        "number": 39,
+        "position": "DF",
+        "rating": 6.94,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 72,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Jean Valou",
+        "number": 39,
+        "position": "DF",
+        "rating": 6.65,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 69,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Borja Mayoral",
+        "number": 9,
+        "position": "FW",
+        "rating": 7.02,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 80,
+        "subbedOutMin": null
+      }
+    ]
   },
   "events": [
     {
-      "minute": 19,
+      "minute": 23,
       "extraMinute": null,
       "team": "home",
       "type": "goal",
-      "player": "Gorka Guruzeta",
-      "assistOrSub": "Andoni Gorosabel"
+      "player": "Roberto Navarro",
+      "assistOrSub": "Nico Williams"
     },
     {
-      "minute": 32,
+      "minute": 26,
       "extraMinute": null,
       "team": "home",
       "type": "yellow",
-      "player": "Mikel Jauregizar",
+      "player": "Peio Canales",
       "assistOrSub": null
     },
     {
-      "minute": 40,
+      "minute": 28,
+      "extraMinute": null,
+      "team": "home",
+      "type": "goal",
+      "player": "Hugo Rincón",
+      "assistOrSub": "Peio Canales"
+    },
+    {
+      "minute": 42,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Álex Berenguer",
+      "assistOrSub": null
+    },
+    {
+      "minute": 47,
       "extraMinute": null,
       "team": "away",
       "type": "yellow",
-      "player": "Diego Rico",
+      "player": "Andrés García",
       "assistOrSub": null
     },
     {
-      "minute": 57,
+      "minute": 52,
       "extraMinute": null,
       "team": "home",
       "type": "goal",
+      "player": "Hugo Rincón",
+      "assistOrSub": "Yuri Berchiche"
+    },
+    {
+      "minute": 65,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
       "player": "Nico Williams",
-      "assistOrSub": "Iñigo Ruiz de Galarreta"
+      "assistOrSub": null
     },
     {
-      "minute": 66,
+      "minute": 78,
       "extraMinute": null,
       "team": "home",
-      "type": "goal",
-      "player": "Iñaki Williams",
-      "assistOrSub": "Aitor Paredes"
+      "type": "penalty",
+      "player": "Nico Williams",
+      "assistOrSub": null
     },
     {
-      "minute": 74,
+      "minute": 87,
       "extraMinute": null,
-      "team": "home",
-      "type": "goal",
-      "player": "Iñaki Williams",
-      "assistOrSub": "Gorka Guruzeta"
+      "team": "away",
+      "type": "yellow",
+      "player": "Enes Ünal",
+      "assistOrSub": null
     }
   ],
   "stats": [
@@ -403,15 +573,15 @@
       "key": "possession",
       "labelEn": "Possession",
       "labelTh": "ครองบอล",
-      "home": 63.2,
-      "away": 36.8,
+      "home": 65.36,
+      "away": 34.64,
       "format": "percent"
     },
     {
       "key": "shots",
       "labelEn": "Total Shots",
       "labelTh": "โอกาสยิงรวม",
-      "home": 13,
+      "home": 19,
       "away": 8,
       "format": "int"
     },
@@ -427,32 +597,32 @@
       "key": "passPct",
       "labelEn": "Pass Accuracy",
       "labelTh": "ความแม่นยำการจ่ายบอล",
-      "home": 88.64,
-      "away": 83.36,
+      "home": 89.07,
+      "away": 82.93,
       "format": "percent"
     },
     {
       "key": "corners",
       "labelEn": "Corners",
       "labelTh": "ลูกเตะมุม",
-      "home": 8,
-      "away": 7,
+      "home": 9,
+      "away": 5,
       "format": "int"
     },
     {
       "key": "fouls",
       "labelEn": "Fouls",
       "labelTh": "ฟาวล์",
-      "home": 11,
-      "away": 16,
+      "home": 14,
+      "away": 15,
       "format": "int"
     },
     {
       "key": "yellowCards",
       "labelEn": "Yellow Cards",
       "labelTh": "ใบเหลือง",
-      "home": 1,
-      "away": 1,
+      "home": 3,
+      "away": 2,
       "format": "int"
     },
     {
@@ -462,14 +632,86 @@
       "home": 3,
       "away": 2,
       "format": "int"
+    },
+    {
+      "key": "fieldTilt",
+      "labelEn": "Field Tilt",
+      "labelTh": "ความกดดันแดนบน (Field Tilt)",
+      "home": 65.77,
+      "away": 34.23,
+      "format": "percent"
+    },
+    {
+      "key": "boxTouches",
+      "labelEn": "Touches in Box",
+      "labelTh": "สัมผัสบอลในกรอบเขตโทษ",
+      "home": 44,
+      "away": 12,
+      "format": "int"
+    },
+    {
+      "key": "duelsWon",
+      "labelEn": "Duels Won",
+      "labelTh": "ชนะการดวล",
+      "home": 51,
+      "away": 43,
+      "format": "int"
+    },
+    {
+      "key": "dribbles",
+      "labelEn": "Successful Dribbles",
+      "labelTh": "เลี้ยงผ่านสำเร็จ",
+      "home": 12,
+      "away": 8,
+      "format": "int"
+    },
+    {
+      "key": "ppda",
+      "labelEn": "PPDA (Pressing Intensity)",
+      "labelTh": "ความเข้มข้นการเพรสซิ่ง (PPDA)",
+      "home": 7.27,
+      "away": 15.87,
+      "format": "decimal"
     }
   ],
   "h2h": {
-    "total": 1,
-    "homeWins": 1,
-    "draws": 0,
-    "awayWins": 0,
+    "total": 23,
+    "homeWins": 8,
+    "draws": 11,
+    "awayWins": 4,
     "recent": [
+      {
+        "date": "2024-08-15",
+        "season": "2024-2025",
+        "homeSlug": "athletic-club",
+        "awaySlug": "getafe",
+        "homeGoals": 1,
+        "awayGoals": 1
+      },
+      {
+        "date": "2025-05-15",
+        "season": "2024-2025",
+        "homeSlug": "getafe",
+        "awaySlug": "athletic-club",
+        "homeGoals": 0,
+        "awayGoals": 2
+      },
+      {
+        "date": "2025-10-25",
+        "season": "2025-2026",
+        "homeSlug": "athletic-club",
+        "awaySlug": "getafe",
+        "homeGoals": 0,
+        "awayGoals": 1
+      },
+      {
+        "date": "2026-04-05",
+        "season": "2025-2026",
+        "homeSlug": "getafe",
+        "awaySlug": "athletic-club",
+        "homeGoals": 2,
+        "awayGoals": 0
+      },
       {
         "date": "2026-10-25",
         "season": "2026-2027",
@@ -491,55 +733,55 @@
       "shots": 0,
       "xg": null,
       "keyPasses": 0,
-      "passes": 44,
-      "passPct": 82.86,
+      "passes": 60,
+      "passPct": 90.5,
       "tackles": 0,
       "rating": 7.71
     },
     {
       "team": "home",
-      "name": "Andoni Gorosabel",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 1,
-      "shots": 1,
-      "xg": null,
-      "keyPasses": 4,
-      "passes": 33,
-      "passPct": 87.31,
-      "tackles": 0,
-      "rating": 7.49
-    },
-    {
-      "team": "home",
-      "name": "Dani Vivian",
+      "name": "Aymeric Laporte",
       "position": "DF",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
-      "shots": 1,
+      "shots": 0,
       "xg": null,
       "keyPasses": 3,
-      "passes": 32,
-      "passPct": 87.62,
-      "tackles": 3,
-      "rating": 7.57
+      "passes": 42,
+      "passPct": 77.12,
+      "tackles": 0,
+      "rating": 7.33
     },
     {
       "team": "home",
-      "name": "Aitor Paredes",
-      "position": "DF",
+      "name": "Iñaki Williams",
+      "position": "FW",
       "minutes": 90,
       "goals": 0,
-      "assists": 1,
-      "shots": 1,
+      "assists": 0,
+      "shots": 0,
       "xg": null,
       "keyPasses": 3,
-      "passes": 50,
-      "passPct": 92.17,
-      "tackles": 4,
-      "rating": 7.37
+      "passes": 56,
+      "passPct": 92.13,
+      "tackles": 3,
+      "rating": 7.58
+    },
+    {
+      "team": "home",
+      "name": "Álex Berenguer",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "xg": null,
+      "keyPasses": 2,
+      "passes": 29,
+      "passPct": 80.09,
+      "tackles": 1,
+      "rating": 7.54
     },
     {
       "team": "home",
@@ -547,44 +789,89 @@
       "position": "DF",
       "minutes": 90,
       "goals": 0,
+      "assists": 1,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 1,
+      "passes": 38,
+      "passPct": 85.78,
+      "tackles": 2,
+      "rating": 6.77
+    },
+    {
+      "team": "home",
+      "name": "Roberto Navarro",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 59,
+      "passPct": 77.32,
+      "tackles": 0,
+      "rating": 7.28
+    },
+    {
+      "team": "home",
+      "name": "Nico Williams",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1,
+      "shots": 4,
+      "xg": null,
+      "keyPasses": 2,
+      "passes": 61,
+      "passPct": 76.74,
+      "tackles": 3,
+      "rating": 7.4
+    },
+    {
+      "team": "home",
+      "name": "Peio Canales",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "shots": 0,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 34,
+      "passPct": 83.85,
+      "tackles": 3,
+      "rating": 6.51
+    },
+    {
+      "team": "home",
+      "name": "Beñat Gerenabarrena",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "xg": null,
+      "keyPasses": 1,
+      "passes": 28,
+      "passPct": 87.16,
+      "tackles": 4,
+      "rating": 6.84
+    },
+    {
+      "team": "home",
+      "name": "Hugo Rincón",
+      "position": "DF",
+      "minutes": 90,
+      "goals": 2,
       "assists": 0,
       "shots": 1,
       "xg": null,
       "keyPasses": 3,
       "passes": 28,
-      "passPct": 81.69,
-      "tackles": 1,
-      "rating": 6.77
-    },
-    {
-      "team": "home",
-      "name": "Iñigo Ruiz de Galarreta",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 1,
-      "shots": 1,
-      "xg": null,
-      "keyPasses": 4,
-      "passes": 42,
-      "passPct": 89.62,
-      "tackles": 3,
-      "rating": 7.36
-    },
-    {
-      "team": "home",
-      "name": "Mikel Jauregizar",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 3,
-      "xg": null,
-      "keyPasses": 1,
-      "passes": 60,
-      "passPct": 90.5,
-      "tackles": 0,
-      "rating": 6.9
+      "passPct": 77.3,
+      "tackles": 5,
+      "rating": 7.45
     },
     {
       "team": "home",
@@ -593,58 +880,13 @@
       "minutes": 90,
       "goals": 0,
       "assists": 0,
-      "shots": 3,
+      "shots": 0,
       "xg": null,
       "keyPasses": 2,
-      "passes": 27,
-      "passPct": 85.68,
-      "tackles": 5,
-      "rating": 7.17
-    },
-    {
-      "team": "home",
-      "name": "Iñaki Williams",
-      "position": "FW",
-      "minutes": 90,
-      "goals": 2,
-      "assists": 0,
-      "shots": 2,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 56,
-      "passPct": 92.13,
+      "passes": 49,
+      "passPct": 81.97,
       "tackles": 3,
-      "rating": 7.34
-    },
-    {
-      "team": "home",
-      "name": "Nico Williams",
-      "position": "FW",
-      "minutes": 90,
-      "goals": 1,
-      "assists": 0,
-      "shots": 4,
-      "xg": null,
-      "keyPasses": 2,
-      "passes": 29,
-      "passPct": 80.09,
-      "tackles": 1,
-      "rating": 8.25
-    },
-    {
-      "team": "home",
-      "name": "Gorka Guruzeta",
-      "position": "FW",
-      "minutes": 90,
-      "goals": 1,
-      "assists": 1,
-      "shots": 4,
-      "xg": null,
-      "keyPasses": 1,
-      "passes": 38,
-      "passPct": 85.78,
-      "tackles": 2,
-      "rating": 6.91
+      "rating": 7.23
     },
     {
       "team": "away",
@@ -656,120 +898,15 @@
       "shots": 0,
       "xg": null,
       "keyPasses": 0,
-      "passes": 68,
-      "passPct": 80.87,
-      "tackles": 0,
-      "rating": 6.92
-    },
-    {
-      "team": "away",
-      "name": "Juan Iglesias",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 2,
-      "passes": 28,
-      "passPct": 86.21,
-      "tackles": 1,
-      "rating": 7.16
-    },
-    {
-      "team": "away",
-      "name": "Djené Dakonam",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 24,
-      "passPct": 90.98,
-      "tackles": 2,
-      "rating": 6.72
-    },
-    {
-      "team": "away",
-      "name": "Omar Alderete",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 64,
-      "passPct": 89.94,
-      "tackles": 3,
-      "rating": 6.99
-    },
-    {
-      "team": "away",
-      "name": "Diego Rico",
-      "position": "DF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 1,
-      "xg": null,
-      "keyPasses": 1,
-      "passes": 28,
-      "passPct": 87.16,
-      "tackles": 4,
-      "rating": 6.68
-    },
-    {
-      "team": "away",
-      "name": "Luis Milla",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 2,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 28,
-      "passPct": 77.3,
-      "tackles": 5,
-      "rating": 7.3
-    },
-    {
-      "team": "away",
-      "name": "Mauro Arambarri",
-      "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 0,
-      "xg": null,
-      "keyPasses": 2,
       "passes": 49,
-      "passPct": 81.97,
-      "tackles": 3,
-      "rating": 7.22
+      "passPct": 78.11,
+      "tackles": 0,
+      "rating": 7.59
     },
     {
       "team": "away",
-      "name": "Christantus Uche",
+      "name": "Martin Satriano",
       "position": "MF",
-      "minutes": 90,
-      "goals": 0,
-      "assists": 0,
-      "shots": 1,
-      "xg": null,
-      "keyPasses": 3,
-      "passes": 31,
-      "passPct": 77.62,
-      "tackles": 4,
-      "rating": 6.83
-    },
-    {
-      "team": "away",
-      "name": "Carles Pérez",
-      "position": "FW",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
@@ -779,27 +916,27 @@
       "passes": 50,
       "passPct": 81.7,
       "tackles": 2,
-      "rating": 7.04
+      "rating": 7.28
     },
     {
       "team": "away",
-      "name": "Borja Mayoral",
-      "position": "FW",
+      "name": "Djené",
+      "position": "DF",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
-      "shots": 1,
+      "shots": 0,
       "xg": null,
       "keyPasses": 3,
       "passes": 47,
       "passPct": 93.18,
       "tackles": 1,
-      "rating": 7.61
+      "rating": 6.99
     },
     {
       "team": "away",
-      "name": "Juanmi",
-      "position": "FW",
+      "name": "Nemanja Gudelj",
+      "position": "MF",
       "minutes": 90,
       "goals": 0,
       "assists": 0,
@@ -809,14 +946,633 @@
       "passes": 30,
       "passPct": 79.38,
       "tackles": 1,
-      "rating": 7.21
+      "rating": 6.97
+    },
+    {
+      "team": "away",
+      "name": "Ramón Terrats",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 35,
+      "passPct": 76.66,
+      "tackles": 1,
+      "rating": 6.86
+    },
+    {
+      "team": "away",
+      "name": "Andrés García",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "xg": null,
+      "keyPasses": 0,
+      "passes": 53,
+      "passPct": 93.9,
+      "tackles": 4,
+      "rating": 6.56
+    },
+    {
+      "team": "away",
+      "name": "Johan Mojica",
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 0,
+      "passes": 68,
+      "passPct": 83.02,
+      "tackles": 5,
+      "rating": 6.66
+    },
+    {
+      "team": "away",
+      "name": "Enes Ünal",
+      "position": "FW",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "xg": null,
+      "keyPasses": 1,
+      "passes": 74,
+      "passPct": 89.65,
+      "tackles": 0,
+      "rating": 7.43
+    },
+    {
+      "team": "away",
+      "name": "Orel Mangala",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 53,
+      "passPct": 93.51,
+      "tackles": 2,
+      "rating": 7.24
+    },
+    {
+      "team": "away",
+      "name": "Francho Serrano",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "xg": null,
+      "keyPasses": 3,
+      "passes": 47,
+      "passPct": 89.5,
+      "tackles": 4,
+      "rating": 6.45
+    },
+    {
+      "team": "away",
+      "name": "Mario Martín",
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "xg": null,
+      "keyPasses": 0,
+      "passes": 62,
+      "passPct": 82.13,
+      "tackles": 1,
+      "rating": 7.37
     }
   ],
   "tactical": {
-    "source": null,
-    "passNetwork": null,
-    "shots": null,
-    "xgFlow": null,
-    "momentum": null
+    "source": "sofascore",
+    "passNetwork": {
+      "home": {
+        "nodes": [
+          {
+            "id": "h1",
+            "name": "Unai Simón",
+            "number": 1,
+            "x": 9.4,
+            "y": 48.72,
+            "passes": 60
+          },
+          {
+            "id": "h2",
+            "name": "Aymeric Laporte",
+            "number": 17,
+            "x": 30.7,
+            "y": 16.89,
+            "passes": 42
+          },
+          {
+            "id": "h3",
+            "name": "Iñaki Williams",
+            "number": 9,
+            "x": 27.75,
+            "y": 40.95,
+            "passes": 56
+          },
+          {
+            "id": "h4",
+            "name": "Álex Berenguer",
+            "number": 32,
+            "x": 27.24,
+            "y": 63.77,
+            "passes": 29
+          },
+          {
+            "id": "h5",
+            "name": "Yuri Berchiche",
+            "number": 17,
+            "x": 35.74,
+            "y": 83.14,
+            "passes": 38
+          },
+          {
+            "id": "h6",
+            "name": "Roberto Navarro",
+            "number": 25,
+            "x": 47.8,
+            "y": 36.19,
+            "passes": 59
+          },
+          {
+            "id": "h7",
+            "name": "Nico Williams",
+            "number": 10,
+            "x": 51.31,
+            "y": 59.91,
+            "passes": 61
+          },
+          {
+            "id": "h8",
+            "name": "Peio Canales",
+            "number": 7,
+            "x": 68.13,
+            "y": 21.86,
+            "passes": 34
+          },
+          {
+            "id": "h9",
+            "name": "Beñat Gerenabarrena",
+            "number": 4,
+            "x": 75.42,
+            "y": 49.75,
+            "passes": 28
+          },
+          {
+            "id": "h10",
+            "name": "Hugo Rincón",
+            "number": 8,
+            "x": 72.96,
+            "y": 80.02,
+            "passes": 28
+          },
+          {
+            "id": "h11",
+            "name": "Oihan Sancet",
+            "number": 8,
+            "x": 86.89,
+            "y": 53.9,
+            "passes": 49
+          }
+        ],
+        "edges": [
+          {
+            "from": "h6",
+            "to": "h7",
+            "count": 17
+          },
+          {
+            "from": "h1",
+            "to": "h3",
+            "count": 12
+          },
+          {
+            "from": "h2",
+            "to": "h3",
+            "count": 12
+          },
+          {
+            "from": "h3",
+            "to": "h6",
+            "count": 11
+          },
+          {
+            "from": "h5",
+            "to": "h10",
+            "count": 11
+          },
+          {
+            "from": "h2",
+            "to": "h6",
+            "count": 10
+          },
+          {
+            "from": "h6",
+            "to": "h8",
+            "count": 10
+          },
+          {
+            "from": "h7",
+            "to": "h10",
+            "count": 10
+          },
+          {
+            "from": "h9",
+            "to": "h11",
+            "count": 9
+          },
+          {
+            "from": "h4",
+            "to": "h7",
+            "count": 9
+          },
+          {
+            "from": "h4",
+            "to": "h5",
+            "count": 8
+          },
+          {
+            "from": "h3",
+            "to": "h4",
+            "count": 8
+          },
+          {
+            "from": "h1",
+            "to": "h4",
+            "count": 8
+          },
+          {
+            "from": "h8",
+            "to": "h9",
+            "count": 8
+          },
+          {
+            "from": "h7",
+            "to": "h9",
+            "count": 8
+          },
+          {
+            "from": "h9",
+            "to": "h10",
+            "count": 8
+          },
+          {
+            "from": "h3",
+            "to": "h7",
+            "count": 8
+          },
+          {
+            "from": "h4",
+            "to": "h6",
+            "count": 8
+          },
+          {
+            "from": "h8",
+            "to": "h10",
+            "count": 8
+          },
+          {
+            "from": "h5",
+            "to": "h7",
+            "count": 7
+          },
+          {
+            "from": "h10",
+            "to": "h11",
+            "count": 7
+          },
+          {
+            "from": "h1",
+            "to": "h2",
+            "count": 7
+          }
+        ]
+      },
+      "away": {
+        "nodes": [
+          {
+            "id": "a1",
+            "name": "David Soria",
+            "number": 13,
+            "x": 92.12,
+            "y": 47.78,
+            "passes": 49
+          },
+          {
+            "id": "a2",
+            "name": "Martin Satriano",
+            "number": 19,
+            "x": 75.89,
+            "y": 18.79,
+            "passes": 50
+          },
+          {
+            "id": "a3",
+            "name": "Djené",
+            "number": 4,
+            "x": 83.55,
+            "y": 38.38,
+            "passes": 47
+          },
+          {
+            "id": "a4",
+            "name": "Nemanja Gudelj",
+            "number": 3,
+            "x": 78.8,
+            "y": 58.86,
+            "passes": 30
+          },
+          {
+            "id": "a5",
+            "name": "Ramón Terrats",
+            "number": 17,
+            "x": 84.11,
+            "y": 88.65,
+            "passes": 35
+          },
+          {
+            "id": "a6",
+            "name": "Andrés García",
+            "number": 25,
+            "x": 64.72,
+            "y": 30.95,
+            "passes": 53
+          },
+          {
+            "id": "a7",
+            "name": "Johan Mojica",
+            "number": 35,
+            "x": 58.53,
+            "y": 68.71,
+            "passes": 68
+          },
+          {
+            "id": "a8",
+            "name": "Enes Ünal",
+            "number": 28,
+            "x": 41.69,
+            "y": 18.14,
+            "passes": 74
+          },
+          {
+            "id": "a9",
+            "name": "Orel Mangala",
+            "number": 18,
+            "x": 38.9,
+            "y": 53.01,
+            "passes": 53
+          },
+          {
+            "id": "a10",
+            "name": "Francho Serrano",
+            "number": 8,
+            "x": 42.56,
+            "y": 81.08,
+            "passes": 47
+          },
+          {
+            "id": "a11",
+            "name": "Mario Martín",
+            "number": 12,
+            "x": 18.43,
+            "y": 48.2,
+            "passes": 62
+          }
+        ],
+        "edges": [
+          {
+            "from": "a2",
+            "to": "a6",
+            "count": 13
+          },
+          {
+            "from": "a9",
+            "to": "a11",
+            "count": 13
+          },
+          {
+            "from": "a3",
+            "to": "a6",
+            "count": 12
+          },
+          {
+            "from": "a7",
+            "to": "a9",
+            "count": 12
+          },
+          {
+            "from": "a1",
+            "to": "a3",
+            "count": 11
+          },
+          {
+            "from": "a1",
+            "to": "a4",
+            "count": 11
+          },
+          {
+            "from": "a7",
+            "to": "a10",
+            "count": 11
+          },
+          {
+            "from": "a2",
+            "to": "a3",
+            "count": 9
+          },
+          {
+            "from": "a4",
+            "to": "a7",
+            "count": 9
+          },
+          {
+            "from": "a6",
+            "to": "a8",
+            "count": 9
+          },
+          {
+            "from": "a1",
+            "to": "a2",
+            "count": 9
+          },
+          {
+            "from": "a8",
+            "to": "a9",
+            "count": 9
+          },
+          {
+            "from": "a6",
+            "to": "a7",
+            "count": 9
+          },
+          {
+            "from": "a3",
+            "to": "a4",
+            "count": 8
+          },
+          {
+            "from": "a9",
+            "to": "a10",
+            "count": 8
+          },
+          {
+            "from": "a8",
+            "to": "a11",
+            "count": 8
+          },
+          {
+            "from": "a3",
+            "to": "a7",
+            "count": 8
+          },
+          {
+            "from": "a4",
+            "to": "a6",
+            "count": 7
+          },
+          {
+            "from": "a1",
+            "to": "a6",
+            "count": 7
+          },
+          {
+            "from": "a2",
+            "to": "a8",
+            "count": 7
+          },
+          {
+            "from": "a1",
+            "to": "a5",
+            "count": 7
+          },
+          {
+            "from": "a10",
+            "to": "a11",
+            "count": 7
+          }
+        ]
+      }
+    },
+    "shots": [],
+    "xgFlow": [],
+    "momentum": [],
+    "available": true,
+    "defensiveActions": {
+      "home": {
+        "total": 86,
+        "tackles": 24,
+        "interceptions": 9,
+        "clearances": 11,
+        "recoveries": 42,
+        "highTurnovers": 11,
+        "ppda": 7.27,
+        "avgDefLine": 51.44,
+        "zones": [
+          12.19,
+          14.96,
+          6.42,
+          14.18,
+          13.83,
+          6.88,
+          12.46,
+          13.26,
+          5.82
+        ]
+      },
+      "away": {
+        "total": 92,
+        "tackles": 21,
+        "interceptions": 11,
+        "clearances": 17,
+        "recoveries": 43,
+        "highTurnovers": 5,
+        "ppda": 15.87,
+        "avgDefLine": 34.46,
+        "zones": [
+          13.12,
+          14.22,
+          2.75,
+          18.35,
+          16.09,
+          3.7,
+          16.23,
+          12.7,
+          2.84
+        ]
+      }
+    },
+    "territory": {
+      "home": {
+        "defThirdPct": 26.89,
+        "midThirdPct": 39.6,
+        "finalThirdPct": 33.51,
+        "leftFlankPct": 36.03,
+        "centerPct": 29.47,
+        "rightFlankPct": 34.5,
+        "zones": [
+          9.69,
+          14.27,
+          12.07,
+          7.92,
+          11.67,
+          9.88,
+          9.28,
+          13.66,
+          11.56
+        ]
+      },
+      "away": {
+        "defThirdPct": 37.82,
+        "midThirdPct": 44.92,
+        "finalThirdPct": 17.26,
+        "leftFlankPct": 34.93,
+        "centerPct": 30.91,
+        "rightFlankPct": 34.16,
+        "zones": [
+          13.21,
+          15.69,
+          6.03,
+          11.69,
+          13.88,
+          5.34,
+          12.92,
+          15.34,
+          5.9
+        ]
+      }
+    },
+    "fieldTilt": {
+      "home": 65.77,
+      "away": 34.23
+    },
+    "passAcc": {
+      "home": 89.07,
+      "away": 82.93
+    },
+    "boxTouches": {
+      "home": 44,
+      "away": 12
+    },
+    "duelsWon": {
+      "home": 51,
+      "away": 43
+    },
+    "dribbles": {
+      "home": 12,
+      "away": 8
+    }
   }
 }
