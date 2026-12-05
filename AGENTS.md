@@ -32,3 +32,8 @@
   python scripts/refresh.py --validate-only
   ```
   All checks (JSON validity, 20 clubs present, logos on disk, 2-decimal precision, zero EPL leftovers, `coverageFrom` set) must pass 100%.
+
+## Agent Handoff (mandatory for every agent)
+- Read `HANDOFF.md` before starting any work.
+- Update `HANDOFF.md` after each meaningful step, not only at the end, so an interrupted session (quota, crash) can be resumed.
+- Record: what was done, what is verified, what is pending, blockers, and the next command to run. Include date and agent name.
