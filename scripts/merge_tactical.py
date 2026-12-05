@@ -101,7 +101,7 @@ def _extract_tactical_payload(raw_tact: dict[str, Any]) -> tuple[dict[str, Any] 
     merged: dict[str, Any] = {}
     if unified:
         for k in TACTICAL_FIELDS:
-            if k in unified and unified[k] is not None:
+            if unified.get(k) not in (None, [], {}):
                 merged[k] = unified[k]
 
     if ws:
