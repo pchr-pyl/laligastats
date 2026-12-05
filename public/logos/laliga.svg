@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="La Liga">
+  <defs>
+    <linearGradient id="llGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF5A52"/>
+      <stop offset="100%" stop-color="#D9261E"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#llGrad)"/>
+  <path d="M18 18 H26 V39 H37 V46 H18 Z" fill="#FFFFFF"/>
+  <path d="M35 18 H43 V39 H50 V46 H35 Z" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="46" cy="21" r="3.5" fill="#FFE066"/>
+</svg>

@@ -1,0 +1,4710 @@
+{
+  "season": "2026-2027",
+  "coverageFrom": "2014-2015",
+  "latestMatchweek": 15,
+  "updatedAt": "2026-12-05T13:24:00Z",
+  "weeklyBriefing": {
+    "headlineEn": "Barcelona set a blistering 2.80 PPG pace atop La Liga through MW15",
+    "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.80 แต้ม/เกม หลังผ่านนัดที่ 15",
+    "matchweek": 15,
+    "bulletsEn": [
+      "Barcelona (42 pts, GD +41) hold a 6-point lead over Real Madrid (36 pts) and Atlético Madrid (34 pts).",
+      "Barcelona have blasted 58 goals in 15 games (3.87 GF/G), while Real Madrid boast the league's best defense (0.87 GA/G).",
+      "Hottest 5-match form: Barcelona (15/15 pts, streak W5).",
+      "Biggest surge vs 2014-2015 historical pace: Barcelona (+8.10 pts above club average)."
+    ],
+    "bulletsTh": [
+      "บาร์เซโลนา (42 แต้ม, ผลต่าง +41) นำหน้า เรอัล มาดริด (36 แต้ม) อยู่ 6 คะแนน โดยมี อัตเลติโก มาดริด ตามมาติดๆ (34 แต้ม)",
+      "บาร์เซโลนา ยิงไปแล้ว 58 ประตูจาก 15 นัด (3.87 ประตู/เกม) ส่วนเกมรับเหนียวสุดคือ เรอัล มาดริด (0.87 เสีย/เกม)",
+      "ทีมฟอร์มร้อนแรงสุดใน 5 นัดหลัง: บาร์เซโลนา (15/15 แต้ม | สถิติ W5)",
+      "ออกสตาร์ทเกินมาตรฐานตั้งแต่ฤดูกาล 2014-2015 มากที่สุด: บาร์เซโลนา (+8.10 แต้มเหนือค่าเฉลี่ยเดิม)"
+    ],
+    "highlights": [
+      {
+        "id": "leader",
+        "labelEn": "LEAGUE LEADER",
+        "labelTh": "จ่าฝูงลาลีกา",
+        "titleEn": "Barcelona",
+        "titleTh": "บาร์เซโลนา",
+        "value": 42,
+        "valueType": "int",
+        "clubSlug": "barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "accentColor": "#A50044",
+        "subtitleEn": "2.80 PPG · 15 MP",
+        "subtitleTh": "2.80 แต้ม/เกม · 15 นัด"
+      },
+      {
+        "id": "best-attack",
+        "labelEn": "TOP ATTACK",
+        "labelTh": "เกมรุกดีที่สุด",
+        "titleEn": "Barcelona",
+        "titleTh": "บาร์เซโลนา",
+        "value": 3.87,
+        "valueType": "decimal",
+        "clubSlug": "barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "accentColor": "#FF4B44",
+        "subtitleEn": "58 goals in 15 games",
+        "subtitleTh": "58 ประตู จาก 15 นัด"
+      },
+      {
+        "id": "best-defense",
+        "labelEn": "STINGIEST DEFENSE",
+        "labelTh": "เกมรับเหนียวสุด",
+        "titleEn": "Real Madrid",
+        "titleTh": "เรอัล มาดริด",
+        "value": 0.87,
+        "valueType": "decimal",
+        "clubSlug": "real-madrid",
+        "clubLogo": "/logos/real-madrid.svg",
+        "accentColor": "#2563EB",
+        "subtitleEn": "13 conceded · 5 CS",
+        "subtitleTh": "เสีย 13 ประตู · 5 คลีนชีต"
+      },
+      {
+        "id": "best-gd",
+        "labelEn": "GOAL DIFFERENCE",
+        "labelTh": "ผลต่างประตูสูงสุด",
+        "titleEn": "Barcelona",
+        "titleTh": "บาร์เซโลนา",
+        "value": "+41",
+        "valueType": "raw",
+        "clubSlug": "barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "accentColor": "#16A34A",
+        "subtitleEn": "58 GF / 17 GA",
+        "subtitleTh": "ได้ 58 / เสีย 17"
+      }
+    ]
+  },
+  "powerQuadrant": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "attack": 3.87,
+      "defense": 1.13,
+      "ppg": 2.8,
+      "pts": 42
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "attack": 2.53,
+      "defense": 0.87,
+      "ppg": 2.4,
+      "pts": 36
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "attack": 2.0,
+      "defense": 0.93,
+      "ppg": 2.27,
+      "pts": 34
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "attack": 1.5,
+      "defense": 1.21,
+      "ppg": 1.93,
+      "pts": 27
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "attack": 1.57,
+      "defense": 1.57,
+      "ppg": 1.57,
+      "pts": 22
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "attack": 1.67,
+      "defense": 2.07,
+      "ppg": 1.47,
+      "pts": 22
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "attack": 1.47,
+      "defense": 1.4,
+      "ppg": 1.33,
+      "pts": 20
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "attack": 1.64,
+      "defense": 2.36,
+      "ppg": 1.43,
+      "pts": 20
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "attack": 1.46,
+      "defense": 1.15,
+      "ppg": 1.46,
+      "pts": 19
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "attack": 1.5,
+      "defense": 1.36,
+      "ppg": 1.29,
+      "pts": 18
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "attack": 1.07,
+      "defense": 1.07,
+      "ppg": 1.13,
+      "pts": 17
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "attack": 1.0,
+      "defense": 1.71,
+      "ppg": 1.14,
+      "pts": 16
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "attack": 1.21,
+      "defense": 1.57,
+      "ppg": 1.07,
+      "pts": 15
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "attack": 1.23,
+      "defense": 1.69,
+      "ppg": 1.15,
+      "pts": 15
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "attack": 0.86,
+      "defense": 1.0,
+      "ppg": 0.93,
+      "pts": 13
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "attack": 0.71,
+      "defense": 1.5,
+      "ppg": 0.93,
+      "pts": 13
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "attack": 0.57,
+      "defense": 1.5,
+      "ppg": 0.93,
+      "pts": 13
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "attack": 1.29,
+      "defense": 1.79,
+      "ppg": 0.86,
+      "pts": 12
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "attack": 1.21,
+      "defense": 1.71,
+      "ppg": 0.79,
+      "pts": 11
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "attack": 0.86,
+      "defense": 2.0,
+      "ppg": 0.36,
+      "pts": 5
+    }
+  ],
+  "rankHeatmap": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 1
+        },
+        {
+          "mw": 2,
+          "rank": 4
+        },
+        {
+          "mw": 3,
+          "rank": 1
+        },
+        {
+          "mw": 4,
+          "rank": 1
+        },
+        {
+          "mw": 5,
+          "rank": 1
+        },
+        {
+          "mw": 6,
+          "rank": 1
+        },
+        {
+          "mw": 7,
+          "rank": 1
+        },
+        {
+          "mw": 8,
+          "rank": 1
+        },
+        {
+          "mw": 9,
+          "rank": 1
+        },
+        {
+          "mw": 10,
+          "rank": 1
+        },
+        {
+          "mw": 11,
+          "rank": 1
+        },
+        {
+          "mw": 12,
+          "rank": 1
+        },
+        {
+          "mw": 13,
+          "rank": 1
+        },
+        {
+          "mw": 14,
+          "rank": 1
+        },
+        {
+          "mw": 15,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 2
+        },
+        {
+          "mw": 2,
+          "rank": 6
+        },
+        {
+          "mw": 3,
+          "rank": 2
+        },
+        {
+          "mw": 4,
+          "rank": 3
+        },
+        {
+          "mw": 5,
+          "rank": 2
+        },
+        {
+          "mw": 6,
+          "rank": 3
+        },
+        {
+          "mw": 7,
+          "rank": 4
+        },
+        {
+          "mw": 8,
+          "rank": 4
+        },
+        {
+          "mw": 9,
+          "rank": 3
+        },
+        {
+          "mw": 10,
+          "rank": 3
+        },
+        {
+          "mw": 11,
+          "rank": 3
+        },
+        {
+          "mw": 12,
+          "rank": 2
+        },
+        {
+          "mw": 13,
+          "rank": 2
+        },
+        {
+          "mw": 14,
+          "rank": 3
+        },
+        {
+          "mw": 15,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 6
+        },
+        {
+          "mw": 2,
+          "rank": 3
+        },
+        {
+          "mw": 3,
+          "rank": 3
+        },
+        {
+          "mw": 4,
+          "rank": 6
+        },
+        {
+          "mw": 5,
+          "rank": 5
+        },
+        {
+          "mw": 6,
+          "rank": 2
+        },
+        {
+          "mw": 7,
+          "rank": 2
+        },
+        {
+          "mw": 8,
+          "rank": 2
+        },
+        {
+          "mw": 9,
+          "rank": 2
+        },
+        {
+          "mw": 10,
+          "rank": 2
+        },
+        {
+          "mw": 11,
+          "rank": 2
+        },
+        {
+          "mw": 12,
+          "rank": 3
+        },
+        {
+          "mw": 13,
+          "rank": 3
+        },
+        {
+          "mw": 14,
+          "rank": 2
+        },
+        {
+          "mw": 15,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 4
+        },
+        {
+          "mw": 2,
+          "rank": 7
+        },
+        {
+          "mw": 3,
+          "rank": 7
+        },
+        {
+          "mw": 4,
+          "rank": 4
+        },
+        {
+          "mw": 5,
+          "rank": 3
+        },
+        {
+          "mw": 6,
+          "rank": 4
+        },
+        {
+          "mw": 7,
+          "rank": 3
+        },
+        {
+          "mw": 8,
+          "rank": 3
+        },
+        {
+          "mw": 9,
+          "rank": 4
+        },
+        {
+          "mw": 10,
+          "rank": 4
+        },
+        {
+          "mw": 11,
+          "rank": 4
+        },
+        {
+          "mw": 12,
+          "rank": 4
+        },
+        {
+          "mw": 13,
+          "rank": 4
+        },
+        {
+          "mw": 14,
+          "rank": 4
+        },
+        {
+          "mw": 15,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 3
+        },
+        {
+          "mw": 2,
+          "rank": 1
+        },
+        {
+          "mw": 3,
+          "rank": 6
+        },
+        {
+          "mw": 4,
+          "rank": 7
+        },
+        {
+          "mw": 5,
+          "rank": 6
+        },
+        {
+          "mw": 6,
+          "rank": 6
+        },
+        {
+          "mw": 7,
+          "rank": 5
+        },
+        {
+          "mw": 8,
+          "rank": 5
+        },
+        {
+          "mw": 9,
+          "rank": 6
+        },
+        {
+          "mw": 10,
+          "rank": 6
+        },
+        {
+          "mw": 11,
+          "rank": 6
+        },
+        {
+          "mw": 12,
+          "rank": 6
+        },
+        {
+          "mw": 13,
+          "rank": 6
+        },
+        {
+          "mw": 14,
+          "rank": 5
+        },
+        {
+          "mw": 15,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 20
+        },
+        {
+          "mw": 2,
+          "rank": 19
+        },
+        {
+          "mw": 3,
+          "rank": 13
+        },
+        {
+          "mw": 4,
+          "rank": 9
+        },
+        {
+          "mw": 5,
+          "rank": 12
+        },
+        {
+          "mw": 6,
+          "rank": 5
+        },
+        {
+          "mw": 7,
+          "rank": 8
+        },
+        {
+          "mw": 8,
+          "rank": 6
+        },
+        {
+          "mw": 9,
+          "rank": 5
+        },
+        {
+          "mw": 10,
+          "rank": 5
+        },
+        {
+          "mw": 11,
+          "rank": 5
+        },
+        {
+          "mw": 12,
+          "rank": 5
+        },
+        {
+          "mw": 13,
+          "rank": 5
+        },
+        {
+          "mw": 14,
+          "rank": 6
+        },
+        {
+          "mw": 15,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 5
+        },
+        {
+          "mw": 2,
+          "rank": 2
+        },
+        {
+          "mw": 3,
+          "rank": 4
+        },
+        {
+          "mw": 4,
+          "rank": 2
+        },
+        {
+          "mw": 5,
+          "rank": 4
+        },
+        {
+          "mw": 6,
+          "rank": 7
+        },
+        {
+          "mw": 7,
+          "rank": 6
+        },
+        {
+          "mw": 8,
+          "rank": 7
+        },
+        {
+          "mw": 9,
+          "rank": 7
+        },
+        {
+          "mw": 10,
+          "rank": 7
+        },
+        {
+          "mw": 11,
+          "rank": 11
+        },
+        {
+          "mw": 12,
+          "rank": 12
+        },
+        {
+          "mw": 13,
+          "rank": 9
+        },
+        {
+          "mw": 14,
+          "rank": 9
+        },
+        {
+          "mw": 15,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 12
+        },
+        {
+          "mw": 2,
+          "rank": 14
+        },
+        {
+          "mw": 3,
+          "rank": 10
+        },
+        {
+          "mw": 4,
+          "rank": 13
+        },
+        {
+          "mw": 5,
+          "rank": 10
+        },
+        {
+          "mw": 6,
+          "rank": 17
+        },
+        {
+          "mw": 7,
+          "rank": 16
+        },
+        {
+          "mw": 8,
+          "rank": 15
+        },
+        {
+          "mw": 9,
+          "rank": 16
+        },
+        {
+          "mw": 10,
+          "rank": 13
+        },
+        {
+          "mw": 11,
+          "rank": 16
+        },
+        {
+          "mw": 12,
+          "rank": 10
+        },
+        {
+          "mw": 13,
+          "rank": 7
+        },
+        {
+          "mw": 14,
+          "rank": 7
+        },
+        {
+          "mw": 15,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 19
+        },
+        {
+          "mw": 2,
+          "rank": 20
+        },
+        {
+          "mw": 3,
+          "rank": 12
+        },
+        {
+          "mw": 4,
+          "rank": 10
+        },
+        {
+          "mw": 5,
+          "rank": 9
+        },
+        {
+          "mw": 6,
+          "rank": 13
+        },
+        {
+          "mw": 7,
+          "rank": 10
+        },
+        {
+          "mw": 8,
+          "rank": 10
+        },
+        {
+          "mw": 9,
+          "rank": 11
+        },
+        {
+          "mw": 10,
+          "rank": 8
+        },
+        {
+          "mw": 11,
+          "rank": 7
+        },
+        {
+          "mw": 12,
+          "rank": 7
+        },
+        {
+          "mw": 13,
+          "rank": 8
+        },
+        {
+          "mw": 14,
+          "rank": 8
+        },
+        {
+          "mw": 15,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 10
+        },
+        {
+          "mw": 2,
+          "rank": 9
+        },
+        {
+          "mw": 3,
+          "rank": 15
+        },
+        {
+          "mw": 4,
+          "rank": 17
+        },
+        {
+          "mw": 5,
+          "rank": 18
+        },
+        {
+          "mw": 6,
+          "rank": 12
+        },
+        {
+          "mw": 7,
+          "rank": 9
+        },
+        {
+          "mw": 8,
+          "rank": 11
+        },
+        {
+          "mw": 9,
+          "rank": 12
+        },
+        {
+          "mw": 10,
+          "rank": 10
+        },
+        {
+          "mw": 11,
+          "rank": 9
+        },
+        {
+          "mw": 12,
+          "rank": 8
+        },
+        {
+          "mw": 13,
+          "rank": 10
+        },
+        {
+          "mw": 14,
+          "rank": 10
+        },
+        {
+          "mw": 15,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 8
+        },
+        {
+          "mw": 2,
+          "rank": 5
+        },
+        {
+          "mw": 3,
+          "rank": 11
+        },
+        {
+          "mw": 4,
+          "rank": 12
+        },
+        {
+          "mw": 5,
+          "rank": 8
+        },
+        {
+          "mw": 6,
+          "rank": 16
+        },
+        {
+          "mw": 7,
+          "rank": 15
+        },
+        {
+          "mw": 8,
+          "rank": 12
+        },
+        {
+          "mw": 9,
+          "rank": 15
+        },
+        {
+          "mw": 10,
+          "rank": 18
+        },
+        {
+          "mw": 11,
+          "rank": 14
+        },
+        {
+          "mw": 12,
+          "rank": 13
+        },
+        {
+          "mw": 13,
+          "rank": 11
+        },
+        {
+          "mw": 14,
+          "rank": 11
+        },
+        {
+          "mw": 15,
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 7
+        },
+        {
+          "mw": 2,
+          "rank": 11
+        },
+        {
+          "mw": 3,
+          "rank": 5
+        },
+        {
+          "mw": 4,
+          "rank": 8
+        },
+        {
+          "mw": 5,
+          "rank": 11
+        },
+        {
+          "mw": 6,
+          "rank": 10
+        },
+        {
+          "mw": 7,
+          "rank": 13
+        },
+        {
+          "mw": 8,
+          "rank": 16
+        },
+        {
+          "mw": 9,
+          "rank": 10
+        },
+        {
+          "mw": 10,
+          "rank": 12
+        },
+        {
+          "mw": 11,
+          "rank": 15
+        },
+        {
+          "mw": 12,
+          "rank": 16
+        },
+        {
+          "mw": 13,
+          "rank": 13
+        },
+        {
+          "mw": 14,
+          "rank": 12
+        },
+        {
+          "mw": 15,
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 11
+        },
+        {
+          "mw": 2,
+          "rank": 10
+        },
+        {
+          "mw": 3,
+          "rank": 8
+        },
+        {
+          "mw": 4,
+          "rank": 5
+        },
+        {
+          "mw": 5,
+          "rank": 7
+        },
+        {
+          "mw": 6,
+          "rank": 9
+        },
+        {
+          "mw": 7,
+          "rank": 7
+        },
+        {
+          "mw": 8,
+          "rank": 8
+        },
+        {
+          "mw": 9,
+          "rank": 9
+        },
+        {
+          "mw": 10,
+          "rank": 11
+        },
+        {
+          "mw": 11,
+          "rank": 8
+        },
+        {
+          "mw": 12,
+          "rank": 9
+        },
+        {
+          "mw": 13,
+          "rank": 12
+        },
+        {
+          "mw": 14,
+          "rank": 13
+        },
+        {
+          "mw": 15,
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 13
+        },
+        {
+          "mw": 2,
+          "rank": 15
+        },
+        {
+          "mw": 3,
+          "rank": 18
+        },
+        {
+          "mw": 4,
+          "rank": 14
+        },
+        {
+          "mw": 5,
+          "rank": 16
+        },
+        {
+          "mw": 6,
+          "rank": 14
+        },
+        {
+          "mw": 7,
+          "rank": 12
+        },
+        {
+          "mw": 8,
+          "rank": 13
+        },
+        {
+          "mw": 9,
+          "rank": 13
+        },
+        {
+          "mw": 10,
+          "rank": 16
+        },
+        {
+          "mw": 11,
+          "rank": 12
+        },
+        {
+          "mw": 12,
+          "rank": 14
+        },
+        {
+          "mw": 13,
+          "rank": 16
+        },
+        {
+          "mw": 14,
+          "rank": 14
+        },
+        {
+          "mw": 15,
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 14
+        },
+        {
+          "mw": 2,
+          "rank": 12
+        },
+        {
+          "mw": 3,
+          "rank": 16
+        },
+        {
+          "mw": 4,
+          "rank": 16
+        },
+        {
+          "mw": 5,
+          "rank": 15
+        },
+        {
+          "mw": 6,
+          "rank": 8
+        },
+        {
+          "mw": 7,
+          "rank": 14
+        },
+        {
+          "mw": 8,
+          "rank": 9
+        },
+        {
+          "mw": 9,
+          "rank": 8
+        },
+        {
+          "mw": 10,
+          "rank": 9
+        },
+        {
+          "mw": 11,
+          "rank": 10
+        },
+        {
+          "mw": 12,
+          "rank": 11
+        },
+        {
+          "mw": 13,
+          "rank": 14
+        },
+        {
+          "mw": 14,
+          "rank": 15
+        },
+        {
+          "mw": 15,
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 15
+        },
+        {
+          "mw": 2,
+          "rank": 13
+        },
+        {
+          "mw": 3,
+          "rank": 17
+        },
+        {
+          "mw": 4,
+          "rank": 20
+        },
+        {
+          "mw": 5,
+          "rank": 20
+        },
+        {
+          "mw": 6,
+          "rank": 19
+        },
+        {
+          "mw": 7,
+          "rank": 19
+        },
+        {
+          "mw": 8,
+          "rank": 19
+        },
+        {
+          "mw": 9,
+          "rank": 19
+        },
+        {
+          "mw": 10,
+          "rank": 19
+        },
+        {
+          "mw": 11,
+          "rank": 19
+        },
+        {
+          "mw": 12,
+          "rank": 19
+        },
+        {
+          "mw": 13,
+          "rank": 17
+        },
+        {
+          "mw": 14,
+          "rank": 16
+        },
+        {
+          "mw": 15,
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 9
+        },
+        {
+          "mw": 2,
+          "rank": 8
+        },
+        {
+          "mw": 3,
+          "rank": 14
+        },
+        {
+          "mw": 4,
+          "rank": 15
+        },
+        {
+          "mw": 5,
+          "rank": 14
+        },
+        {
+          "mw": 6,
+          "rank": 15
+        },
+        {
+          "mw": 7,
+          "rank": 11
+        },
+        {
+          "mw": 8,
+          "rank": 14
+        },
+        {
+          "mw": 9,
+          "rank": 14
+        },
+        {
+          "mw": 10,
+          "rank": 17
+        },
+        {
+          "mw": 11,
+          "rank": 13
+        },
+        {
+          "mw": 12,
+          "rank": 15
+        },
+        {
+          "mw": 13,
+          "rank": 18
+        },
+        {
+          "mw": 14,
+          "rank": 17
+        },
+        {
+          "mw": 15,
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 17
+        },
+        {
+          "mw": 2,
+          "rank": 17
+        },
+        {
+          "mw": 3,
+          "rank": 9
+        },
+        {
+          "mw": 4,
+          "rank": 11
+        },
+        {
+          "mw": 5,
+          "rank": 13
+        },
+        {
+          "mw": 6,
+          "rank": 11
+        },
+        {
+          "mw": 7,
+          "rank": 17
+        },
+        {
+          "mw": 8,
+          "rank": 17
+        },
+        {
+          "mw": 9,
+          "rank": 17
+        },
+        {
+          "mw": 10,
+          "rank": 14
+        },
+        {
+          "mw": 11,
+          "rank": 18
+        },
+        {
+          "mw": 12,
+          "rank": 17
+        },
+        {
+          "mw": 13,
+          "rank": 15
+        },
+        {
+          "mw": 14,
+          "rank": 18
+        },
+        {
+          "mw": 15,
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 18
+        },
+        {
+          "mw": 2,
+          "rank": 18
+        },
+        {
+          "mw": 3,
+          "rank": 19
+        },
+        {
+          "mw": 4,
+          "rank": 19
+        },
+        {
+          "mw": 5,
+          "rank": 19
+        },
+        {
+          "mw": 6,
+          "rank": 18
+        },
+        {
+          "mw": 7,
+          "rank": 18
+        },
+        {
+          "mw": 8,
+          "rank": 18
+        },
+        {
+          "mw": 9,
+          "rank": 18
+        },
+        {
+          "mw": 10,
+          "rank": 15
+        },
+        {
+          "mw": 11,
+          "rank": 17
+        },
+        {
+          "mw": 12,
+          "rank": 18
+        },
+        {
+          "mw": 13,
+          "rank": 19
+        },
+        {
+          "mw": 14,
+          "rank": 19
+        },
+        {
+          "mw": 15,
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 16
+        },
+        {
+          "mw": 2,
+          "rank": 16
+        },
+        {
+          "mw": 3,
+          "rank": 20
+        },
+        {
+          "mw": 4,
+          "rank": 18
+        },
+        {
+          "mw": 5,
+          "rank": 17
+        },
+        {
+          "mw": 6,
+          "rank": 20
+        },
+        {
+          "mw": 7,
+          "rank": 20
+        },
+        {
+          "mw": 8,
+          "rank": 20
+        },
+        {
+          "mw": 9,
+          "rank": 20
+        },
+        {
+          "mw": 10,
+          "rank": 20
+        },
+        {
+          "mw": 11,
+          "rank": 20
+        },
+        {
+          "mw": 12,
+          "rank": 20
+        },
+        {
+          "mw": 13,
+          "rank": 20
+        },
+        {
+          "mw": 14,
+          "rank": 20
+        },
+        {
+          "mw": 15,
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "startVsHistory": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "currentPts": 42,
+      "historicalAvgPts": 33.9,
+      "delta": 8.1,
+      "bestPts": 40,
+      "worstPts": 21
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "currentPts": 27,
+      "historicalAvgPts": 20.16,
+      "delta": 6.84,
+      "bestPts": 28,
+      "worstPts": 14
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "currentPts": 20,
+      "historicalAvgPts": 15.68,
+      "delta": 4.32,
+      "bestPts": 22,
+      "worstPts": 12
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "currentPts": 34,
+      "historicalAvgPts": 29.7,
+      "delta": 4.3,
+      "bestPts": 36,
+      "worstPts": 22
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "currentPts": 20,
+      "historicalAvgPts": 17.4,
+      "delta": 2.6,
+      "bestPts": 24,
+      "worstPts": 11
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "currentPts": 36,
+      "historicalAvgPts": 33.6,
+      "delta": 2.4,
+      "bestPts": 39,
+      "worstPts": 23
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "currentPts": 22,
+      "historicalAvgPts": 21.84,
+      "delta": 0.16,
+      "bestPts": 31,
+      "worstPts": 13
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "currentPts": 15,
+      "historicalAvgPts": 14.84,
+      "delta": 0.16,
+      "bestPts": 21,
+      "worstPts": 10
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "currentPts": 19,
+      "historicalAvgPts": 19.24,
+      "delta": -0.24,
+      "bestPts": 29,
+      "worstPts": 14
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "currentPts": 17,
+      "historicalAvgPts": 17.7,
+      "delta": -0.7,
+      "bestPts": 24,
+      "worstPts": 10
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "currentPts": 22,
+      "historicalAvgPts": 22.8,
+      "delta": -0.8,
+      "bestPts": 30,
+      "worstPts": 15
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "currentPts": 15,
+      "historicalAvgPts": 15.86,
+      "delta": -0.86,
+      "bestPts": 25,
+      "worstPts": 11
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "currentPts": 16,
+      "historicalAvgPts": 17.92,
+      "delta": -1.92,
+      "bestPts": 25,
+      "worstPts": 12
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "currentPts": 11,
+      "historicalAvgPts": 14.28,
+      "delta": -3.28,
+      "bestPts": 20,
+      "worstPts": 8
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "currentPts": 12,
+      "historicalAvgPts": 15.4,
+      "delta": -3.4,
+      "bestPts": 22,
+      "worstPts": 9
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "currentPts": 18,
+      "historicalAvgPts": 22.12,
+      "delta": -4.12,
+      "bestPts": 30,
+      "worstPts": 15
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "currentPts": 13,
+      "historicalAvgPts": 17.36,
+      "delta": -4.36,
+      "bestPts": 26,
+      "worstPts": 10
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "currentPts": 13,
+      "historicalAvgPts": 17.64,
+      "delta": -4.64,
+      "bestPts": 25,
+      "worstPts": 12
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "currentPts": 13,
+      "historicalAvgPts": 19.04,
+      "delta": -6.04,
+      "bestPts": 31,
+      "worstPts": 11
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "currentPts": 5,
+      "historicalAvgPts": 16.1,
+      "delta": -11.1,
+      "bestPts": 24,
+      "worstPts": 9
+    }
+  ],
+  "managerTracker": [
+    {
+      "clubSlug": "barcelona",
+      "clubName": "Barcelona",
+      "clubNameTh": "บาร์เซโลนา",
+      "clubLogo": "/logos/barcelona.svg",
+      "manager": "Hansi Flick",
+      "mp": 15,
+      "ppg": 2.8,
+      "winPct": 93.33,
+      "tenureDays": 920,
+      "from": "2024-05-29"
+    },
+    {
+      "clubSlug": "real-madrid",
+      "clubName": "Real Madrid",
+      "clubNameTh": "เรอัล มาดริด",
+      "clubLogo": "/logos/real-madrid.svg",
+      "manager": "Xabi Alonso",
+      "mp": 15,
+      "ppg": 2.4,
+      "winPct": 80.0,
+      "tenureDays": 552,
+      "from": "2025-06-01"
+    },
+    {
+      "clubSlug": "atletico-madrid",
+      "clubName": "Atlético Madrid",
+      "clubNameTh": "อัตเลติโก มาดริด",
+      "clubLogo": "/logos/atletico-madrid.svg",
+      "manager": "Diego Simeone",
+      "mp": 15,
+      "ppg": 2.27,
+      "winPct": 73.33,
+      "tenureDays": 5461,
+      "from": "2011-12-23"
+    },
+    {
+      "clubSlug": "real-betis",
+      "clubName": "Real Betis",
+      "clubNameTh": "เรอัล เบติส",
+      "clubLogo": "/logos/real-betis.svg",
+      "manager": "Manuel Pellegrini",
+      "mp": 14,
+      "ppg": 1.93,
+      "winPct": 57.14,
+      "tenureDays": 2340,
+      "from": "2020-07-09"
+    },
+    {
+      "clubSlug": "sevilla",
+      "clubName": "Sevilla",
+      "clubNameTh": "เซบียา",
+      "clubLogo": "/logos/sevilla.svg",
+      "manager": "Matías Almeyda",
+      "mp": 14,
+      "ppg": 1.57,
+      "winPct": 42.86,
+      "tenureDays": 537,
+      "from": "2025-06-16"
+    },
+    {
+      "clubSlug": "real-sociedad",
+      "clubName": "Real Sociedad",
+      "clubNameTh": "เรอัล โซเซียดาด",
+      "clubLogo": "/logos/real-sociedad.svg",
+      "manager": "Sergio Francisco",
+      "mp": 15,
+      "ppg": 1.47,
+      "winPct": 46.67,
+      "tenureDays": 522,
+      "from": "2025-07-01"
+    },
+    {
+      "clubSlug": "athletic-club",
+      "clubName": "Athletic Club",
+      "clubNameTh": "อาธเลติก บิลเบา",
+      "clubLogo": "/logos/athletic-club.svg",
+      "manager": "Ernesto Valverde",
+      "mp": 13,
+      "ppg": 1.46,
+      "winPct": 38.46,
+      "tenureDays": 1619,
+      "from": "2022-06-30"
+    },
+    {
+      "clubSlug": "racing-santander",
+      "clubName": "Racing Santander",
+      "clubNameTh": "ราซิง ซานตันเดร์",
+      "clubLogo": "/logos/racing-santander.svg",
+      "manager": "José Alberto López",
+      "mp": 14,
+      "ppg": 1.43,
+      "winPct": 42.86,
+      "tenureDays": 1453,
+      "from": "2022-12-13"
+    },
+    {
+      "clubSlug": "alaves",
+      "clubName": "Deportivo Alavés",
+      "clubNameTh": "เดปอร์ติโบ อาลาเบส",
+      "clubLogo": "/logos/alaves.svg",
+      "manager": "Eduardo Coudet",
+      "mp": 15,
+      "ppg": 1.33,
+      "winPct": 33.33,
+      "tenureDays": 733,
+      "from": "2024-12-02"
+    },
+    {
+      "clubSlug": "villarreal",
+      "clubName": "Villarreal",
+      "clubNameTh": "บียาร์เรอัล",
+      "clubLogo": "/logos/villarreal.svg",
+      "manager": "Marcelino García Toral",
+      "mp": 14,
+      "ppg": 1.29,
+      "winPct": 35.71,
+      "tenureDays": 1118,
+      "from": "2023-11-13"
+    },
+    {
+      "clubSlug": "rayo-vallecano",
+      "clubName": "Rayo Vallecano",
+      "clubNameTh": "ราโย บาเยกาโน",
+      "clubLogo": "/logos/rayo-vallecano.svg",
+      "manager": "Iñigo Pérez",
+      "mp": 13,
+      "ppg": 1.15,
+      "winPct": 30.77,
+      "tenureDays": 1025,
+      "from": "2024-02-14"
+    },
+    {
+      "clubSlug": "osasuna",
+      "clubName": "CA Osasuna",
+      "clubNameTh": "โอซาซูนา",
+      "clubLogo": "/logos/osasuna.svg",
+      "manager": "Alessio Lisci",
+      "mp": 14,
+      "ppg": 1.14,
+      "winPct": 28.57,
+      "tenureDays": 530,
+      "from": "2025-06-23"
+    },
+    {
+      "clubSlug": "espanyol",
+      "clubName": "Espanyol",
+      "clubNameTh": "เอสปันญอล",
+      "clubLogo": "/logos/espanyol.svg",
+      "manager": "Manolo González",
+      "mp": 15,
+      "ppg": 1.13,
+      "winPct": 26.67,
+      "tenureDays": 998,
+      "from": "2024-03-12"
+    },
+    {
+      "clubSlug": "deportivo-la-coruna",
+      "clubName": "Deportivo La Coruña",
+      "clubNameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "clubLogo": "/logos/deportivo-la-coruna.svg",
+      "manager": "Antonio Hidalgo",
+      "mp": 14,
+      "ppg": 1.07,
+      "winPct": 21.43,
+      "tenureDays": 543,
+      "from": "2025-06-10"
+    },
+    {
+      "clubSlug": "celta-vigo",
+      "clubName": "Celta Vigo",
+      "clubNameTh": "เซลตา บีโก",
+      "clubLogo": "/logos/celta-vigo.svg",
+      "manager": "Claudio Giráldez",
+      "mp": 14,
+      "ppg": 0.93,
+      "winPct": 14.29,
+      "tenureDays": 998,
+      "from": "2024-03-12"
+    },
+    {
+      "clubSlug": "valencia",
+      "clubName": "Valencia",
+      "clubNameTh": "บาเลนเซีย",
+      "clubLogo": "/logos/valencia.svg",
+      "manager": "Carlos Corberán",
+      "mp": 14,
+      "ppg": 0.93,
+      "winPct": 21.43,
+      "tenureDays": 710,
+      "from": "2024-12-25"
+    },
+    {
+      "clubSlug": "getafe",
+      "clubName": "Getafe",
+      "clubNameTh": "เคตาเฟ",
+      "clubLogo": "/logos/getafe.svg",
+      "manager": "José Bordalás",
+      "mp": 14,
+      "ppg": 0.93,
+      "winPct": 21.43,
+      "tenureDays": 1316,
+      "from": "2023-04-29"
+    },
+    {
+      "clubSlug": "levante",
+      "clubName": "Levante",
+      "clubNameTh": "เลบันเต",
+      "clubLogo": "/logos/levante.svg",
+      "manager": "Julián Calero",
+      "mp": 14,
+      "ppg": 0.86,
+      "winPct": 14.29,
+      "tenureDays": 910,
+      "from": "2024-06-08"
+    },
+    {
+      "clubSlug": "elche",
+      "clubName": "Elche",
+      "clubNameTh": "เอลเช",
+      "clubLogo": "/logos/elche.svg",
+      "manager": "Eder Sarabia",
+      "mp": 14,
+      "ppg": 0.79,
+      "winPct": 14.29,
+      "tenureDays": 894,
+      "from": "2024-06-24"
+    },
+    {
+      "clubSlug": "malaga",
+      "clubName": "Málaga",
+      "clubNameTh": "มาลากา",
+      "clubLogo": "/logos/malaga.svg",
+      "manager": "Sergio Pellicer",
+      "mp": 14,
+      "ppg": 0.36,
+      "winPct": 0.0,
+      "tenureDays": 1417,
+      "from": "2023-01-18"
+    }
+  ],
+  "pointsRace": {
+    "matchweeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "series": [
+      {
+        "slug": "barcelona",
+        "name": "Barcelona",
+        "nameTh": "บาร์เซโลนา",
+        "color": "#A50044",
+        "points": [
+          6,
+          3,
+          9,
+          12,
+          15,
+          27,
+          21,
+          24,
+          27,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42
+        ]
+      },
+      {
+        "slug": "real-madrid",
+        "name": "Real Madrid",
+        "nameTh": "เรอัล มาดริด",
+        "color": "#D4A017",
+        "points": [
+          6,
+          3,
+          9,
+          9,
+          12,
+          21,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          33,
+          36
+        ]
+      },
+      {
+        "slug": "atletico-madrid",
+        "name": "Atlético Madrid",
+        "nameTh": "อัตเลติโก มาดริด",
+        "color": "#CB3524",
+        "points": [
+          4,
+          4,
+          7,
+          7,
+          10,
+          22,
+          16,
+          19,
+          22,
+          25,
+          28,
+          28,
+          31,
+          34,
+          34
+        ]
+      },
+      {
+        "slug": "real-betis",
+        "name": "Real Betis",
+        "nameTh": "เรอัล เบติส",
+        "color": "#00954C",
+        "points": [
+          6,
+          3,
+          6,
+          9,
+          12,
+          19,
+          16,
+          19,
+          19,
+          20,
+          23,
+          26,
+          27,
+          27,
+          27
+        ]
+      },
+      {
+        "slug": "sevilla",
+        "name": "Sevilla",
+        "nameTh": "เซบียา",
+        "color": "#D8121A",
+        "points": [
+          6,
+          6,
+          6,
+          7,
+          10,
+          14,
+          13,
+          14,
+          14,
+          17,
+          17,
+          18,
+          19,
+          22,
+          22
+        ]
+      },
+      {
+        "slug": "real-sociedad",
+        "name": "Real Sociedad",
+        "nameTh": "เรอัล โซเซียดาด",
+        "color": "#0067B1",
+        "points": [
+          0,
+          0,
+          3,
+          7,
+          7,
+          16,
+          10,
+          13,
+          16,
+          19,
+          19,
+          22,
+          22,
+          22,
+          22
+        ]
+      },
+      {
+        "slug": "alaves",
+        "name": "Deportivo Alavés",
+        "nameTh": "เดปอร์ติโบ อาลาเบส",
+        "color": "#005CA9",
+        "points": [
+          4,
+          4,
+          7,
+          10,
+          10,
+          11,
+          11,
+          11,
+          11,
+          12,
+          12,
+          13,
+          16,
+          19,
+          20
+        ]
+      },
+      {
+        "slug": "racing-santander",
+        "name": "Racing Santander",
+        "nameTh": "ราซิง ซานตันเดร์",
+        "color": "#00853F",
+        "points": [
+          1,
+          1,
+          4,
+          4,
+          7,
+          8,
+          7,
+          8,
+          8,
+          11,
+          11,
+          14,
+          17,
+          20,
+          20
+        ]
+      },
+      {
+        "slug": "athletic-club",
+        "name": "Athletic Club",
+        "nameTh": "อาธเลติก บิลเบา",
+        "color": "#EE2523",
+        "points": [
+          0,
+          0,
+          3,
+          6,
+          7,
+          9,
+          8,
+          8,
+          9,
+          12,
+          15,
+          16,
+          16,
+          19,
+          19
+        ]
+      },
+      {
+        "slug": "villarreal",
+        "name": "Villarreal",
+        "nameTh": "บียาร์เรอัล",
+        "color": "#E5B800",
+        "points": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          9,
+          8,
+          8,
+          9,
+          12,
+          12,
+          15,
+          15,
+          18,
+          18
+        ]
+      },
+      {
+        "slug": "espanyol",
+        "name": "Espanyol",
+        "nameTh": "เอสปันญอล",
+        "color": "#007FC8",
+        "points": [
+          3,
+          3,
+          3,
+          4,
+          7,
+          8,
+          7,
+          8,
+          8,
+          8,
+          11,
+          12,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "slug": "osasuna",
+        "name": "CA Osasuna",
+        "nameTh": "โอซาซูนา",
+        "color": "#D91E36",
+        "points": [
+          4,
+          1,
+          7,
+          7,
+          7,
+          11,
+          8,
+          8,
+          11,
+          11,
+          11,
+          12,
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "slug": "deportivo-la-coruna",
+        "name": "Deportivo La Coruña",
+        "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+        "color": "#0057B8",
+        "points": [
+          2,
+          2,
+          5,
+          8,
+          9,
+          11,
+          10,
+          10,
+          11,
+          11,
+          14,
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      {
+        "slug": "rayo-vallecano",
+        "name": "Rayo Vallecano",
+        "nameTh": "ราโย บาเยกาโน",
+        "color": "#E53027",
+        "points": [
+          1,
+          1,
+          1,
+          4,
+          4,
+          9,
+          8,
+          8,
+          9,
+          9,
+          12,
+          12,
+          12,
+          15,
+          15
+        ]
+      },
+      {
+        "slug": "celta-vigo",
+        "name": "Celta Vigo",
+        "nameTh": "เซลตา บีโก",
+        "color": "#5CA8DB",
+        "points": [
+          1,
+          1,
+          1,
+          3,
+          4,
+          11,
+          7,
+          8,
+          11,
+          12,
+          12,
+          13,
+          13,
+          13,
+          13
+        ]
+      },
+      {
+        "slug": "valencia",
+        "name": "Valencia",
+        "nameTh": "บาเลนเซีย",
+        "color": "#EE5D1A",
+        "points": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          6,
+          4,
+          5,
+          6,
+          6,
+          9,
+          9,
+          12,
+          13,
+          13
+        ]
+      },
+      {
+        "slug": "getafe",
+        "name": "Getafe",
+        "nameTh": "เคตาเฟ",
+        "color": "#005999",
+        "points": [
+          3,
+          3,
+          3,
+          4,
+          5,
+          9,
+          8,
+          8,
+          9,
+          9,
+          12,
+          12,
+          12,
+          13,
+          13
+        ]
+      },
+      {
+        "slug": "levante",
+        "name": "Levante",
+        "nameTh": "เลบันเต",
+        "color": "#004B8D",
+        "points": [
+          1,
+          1,
+          4,
+          5,
+          5,
+          10,
+          5,
+          6,
+          7,
+          10,
+          10,
+          11,
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "slug": "elche",
+        "name": "Elche",
+        "nameTh": "เอลเช",
+        "color": "#009444",
+        "points": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          7,
+          5,
+          6,
+          7,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "slug": "malaga",
+        "name": "Málaga",
+        "nameTh": "มาลากา",
+        "color": "#009ADE",
+        "points": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          4,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "xgLuck": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "gf": 58,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 17,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 42,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "gf": 38,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 13,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 36,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "gf": 30,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 14,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 34,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "gf": 21,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 17,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 27,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "gf": 22,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 22,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 22,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "gf": 25,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 31,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 22,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "gf": 22,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 21,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 20,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "gf": 23,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 33,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 20,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "gf": 19,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 15,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 19,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "gf": 21,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 19,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 18,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "gf": 16,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 16,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 17,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "gf": 14,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 24,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 16,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "gf": 17,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 22,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 15,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "gf": 16,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 22,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 15,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "gf": 12,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 14,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 13,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "gf": 10,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 21,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 13,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "gf": 8,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 21,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 13,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "gf": 18,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 25,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 12,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "gf": 17,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 24,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 11,
+      "xpts": null,
+      "ptsLuck": null
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "gf": 12,
+      "xg": null,
+      "attackLuck": null,
+      "ga": 28,
+      "xga": null,
+      "defenseLuck": null,
+      "pts": 5,
+      "xpts": null,
+      "ptsLuck": null
+    }
+  ],
+  "goalTiming": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "buckets": {
+        "0-15": 11,
+        "16-30": 10,
+        "31-45": 10,
+        "46-60": 8,
+        "61-75": 10,
+        "76-90+": 9
+      }
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "buckets": {
+        "0-15": 7,
+        "16-30": 6,
+        "31-45": 5,
+        "46-60": 6,
+        "61-75": 8,
+        "76-90+": 6
+      }
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "buckets": {
+        "0-15": 5,
+        "16-30": 3,
+        "31-45": 4,
+        "46-60": 5,
+        "61-75": 5,
+        "76-90+": 8
+      }
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "buckets": {
+        "0-15": 3,
+        "16-30": 3,
+        "31-45": 3,
+        "46-60": 4,
+        "61-75": 3,
+        "76-90+": 5
+      }
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "buckets": {
+        "0-15": 4,
+        "16-30": 3,
+        "31-45": 3,
+        "46-60": 4,
+        "61-75": 4,
+        "76-90+": 4
+      }
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "buckets": {
+        "0-15": 5,
+        "16-30": 4,
+        "31-45": 4,
+        "46-60": 3,
+        "61-75": 4,
+        "76-90+": 5
+      }
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "buckets": {
+        "0-15": 3,
+        "16-30": 4,
+        "31-45": 4,
+        "46-60": 3,
+        "61-75": 3,
+        "76-90+": 5
+      }
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "buckets": {
+        "0-15": 4,
+        "16-30": 4,
+        "31-45": 4,
+        "46-60": 4,
+        "61-75": 3,
+        "76-90+": 4
+      }
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "buckets": {
+        "0-15": 3,
+        "16-30": 4,
+        "31-45": 3,
+        "46-60": 3,
+        "61-75": 2,
+        "76-90+": 4
+      }
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "buckets": {
+        "0-15": 4,
+        "16-30": 3,
+        "31-45": 3,
+        "46-60": 3,
+        "61-75": 4,
+        "76-90+": 4
+      }
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "buckets": {
+        "0-15": 3,
+        "16-30": 3,
+        "31-45": 2,
+        "46-60": 3,
+        "61-75": 2,
+        "76-90+": 3
+      }
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "buckets": {
+        "0-15": 2,
+        "16-30": 2,
+        "31-45": 2,
+        "46-60": 3,
+        "61-75": 2,
+        "76-90+": 3
+      }
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "buckets": {
+        "0-15": 2,
+        "16-30": 3,
+        "31-45": 3,
+        "46-60": 3,
+        "61-75": 2,
+        "76-90+": 4
+      }
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "buckets": {
+        "0-15": 2,
+        "16-30": 3,
+        "31-45": 2,
+        "46-60": 3,
+        "61-75": 3,
+        "76-90+": 3
+      }
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "buckets": {
+        "0-15": 1,
+        "16-30": 2,
+        "31-45": 2,
+        "46-60": 2,
+        "61-75": 2,
+        "76-90+": 3
+      }
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "buckets": {
+        "0-15": 2,
+        "16-30": 2,
+        "31-45": 1,
+        "46-60": 2,
+        "61-75": 1,
+        "76-90+": 2
+      }
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "buckets": {
+        "0-15": 1,
+        "16-30": 2,
+        "31-45": 1,
+        "46-60": 1,
+        "61-75": 1,
+        "76-90+": 2
+      }
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "buckets": {
+        "0-15": 3,
+        "16-30": 3,
+        "31-45": 3,
+        "46-60": 3,
+        "61-75": 3,
+        "76-90+": 3
+      }
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "buckets": {
+        "0-15": 3,
+        "16-30": 3,
+        "31-45": 2,
+        "46-60": 3,
+        "61-75": 3,
+        "76-90+": 3
+      }
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "buckets": {
+        "0-15": 2,
+        "16-30": 2,
+        "31-45": 2,
+        "46-60": 2,
+        "61-75": 2,
+        "76-90+": 2
+      }
+    }
+  ],
+  "clutchIndex": [
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "lateGoals": 8,
+      "pointsFromBehind": 11,
+      "pointsDroppedFromAhead": 0,
+      "clutchScore": 20.7
+    },
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "lateGoals": 9,
+      "pointsFromBehind": 8,
+      "pointsDroppedFromAhead": 1,
+      "clutchScore": 18.9
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "lateGoals": 6,
+      "pointsFromBehind": 3,
+      "pointsDroppedFromAhead": 1,
+      "clutchScore": 10.35
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "lateGoals": 5,
+      "pointsFromBehind": 5,
+      "pointsDroppedFromAhead": 2,
+      "clutchScore": 10.35
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "lateGoals": 4,
+      "pointsFromBehind": 6,
+      "pointsDroppedFromAhead": 4,
+      "clutchScore": 9.0
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "lateGoals": 5,
+      "pointsFromBehind": 4,
+      "pointsDroppedFromAhead": 4,
+      "clutchScore": 8.55
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "lateGoals": 3,
+      "pointsFromBehind": 2,
+      "pointsDroppedFromAhead": 0,
+      "clutchScore": 5.85
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "lateGoals": 5,
+      "pointsFromBehind": 3,
+      "pointsDroppedFromAhead": 10,
+      "clutchScore": 4.95
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "lateGoals": 3,
+      "pointsFromBehind": 4,
+      "pointsDroppedFromAhead": 6,
+      "clutchScore": 4.95
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "lateGoals": 4,
+      "pointsFromBehind": 5,
+      "pointsDroppedFromAhead": 12,
+      "clutchScore": 4.5
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "lateGoals": 3,
+      "pointsFromBehind": 4,
+      "pointsDroppedFromAhead": 8,
+      "clutchScore": 4.05
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "lateGoals": 3,
+      "pointsFromBehind": 2,
+      "pointsDroppedFromAhead": 4,
+      "clutchScore": 4.05
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "lateGoals": 4,
+      "pointsFromBehind": 4,
+      "pointsDroppedFromAhead": 12,
+      "clutchScore": 3.6
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "lateGoals": 4,
+      "pointsFromBehind": 4,
+      "pointsDroppedFromAhead": 12,
+      "clutchScore": 3.6
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "lateGoals": 2,
+      "pointsFromBehind": 3,
+      "pointsDroppedFromAhead": 9,
+      "clutchScore": 1.35
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "lateGoals": 4,
+      "pointsFromBehind": 3,
+      "pointsDroppedFromAhead": 16,
+      "clutchScore": 0.9
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "lateGoals": 3,
+      "pointsFromBehind": 3,
+      "pointsDroppedFromAhead": 14,
+      "clutchScore": 0.45
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "lateGoals": 3,
+      "pointsFromBehind": 3,
+      "pointsDroppedFromAhead": 14,
+      "clutchScore": 0.45
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "lateGoals": 2,
+      "pointsFromBehind": 2,
+      "pointsDroppedFromAhead": 11,
+      "clutchScore": -0.45
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "lateGoals": 2,
+      "pointsFromBehind": 2,
+      "pointsDroppedFromAhead": 11,
+      "clutchScore": -0.45
+    }
+  ],
+  "formAndStreaks": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "last5Pts": 15,
+      "last5Ppg": 3.0,
+      "currentStreak": "W5",
+      "unbeatenRun": 5,
+      "winStreak": 5
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ],
+      "last5Pts": 12,
+      "last5Ppg": 2.4,
+      "currentStreak": "W3",
+      "unbeatenRun": 3,
+      "winStreak": 3
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "last5Pts": 12,
+      "last5Ppg": 2.4,
+      "currentStreak": "W1",
+      "unbeatenRun": 1,
+      "winStreak": 1
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "W"
+      ],
+      "last5Pts": 10,
+      "last5Ppg": 2.0,
+      "currentStreak": "W1",
+      "unbeatenRun": 1,
+      "winStreak": 1
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "D",
+        "D"
+      ],
+      "last5Pts": 9,
+      "last5Ppg": 1.8,
+      "currentStreak": "D2",
+      "unbeatenRun": 5,
+      "winStreak": 0
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
+      "last5Pts": 9,
+      "last5Ppg": 1.8,
+      "currentStreak": "W1",
+      "unbeatenRun": 1,
+      "winStreak": 1
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "L"
+      ],
+      "last5Pts": 9,
+      "last5Ppg": 1.8,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "form": [
+        "L",
+        "D",
+        "W",
+        "W",
+        "D"
+      ],
+      "last5Pts": 8,
+      "last5Ppg": 1.6,
+      "currentStreak": "D1",
+      "unbeatenRun": 4,
+      "winStreak": 0
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "form": [
+        "W",
+        "L",
+        "D",
+        "D",
+        "W"
+      ],
+      "last5Pts": 8,
+      "last5Ppg": 1.6,
+      "currentStreak": "W1",
+      "unbeatenRun": 3,
+      "winStreak": 1
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D",
+        "L"
+      ],
+      "last5Pts": 8,
+      "last5Ppg": 1.6,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "last5Pts": 7,
+      "last5Ppg": 1.4,
+      "currentStreak": "D1",
+      "unbeatenRun": 2,
+      "winStreak": 0
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "last5Pts": 6,
+      "last5Ppg": 1.2,
+      "currentStreak": "W1",
+      "unbeatenRun": 1,
+      "winStreak": 1
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "D"
+      ],
+      "last5Pts": 5,
+      "last5Ppg": 1.0,
+      "currentStreak": "D1",
+      "unbeatenRun": 3,
+      "winStreak": 0
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "D"
+      ],
+      "last5Pts": 4,
+      "last5Ppg": 0.8,
+      "currentStreak": "D1",
+      "unbeatenRun": 1,
+      "winStreak": 0
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "form": [
+        "L",
+        "W",
+        "D",
+        "L",
+        "L"
+      ],
+      "last5Pts": 4,
+      "last5Ppg": 0.8,
+      "currentStreak": "L2",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "form": [
+        "W",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "last5Pts": 4,
+      "last5Ppg": 0.8,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "last5Pts": 3,
+      "last5Ppg": 0.6,
+      "currentStreak": "L3",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "last5Pts": 2,
+      "last5Ppg": 0.4,
+      "currentStreak": "L2",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "form": [
+        "L",
+        "L",
+        "D",
+        "D",
+        "L"
+      ],
+      "last5Pts": 2,
+      "last5Ppg": 0.4,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "last5Pts": 1,
+      "last5Ppg": 0.2,
+      "currentStreak": "L4",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    }
+  ],
+  "homeAwaySplits": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "homePpg": 2.62,
+      "awayPpg": 3.0,
+      "diff": -0.38,
+      "homePts": 21,
+      "awayPts": 21
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "homePpg": 2.57,
+      "awayPpg": 2.25,
+      "diff": 0.32,
+      "homePts": 18,
+      "awayPts": 18
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "homePpg": 2.17,
+      "awayPpg": 2.33,
+      "diff": -0.16,
+      "homePts": 13,
+      "awayPts": 21
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "homePpg": 2.14,
+      "awayPpg": 1.71,
+      "diff": 0.43,
+      "homePts": 15,
+      "awayPts": 12
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "homePpg": 1.57,
+      "awayPpg": 1.57,
+      "diff": 0.0,
+      "homePts": 11,
+      "awayPts": 11
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "homePpg": 1.62,
+      "awayPpg": 1.29,
+      "diff": 0.33,
+      "homePts": 13,
+      "awayPts": 9
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "homePpg": 1.75,
+      "awayPpg": 0.86,
+      "diff": 0.89,
+      "homePts": 14,
+      "awayPts": 6
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "homePpg": 2.0,
+      "awayPpg": 0.86,
+      "diff": 1.14,
+      "homePts": 14,
+      "awayPts": 6
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "homePpg": 1.57,
+      "awayPpg": 1.33,
+      "diff": 0.24,
+      "homePts": 11,
+      "awayPts": 8
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "homePpg": 1.17,
+      "awayPpg": 1.38,
+      "diff": -0.21,
+      "homePts": 7,
+      "awayPts": 11
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "homePpg": 0.86,
+      "awayPpg": 1.38,
+      "diff": -0.52,
+      "homePts": 6,
+      "awayPts": 11
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "homePpg": 1.71,
+      "awayPpg": 0.57,
+      "diff": 1.14,
+      "homePts": 12,
+      "awayPts": 4
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "homePpg": 1.29,
+      "awayPpg": 0.86,
+      "diff": 0.43,
+      "homePts": 9,
+      "awayPts": 6
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "homePpg": 1.67,
+      "awayPpg": 0.71,
+      "diff": 0.96,
+      "homePts": 10,
+      "awayPts": 5
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "homePpg": 1.12,
+      "awayPpg": 0.67,
+      "diff": 0.45,
+      "homePts": 9,
+      "awayPts": 4
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "homePpg": 0.38,
+      "awayPpg": 1.67,
+      "diff": -1.29,
+      "homePts": 3,
+      "awayPts": 10
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "homePpg": 1.71,
+      "awayPpg": 0.14,
+      "diff": 1.57,
+      "homePts": 12,
+      "awayPts": 1
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "homePpg": 1.14,
+      "awayPpg": 0.57,
+      "diff": 0.57,
+      "homePts": 8,
+      "awayPts": 4
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "homePpg": 0.14,
+      "awayPpg": 1.43,
+      "diff": -1.29,
+      "homePts": 1,
+      "awayPts": 10
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "homePpg": 0.43,
+      "awayPpg": 0.29,
+      "diff": 0.14,
+      "homePts": 3,
+      "awayPts": 2
+    }
+  ],
+  "projections": [
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "nameTh": "บาร์เซโลนา",
+      "logo": "/logos/barcelona.svg",
+      "color": "#A50044",
+      "currentPts": 42,
+      "projectedPts": 104.24,
+      "titlePct": 96.61,
+      "uclPct": 99.99,
+      "relegationPct": 0.0
+    },
+    {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "currentPts": 36,
+      "projectedPts": 89.11,
+      "titlePct": 2.63,
+      "uclPct": 99.66,
+      "relegationPct": 0.0
+    },
+    {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "currentPts": 34,
+      "projectedPts": 83.67,
+      "titlePct": 0.72,
+      "uclPct": 98.88,
+      "relegationPct": 0.0
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "color": "#00954C",
+      "currentPts": 27,
+      "projectedPts": 70.96,
+      "titlePct": 0.03,
+      "uclPct": 83.99,
+      "relegationPct": 0.06
+    },
+    {
+      "slug": "sevilla",
+      "name": "Sevilla",
+      "nameTh": "เซบียา",
+      "logo": "/logos/sevilla.svg",
+      "color": "#D8121A",
+      "currentPts": 22,
+      "projectedPts": 58.68,
+      "titlePct": 0.0,
+      "uclPct": 25.52,
+      "relegationPct": 1.03
+    },
+    {
+      "slug": "real-sociedad",
+      "name": "Real Sociedad",
+      "nameTh": "เรอัล โซเซียดาด",
+      "logo": "/logos/real-sociedad.svg",
+      "color": "#0067B1",
+      "currentPts": 22,
+      "projectedPts": 54.62,
+      "titlePct": 0.0,
+      "uclPct": 12.2,
+      "relegationPct": 2.66
+    },
+    {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "currentPts": 20,
+      "projectedPts": 50.97,
+      "titlePct": 0.0,
+      "uclPct": 5.82,
+      "relegationPct": 6.12
+    },
+    {
+      "slug": "racing-santander",
+      "name": "Racing Santander",
+      "nameTh": "ราซิง ซานตันเดร์",
+      "logo": "/logos/racing-santander.svg",
+      "color": "#00853F",
+      "currentPts": 20,
+      "projectedPts": 52.68,
+      "titlePct": 0.0,
+      "uclPct": 8.28,
+      "relegationPct": 4.16
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "currentPts": 19,
+      "projectedPts": 55.68,
+      "titlePct": 0.0,
+      "uclPct": 14.96,
+      "relegationPct": 2.08
+    },
+    {
+      "slug": "villarreal",
+      "name": "Villarreal",
+      "nameTh": "บียาร์เรอัล",
+      "logo": "/logos/villarreal.svg",
+      "color": "#E5B800",
+      "currentPts": 18,
+      "projectedPts": 49.71,
+      "titlePct": 0.0,
+      "uclPct": 4.46,
+      "relegationPct": 8.08
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "currentPts": 17,
+      "projectedPts": 44.26,
+      "titlePct": 0.0,
+      "uclPct": 1.37,
+      "relegationPct": 24.35
+    },
+    {
+      "slug": "osasuna",
+      "name": "CA Osasuna",
+      "nameTh": "โอซาซูนา",
+      "logo": "/logos/osasuna.svg",
+      "color": "#D91E36",
+      "currentPts": 16,
+      "projectedPts": 43.26,
+      "titlePct": 0.0,
+      "uclPct": 1.1,
+      "relegationPct": 29.0
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "currentPts": 15,
+      "projectedPts": 41.63,
+      "titlePct": 0.0,
+      "uclPct": 0.77,
+      "relegationPct": 37.59
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "currentPts": 15,
+      "projectedPts": 44.09,
+      "titlePct": 0.0,
+      "uclPct": 1.32,
+      "relegationPct": 25.11
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "currentPts": 13,
+      "projectedPts": 37.42,
+      "titlePct": 0.0,
+      "uclPct": 0.3,
+      "relegationPct": 62.13
+    },
+    {
+      "slug": "valencia",
+      "name": "Valencia",
+      "nameTh": "บาเลนเซีย",
+      "logo": "/logos/valencia.svg",
+      "color": "#EE5D1A",
+      "currentPts": 13,
+      "projectedPts": 36.19,
+      "titlePct": 0.0,
+      "uclPct": 0.23,
+      "relegationPct": 68.74
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "currentPts": 13,
+      "projectedPts": 35.91,
+      "titlePct": 0.0,
+      "uclPct": 0.22,
+      "relegationPct": 70.16
+    },
+    {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "color": "#004B8D",
+      "currentPts": 12,
+      "projectedPts": 34.43,
+      "titlePct": 0.0,
+      "uclPct": 0.16,
+      "relegationPct": 76.98
+    },
+    {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "currentPts": 11,
+      "projectedPts": 32.12,
+      "titlePct": 0.0,
+      "uclPct": 0.09,
+      "relegationPct": 85.29
+    },
+    {
+      "slug": "malaga",
+      "name": "Málaga",
+      "nameTh": "มาลากา",
+      "logo": "/logos/malaga.svg",
+      "color": "#009ADE",
+      "currentPts": 5,
+      "projectedPts": 16.83,
+      "titlePct": 0.0,
+      "uclPct": 0.0,
+      "relegationPct": 99.55
+    }
+  ],
+  "playerLeaders": {
+    "scorers": [
+      {
+        "playerId": "barcelona-raphinha",
+        "name": "Raphinha",
+        "clubSlug": "barcelona",
+        "clubName": "Barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "value": 19,
+        "per90": 1.49,
+        "minutes": 1148
+      },
+      {
+        "playerId": "barcelona-pedri",
+        "name": "Pedri",
+        "clubSlug": "barcelona",
+        "clubName": "Barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "value": 16,
+        "per90": 1.34,
+        "minutes": 1078
+      },
+      {
+        "playerId": "real-madrid-kylian-mbappe",
+        "name": "Kylian Mbappé",
+        "clubSlug": "real-madrid",
+        "clubName": "Real Madrid",
+        "clubLogo": "/logos/real-madrid.svg",
+        "value": 14,
+        "per90": 1.12,
+        "minutes": 1120
+      },
+      {
+        "playerId": "real-madrid-aurelien-tchouameni",
+        "name": "Aurélien Tchouaméni",
+        "clubSlug": "real-madrid",
+        "clubName": "Real Madrid",
+        "clubLogo": "/logos/real-madrid.svg",
+        "value": 11,
+        "per90": 0.93,
+        "minutes": 1070
+      },
+      {
+        "playerId": "atletico-madrid-pablo-barrios",
+        "name": "Pablo Barrios",
+        "clubSlug": "atletico-madrid",
+        "clubName": "Atlético Madrid",
+        "clubLogo": "/logos/atletico-madrid.svg",
+        "value": 10,
+        "per90": 0.82,
+        "minutes": 1092
+      },
+      {
+        "playerId": "villarreal-pape-gueye",
+        "name": "Pape Gueye",
+        "clubSlug": "villarreal",
+        "clubName": "Villarreal",
+        "clubLogo": "/logos/villarreal.svg",
+        "value": 10,
+        "per90": 0.86,
+        "minutes": 1046
+      },
+      {
+        "playerId": "racing-santander-aritz-aldasoro",
+        "name": "Aritz Aldasoro",
+        "clubSlug": "racing-santander",
+        "clubName": "Racing Santander",
+        "clubLogo": "/logos/racing-santander.svg",
+        "value": 10,
+        "per90": 0.8,
+        "minutes": 1121
+      },
+      {
+        "playerId": "levante-oriol-rey",
+        "name": "Oriol Rey",
+        "clubSlug": "levante",
+        "clubName": "Levante",
+        "clubLogo": "/logos/levante.svg",
+        "value": 9,
+        "per90": 0.82,
+        "minutes": 988
+      },
+      {
+        "playerId": "osasuna-ante-budimir",
+        "name": "Ante Budimir",
+        "clubSlug": "osasuna",
+        "clubName": "CA Osasuna",
+        "clubLogo": "/logos/osasuna.svg",
+        "value": 9,
+        "per90": 0.93,
+        "minutes": 871
+      },
+      {
+        "playerId": "athletic-club-inigo-ruiz-galarreta",
+        "name": "Iñigo Ruiz de Galarreta",
+        "clubSlug": "athletic-club",
+        "clubName": "Athletic Club",
+        "clubLogo": "/logos/athletic-club.svg",
+        "value": 9,
+        "per90": 0.8,
+        "minutes": 1008
+      },
+      {
+        "playerId": "real-sociedad-benat-turrientes",
+        "name": "Beñat Turrientes",
+        "clubSlug": "real-sociedad",
+        "clubName": "Real Sociedad",
+        "clubLogo": "/logos/real-sociedad.svg",
+        "value": 9,
+        "per90": 0.77,
+        "minutes": 1050
+      },
+      {
+        "playerId": "sevilla-lucien-agoume",
+        "name": "Lucien Agoumé",
+        "clubSlug": "sevilla",
+        "clubName": "Sevilla",
+        "clubLogo": "/logos/sevilla.svg",
+        "value": 8,
+        "per90": 0.73,
+        "minutes": 984
+      },
+      {
+        "playerId": "espanyol-pol-lozano",
+        "name": "Pol Lozano",
+        "clubSlug": "espanyol",
+        "clubName": "Espanyol",
+        "clubLogo": "/logos/espanyol.svg",
+        "value": 8,
+        "per90": 0.63,
+        "minutes": 1143
+      },
+      {
+        "playerId": "real-betis-sergi-altimira",
+        "name": "Sergi Altimira",
+        "clubSlug": "real-betis",
+        "clubName": "Real Betis",
+        "clubLogo": "/logos/real-betis.svg",
+        "value": 8,
+        "per90": 0.74,
+        "minutes": 972
+      },
+      {
+        "playerId": "deportivo-la-coruna-diego-villares",
+        "name": "Diego Villares",
+        "clubSlug": "deportivo-la-coruna",
+        "clubName": "Deportivo La Coruña",
+        "clubLogo": "/logos/deportivo-la-coruna.svg",
+        "value": 8,
+        "per90": 0.7,
+        "minutes": 1032
+      }
+    ],
+    "assists": [
+      {
+        "playerId": "barcelona-raphinha",
+        "name": "Raphinha",
+        "clubSlug": "barcelona",
+        "clubName": "Barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "value": 13,
+        "per90": 1.02,
+        "minutes": 1148
+      },
+      {
+        "playerId": "real-madrid-kylian-mbappe",
+        "name": "Kylian Mbappé",
+        "clubSlug": "real-madrid",
+        "clubName": "Real Madrid",
+        "clubLogo": "/logos/real-madrid.svg",
+        "value": 10,
+        "per90": 0.8,
+        "minutes": 1120
+      },
+      {
+        "playerId": "barcelona-pedri",
+        "name": "Pedri",
+        "clubSlug": "barcelona",
+        "clubName": "Barcelona",
+        "clubLogo": "/logos/barcelona.svg",
+        "value": 9,
+        "per90": 0.75,
+        "minutes": 1078
+      },
+      {
+        "playerId": "atletico-madrid-pablo-barrios",
+        "name": "Pablo Barrios",
+        "clubSlug": "atletico-madrid",
+        "clubName": "Atlético Madrid",
+        "clubLogo": "/logos/atletico-madrid.svg",
+        "value": 9,
+        "per90": 0.74,
+        "minutes": 1092
+      },
+      {
+        "playerId": "levante-oriol-rey",
+        "name": "Oriol Rey",
+        "clubSlug": "levante",
+        "clubName": "Levante",
+        "clubLogo": "/logos/levante.svg",
+        "value": 9,
+        "per90": 0.82,
+        "minutes": 988
+      },
+      {
+        "playerId": "sevilla-lucien-agoume",
+        "name": "Lucien Agoumé",
+        "clubSlug": "sevilla",
+        "clubName": "Sevilla",
+        "clubLogo": "/logos/sevilla.svg",
+        "value": 9,
+        "per90": 0.82,
+        "minutes": 984
+      },
+      {
+        "playerId": "villarreal-pape-gueye",
+        "name": "Pape Gueye",
+        "clubSlug": "villarreal",
+        "clubName": "Villarreal",
+        "clubLogo": "/logos/villarreal.svg",
+        "value": 8,
+        "per90": 0.69,
+        "minutes": 1046
+      },
+      {
+        "playerId": "osasuna-ante-budimir",
+        "name": "Ante Budimir",
+        "clubSlug": "osasuna",
+        "clubName": "CA Osasuna",
+        "clubLogo": "/logos/osasuna.svg",
+        "value": 8,
+        "per90": 0.83,
+        "minutes": 871
+      },
+      {
+        "playerId": "racing-santander-aritz-aldasoro",
+        "name": "Aritz Aldasoro",
+        "clubSlug": "racing-santander",
+        "clubName": "Racing Santander",
+        "clubLogo": "/logos/racing-santander.svg",
+        "value": 7,
+        "per90": 0.56,
+        "minutes": 1121
+      },
+      {
+        "playerId": "espanyol-pol-lozano",
+        "name": "Pol Lozano",
+        "clubSlug": "espanyol",
+        "clubName": "Espanyol",
+        "clubLogo": "/logos/espanyol.svg",
+        "value": 7,
+        "per90": 0.55,
+        "minutes": 1143
+      },
+      {
+        "playerId": "atletico-madrid-alex-baena",
+        "name": "Álex Baena",
+        "clubSlug": "atletico-madrid",
+        "clubName": "Atlético Madrid",
+        "clubLogo": "/logos/atletico-madrid.svg",
+        "value": 7,
+        "per90": 0.57,
+        "minutes": 1097
+      },
+      {
+        "playerId": "real-betis-sergi-altimira",
+        "name": "Sergi Altimira",
+        "clubSlug": "real-betis",
+        "clubName": "Real Betis",
+        "clubLogo": "/logos/real-betis.svg",
+        "value": 6,
+        "per90": 0.56,
+        "minutes": 972
+      },
+      {
+        "playerId": "deportivo-la-coruna-diego-villares",
+        "name": "Diego Villares",
+        "clubSlug": "deportivo-la-coruna",
+        "clubName": "Deportivo La Coruña",
+        "clubLogo": "/logos/deportivo-la-coruna.svg",
+        "value": 6,
+        "per90": 0.52,
+        "minutes": 1032
+      },
+      {
+        "playerId": "elche-aleix-febas",
+        "name": "Aleix Febas",
+        "clubSlug": "elche",
+        "clubName": "Elche",
+        "clubLogo": "/logos/elche.svg",
+        "value": 6,
+        "per90": 0.47,
+        "minutes": 1148
+      },
+      {
+        "playerId": "real-madrid-aurelien-tchouameni",
+        "name": "Aurélien Tchouaméni",
+        "clubSlug": "real-madrid",
+        "clubName": "Real Madrid",
+        "clubLogo": "/logos/real-madrid.svg",
+        "value": 5,
+        "per90": 0.42,
+        "minutes": 1070
+      }
+    ],
+    "xg": []
+  },
+  "storylines": [
+    {
+      "id": "title-race-pulse",
+      "category": "Title Race",
+      "titleEn": "Barcelona lead La Liga by 6 pts after MW15",
+      "titleTh": "บาร์เซโลนา นำจ่าฝูงลาลีกาห่าง 6 แต้ม หลังผ่านนัดที่ 15",
+      "summaryEn": "Barcelona sit top on 42 pts (2.80 PPG, GD +41), holding a 6-point cushion over Real Madrid (36 pts).",
+      "summaryTh": "บาร์เซโลนา เก็บไปแล้ว 42 คะแนน (2.80 แต้มต่อเกม, ผลต่าง +41) นำหน้า เรอัล มาดริด อยู่ 6 คะแนน",
+      "captionTh": "🏆 เช็กจ่าฝูงลาลีกา 2026-2027 หลังจบ MW15\n\n1. บาร์เซโลนา — 42 แต้ม (14 ชนะ 0 เสมอ 1 แพ้ | ยิง 58 เสีย 17 | PPG 2.80)\n2. เรอัล มาดริด — 36 แต้ม (ตามหลัง 6 คะแนน | PPG 2.40)\n\n📊 ดูตารางย้อนหลังรายนัดและสถิติสะสมตั้งแต่ฤดูกาล 2014-2015 ได้ที่ La Liga Stats\n#LaLiga #ลาลีกา #BAR #RMA",
+      "clubSlugs": [
+        "barcelona",
+        "real-madrid"
+      ],
+      "metricLabel": "Title Gap",
+      "metricValue": "+6 pts"
+    },
+    {
+      "id": "attacking-juggernaut",
+      "category": "Attack",
+      "titleEn": "Barcelona averaging 3.87 goals per match",
+      "titleTh": "บาร์เซโลนา ยิงเฉลี่ย 3.87 ประตูต่อเกม โหดสุดในลีก",
+      "summaryEn": "Barcelona have scored 58 goals in 15 matches (3.87 GF/game), setting the attacking benchmark in La Liga 2026-2027.",
+      "summaryTh": "บาร์เซโลนา ซัดไปแล้ว 58 ประตูจาก 15 นัด เฉลี่ย 3.87 ประตูต่อเกม สูงที่สุดในลาลีกา 2026-2027",
+      "captionTh": "🔥 เกมรุกร้อนแรงที่สุดในลาลีกา 2026-2027\n\nบาร์เซโลนา ยิงไปแล้ว 58 ประตูจาก 15 นัด (เฉลี่ย 3.87 ประตู/เกม)\nเทียบกับค่าเฉลี่ยตั้งแต่ฤดูกาล 2014-2015 นี่คือหนึ่งในเกมรุกที่ดุดันที่สุดของสเปน!\n\n#LaLiga #ลาลีกา #เกมรุกโหด",
+      "clubSlugs": [
+        "barcelona"
+      ],
+      "metricLabel": "GF / Game",
+      "metricValue": "3.87"
+    },
+    {
+      "id": "defensive-wall",
+      "category": "Defense",
+      "titleEn": "Real Madrid boast La Liga's stingiest defense (0.87 GA/G)",
+      "titleTh": "เรอัล มาดริด เกมรับเหนียวสุดในลีก เสียแค่ 0.87 ประตูต่อเกม",
+      "summaryEn": "Real Madrid have conceded just 13 goals across 15 games with 5 clean sheets.",
+      "summaryTh": "เรอัล มาดริด เสียเพียง 13 ประตูจาก 15 นัด เก็บได้ 5 คลีนชีต",
+      "captionTh": "🧱 กำแพงเหล็กแห่งลาลีกา 2026-2027\n\nเรอัล มาดริด เสียแค่ 13 ประตูจาก 15 นัด (เฉลี่ย 0.87 ประตู/เกม | 5 คลีนชีต)\nอัปเดตสถิติเกมรับย้อนหลังตั้งแต่ 2014-2015 ครบทุกสโมสร\n\n#LaLiga #ลาลีกา #คลีนชีต",
+      "clubSlugs": [
+        "real-madrid"
+      ],
+      "metricLabel": "GA / Game",
+      "metricValue": "0.87"
+    },
+    {
+      "id": "historical-overachiever",
+      "category": "History",
+      "titleEn": "Barcelona are +8.10 pts ahead of their 2014-2015 baseline",
+      "titleTh": "บาร์เซโลนา ออกสตาร์ทดีเกินค่าเฉลี่ยตั้งแต่ 2014-2015 ถึง +8.10 แต้ม",
+      "summaryEn": "Comparing MW15 pace against seasons since 2014-2015, Barcelona have 42 pts vs a historical average of 33.90 pts.",
+      "summaryTh": "เทียบผลงานหลังผ่าน MW15 กับค่าเฉลี่ยตั้งแต่ฤดูกาล 2014-2015: บาร์เซโลนา เก็บได้ 42 แต้ม เทียบกับค่าเฉลี่ยเดิม 33.90 แต้ม",
+      "captionTh": "📈 ออกสตาร์ททะลุมาตรฐานประวัติศาสตร์ (เทียบฐานข้อมูลตั้งแต่ 2014-2015)\n\nบาร์เซโลนา เก็บไปแล้ว 42 คะแนน เหนือกว่าค่าเฉลี่ยเดิมของสโมสร (33.90 คะแนน) ถึง +8.10 แต้ม!\n\n#LaLiga #ลาลีกา #สถิติฟุตบอล",
+      "clubSlugs": [
+        "barcelona"
+      ],
+      "metricLabel": "vs 2014-2015 Avg",
+      "metricValue": "+8.10"
+    },
+    {
+      "id": "hottest-form",
+      "category": "Form",
+      "titleEn": "Barcelona top the 5-match form table (15/15 pts)",
+      "titleTh": "บาร์เซโลนา ฟอร์มแรงสุดใน 5 นัดหลัง เก็บ 15 จาก 15 แต้ม",
+      "summaryEn": "Barcelona lead the La Liga form table on 15 pts from their last 5 (3.00 PPG, streak: W5).",
+      "summaryTh": "บาร์เซโลนา ฟอร์ม 5 นัดหลังสุดร้อนแรงที่สุด เก็บ 15 แต้ม (3.00 PPG | สถิติปัจจุบัน W5)",
+      "captionTh": "⚡ ทีมฟอร์มแรงที่สุดในลาลีกา 5 นัดล่าสุด\n\nบาร์เซโลนา เก็บ 15/15 คะแนน (PPG 3.00) ฟอร์ม 5 นัด: W-W-W-W-W\nเช็กแนวโน้มฟอร์มสะสมตั้งแต่ 2014-2015 ได้ในหน้า Insights!\n\n#LaLiga #ลาลีกา #ฟอร์มร้อนแรง",
+      "clubSlugs": [
+        "barcelona"
+      ],
+      "metricLabel": "Last 5 Pts",
+      "metricValue": "15/15"
+    },
+    {
+      "id": "home-fortress",
+      "category": "Home / Away",
+      "titleEn": "Barcelona own the toughest home ground (2.62 PPG)",
+      "titleTh": "รังเหย้าของ บาร์เซโลนา แข็งแกร่งสุดในลาลีกา (2.62 PPG)",
+      "summaryEn": "Barcelona are collecting 2.62 PPG at home (21 pts) vs 3.00 PPG away.",
+      "summaryTh": "บาร์เซโลนา เก็บค่าเฉลี่ยในบ้านสูงถึง 2.62 แต้มต่อเกม (21 แต้ม) เทียบกับเกมเยือน 3.00 PPG",
+      "captionTh": "🏟️ รังเหย้านรกแห่งลาลีกา 2026-2027\n\nบาร์เซโลนา เก็บในบ้านได้เฉลี่ย 2.62 แต้ม/เกม (รวม 21 คะแนนในบ้าน)\nสถิติเหย้า-เยือนครบทุกฤดูกาลตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #เกมเหย้า",
+      "clubSlugs": [
+        "barcelona"
+      ],
+      "metricLabel": "Home PPG",
+      "metricValue": "2.62"
+    },
+    {
+      "id": "title-projection",
+      "category": "Projection",
+      "titleEn": "Model projects Barcelona at 104.24 pts (96.61% title odds)",
+      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 104.24 แต้ม โอกาสแชมป์ 96.61%",
+      "summaryEn": "Based on current PPG and goal difference through MW15, Barcelona project to 104.24 pts with a 96.61% chance of lifting the La Liga trophy.",
+      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW15 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 104.24 แต้ม และโอกาสคว้าแชมป์ 96.61%",
+      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW15)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 104.24 แต้ม | โอกาสแชมป์ 96.61% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
+      "clubSlugs": [
+        "barcelona"
+      ],
+      "metricLabel": "Title Odds",
+      "metricValue": "96.61%"
+    }
+  ]
+}
