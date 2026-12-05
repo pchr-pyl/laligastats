@@ -166,8 +166,12 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
             continue
 
         tactical = match_data.get("tactical") if isinstance(match_data.get("tactical"), dict) else {}
+        has_model_passmap = (
+            isinstance(tactical.get("passNetwork"), dict)
+            and "passNetwork" not in extracted
+        )
         tactical["available"] = True
-        tactical["source"] = source
+        tactical["source"] = f"{source}+model_passmap" if has_model_passmap else source
         for k, v in extracted.items():
             tactical[k] = v
 

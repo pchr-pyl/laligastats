@@ -9,6 +9,7 @@ export interface ManifestData {
   coverageFrom: string;
   latestSeason: string;
   seasons: string[];
+  availableSeasons?: string[];
   latestMatchweek: number;
   totalClubs: number;
   currentSeasonClubs: number;
@@ -130,6 +131,7 @@ export interface RoundMatchSummary {
   venue?: string | null;
   attendance?: number | null;
   hasTactical?: boolean;
+  hasDetail?: boolean;
 }
 
 export interface LeagueKpiSummary {
@@ -221,6 +223,7 @@ export interface ClubMatchRow {
   formation?: string | null;
   status: "played" | "scheduled" | "postponed";
   hasTactical?: boolean;
+  hasDetail?: boolean;
 }
 
 export interface SquadPlayerRow {
@@ -422,8 +425,36 @@ export interface PassNetworkEdge {
   count: number;
 }
 
+export interface TacticalDefensiveTeam {
+  total: number;
+  tackles: number;
+  interceptions: number;
+  clearances: number;
+  recoveries: number;
+  highTurnovers: number;
+  ppda: number;
+  avgDefLine: number;
+  zones: number[];
+}
+
+export interface TacticalTerritoryTeam {
+  defThirdPct: number;
+  midThirdPct: number;
+  finalThirdPct: number;
+  leftFlankPct: number;
+  centerPct: number;
+  rightFlankPct: number;
+  zones: number[];
+}
+
+export interface TacticalTeamPair {
+  home: number;
+  away: number;
+}
+
 export interface MatchTacticalData {
-  source?: string | null;
+  available?: boolean;
+  source?: "whoscored" | "fotmob" | "whoscored+fotmob" | "model" | string | null;
   passNetwork?: {
     home: { nodes: PassNetworkNode[]; edges: PassNetworkEdge[] };
     away: { nodes: PassNetworkNode[]; edges: PassNetworkEdge[] };
@@ -438,12 +469,26 @@ export interface MatchTacticalData {
     minute: number;
     value: number;
   }> | null;
+  defensiveActions?: {
+    home: TacticalDefensiveTeam;
+    away: TacticalDefensiveTeam;
+  } | null;
+  territory?: {
+    home: TacticalTerritoryTeam;
+    away: TacticalTerritoryTeam;
+  } | null;
+  fieldTilt?: TacticalTeamPair | null;
+  passAcc?: TacticalTeamPair | null;
+  boxTouches?: TacticalTeamPair | null;
+  duelsWon?: TacticalTeamPair | null;
+  dribbles?: TacticalTeamPair | null;
 }
 
 export interface MatchDetailData {
   id: string;
   season: string;
   matchweek: number | null;
+  totalMatchweeks?: number | null;
   date: string;
   timeBkk?: string | null;
   compGroup: CompGroup;

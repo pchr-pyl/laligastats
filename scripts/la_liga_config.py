@@ -20,6 +20,22 @@ PUBLIC_LOGOS_DIR = PUBLIC_DIR / "logos"
 
 COVERAGE_FROM = "2014-2015"
 LATEST_SEASON = "2026-2027"
+ALL_SEASONS = [
+    "2014-2015",
+    "2015-2016",
+    "2016-2017",
+    "2017-2018",
+    "2018-2019",
+    "2019-2020",
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2023-2024",
+    "2024-2025",
+    "2025-2026",
+    "2026-2027",
+]
+HISTORICAL_SEASONS = [s for s in ALL_SEASONS if s != LATEST_SEASON]
 LEAGUE_NAME = "La Liga"
 LEAGUE_NAME_TH = "ลาลีกา สเปน"
 
@@ -106,70 +122,109 @@ COMP_MAP: dict[str, dict[str, Any]] = {
 CLUB_ALIASES: dict[str, str] = {
     "athletic": "athletic-club",
     "athletic club": "athletic-club",
+    "athletic club bilbao": "athletic-club",
+    "athletic club de bilbao": "athletic-club",
     "athletic bilbao": "athletic-club",
     "bilbao": "athletic-club",
     "atletico": "atletico-madrid",
     "atletico madrid": "atletico-madrid",
     "atletico de madrid": "atletico-madrid",
+    "club atletico de madrid": "atletico-madrid",
+    "club atletico madrid": "atletico-madrid",
     "atl madrid": "atletico-madrid",
     "barcelona": "barcelona",
     "barca": "barcelona",
     "fc barcelona": "barcelona",
     "celta": "celta-vigo",
+    "rc celta": "celta-vigo",
     "celta vigo": "celta-vigo",
     "celta de vigo": "celta-vigo",
+    "rc celta de vigo": "celta-vigo",
     "alaves": "alaves",
     "deportivo alaves": "alaves",
     "deportivo": "deportivo-la-coruna",
+    "rc deportivo": "deportivo-la-coruna",
+    "rc deportivo la coruna": "deportivo-la-coruna",
+    "rc deportivo de la coruna": "deportivo-la-coruna",
     "deportivo la coruna": "deportivo-la-coruna",
+    "deportivo de la coruna": "deportivo-la-coruna",
     "deportivo a coruna": "deportivo-la-coruna",
     "dep a coruna": "deportivo-la-coruna",
     "dep la coruna": "deportivo-la-coruna",
     "la coruna": "deportivo-la-coruna",
     "a coruna": "deportivo-la-coruna",
     "elche": "elche",
+    "elche cf": "elche",
     "espanyol": "espanyol",
+    "rcd espanyol": "espanyol",
+    "rcd espanyol de barcelona": "espanyol",
     "espanyol barcelona": "espanyol",
     "getafe": "getafe",
+    "getafe cf": "getafe",
     "levante": "levante",
+    "levante ud": "levante",
     "malaga": "malaga",
+    "malaga cf": "malaga",
     "osasuna": "osasuna",
     "ca osasuna": "osasuna",
     "racing": "racing-santander",
+    "real racing": "racing-santander",
+    "real racing club": "racing-santander",
+    "racing club": "racing-santander",
     "racing sant": "racing-santander",
     "racing santander": "racing-santander",
     "racing de santander": "racing-santander",
     "santander": "racing-santander",
     "rayo": "rayo-vallecano",
     "rayo vallecano": "rayo-vallecano",
+    "rayo vallecano de madrid": "rayo-vallecano",
     "betis": "real-betis",
     "real betis": "real-betis",
+    "real betis balompie": "real-betis",
     "betis balompie": "real-betis",
     "real madrid": "real-madrid",
+    "real madrid cf": "real-madrid",
     "madrid": "real-madrid",
     "sociedad": "real-sociedad",
     "real sociedad": "real-sociedad",
+    "real sociedad de futbol": "real-sociedad",
     "sevilla": "sevilla",
+    "sevilla fc": "sevilla",
     "valencia": "valencia",
+    "valencia cf": "valencia",
     "villarreal": "villarreal",
+    "villarreal cf": "villarreal",
     "girona": "girona",
+    "girona fc": "girona",
     "mallorca": "mallorca",
+    "rcd mallorca": "mallorca",
     "oviedo": "real-oviedo",
     "real oviedo": "real-oviedo",
     "las palmas": "las-palmas",
+    "ud las palmas": "las-palmas",
     "leganes": "leganes",
+    "cd leganes": "leganes",
     "valladolid": "real-valladolid",
     "real valladolid": "real-valladolid",
+    "real valladolid cf": "real-valladolid",
     "granada": "granada",
+    "granada cf": "granada",
     "cadiz": "cadiz",
+    "cadiz cf": "cadiz",
     "almeria": "almeria",
+    "ud almeria": "almeria",
     "eibar": "eibar",
+    "sd eibar": "eibar",
     "huesca": "huesca",
+    "sd huesca": "huesca",
     "sporting": "sporting-gijon",
+    "real sporting": "sporting-gijon",
+    "real sporting de gijon": "sporting-gijon",
     "sporting gijon": "sporting-gijon",
     "sporting de gijon": "sporting-gijon",
     "gijon": "sporting-gijon",
     "cordoba": "cordoba",
+    "cordoba cf": "cordoba",
 }
 
 _STRIP_PHRASES = [
@@ -307,5 +362,26 @@ def get_coverage_from() -> str:
     return COVERAGE_FROM
 
 
+def load_dotenv_local() -> None:
+    """Load key=value pairs from workspace `.env.local` into os.environ (without overwriting existing env vars)."""
+    env_path = ROOT_DIR / ".env.local"
+    if not env_path.exists():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+    except Exception:
+        pass
+
+
 def env_flag(name: str) -> str:
+    if name not in os.environ:
+        load_dotenv_local()
     return os.environ.get(name, "").strip()

@@ -20,11 +20,13 @@ from bs4 import BeautifulSoup as BS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from la_liga_config import (
+    ALL_SEASONS,
     COMP_MAP,
     FBREF_BASE,
     FBREF_KEEPERADV_URL_TMPL,
     FBREF_LEAGUE_URL_TMPL,
     FBREF_SCHEDULE_URL_TMPL,
+    HISTORICAL_SEASONS,
     LATEST_SEASON,
     OPENFOOTBALL_URL_TMPL,
     RAW_DIR,
@@ -34,6 +36,7 @@ from la_liga_config import (
     env_flag,
     load_clubs_by_fbref_id,
     load_clubs_by_slug,
+    load_dotenv_local,
     norm_name,
     round2,
     season_short,
@@ -363,6 +366,7 @@ def fetch_thesportsdb_teams() -> dict[str, Any] | None:
 
 
 def fetch_season(season: str) -> dict[str, Any]:
+    load_dotenv_local()
     out_dir = RAW_DIR / season
     out_dir.mkdir(parents=True, exist_ok=True)
     api_key = env_flag("FIRECRAWL_API_KEY")
@@ -437,11 +441,62 @@ def fetch_season(season: str) -> dict[str, Any]:
     return summary
 
 
+def fetch_historical_openfootball(*, force: bool = False) -> dict[str, Any]:
+    """Fetch all 12 historical La Liga top-flight seasons (2014-2015..2025-2026) from OpenFootball."""
+    clubs_by_slug = load_clubs_by_slug()
+    report: dict[str, Any] = {"seasons": {}, "unmappedTeams": []}
+    unmapped: set[str] = set()
+
+    for season in HISTORICAL_SEASONS:
+        out_dir = RAW_DIR / season
+        out_dir.mkdir(parents=True, exist_ok=True)
+        of_path = out_dir / "openfootball_es1.json"
+
+        if of_path.exists() and not force:
+            of_data = json.loads(of_path.read_text(encoding="utf-8"))
+            cached = True
+        else:
+            of_data = fetch_openfootball_fallback(season)
+            cached = False
+            if of_data:
+                write_json(of_path, of_data)
+                if not (out_dir / "fbref_fixtures.json").exists():
+                    write_json(out_dir / "fbref_fixtures.json", of_data)
+
+        if not of_data:
+            report["seasons"][season] = {"ok": False, "matches": 0, "played": 0}
+            continue
+
+        ms = of_data.get("matches", [])
+        season_slugs = set()
+        for m in ms:
+            for side in ("home", "away"):
+                s = (m.get(side) or {}).get("slug") or norm_name((m.get(side) or {}).get("name", ""))
+                season_slugs.add(s)
+                if s not in clubs_by_slug:
+                    unmapped.add(f"{season}:{s} ({(m.get(side) or {}).get('name', '')})")
+        report["seasons"][season] = {
+            "ok": True,
+            "cached": cached,
+            "matches": len(ms),
+            "played": sum(1 for m in ms if m.get("played")),
+            "clubs": len(season_slugs),
+        }
+
+    report["unmappedTeams"] = sorted(unmapped)
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch La Liga FBref / fallback raw data.")
     parser.add_argument("--season", default=LATEST_SEASON, help="Season e.g. 2026-2027")
+    parser.add_argument("--historical", action="store_true", help="Backfill all 12 historical seasons (2014-2015..2025-2026) via OpenFootball")
+    parser.add_argument("--force", action="store_true", help="Re-fetch even if cached locally")
     args = parser.parse_args()
-    summary = fetch_season(args.season)
+    if args.historical:
+        summary = fetch_historical_openfootball(force=args.force)
+    else:
+        summary = fetch_season(args.season)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

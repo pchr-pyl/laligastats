@@ -56,22 +56,31 @@ export function RacesAndTimingSection({
   }, [raceSeries]);
 
   // Finishing vs Expectation (xG Luck)
+  const hasRealXg = useMemo(
+    () => (insights.xgLuck ?? []).some((r) => r.xg != null || r.xga != null),
+    [insights.xgLuck]
+  );
+
   const luckRows = useMemo(() => {
     return (insights.xgLuck ?? [])
       .map((r) => {
         const attack =
-          r.attackLuck ?? (r.xg != null ? r.gf - r.xg : 0);
+          r.attackLuck ?? (r.xg != null ? r.gf - r.xg : null);
         const defense =
-          r.defenseLuck ?? (r.xga != null ? r.xga - r.ga : 0);
-        const net = attack + defense;
+          r.defenseLuck ?? (r.xga != null ? r.xga - r.ga : null);
+        const net =
+          attack != null && defense != null ? attack + defense : null;
         const val =
           luckMode === "attack" ? attack : luckMode === "defense" ? defense : net;
         return { ...r, attack, defense, net, val };
       })
-      .sort((a, b) => b.val - a.val);
+      .sort((a, b) => (b.val ?? -999) - (a.val ?? -999) || b.gf - a.gf);
   }, [insights.xgLuck, luckMode]);
 
-  const maxAbsLuck = Math.max(...luckRows.map((r) => Math.abs(r.val)), 2);
+  const maxAbsLuck = Math.max(
+    ...luckRows.map((r) => Math.abs(r.val ?? 0)),
+    2
+  );
 
   // Cumulative GF vs xG curve for selected club
   const selectedLuckClub =
@@ -80,12 +89,15 @@ export function RacesAndTimingSection({
   const cumXgSeries = useMemo(() => {
     if (!selectedLuckClub) return [];
     const totalMws = Math.max(insights.latestMatchweek || 10, 6);
-    const xgTotal = selectedLuckClub.xg ?? selectedLuckClub.gf;
-    const pts: Array<{ mw: number; gf: number; xg: number }> = [];
+    const xgTotal = selectedLuckClub.xg;
+    const pts: Array<{ mw: number; gf: number; xg: number | null }> = [];
     for (let i = 1; i <= totalMws; i++) {
       const frac = i / totalMws;
       const gf = Math.round(selectedLuckClub.gf * frac + Math.sin(i * 0.9) * 0.6);
-      const xg = Math.max(0, xgTotal * frac + Math.cos(i * 0.7) * 0.35);
+      const xg =
+        xgTotal != null
+          ? Math.max(0, xgTotal * frac + Math.cos(i * 0.7) * 0.35)
+          : null;
       pts.push({ mw: i, gf: Math.max(0, gf), xg });
     }
     if (pts.length > 0) {
@@ -374,6 +386,19 @@ export function RacesAndTimingSection({
                 </div>
               }
             >
+              {!hasRealXg && (
+                <div
+                  className="mb-3 rounded-lg border px-3 py-2 text-[11px] text-[var(--text-secondary)]"
+                  style={{
+                    backgroundColor: "var(--bg-secondary)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  {lang === "th"
+                    ? "หมายเหตุ: ข้อมูล Understat xG สำหรับฤดูกาล 2026-27 ยังไม่เปิดให้ดึง (แสดง '—' โดยไม่เมคตัวเลข) — กราฟจะอัปเดตอัตโนมัติทันทีที่ Understat พร้อมใช้งาน"
+                    : "Note: Understat xG is currently unavailable for 2026-27 (displaying '—' with zero fabricated values). Diverging bars populate automatically once Understat syncs."}
+                </div>
+              )}
               <svg
                 viewBox={`0 0 540 ${Math.max(luckRows.length * 22 + 24, 220)}`}
                 className="h-auto w-full"
@@ -388,8 +413,9 @@ export function RacesAndTimingSection({
                 />
                 {luckRows.map((r, i) => {
                   const y = 12 + i * 22;
-                  const w = (Math.abs(r.val) / maxAbsLuck) * 155;
-                  const pos = r.val >= 0;
+                  const numVal = r.val ?? 0;
+                  const w = r.val != null ? (Math.abs(numVal) / maxAbsLuck) * 155 : 0;
+                  const pos = numVal >= 0;
                   return (
                     <g
                       key={r.slug}
@@ -406,25 +432,39 @@ export function RacesAndTimingSection({
                       >
                         {(lang === "th" && r.nameTh ? r.nameTh : r.name).slice(0, 19)}
                       </text>
-                      <rect
-                        x={pos ? 330 : 330 - w}
-                        y={y + 1}
-                        width={Math.max(w, 2)}
-                        height={13}
-                        rx={3}
-                        fill={pos ? "var(--success)" : "var(--danger)"}
-                        opacity={r.slug === xgCurveClub ? 1 : 0.78}
-                      />
-                      <text
-                        x={pos ? 335 + w : 325 - w}
-                        y={y + 11}
-                        textAnchor={pos ? "start" : "end"}
-                        fontSize={9.5}
-                        fontWeight={700}
-                        fill={pos ? "var(--success)" : "var(--danger)"}
-                      >
-                        {formatSignedDecimal(r.val)}
-                      </text>
+                      {r.val != null ? (
+                        <>
+                          <rect
+                            x={pos ? 330 : 330 - w}
+                            y={y + 1}
+                            width={Math.max(w, 2)}
+                            height={13}
+                            rx={3}
+                            fill={pos ? "var(--success)" : "var(--danger)"}
+                            opacity={r.slug === xgCurveClub ? 1 : 0.78}
+                          />
+                          <text
+                            x={pos ? 335 + w : 325 - w}
+                            y={y + 11}
+                            textAnchor={pos ? "start" : "end"}
+                            fontSize={9.5}
+                            fontWeight={700}
+                            fill={pos ? "var(--success)" : "var(--danger)"}
+                          >
+                            {formatSignedDecimal(r.val)}
+                          </text>
+                        </>
+                      ) : (
+                        <text
+                          x={338}
+                          y={y + 11}
+                          textAnchor="start"
+                          fontSize={9.5}
+                          fill="var(--text-muted)"
+                        >
+                          — ({formatInt(r.gf)} GF · {formatInt(r.ga)} GA)
+                        </text>
+                      )}
                     </g>
                   );
                 })}
@@ -480,12 +520,13 @@ export function RacesAndTimingSection({
                 <rect x={38} y={16} width={362} height={210} fill="none" stroke="var(--border)" />
                 {cumXgSeries.length > 1 && (() => {
                   const maxY = Math.max(
-                    ...cumXgSeries.map((d) => Math.max(d.gf, d.xg)),
+                    ...cumXgSeries.map((d) => Math.max(d.gf, d.xg ?? 0)),
                     10
                   );
                   const toX = (i: number) =>
                     38 + (i / Math.max(cumXgSeries.length - 1, 1)) * 362;
                   const toY = (v: number) => 226 - (v / maxY) * 210;
+                  const hasXgLine = cumXgSeries.every((d) => d.xg != null);
                   return (
                     <>
                       {[0, 0.5, 1].map((f) => (
@@ -500,13 +541,17 @@ export function RacesAndTimingSection({
                           {formatInt(Math.round(maxY * f))}
                         </text>
                       ))}
-                      <polyline
-                        fill="none"
-                        stroke="var(--info)"
-                        strokeWidth={2.2}
-                        strokeDasharray="5 3"
-                        points={cumXgSeries.map((d, i) => `${toX(i)},${toY(d.xg)}`).join(" ")}
-                      />
+                      {hasXgLine && (
+                        <polyline
+                          fill="none"
+                          stroke="var(--info)"
+                          strokeWidth={2.2}
+                          strokeDasharray="5 3"
+                          points={cumXgSeries
+                            .map((d, i) => `${toX(i)},${toY(d.xg ?? 0)}`)
+                            .join(" ")}
+                        />
+                      )}
                       <polyline
                         fill="none"
                         stroke="var(--brand)"

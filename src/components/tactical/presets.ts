@@ -273,6 +273,7 @@ export interface PhasePreset {
   labelEn: string;
   labelTh: string;
   tag: string;
+  tagTh: string;
   slots: FormationSlot[];
 }
 
@@ -282,6 +283,7 @@ export const PHASE_PRESETS: PhasePreset[] = [
     labelEn: "3-2-5 Build-up",
     labelTh: "3-2-5 เซตเกมจากแดนหลัง",
     tag: "In Possession",
+    tagTh: "ครองบอล",
     slots: [
       { role: "GK", position: "GK", x: 9, y: 50 },
       { role: "LCB", position: "DF", x: 26, y: 24 },
@@ -301,6 +303,7 @@ export const PHASE_PRESETS: PhasePreset[] = [
     labelEn: "2-3-5 Rest-Defense",
     labelTh: "2-3-5 เรสต์ดีเฟนส์คุมพื้นที่",
     tag: "Final Third",
+    tagTh: "แดนสุดท้าย",
     slots: [
       { role: "GK", position: "GK", x: 20, y: 50 },
       { role: "LCB", position: "DF", x: 44, y: 36 },
@@ -320,6 +323,7 @@ export const PHASE_PRESETS: PhasePreset[] = [
     labelEn: "4-4-2 High Press",
     labelTh: "4-4-2 เพรสซิ่งแดนบน",
     tag: "Out of Possession",
+    tagTh: "เกมรับเพรส",
     slots: [
       { role: "GK", position: "GK", x: 22, y: 50 },
       { role: "LB", position: "DF", x: 48, y: 18 },
@@ -339,6 +343,7 @@ export const PHASE_PRESETS: PhasePreset[] = [
     labelEn: "5-4-1 Low Block",
     labelTh: "5-4-1 ตั้งรับต่ำปิดช่อง",
     tag: "Low Block",
+    tagTh: "ตั้งรับต่ำ",
     slots: [
       { role: "GK", position: "GK", x: 6, y: 50 },
       { role: "LWB", position: "DF", x: 17, y: 16 },
@@ -364,29 +369,45 @@ export interface FallbackClubPreset {
   numberColor: string;
   gkColor: string;
   logo: string;
+  inCurrentSeason?: boolean;
 }
 
 export const FALLBACK_LALIGA_CLUBS: FallbackClubPreset[] = [
-  { slug: "barcelona", name: "FC Barcelona", nameTh: "บาร์เซโลนา", shortName: "BAR", kitColor: "#a50044", numberColor: "#facc15", gkColor: "#22c55e", logo: "/logos/barcelona.png" },
-  { slug: "real-madrid", name: "Real Madrid", nameTh: "เรอัล มาดริด", shortName: "RMA", kitColor: "#f8fafc", numberColor: "#1e293b", gkColor: "#0ea5e9", logo: "/logos/real-madrid.png" },
-  { slug: "atletico-madrid", name: "Atlético Madrid", nameTh: "แอตเลติโก มาดริด", shortName: "ATM", kitColor: "#cb3524", numberColor: "#ffffff", gkColor: "#eab308", logo: "/logos/atletico-madrid.png" },
-  { slug: "athletic-club", name: "Athletic Club", nameTh: "แอธเลติก บิลเบา", shortName: "ATH", kitColor: "#ee2523", numberColor: "#ffffff", gkColor: "#14b8a6", logo: "/logos/athletic-club.png" },
-  { slug: "villarreal", name: "Villarreal CF", nameTh: "บียาร์เรอัล", shortName: "VIL", kitColor: "#facc15", numberColor: "#1e3a8a", gkColor: "#3b82f6", logo: "/logos/villarreal.png" },
-  { slug: "real-betis", name: "Real Betis", nameTh: "เรอัล เบติส", shortName: "BET", kitColor: "#0bb363", numberColor: "#ffffff", gkColor: "#f97316", logo: "/logos/real-betis.png" },
-  { slug: "real-sociedad", name: "Real Sociedad", nameTh: "เรอัล โซเซียดาด", shortName: "RSO", kitColor: "#0067b1", numberColor: "#ffffff", gkColor: "#84cc16", logo: "/logos/real-sociedad.png" },
-  { slug: "girona", name: "Girona FC", nameTh: "จิโรนา", shortName: "GIR", kitColor: "#d92626", numberColor: "#ffffff", gkColor: "#06b6d4", logo: "/logos/girona.png" },
-  { slug: "celta-vigo", name: "Celta Vigo", nameTh: "เซลตา บีโก", shortName: "CEL", kitColor: "#8ac3ee", numberColor: "#1e3a8a", gkColor: "#f59e0b", logo: "/logos/celta-vigo.png" },
-  { slug: "sevilla", name: "Sevilla FC", nameTh: "เซบียา", shortName: "SEV", kitColor: "#f8fafc", numberColor: "#d41926", gkColor: "#10b981", logo: "/logos/sevilla.png" },
-  { slug: "valencia", name: "Valencia CF", nameTh: "บาเลนเซีย", shortName: "VAL", kitColor: "#f97316", numberColor: "#18181b", gkColor: "#6366f1", logo: "/logos/valencia.png" },
-  { slug: "osasuna", name: "CA Osasuna", nameTh: "โอซาซูนา", shortName: "OSA", kitColor: "#b91c1c", numberColor: "#ffffff", gkColor: "#0284c7", logo: "/logos/osasuna.png" },
-  { slug: "mallorca", name: "RCD Mallorca", nameTh: "มายอร์กา", shortName: "MLL", kitColor: "#dc2626", numberColor: "#111827", gkColor: "#22c55e", logo: "/logos/mallorca.png" },
-  { slug: "rayo-vallecano", name: "Rayo Vallecano", nameTh: "ราโย บาเยกาโน", shortName: "RAY", kitColor: "#f1f5f9", numberColor: "#dc2626", gkColor: "#16a34a", logo: "/logos/rayo-vallecano.png" },
-  { slug: "getafe", name: "Getafe CF", nameTh: "เคตาเฟ", shortName: "GET", kitColor: "#1d4ed8", numberColor: "#ffffff", gkColor: "#f59e0b", logo: "/logos/getafe.png" },
-  { slug: "espanyol", name: "RCD Espanyol", nameTh: "เอสปันญอล", shortName: "ESP", kitColor: "#2563eb", numberColor: "#ffffff", gkColor: "#facc15", logo: "/logos/espanyol.png" },
-  { slug: "alaves", name: "Deportivo Alavés", nameTh: "อลาเบส", shortName: "ALA", kitColor: "#1e40af", numberColor: "#ffffff", gkColor: "#10b981", logo: "/logos/alaves.png" },
-  { slug: "elche", name: "Elche CF", nameTh: "เอลเช", shortName: "ELC", kitColor: "#15803d", numberColor: "#ffffff", gkColor: "#f59e0b", logo: "/logos/elche.png" },
-  { slug: "levante", name: "Levante UD", nameTh: "เลบันเต", shortName: "LEV", kitColor: "#7f1d1d", numberColor: "#38bdf8", gkColor: "#22c55e", logo: "/logos/levante.png" },
-  { slug: "real-oviedo", name: "Real Oviedo", nameTh: "เรอัล โอเบียโด", shortName: "OVI", kitColor: "#0369a1", numberColor: "#ffffff", gkColor: "#facc15", logo: "/logos/real-oviedo.png" },
+  // Current 2026-27 La Liga (20)
+  { slug: "barcelona", name: "Barcelona", nameTh: "บาร์เซโลนา", shortName: "BAR", kitColor: "#a50044", numberColor: "#facc15", gkColor: "#22c55e", logo: "/logos/barcelona.svg", inCurrentSeason: true },
+  { slug: "real-madrid", name: "Real Madrid", nameTh: "เรอัล มาดริด", shortName: "RMA", kitColor: "#f8fafc", numberColor: "#1e293b", gkColor: "#0ea5e9", logo: "/logos/real-madrid.svg", inCurrentSeason: true },
+  { slug: "atletico-madrid", name: "Atlético Madrid", nameTh: "อัตเลติโก มาดริด", shortName: "ATM", kitColor: "#cb3524", numberColor: "#ffffff", gkColor: "#eab308", logo: "/logos/atletico-madrid.svg", inCurrentSeason: true },
+  { slug: "athletic-club", name: "Athletic Club", nameTh: "อาธเลติก บิลเบา", shortName: "ATH", kitColor: "#ee2523", numberColor: "#ffffff", gkColor: "#14b8a6", logo: "/logos/athletic-club.svg", inCurrentSeason: true },
+  { slug: "villarreal", name: "Villarreal", nameTh: "บียาร์เรอัล", shortName: "VIL", kitColor: "#facc15", numberColor: "#1e3a8a", gkColor: "#3b82f6", logo: "/logos/villarreal.svg", inCurrentSeason: true },
+  { slug: "real-betis", name: "Real Betis", nameTh: "เรอัล เบติส", shortName: "BET", kitColor: "#00954c", numberColor: "#ffffff", gkColor: "#f97316", logo: "/logos/real-betis.svg", inCurrentSeason: true },
+  { slug: "real-sociedad", name: "Real Sociedad", nameTh: "เรอัล โซเซียดาด", shortName: "RSO", kitColor: "#0067b1", numberColor: "#ffffff", gkColor: "#84cc16", logo: "/logos/real-sociedad.svg", inCurrentSeason: true },
+  { slug: "celta-vigo", name: "Celta Vigo", nameTh: "เซลตา บีโก", shortName: "CEL", kitColor: "#8ac3ee", numberColor: "#1e3a8a", gkColor: "#f59e0b", logo: "/logos/celta-vigo.svg", inCurrentSeason: true },
+  { slug: "sevilla", name: "Sevilla", nameTh: "เซบียา", shortName: "SEV", kitColor: "#f8fafc", numberColor: "#d8121a", gkColor: "#10b981", logo: "/logos/sevilla.svg", inCurrentSeason: true },
+  { slug: "valencia", name: "Valencia", nameTh: "บาเลนเซีย", shortName: "VAL", kitColor: "#f97316", numberColor: "#18181b", gkColor: "#6366f1", logo: "/logos/valencia.svg", inCurrentSeason: true },
+  { slug: "osasuna", name: "CA Osasuna", nameTh: "โอซาซูนา", shortName: "OSA", kitColor: "#d91e36", numberColor: "#ffffff", gkColor: "#0284c7", logo: "/logos/osasuna.svg", inCurrentSeason: true },
+  { slug: "rayo-vallecano", name: "Rayo Vallecano", nameTh: "ราโย บาเยกาโน", shortName: "RAY", kitColor: "#f1f5f9", numberColor: "#e53027", gkColor: "#16a34a", logo: "/logos/rayo-vallecano.svg", inCurrentSeason: true },
+  { slug: "getafe", name: "Getafe", nameTh: "เคตาเฟ", shortName: "GET", kitColor: "#005999", numberColor: "#ffffff", gkColor: "#f59e0b", logo: "/logos/getafe.svg", inCurrentSeason: true },
+  { slug: "espanyol", name: "Espanyol", nameTh: "เอสปันญอล", shortName: "ESP", kitColor: "#007fc8", numberColor: "#ffffff", gkColor: "#facc15", logo: "/logos/espanyol.svg", inCurrentSeason: true },
+  { slug: "alaves", name: "Deportivo Alavés", nameTh: "เดปอร์ติโบ อาลาเบส", shortName: "ALA", kitColor: "#005ca9", numberColor: "#ffffff", gkColor: "#10b981", logo: "/logos/alaves.svg", inCurrentSeason: true },
+  { slug: "elche", name: "Elche", nameTh: "เอลเช", shortName: "ELC", kitColor: "#009444", numberColor: "#ffffff", gkColor: "#f59e0b", logo: "/logos/elche.svg", inCurrentSeason: true },
+  { slug: "levante", name: "Levante", nameTh: "เลบันเต", shortName: "LEV", kitColor: "#004b8d", numberColor: "#ffffff", gkColor: "#22c55e", logo: "/logos/levante.svg", inCurrentSeason: true },
+  { slug: "racing-santander", name: "Racing Santander", nameTh: "ราซิง ซานตันเดร์", shortName: "RAC", kitColor: "#00853f", numberColor: "#ffffff", gkColor: "#facc15", logo: "/logos/racing-santander.svg", inCurrentSeason: true },
+  { slug: "deportivo-la-coruna", name: "Deportivo La Coruña", nameTh: "เดปอร์ติโบ ลา กอรุนญา", shortName: "DEP", kitColor: "#0057b8", numberColor: "#ffffff", gkColor: "#14b8a6", logo: "/logos/deportivo-la-coruna.svg", inCurrentSeason: true },
+  { slug: "malaga", name: "Málaga", nameTh: "มาลากา", shortName: "MAL", kitColor: "#009ade", numberColor: "#ffffff", gkColor: "#f97316", logo: "/logos/malaga.svg", inCurrentSeason: true },
+  // Historical Top-Flight Clubs (13)
+  { slug: "girona", name: "Girona", nameTh: "คิโรนา", shortName: "GIR", kitColor: "#cd2534", numberColor: "#ffffff", gkColor: "#06b6d4", logo: "/logos/girona.svg", inCurrentSeason: false },
+  { slug: "mallorca", name: "Mallorca", nameTh: "มายอร์กา", shortName: "MLL", kitColor: "#e20613", numberColor: "#111827", gkColor: "#22c55e", logo: "/logos/mallorca.svg", inCurrentSeason: false },
+  { slug: "real-oviedo", name: "Real Oviedo", nameTh: "เรอัล โอเบียโด", shortName: "OVI", kitColor: "#004f9f", numberColor: "#ffffff", gkColor: "#facc15", logo: "/logos/real-oviedo.svg", inCurrentSeason: false },
+  { slug: "las-palmas", name: "Las Palmas", nameTh: "ลาส ปัลมาส", shortName: "LPA", kitColor: "#e5b400", numberColor: "#1e3a8a", gkColor: "#2563eb", logo: "/logos/las-palmas.svg", inCurrentSeason: false },
+  { slug: "leganes", name: "Leganés", nameTh: "เลกาเนส", shortName: "LEG", kitColor: "#005bac", numberColor: "#ffffff", gkColor: "#10b981", logo: "/logos/leganes.svg", inCurrentSeason: false },
+  { slug: "real-valladolid", name: "Real Valladolid", nameTh: "เรอัล บายาโดลิด", shortName: "VLL", kitColor: "#6d2077", numberColor: "#ffffff", gkColor: "#f59e0b", logo: "/logos/real-valladolid.svg", inCurrentSeason: false },
+  { slug: "granada", name: "Granada", nameTh: "กรานาดา", shortName: "GRA", kitColor: "#c8102e", numberColor: "#ffffff", gkColor: "#0ea5e9", logo: "/logos/granada.svg", inCurrentSeason: false },
+  { slug: "cadiz", name: "Cádiz", nameTh: "กาดิซ", shortName: "CAD", kitColor: "#d4a800", numberColor: "#1e3a8a", gkColor: "#16a34a", logo: "/logos/cadiz.svg", inCurrentSeason: false },
+  { slug: "almeria", name: "Almería", nameTh: "อัลเมเรีย", shortName: "ALM", kitColor: "#d71920", numberColor: "#ffffff", gkColor: "#22c55e", logo: "/logos/almeria.svg", inCurrentSeason: false },
+  { slug: "eibar", name: "Eibar", nameTh: "เออิบาร์", shortName: "EIB", kitColor: "#8e1c36", numberColor: "#ffffff", gkColor: "#0284c7", logo: "/logos/eibar.svg", inCurrentSeason: false },
+  { slug: "huesca", name: "Huesca", nameTh: "อูเอสกา", shortName: "HUE", kitColor: "#1e3a6d", numberColor: "#ffffff", gkColor: "#f59e0b", logo: "/logos/huesca.svg", inCurrentSeason: false },
+  { slug: "sporting-gijon", name: "Sporting Gijón", nameTh: "สปอร์ติง กิฆอน", shortName: "SPG", kitColor: "#cf142b", numberColor: "#ffffff", gkColor: "#14b8a6", logo: "/logos/sporting-gijon.svg", inCurrentSeason: false },
+  { slug: "cordoba", name: "Córdoba", nameTh: "กอร์โดบา", shortName: "COR", kitColor: "#008542", numberColor: "#ffffff", gkColor: "#facc15", logo: "/logos/cordoba.svg", inCurrentSeason: false },
 ];
 
 export interface TacticalSquadPlayer {

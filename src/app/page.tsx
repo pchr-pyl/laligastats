@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BarChart2, ChevronDown, GitCompareArrows, RefreshCw } from "lucide-react";
 import {
   fetchClubs,
+  fetchInsights,
   fetchLeagueMatchweek,
   fetchManifest,
 } from "@/lib/data";
@@ -21,6 +22,7 @@ import { ClubDirectory } from "@/components/ClubDirectory";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import type {
   ClubInfo,
+  InsightsData,
   LeagueMatchweekData,
   ManifestData,
   StandingsRow,
@@ -42,6 +44,7 @@ export default function HomePage() {
   const [manifest, setManifest] = useState<ManifestData | null>(null);
   const [clubs, setClubs] = useState<ClubInfo[]>([]);
   const [leagueData, setLeagueData] = useState<LeagueMatchweekData | null>(null);
+  const [insightsData, setInsightsData] = useState<InsightsData | null>(null);
   const [selectedMw, setSelectedMw] = useState<number>(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -55,12 +58,18 @@ export default function HomePage() {
     setLoading(true);
     setError(null);
 
-    Promise.all([fetchManifest(), fetchClubs(), fetchLeagueMatchweek(season)])
-      .then(([m, c, l]) => {
+    Promise.all([
+      fetchManifest(),
+      fetchClubs(),
+      fetchLeagueMatchweek(season),
+      fetchInsights().catch(() => null),
+    ])
+      .then(([m, c, l, ins]) => {
         if (cancelled) return;
         setManifest(m);
         setClubs(c);
         setLeagueData(l);
+        setInsightsData(ins);
         setSelectedMw(l.latestMatchweek || m.latestMatchweek || 1);
         setLoading(false);
       })
@@ -135,15 +144,60 @@ export default function HomePage() {
       (a, b) => (b.cleanSheets ?? 0) - (a.cleanSheets ?? 0) || a.ga - b.ga
     )[0];
 
-    const topScorerKpi = (leagueData.kpis || []).find(
-      (k) =>
-        k.id.toLowerCase().includes("scorer") ||
-        k.labelEn.toLowerCase().includes("top scorer")
-    );
+    const topScorerKpi = Array.isArray(leagueData.kpis)
+      ? leagueData.kpis.find(
+          (k) =>
+            k.id.toLowerCase().includes("scorer") ||
+            k.labelEn.toLowerCase().includes("top scorer")
+        )
+      : undefined;
 
-    const topScorerSlug = topScorerKpi?.clubSlug || leader.slug;
+    const topScorerLeader = insightsData?.playerLeaders?.scorers?.[0] || null;
+    const topScorerClubSlug =
+      topScorerKpi?.clubSlug || topScorerLeader?.clubSlug || null;
+    const topScorerClubInfo = topScorerClubSlug
+      ? clubsMap[topScorerClubSlug]
+      : undefined;
     const topScorerLogo =
-      topScorerKpi?.clubLogo || (topScorerSlug ? clubsMap[topScorerSlug]?.logo : null);
+      topScorerKpi?.clubLogo ||
+      topScorerLeader?.clubLogo ||
+      topScorerClubInfo?.logo ||
+      null;
+    const topScorerClubLabel = topScorerClubInfo
+      ? lang === "th"
+        ? topScorerClubInfo.nameTh || topScorerClubInfo.name
+        : topScorerClubInfo.name
+      : topScorerLeader?.clubName || "";
+
+    const topScorerTitle = topScorerKpi
+      ? lang === "th"
+        ? topScorerKpi.titleTh || topScorerKpi.titleEn
+        : topScorerKpi.titleEn
+      : topScorerLeader
+        ? topScorerLeader.name
+        : lang === "th"
+          ? "ดูผู้นำสถิติ"
+          : "View leaders";
+
+    const topScorerValue = topScorerKpi
+      ? typeof topScorerKpi.value === "number"
+        ? `${formatInt(topScorerKpi.value)}G`
+        : topScorerKpi.value
+      : topScorerLeader
+        ? `${formatInt(topScorerLeader.value)}G`
+        : "—";
+
+    const topScorerSubtitle = topScorerKpi
+      ? lang === "th"
+        ? topScorerKpi.subtitleTh || "ทุกรายการ"
+        : topScorerKpi.subtitleEn || "All competitions"
+      : topScorerLeader
+        ? topScorerLeader.per90 !== null && topScorerLeader.per90 !== undefined
+          ? `${topScorerClubLabel} · ${formatDecimal(topScorerLeader.per90)}/90`
+          : topScorerClubLabel
+        : lang === "th"
+          ? "เปิดหน้าเจาะลึก"
+          : "Open Insights";
 
     return [
       {
@@ -237,30 +291,15 @@ export default function HomePage() {
       {
         id: "top-scorer",
         label: lang === "th" ? "ดาวซัลโว (ทุกรายการ)" : "Top scorer (all comps)",
-        title: topScorerKpi
-          ? lang === "th"
-            ? topScorerKpi.titleTh || topScorerKpi.titleEn
-            : topScorerKpi.titleEn
-          : lang === "th"
-            ? "ดูผู้นำสถิติ"
-            : "View leaders",
-        value:
-          topScorerKpi && typeof topScorerKpi.value === "number"
-            ? formatInt(topScorerKpi.value)
-            : topScorerKpi?.value ?? "—",
-        subtitle: topScorerKpi
-          ? lang === "th"
-            ? topScorerKpi.subtitleTh || "ทุกรายการ"
-            : topScorerKpi.subtitleEn || "All competitions"
-          : lang === "th"
-            ? "เปิดหน้าเจาะลึก"
-            : "Open Insights",
+        title: topScorerTitle,
+        value: topScorerValue,
+        subtitle: topScorerSubtitle,
         clubLogo: topScorerLogo,
         accentColor: "#d97706",
-        href: topScorerKpi?.clubSlug ? `/${topScorerKpi.clubSlug}/` : "/insights/",
+        href: topScorerClubSlug ? `/${topScorerClubSlug}/` : "/insights/",
       },
     ];
-  }, [activeStandings, clubsMap, lang, leagueData]);
+  }, [activeStandings, clubsMap, insightsData, lang, leagueData]);
 
   const coverageStartYear = manifest?.coverageFrom
     ? manifest.coverageFrom.split("-")[0]

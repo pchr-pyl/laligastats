@@ -1032,10 +1032,21 @@ export const useTacticalStore = create<TacticalState>()(
         const kitColor = club.kitColor || preset?.kitColor || (side === "home" ? "#a50044" : "#f8fafc");
         const numberColor = club.numberColor || preset?.numberColor || (side === "home" ? "#ffffff" : "#1e293b");
         const gkColor = club.gkColor || preset?.gkColor || "#22c55e";
-        const squad =
-          incomingSquad && incomingSquad.length >= 11
-            ? incomingSquad
-            : buildFallbackSquad(club.slug, club.shortName);
+        const fallbackPool = buildFallbackSquad(club.slug, club.shortName);
+        let squad: TacticalSquadPlayer[];
+        if (incomingSquad && incomingSquad.length > 0) {
+          if (incomingSquad.length >= 11) {
+            squad = incomingSquad;
+          } else {
+            const usedNums = new Set(incomingSquad.map((p) => p.number));
+            const extras = fallbackPool
+              .filter((fp) => !usedNums.has(fp.number))
+              .slice(0, 11 - incomingSquad.length);
+            squad = [...incomingSquad, ...extras];
+          }
+        } else {
+          squad = fallbackPool;
+        }
 
         set((state) => {
           const currentTeam = side === "home" ? state.homeTeam : state.awayTeam;

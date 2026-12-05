@@ -9,6 +9,7 @@ import {
   type PitchView,
   type ZoneGridId,
 } from "@/components/tactical/presets";
+import type { Lang } from "@/store/useAppStore";
 import type {
   BallState,
   PitchPlayerToken,
@@ -24,6 +25,7 @@ export interface InterpolatedFrame {
 }
 
 export interface TacticalPitchSvgProps {
+  lang: Lang;
   svgRef: React.RefObject<SVGSVGElement | null>;
   surface: PitchSurfaceId;
   pitchView: PitchView;
@@ -76,6 +78,7 @@ function getViewBox(orientation: PitchOrientation, pitchView: PitchView): string
 }
 
 export function TacticalPitchSvg({
+  lang,
   svgRef,
   surface,
   pitchView,
@@ -1165,7 +1168,7 @@ export function TacticalPitchSvg({
                 setTextValue("");
               }
             }}
-            placeholder="Label..."
+            placeholder={lang === "th" ? "ป้ายข้อความ..." : "Label..."}
             className="w-36 rounded border px-2 py-1 text-xs outline-none"
             style={{
               backgroundColor: "var(--tb-input)",
@@ -1179,7 +1182,7 @@ export function TacticalPitchSvg({
             className="rounded px-2 py-1 text-xs font-semibold text-white cursor-pointer"
             style={{ backgroundColor: "var(--tb-accent)" }}
           >
-            Add
+            {lang === "th" ? "เพิ่ม" : "Add"}
           </button>
           <button
             type="button"

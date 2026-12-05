@@ -58,12 +58,25 @@ function MatchRowCard({
     match.awayGoals !== null;
   const homeWon = isPlayed && (match.homeGoals ?? 0) > (match.awayGoals ?? 0);
   const awayWon = isPlayed && (match.awayGoals ?? 0) > (match.homeGoals ?? 0);
+  const clickable = match.hasDetail === true;
 
   return (
     <button
       type="button"
+      disabled={!clickable}
+      title={
+        clickable
+          ? undefined
+          : lang === "th"
+            ? "ไม่มีรายงานรายละเอียดสำหรับแมตช์นี้"
+            : "No detailed report for this match"
+      }
       onClick={onClick}
-      className="group grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all hover:border-[var(--brand)] hover:shadow-xs cursor-pointer"
+      className={`grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all ${
+        clickable
+          ? "group hover:border-[var(--brand)] hover:shadow-xs cursor-pointer"
+          : "cursor-default"
+      }`}
       style={{
         backgroundColor: "var(--bg)",
         borderColor: "var(--border-light)",
@@ -202,8 +215,14 @@ export function RoundMatches({
     }, 0);
   }, [resultsList]);
 
-  const resultsIds = useMemo(() => resultsList.map((m) => m.id), [resultsList]);
-  const fixturesIds = useMemo(() => fixturesList.map((m) => m.id), [fixturesList]);
+  const resultsIds = useMemo(
+    () => resultsList.filter((m) => m.hasDetail === true).map((m) => m.id),
+    [resultsList]
+  );
+  const fixturesIds = useMemo(
+    () => fixturesList.filter((m) => m.hasDetail === true).map((m) => m.id),
+    [fixturesList]
+  );
 
   return (
     <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">

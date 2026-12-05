@@ -13,6 +13,15 @@ import type {
   SquadPlayerRow,
 } from "@/lib/types";
 import type { Lang, ThemeMode } from "@/store/useAppStore";
+import { formatDecimal, formatInt } from "@/lib/format";
+
+/**
+ * Formats integer counts as exact integers and floating-point values strictly to 2 decimals.
+ */
+export function formatCountOrDecimal(val: number | null | undefined): string {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "—";
+  return Number.isInteger(val) ? formatInt(val) : formatDecimal(val);
+}
 
 /**
  * Extended match row allowing optional granular FBref matchlog columns when present in JSON.

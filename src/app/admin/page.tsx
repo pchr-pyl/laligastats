@@ -1,0 +1,1056 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  Archive,
+  BarChart3,
+  CheckCircle2,
+  Database,
+  Eye,
+  FileWarning,
+  Inbox,
+  KeyRound,
+  Lock,
+  LogOut,
+  MessageSquare,
+  RefreshCw,
+  RotateCcw,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+  X,
+} from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { formatDateShort, formatInt, formatPercent } from "@/lib/format";
+import type { AdminOverviewData, FeedbackRecord } from "@/lib/types";
+import { useAppStore } from "@/store/useAppStore";
+
+const SESSION_TOKEN_KEY = "laligastats-admin-session-token";
+
+type StatusFilter = "all" | "open" | "resolved" | "archived";
+
+type AuthErrorKind =
+  | null
+  | { code: 503; detail?: string }
+  | { code: 401; detail?: string }
+  | { code: 404; detail?: string }
+  | { code: "network"; detail?: string };
+
+export default function AdminDashboardPage() {
+  const lang = useAppStore((s) => s.lang);
+
+  // Strictly fail-closed: verified is ONLY true after a live 200 OK server response.
+  const [tokenInput, setTokenInput] = useState("");
+  const [activeToken, setActiveToken] = useState<string | null>(null);
+  const [verified, setVerified] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [authError, setAuthError] = useState<AuthErrorKind>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const [overview, setOverview] = useState<AdminOverviewData | null>(null);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [busyId, setBusyId] = useState<number | null>(null);
+  const [noteDrafts, setNoteDrafts] = useState<Record<number, string>>({});
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+
+  const fetchOverview = useCallback(
+    async (token: string, filter: StatusFilter = "all", fromSession = false) => {
+      setLoading(true);
+      setActionError(null);
+      if (!fromSession) {
+        setAuthError(null);
+      }
+
+      const query = filter !== "all" ? `?status=${encodeURIComponent(filter)}` : "";
+      try {
+        const res = await fetch(`/api/admin/overview${query}`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+          cache: "no-store",
+        });
+
+        const contentType = res.headers.get("content-type") || "";
+        const isJson = contentType.includes("application/json");
+
+        if (res.status === 503) {
+          const payload = isJson ? await res.json().catch(() => null) : null;
+          setVerified(false);
+          setOverview(null);
+          setAuthError({ code: 503, detail: payload?.error });
+          return false;
+        }
+
+        if (res.status === 401) {
+          const payload = isJson ? await res.json().catch(() => null) : null;
+          try {
+            sessionStorage.removeItem(SESSION_TOKEN_KEY);
+          } catch {
+            // ignore
+          }
+          setActiveToken(null);
+          setVerified(false);
+          setOverview(null);
+          setAuthError({ code: 401, detail: payload?.error });
+          return false;
+        }
+
+        if (res.status === 404 || !isJson) {
+          setVerified(false);
+          setOverview(null);
+          setAuthError({
+            code: 404,
+            detail: `HTTP ${res.status}`,
+          });
+          return false;
+        }
+
+        const data = (await res.json()) as AdminOverviewData & { error?: string };
+        if (!res.ok || !data || data.ok !== true) {
+          setVerified(false);
+          setOverview(null);
+          setAuthError({
+            code: "network",
+            detail: data?.error || `HTTP ${res.status}`,
+          });
+          return false;
+        }
+
+        try {
+          sessionStorage.setItem(SESSION_TOKEN_KEY, token);
+        } catch {
+          // ignore storage unavailability
+        }
+
+        setActiveToken(token);
+        setOverview(data);
+        setVerified(true);
+        setAuthError(null);
+        return true;
+      } catch (err) {
+        setVerified(false);
+        setOverview(null);
+        setAuthError({
+          code: "network",
+          detail: err instanceof Error ? err.message : "Network error",
+        });
+        return false;
+      } finally {
+        setLoading(false);
+        setCheckingSession(false);
+      }
+    },
+    []
+  );
+
+  // Verify any existing sessionStorage token on mount (never displays cached/mock data first)
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = sessionStorage.getItem(SESSION_TOKEN_KEY);
+    } catch {
+      saved = null;
+    }
+
+    if (saved && saved.trim()) {
+      void fetchOverview(saved.trim(), "all", true);
+    } else {
+      setCheckingSession(false);
+    }
+  }, [fetchOverview]);
+
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = tokenInput.trim();
+    if (!trimmed) return;
+    const ok = await fetchOverview(trimmed, statusFilter, false);
+    if (ok) {
+      setTokenInput("");
+    }
+  };
+
+  const handleSignOut = () => {
+    try {
+      sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    } catch {
+      // ignore
+    }
+    setActiveToken(null);
+    setVerified(false);
+    setOverview(null);
+    setTokenInput("");
+    setAuthError(null);
+    setActionError(null);
+    setLightboxSrc(null);
+  };
+
+  const handleFilterChange = (nextFilter: StatusFilter) => {
+    setStatusFilter(nextFilter);
+    if (activeToken && verified) {
+      void fetchOverview(activeToken, nextFilter, false);
+    }
+  };
+
+  const handleUpdateFeedback = async (
+    item: FeedbackRecord,
+    nextStatus: "open" | "resolved" | "archived"
+  ) => {
+    if (!activeToken) return;
+    setBusyId(item.id);
+    setActionError(null);
+    try {
+      const note =
+        noteDrafts[item.id] !== undefined ? noteDrafts[item.id] : item.adminNote ?? undefined;
+      const res = await fetch("/api/admin/feedback", {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${activeToken}`,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          id: item.id,
+          status: nextStatus,
+          adminNote: note,
+        }),
+      });
+
+      if (res.status === 401 || res.status === 503) {
+        handleSignOut();
+        setAuthError({ code: res.status as 401 | 503 });
+        return;
+      }
+
+      const payload = await res.json().catch(() => null);
+      if (!res.ok || !payload?.ok) {
+        setActionError(
+          payload?.error ||
+            (lang === "th"
+              ? "ไม่สามารถอัปเดตสถานะข้อเสนอแนะได้"
+              : "Failed to update feedback status")
+        );
+        return;
+      }
+
+      await fetchOverview(activeToken, statusFilter, false);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Request failed");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleDeleteFeedback = async (id: number) => {
+    if (!activeToken) return;
+    const confirmed = window.confirm(
+      lang === "th"
+        ? `ยืนยันการลบข้อเสนอแนะ #${id} ถาวรหรือไม่?`
+        : `Permanently delete feedback #${id}?`
+    );
+    if (!confirmed) return;
+
+    setBusyId(id);
+    setActionError(null);
+    try {
+      const res = await fetch(`/api/admin/feedback?id=${encodeURIComponent(String(id))}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${activeToken}`,
+          Accept: "application/json",
+        },
+      });
+
+      if (res.status === 401 || res.status === 503) {
+        handleSignOut();
+        setAuthError({ code: res.status as 401 | 503 });
+        return;
+      }
+
+      const payload = await res.json().catch(() => null);
+      if (!res.ok || !payload?.ok) {
+        setActionError(
+          payload?.error ||
+            (lang === "th"
+              ? "ไม่สามารถลบข้อเสนอแนะได้"
+              : "Failed to delete feedback item")
+        );
+        return;
+      }
+
+      await fetchOverview(activeToken, statusFilter, false);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // Computed KPI metrics (strict 2-decimal rule for rates, integers for counts)
+  const totalFeedbackCount = useMemo(() => {
+    if (!overview) return 0;
+    const c = overview.countsByStatus;
+    return c.open + c.resolved + c.archived;
+  }, [overview]);
+
+  const resolutionRatePct = useMemo<number | null>(() => {
+    if (!overview || totalFeedbackCount === 0) return null;
+    return (overview.countsByStatus.resolved / totalFeedbackCount) * 100;
+  }, [overview, totalFeedbackCount]);
+
+  // ==================== LOCKED / AUTH SCREEN ====================
+  if (!verified || !overview) {
+    return (
+      <section className="mx-auto flex min-h-[70vh] max-w-lg flex-col justify-center py-8">
+        <div className="card-elevated p-6 sm:p-8 space-y-6">
+          <div className="flex items-start gap-3.5">
+            <div
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+              style={{
+                backgroundColor: "var(--brand-soft)",
+                color: "var(--brand)",
+              }}
+            >
+              <Lock size={22} />
+            </div>
+            <div>
+              <h1 className="font-display text-2xl font-bold tracking-tight">
+                {lang === "th" ? "แดชบอร์ดผู้ดูแลระบบ" : "Admin Dashboard"}
+              </h1>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {lang === "th"
+                  ? "พื้นที่ควบคุมแบบ Fail-Closed ข้อมูลจะแสดงเฉพาะเมื่อยืนยันโทเค็นกับ Cloudflare Pages Functions สำเร็จเท่านั้น"
+                  : "Fail-closed operator console. No analytics or feedback records are exposed until server-side token verification succeeds."}
+              </p>
+            </div>
+          </div>
+
+          {/* Security Notice */}
+          <div
+            className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs"
+            style={{
+              backgroundColor: "var(--bg-secondary)",
+              borderColor: "var(--border)",
+              color: "var(--text-secondary)",
+            }}
+          >
+            <ShieldCheck size={15} className="shrink-0" style={{ color: "var(--success)" }} />
+            <span>
+              {lang === "th"
+                ? "โทเค็นจะเก็บไว้ใน sessionStorage เท่านั้น และถูกล้างเมื่อปิดแท็บหรือออกจากระบบ"
+                : "Token is kept in sessionStorage only and cleared on sign out or tab close."}
+            </span>
+          </div>
+
+          {/* Auth / Server Status Error Banners */}
+          {authError?.code === 503 && (
+            <div
+              role="alert"
+              className="rounded-xl border p-4 text-xs space-y-1.5"
+              style={{
+                backgroundColor: "var(--warning-soft)",
+                borderColor: "var(--warning)",
+                color: "var(--text)",
+              }}
+            >
+              <div className="flex items-center gap-2 font-bold" style={{ color: "var(--warning)" }}>
+                <ShieldAlert size={16} />
+                <span>
+                  {lang === "th"
+                    ? "HTTP 503 — ระบบป้องกันแบบ Fail-Closed กำลังทำงาน"
+                    : "HTTP 503 — Fail-Closed Protection Active"}
+                </span>
+              </div>
+              <p className="leading-relaxed">
+                {lang === "th"
+                  ? "ยังไม่ได้ตั้งค่า ADMIN_TOKEN บน Cloudflare Pages — ระบบปิดการเข้าถึงอัตโนมัติเพื่อความปลอดภัย"
+                  : "Admin token is not configured on Cloudflare Pages — fail-closed protection active."}
+              </p>
+              <p className="font-mono text-[11px] text-[var(--text-secondary)]">
+                wrangler pages secret put ADMIN_TOKEN
+              </p>
+            </div>
+          )}
+
+          {authError?.code === 401 && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border p-3.5 text-xs"
+              style={{
+                backgroundColor: "var(--danger-soft)",
+                borderColor: "var(--danger)",
+                color: "var(--danger)",
+              }}
+            >
+              <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+              <div>
+                <div className="font-bold">
+                  {lang === "th" ? "โทเค็นผู้ดูแลระบบไม่ถูกต้อง (HTTP 401)" : "Invalid admin token (HTTP 401)"}
+                </div>
+                <p className="mt-0.5 opacity-90">
+                  {lang === "th"
+                    ? "กรุณาตรวจสอบค่า ADMIN_TOKEN แล้วลองใหม่อีกครั้ง"
+                    : "Please verify your ADMIN_TOKEN secret and try again."}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {(authError?.code === 404 || authError?.code === "network") && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border p-3.5 text-xs"
+              style={{
+                backgroundColor: "var(--info-soft)",
+                borderColor: "var(--info)",
+                color: "var(--text)",
+              }}
+            >
+              <FileWarning size={16} className="mt-0.5 shrink-0" style={{ color: "var(--info)" }} />
+              <div className="space-y-1">
+                <div className="font-bold" style={{ color: "var(--info)" }}>
+                  {lang === "th"
+                    ? "ไม่พบปลายทาง API ผู้ดูแลระบบ (โหมดพรีวิวแบบ Static)"
+                    : "Admin API endpoint unavailable (Static Preview)"}
+                </div>
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  {lang === "th"
+                    ? "หน้านี้ต้องเชื่อมต่อกับ Cloudflare Pages Functions (/api/admin/overview) และฐานข้อมูล D1 จึงจะปลดล็อกได้ — ระบบยังคงล็อกแบบ Fail-Closed"
+                    : "This console requires the Cloudflare Pages Functions runtime (/api/admin/overview) with D1 binding. Access remains strictly fail-closed in static preview."}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {checkingSession ? (
+            <div className="py-6 text-center text-xs text-[var(--text-muted)]">
+              {lang === "th" ? "กำลังตรวจสอบสิทธิ์กับเซิร์ฟเวอร์..." : "Verifying server credentials..."}
+            </div>
+          ) : (
+            <form onSubmit={handleSignIn} className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="admin-token-input"
+                  className="block text-xs font-semibold text-[var(--text-secondary)]"
+                >
+                  {lang === "th" ? "โทเค็นผู้ดูแลระบบ (Bearer Token)" : "Admin Token (Bearer Token)"}
+                </label>
+                <div className="relative">
+                  <KeyRound
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+                  />
+                  <input
+                    id="admin-token-input"
+                    type="password"
+                    autoComplete="off"
+                    required
+                    value={tokenInput}
+                    onChange={(e) => setTokenInput(e.target.value)}
+                    placeholder={
+                      lang === "th" ? "วาง ADMIN_TOKEN ที่นี่..." : "Enter ADMIN_TOKEN..."
+                    }
+                    className="h-10 w-full rounded-xl border pl-9 pr-3 text-sm outline-none focus:border-[var(--brand)]"
+                    style={{
+                      backgroundColor: "var(--bg-secondary)",
+                      borderColor: "var(--border)",
+                      color: "var(--text)",
+                    }}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading || !tokenInput.trim()}
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-white transition-opacity disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+                style={{ backgroundColor: "var(--brand)" }}
+              >
+                <Lock size={15} />
+                <span>
+                  {loading
+                    ? lang === "th"
+                      ? "กำลังตรวจสอบ..."
+                      : "Verifying..."
+                    : lang === "th"
+                    ? "ปลดล็อกคอนโซล"
+                    : "Unlock Console"}
+                </span>
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  // ==================== VERIFIED ADMIN CONSOLE ====================
+  const { stats, countsByStatus, feedback, dbBound } = overview;
+
+  return (
+    <div className="space-y-6">
+      {/* Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              {lang === "th" ? "แดชบอร์ดผู้ดูแลระบบ" : "Admin Dashboard"}
+            </h1>
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+              style={{
+                backgroundColor: dbBound ? "var(--success-soft)" : "var(--warning-soft)",
+                color: dbBound ? "var(--success)" : "var(--warning)",
+              }}
+            >
+              <Database size={12} />
+              <span>
+                {dbBound
+                  ? lang === "th"
+                    ? "D1 เชื่อมต่อแล้ว"
+                    : "D1 Connected"
+                  : lang === "th"
+                  ? "ยังไม่ได้ผูก D1"
+                  : "D1 Unbound"}
+              </span>
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            {lang === "th"
+              ? "สถิติการเข้าชมจริงจาก Cloudflare D1 และกล่องจัดการข้อเสนอแนะผู้ใช้งาน"
+              : "Live Cloudflare D1 pageview analytics and user feedback triage console."}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => activeToken && fetchOverview(activeToken, statusFilter, false)}
+            disabled={loading}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors hover:border-[var(--brand)] cursor-pointer disabled:opacity-50"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
+            <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)] cursor-pointer"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <LogOut size={14} />
+            <span>{lang === "th" ? "ออกจากระบบ" : "Sign out"}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Warning if D1 not bound */}
+      {!dbBound && (
+        <div
+          className="flex items-start gap-2.5 rounded-xl border p-3.5 text-xs"
+          style={{
+            backgroundColor: "var(--warning-soft)",
+            borderColor: "var(--warning)",
+          }}
+        >
+          <AlertTriangle size={16} className="mt-0.5 shrink-0" style={{ color: "var(--warning)" }} />
+          <div>
+            <span className="font-bold">
+              {lang === "th"
+                ? "ยังไม่ได้เชื่อมต่อฐานข้อมูล Cloudflare D1 (DB)"
+                : "Cloudflare D1 binding (DB) is not configured"}
+            </span>
+            <p className="mt-0.5 text-[var(--text-secondary)]">
+              {lang === "th"
+                ? "ยืนยันตัวตนสำเร็จแล้ว แต่ต้องผูก D1 database ใน Cloudflare Pages และรัน migrations/0001_init.sql เพื่อบันทึกยอดเข้าชมและข้อเสนอแนะ"
+                : "Authentication succeeded, but you must bind D1 (`DB`) in Cloudflare Pages settings and apply migrations/0001_init.sql."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {actionError && (
+        <div
+          role="alert"
+          className="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs"
+          style={{
+            backgroundColor: "var(--danger-soft)",
+            borderColor: "var(--danger)",
+            color: "var(--danger)",
+          }}
+        >
+          <span>{actionError}</span>
+          <button type="button" onClick={() => setActionError(null)} className="cursor-pointer">
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
+      {/* ==================== ANALYTICS KPI GRID ==================== */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="card-surface p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
+            <span>{lang === "th" ? "ยอดเข้าชม (7 วัน)" : "Pageviews (7d)"}</span>
+            <Eye size={14} />
+          </div>
+          <div className="mt-2 font-display text-2xl font-bold tabular-nums">
+            {formatInt(stats.views7d)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+            {formatInt(stats.sessions7d)} {lang === "th" ? "เซสชัน" : "sessions"}
+          </div>
+        </div>
+
+        <div className="card-surface p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
+            <span>{lang === "th" ? "ยอดเข้าชม (30 วัน)" : "Pageviews (30d)"}</span>
+            <BarChart3 size={14} />
+          </div>
+          <div className="mt-2 font-display text-2xl font-bold tabular-nums">
+            {formatInt(stats.views30d)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+            {formatInt(stats.sessions30d)} {lang === "th" ? "เซสชัน" : "sessions"}
+          </div>
+        </div>
+
+        <div className="card-surface p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
+            <span>{lang === "th" ? "หน้าที่ถูกเข้าชม" : "Unique Paths"}</span>
+            <Inbox size={14} />
+          </div>
+          <div className="mt-2 font-display text-2xl font-bold tabular-nums">
+            {formatInt(stats.topPages.length)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+            {lang === "th" ? "30 วันล่าสุด" : "Last 30 days"}
+          </div>
+        </div>
+
+        <div className="card-surface p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
+            <span>{lang === "th" ? "ข้อเสนอแนะรอดำเนินการ" : "Open Feedback"}</span>
+            <MessageSquare size={14} />
+          </div>
+          <div
+            className="mt-2 font-display text-2xl font-bold tabular-nums"
+            style={{ color: countsByStatus.open > 0 ? "var(--brand)" : "var(--text)" }}
+          >
+            {formatInt(countsByStatus.open)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+            {formatInt(totalFeedbackCount)} {lang === "th" ? "ทั้งหมด" : "total items"}
+          </div>
+        </div>
+
+        <div className="card-surface p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
+            <span>{lang === "th" ? "อัตราการแก้ไข" : "Resolution Rate"}</span>
+            <CheckCircle2 size={14} />
+          </div>
+          <div
+            className="mt-2 font-display text-2xl font-bold tabular-nums"
+            style={{ color: "var(--success)" }}
+          >
+            {formatPercent(resolutionRatePct)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+            {formatInt(countsByStatus.resolved)} / {formatInt(totalFeedbackCount)}{" "}
+            {lang === "th" ? "แก้ไขแล้ว" : "resolved"}
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== DAILY CHART + TOP PAGES ==================== */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Daily Pageviews Bar Chart */}
+        <div className="card-surface p-5 lg:col-span-7">
+          <div className="mb-4 flex items-center justify-between">
+            <div>
+              <h2 className="font-display text-lg font-bold">
+                {lang === "th" ? "แนวโน้มผู้เข้าชมรายวัน (30 วัน)" : "Daily Pageviews (30d)"}
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                {lang === "th" ? "จำนวนการเปิดหน้าเว็บต่อวัน" : "Recorded pageview beacons per UTC day"}
+              </p>
+            </div>
+          </div>
+
+          {stats.dailyTrend.length === 0 ? (
+            <div className="flex h-60 items-center justify-center rounded-xl border border-dashed text-xs text-[var(--text-muted)]">
+              {lang === "th" ? "ยังไม่มีข้อมูลผู้เข้าชมในช่วง 30 วันที่ผ่านมา" : "No pageviews recorded in the last 30 days"}
+            </div>
+          ) : (
+            <div className="h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={stats.dailyTrend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                  <XAxis
+                    dataKey="day"
+                    tick={{ fill: "var(--text-muted)", fontSize: 11 }}
+                    tickFormatter={(v: string) => v.slice(5)}
+                    axisLine={{ stroke: "var(--border)" }}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fill: "var(--text-muted)", fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "var(--surface-elevated)",
+                      borderColor: "var(--border)",
+                      borderRadius: 10,
+                      fontSize: 12,
+                      color: "var(--text)",
+                    }}
+                  />
+                  <Bar dataKey="views" fill="var(--brand)" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </div>
+
+        {/* Top Pages Table */}
+        <div className="card-surface p-5 lg:col-span-5">
+          <div className="mb-4">
+            <h2 className="font-display text-lg font-bold">
+              {lang === "th" ? "หน้ายอดนิยม (30 วัน)" : "Top Pages (30d)"}
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              {lang === "th" ? "จัดอันดับตามจำนวนการเข้าชมสูงสุด" : "Ranked by total recorded pageviews"}
+            </p>
+          </div>
+
+          {stats.topPages.length === 0 ? (
+            <div className="flex h-60 items-center justify-center rounded-xl border border-dashed text-xs text-[var(--text-muted)]">
+              {lang === "th" ? "ยังไม่มีข้อมูลหน้ายอดนิยม" : "No pageview paths recorded yet"}
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    <th className="pb-2 font-semibold">{lang === "th" ? "เส้นทางหน้า" : "Path"}</th>
+                    <th className="pb-2 text-right font-semibold">{lang === "th" ? "เข้าชม" : "Views"}</th>
+                    <th className="pb-2 text-right font-semibold">{lang === "th" ? "สัดส่วน" : "Share"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y" style={{ borderColor: "var(--border-light)" }}>
+                  {stats.topPages.map((row) => {
+                    const share = stats.views30d > 0 ? (row.views / stats.views30d) * 100 : null;
+                    return (
+                      <tr key={row.path}>
+                        <td className="py-2 pr-2 font-mono text-[11px] font-medium truncate max-w-[200px]">
+                          {row.path}
+                        </td>
+                        <td className="py-2 text-right font-semibold tabular-nums">
+                          {formatInt(row.views)}
+                        </td>
+                        <td className="py-2 text-right tabular-nums text-[var(--text-secondary)]">
+                          {formatPercent(share)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ==================== FEEDBACK INBOX ==================== */}
+      <section className="card-surface p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-bold">
+              {lang === "th" ? "กล่องข้อความข้อเสนอแนะ" : "Feedback Inbox"}
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              {lang === "th"
+                ? "ตรวจสอบรายงานบั๊ก ข้อเสนอแนะ ภาพหน้าจอ และจัดการสถานะ"
+                : "Review bug reports, feature ideas, screenshots, and triage statuses."}
+            </p>
+          </div>
+
+          {/* Status Filter Pills */}
+          <div
+            className="inline-flex flex-wrap items-center gap-1 rounded-xl border p-1 text-xs font-semibold"
+            style={{
+              backgroundColor: "var(--bg-secondary)",
+              borderColor: "var(--border)",
+            }}
+          >
+            {(
+              [
+                { id: "all", en: "All", th: "ทั้งหมด", count: totalFeedbackCount },
+                { id: "open", en: "Open", th: "รอดำเนินการ", count: countsByStatus.open },
+                { id: "resolved", en: "Resolved", th: "แก้ไขแล้ว", count: countsByStatus.resolved },
+                { id: "archived", en: "Archived", th: "จัดเก็บ", count: countsByStatus.archived },
+              ] as const
+            ).map((pill) => {
+              const active = statusFilter === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => handleFilterChange(pill.id)}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+                  style={
+                    active
+                      ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                      : { color: "var(--text-secondary)" }
+                  }
+                >
+                  <span>{lang === "th" ? pill.th : pill.en}</span>
+                  <span
+                    className="rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
+                    style={
+                      active
+                        ? { backgroundColor: "rgba(255,255,255,0.22)", color: "#ffffff" }
+                        : { backgroundColor: "var(--surface)", color: "var(--text-muted)" }
+                    }
+                  >
+                    {formatInt(pill.count)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Feedback Items List */}
+        {feedback.length === 0 ? (
+          <div className="rounded-xl border border-dashed p-10 text-center text-xs text-[var(--text-muted)]">
+            {lang === "th"
+              ? "ไม่มีรายการข้อเสนอแนะในหมวดหมู่นี้"
+              : "No feedback records in this status filter."}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {feedback.map((item) => {
+              const isBusy = busyId === item.id;
+              const noteVal =
+                noteDrafts[item.id] !== undefined ? noteDrafts[item.id] : item.adminNote ?? "";
+
+              const catStyle =
+                item.category === "bug"
+                  ? { bg: "var(--danger-soft)", fg: "var(--danger)" }
+                  : item.category === "suggestion"
+                  ? { bg: "var(--info-soft)", fg: "var(--info)" }
+                  : { bg: "var(--bg-secondary)", fg: "var(--text-secondary)" };
+
+              const statusStyle =
+                item.status === "resolved"
+                  ? { bg: "var(--success-soft)", fg: "var(--success)" }
+                  : item.status === "archived"
+                  ? { bg: "var(--bg-secondary)", fg: "var(--text-muted)" }
+                  : { bg: "var(--warning-soft)", fg: "var(--warning)" };
+
+              return (
+                <article
+                  key={item.id}
+                  className="rounded-xl border p-4 space-y-3"
+                  style={{
+                    backgroundColor: "var(--bg-secondary)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  {/* Meta Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
+                        #{formatInt(item.id)}
+                      </span>
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                        style={{ backgroundColor: catStyle.bg, color: catStyle.fg }}
+                      >
+                        {item.category}
+                      </span>
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                        style={{ backgroundColor: statusStyle.bg, color: statusStyle.fg }}
+                      >
+                        {item.status}
+                      </span>
+                      <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                        {item.pagePath}
+                      </span>
+                      <span className="rounded border px-1.5 py-0.5 text-[10px] uppercase text-[var(--text-muted)]">
+                        {item.lang}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                      {item.email && <span className="font-medium">{item.email}</span>}
+                      <span>{formatDateShort(item.createdAt, lang)}</span>
+                    </div>
+                  </div>
+
+                  {/* Message + Optional Screenshot Thumbnail */}
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+                    <p className="flex-1 whitespace-pre-wrap text-sm leading-relaxed text-[var(--text)]">
+                      {item.message}
+                    </p>
+
+                    {item.screenshotDataUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxSrc(item.screenshotDataUrl)}
+                        className="group relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border cursor-pointer"
+                        style={{ borderColor: "var(--border)" }}
+                        title={lang === "th" ? "คลิกเพื่อขยายภาพหน้าจอ" : "Click to preview screenshot"}
+                      >
+                        <img
+                          src={item.screenshotDataUrl}
+                          alt={`Feedback #${item.id} screenshot`}
+                          className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                        />
+                        <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[10px] font-semibold text-white">
+                          {lang === "th" ? "ดูภาพใหญ่" : "Preview"}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Admin Note + Action Buttons */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3" style={{ borderColor: "var(--border)" }}>
+                    <input
+                      type="text"
+                      value={noteVal}
+                      onChange={(e) =>
+                        setNoteDrafts((prev) => ({ ...prev, [item.id]: e.target.value }))
+                      }
+                      placeholder={
+                        lang === "th" ? "บันทึกหมายเหตุผู้ดูแล..." : "Optional admin note..."
+                      }
+                      className="h-8 min-w-[200px] flex-1 rounded-lg border px-2.5 text-xs outline-none"
+                      style={{
+                        backgroundColor: "var(--surface)",
+                        borderColor: "var(--border)",
+                        color: "var(--text)",
+                      }}
+                    />
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {item.status !== "resolved" && (
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleUpdateFeedback(item, "resolved")}
+                          className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
+                          style={{ backgroundColor: "var(--success)" }}
+                        >
+                          <CheckCircle2 size={13} />
+                          <span>{lang === "th" ? "แก้ไขแล้ว" : "Resolve"}</span>
+                        </button>
+                      )}
+
+                      {item.status !== "open" && (
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleUpdateFeedback(item, "open")}
+                          className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                          style={{
+                            backgroundColor: "var(--surface)",
+                            borderColor: "var(--border)",
+                          }}
+                        >
+                          <RotateCcw size={13} />
+                          <span>{lang === "th" ? "เปิดใหม่" : "Reopen"}</span>
+                        </button>
+                      )}
+
+                      {item.status !== "archived" && (
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleUpdateFeedback(item, "archived")}
+                          className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                          style={{
+                            backgroundColor: "var(--surface)",
+                            borderColor: "var(--border)",
+                          }}
+                        >
+                          <Archive size={13} />
+                          <span>{lang === "th" ? "จัดเก็บ" : "Archive"}</span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleDeleteFeedback(item.id)}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)] disabled:opacity-50 cursor-pointer"
+                        style={{
+                          backgroundColor: "var(--surface)",
+                          borderColor: "var(--border)",
+                        }}
+                      >
+                        <Trash2 size={13} />
+                        <span>{lang === "th" ? "ลบ" : "Delete"}</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* ==================== SCREENSHOT LIGHTBOX PREVIEW ==================== */}
+      {lightboxSrc && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          onClick={() => setLightboxSrc(null)}
+        >
+          <div
+            className="relative max-h-[90vh] max-w-5xl overflow-hidden rounded-2xl border bg-black shadow-2xl"
+            style={{ borderColor: "var(--border)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxSrc(null)}
+              aria-label="Close screenshot preview"
+              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+            <img
+              src={lightboxSrc}
+              alt="Feedback screenshot preview"
+              className="max-h-[88vh] max-w-full object-contain"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

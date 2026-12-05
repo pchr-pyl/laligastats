@@ -28,12 +28,23 @@ const sarabun = Sarabun({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://laligastats.pages.dev"),
   title: {
     default: "La Liga Stats — Spanish La Liga Club Analytics",
     template: "%s | La Liga Stats",
   },
   description:
-    "Editorial bilingual (EN/TH) analytics platform for Spanish La Liga clubs: matchweek time-travel standings, expected goals (xG), club dossiers, European campaigns, player & club comparisons, and tactical board studio.",
+    "Editorial bilingual (EN/TH) analytics platform for Spanish La Liga clubs: 13-season matchweek time-travel standings, expected goals (xG), tactical match reports, club dossiers, European campaigns, player & club comparisons, and tactical board studio.",
+  applicationName: "La Liga Stats",
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   keywords: [
     "La Liga",
     "La Liga Stats",
@@ -41,16 +52,25 @@ export const metadata: Metadata = {
     "xG",
     "Real Madrid",
     "Barcelona",
-    "Atletico Madrid",
+    "Atlético Madrid",
     "Copa del Rey",
     "Tactical Board",
   ],
   openGraph: {
+    url: "https://laligastats.pages.dev",
     title: "La Liga Stats — Spanish La Liga Club Analytics",
     description:
-      "Matchweek time-travel standings, xG analytics, club dossiers, player comparisons, and tactical studio for Spanish La Liga.",
+      "13-season matchweek time-travel standings, xG analytics, tactical match reports, club dossiers, player comparisons, and interactive tactical studio for Spanish La Liga.",
     type: "website",
     siteName: "La Liga Stats",
+    locale: "en_US",
+    alternateLocale: ["th_TH"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "La Liga Stats — Spanish La Liga Club Analytics",
+    description:
+      "Bilingual (EN/TH) Spanish La Liga club analytics, time-travel standings, tactical match reports, and interactive tactical board.",
   },
 };
 

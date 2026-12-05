@@ -30,6 +30,7 @@ import {
   formatSeasonStartYear,
   getClubAccent,
   getClubDisplayName,
+  sortSeasonsAsc,
   tr,
 } from "@/app/[club]/_lib/clubHelpers";
 
@@ -194,7 +195,14 @@ export function ClubShell({ slug, children }: ClubShellProps) {
         setManifest(manifestRes.value);
       }
       if (dossierRes.status === "fulfilled") {
-        setDossier(dossierRes.value);
+        const loaded = dossierRes.value;
+        setDossier(loaded);
+        // Reset cup/europe filter when switching to a club without matches in that comp
+        setCompGroup((prevComp) => {
+          if (prevComp === "all" || prevComp === "laliga") return prevComp;
+          const hasComp = filterMatchesByComp(loaded.matches || [], prevComp).length > 0;
+          return hasComp ? prevComp : "laliga";
+        });
       } else {
         setDossier(null);
         setError(
@@ -245,7 +253,12 @@ export function ClubShell({ slug, children }: ClubShellProps) {
 
   const accent = getClubAccent(clubInfo, theme);
 
-  const coverageFrom = manifest?.coverageFrom || dossier?.availableSeasons?.[0] || "2014-2015";
+  const oldestClubSeason = useMemo(() => {
+    const avail = dossier?.availableSeasons || [];
+    return avail.length > 0 ? sortSeasonsAsc(avail)[0] : null;
+  }, [dossier?.availableSeasons]);
+
+  const coverageFrom = manifest?.coverageFrom || oldestClubSeason || "2014-2015";
   const latestSeason = manifest?.latestSeason || dossier?.latestSeason || "2026-2027";
   const coverageRangeLabel = `${formatSeasonStartYear(coverageFrom)}–${formatSeasonShort(latestSeason)}`;
 

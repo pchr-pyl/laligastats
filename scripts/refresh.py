@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""La Liga Stats pipeline orchestrator & strict validation gate.
+"""La Liga Stats pipeline orchestrator & strict multi-season validation gate.
 
 Usage:
   python scripts/refresh.py --season 2026-2027
+  python scripts/refresh.py --phase2
   python scripts/refresh.py --validate-only
 """
 from __future__ import annotations
@@ -16,10 +17,11 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_all import build_all
-from fetch_fbref import fetch_season
+from fetch_fbref import fetch_historical_openfootball, fetch_season
 from fetch_tactical import fetch_tactical
 from fetch_understat import fetch_understat
 from la_liga_config import (
+    ALL_SEASONS,
     COVERAGE_FROM,
     DATA_DIR,
     LATEST_SEASON,
@@ -27,6 +29,7 @@ from la_liga_config import (
     PUBLIC_DIR,
     PUBLIC_LOGOS_DIR,
     load_clubs,
+    load_dotenv_local,
 )
 from merge_tactical import merge_tactical
 
@@ -40,7 +43,7 @@ FORBIDDEN_PATTERNS = [
 ]
 
 
-def _check_float_precision(obj: Any, path: str, errors: list[str], limit: int = 20) -> None:
+def _check_float_precision(obj: Any, path: str, errors: list[str], limit: int = 25) -> None:
     if len(errors) >= limit:
         return
     if isinstance(obj, dict):
@@ -58,6 +61,7 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
     errors: list[str] = []
     stats: dict[str, Any] = {
         "jsonFilesChecked": 0,
+        "seasonsChecked": 0,
         "clubDossiersChecked": 0,
         "matchDetailsChecked": 0,
         "logosChecked": 0,
@@ -89,19 +93,18 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
             errors.append(f"JSON parse error in {jf}: {exc}")
             continue
 
-        # Check forbidden English-league strings in public/data/**
         if PUBLIC_DATA_DIR in jf.parents:
             for pat in FORBIDDEN_PATTERNS:
                 m = pat.search(raw_text)
                 if m:
                     errors.append(f"Forbidden string {m.group(0)!r} found in {jf}")
 
-            # Enforce strict 2-decimal precision on all floats
             _check_float_precision(obj, str(jf.relative_to(PUBLIC_DATA_DIR)), errors)
 
     # 2. Check manifest.json
     manifest_path = PUBLIC_DATA_DIR / "manifest.json"
     manifest = parsed_cache.get(manifest_path)
+    manifest_seasons: list[str] = []
     if not isinstance(manifest, dict):
         errors.append("Missing or invalid public/data/manifest.json")
     else:
@@ -115,6 +118,9 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
             )
         if manifest.get("currentSeasonClubs") != 20:
             errors.append(f"manifest.json currentSeasonClubs={manifest.get('currentSeasonClubs')}, expected 20")
+        manifest_seasons = list(manifest.get("seasons") or [])
+        if manifest.get("dataPhase") == 2 and len(manifest_seasons) < len(ALL_SEASONS):
+            errors.append(f"Phase 2 manifest expected {len(ALL_SEASONS)} seasons, found {len(manifest_seasons)}")
 
     # 3. Check clubs registry + club dossiers + logos
     clubs = load_clubs()
@@ -142,27 +148,35 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
         else:
             stats["logosChecked"] += 1
 
-    # 4. Check league-mw/<season>.json
-    league_path = PUBLIC_DATA_DIR / "league-mw" / f"{season}.json"
-    league = parsed_cache.get(league_path)
-    if not isinstance(league, dict):
-        errors.append(f"Missing public/data/league-mw/{season}.json")
-    else:
-        standing_slugs = {r.get("slug") for r in league.get("standings", [])}
-        missing_curr = [c["slug"] for c in current_clubs if c["slug"] not in standing_slugs]
-        if missing_curr:
-            errors.append(f"Current clubs missing from league-mw standings: {missing_curr}")
+    # 4. Validate EVERY season listed in manifest (all 13 seasons in Phase 2!)
+    seasons_to_check = manifest_seasons or [season]
+    for s in seasons_to_check:
+        league_path = PUBLIC_DATA_DIR / "league-mw" / f"{s}.json"
+        league = parsed_cache.get(league_path)
+        if not isinstance(league, dict):
+            errors.append(f"Missing public/data/league-mw/{s}.json")
+            continue
+        stats["seasonsChecked"] += 1
+        standings = league.get("standings", [])
+        if len(standings) != 20:
+            errors.append(f"Season {s}: expected 20 clubs in standings, found {len(standings)}")
         if len(league.get("fixtures", [])) < 380:
-            errors.append(f"Expected 380 La Liga fixtures, found {len(league.get('fixtures', []))}")
+            errors.append(f"Season {s}: expected 380 La Liga fixtures, found {len(league.get('fixtures', []))}")
         if len(league.get("kpis", [])) < 8:
-            errors.append(f"Expected 8 league KPIs, found {len(league.get('kpis', []))}")
-        played_ids = [f["id"] for f in league.get("fixtures", []) if f.get("status") == "played"]
-        for pid in played_ids:
-            mp = PUBLIC_DATA_DIR / "match" / f"{pid}.json"
-            if mp not in parsed_cache:
-                errors.append(f"Missing match detail JSON for played match {pid}")
-            else:
-                stats["matchDetailsChecked"] += 1
+            errors.append(f"Season {s}: expected >=8 league KPIs, found {len(league.get('kpis', []))}")
+
+        if s == season:
+            standing_slugs = {r.get("slug") for r in standings}
+            missing_curr = [c["slug"] for c in current_clubs if c["slug"] not in standing_slugs]
+            if missing_curr:
+                errors.append(f"Current clubs missing from {s} standings: {missing_curr}")
+            played_ids = [f["id"] for f in league.get("fixtures", []) if f.get("status") == "played"]
+            for pid in played_ids:
+                mp = PUBLIC_DATA_DIR / "match" / f"{pid}.json"
+                if mp not in parsed_cache:
+                    errors.append(f"Missing match detail JSON for played match {pid}")
+                else:
+                    stats["matchDetailsChecked"] += 1
 
     # 5. Check required top-level datasets
     for rel in [
@@ -187,12 +201,22 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
 
 
 def main() -> None:
+    load_dotenv_local()
     parser = argparse.ArgumentParser(description="La Liga Stats data pipeline refresh & validation gate.")
     parser.add_argument("--season", default=LATEST_SEASON, help="Target season (default: 2026-2027)")
+    parser.add_argument("--phase2", action="store_true", help="Run Phase 2 historical backfill + multi-season build + validation (safe with tactical-data)")
     parser.add_argument("--validate-only", action="store_true", help="Run validation checks only")
     args = parser.parse_args()
 
-    if not args.validate_only:
+    if args.phase2:
+        print("=== [Phase 2 1/2] Backfilling 12 historical seasons (2014-2015..2025-2026) via OpenFootball ===")
+        hist_summary = fetch_historical_openfootball(force=False)
+        print(json.dumps(hist_summary, ensure_ascii=False, indent=2))
+
+        print("=== [Phase 2 2/2] Building all 13 seasons + real 2026-27 FBref club integration ===")
+        build_summary = build_all(args.season)
+        print(json.dumps(build_summary, ensure_ascii=False, indent=2))
+    elif not args.validate_only:
         print(f"=== [1/5] Fetching FBref / fallback raw data ({args.season}) ===")
         fb_summary = fetch_season(args.season)
         print(json.dumps(fb_summary, ensure_ascii=False))

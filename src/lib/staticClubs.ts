@@ -26,7 +26,7 @@ export const FALLBACK_CLUB_SLUGS: readonly string[] = [
   "mallorca",
   "las-palmas",
   "leganes",
-  "valladolid",
+  "real-valladolid",
   "granada",
   "cadiz",
   "almeria",
@@ -35,7 +35,6 @@ export const FALLBACK_CLUB_SLUGS: readonly string[] = [
   "real-oviedo",
   "sporting-gijon",
   "cordoba",
-  "real-zaragoza",
 ] as const;
 
 interface RawClubsJson {
@@ -45,7 +44,7 @@ interface RawClubsJson {
 /**
  * Returns all La Liga club slugs for Next.js static export (`generateStaticParams`).
  * Reads `data/clubs.json` (and `public/data/clubs.json` fallback) at build time
- * and merges with the built-in 34-club fallback list.
+ * and merges with the built-in 33-club fallback list.
  */
 export function getStaticClubSlugs(): string[] {
   const slugSet = new Set<string>(FALLBACK_CLUB_SLUGS);

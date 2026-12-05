@@ -587,7 +587,7 @@ export function HeatmapAndHistorySection({
                   </tr>
                 </thead>
                 <tbody>
-                  {startHistorySorted.slice(0, 12).map((row) => {
+                  {startHistorySorted.map((row) => {
                     const isBest =
                       row.bestPts != null && row.currentPts >= row.bestPts;
                     const isWorst =
@@ -720,6 +720,13 @@ export function HeatmapAndHistorySection({
                   <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-[var(--text-secondary)] tabular-nums">
                     <span>MP: {formatInt(activeManager.mp)}</span>
                     <span>Win%: {formatPercent(activeManager.winPct)}</span>
+                    {activeManager.tenureDays != null && (
+                      <span>
+                        {lang === "th" ? "ระยะเวลา" : "Tenure"}:{" "}
+                        {formatInt(activeManager.tenureDays)}
+                        {lang === "th" ? " วัน" : "d"}
+                      </span>
+                    )}
                     <span>
                       {lang === "th" ? "เริ่มคุมทีม" : "Since"}: {activeManager.from}
                     </span>

@@ -586,9 +586,16 @@ export function MatchDetailModal({
               >
                 {data?.competition || "La Liga"}
               </span>
+              {data?.season && (
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/85">
+                  {data.season}
+                </span>
+              )}
               {data?.matchweek !== null && data?.matchweek !== undefined && (
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/85">
-                  {lang === "th" ? `สัปดาห์ที่ ${data.matchweek}` : `Matchweek ${data.matchweek}`}
+                  {lang === "th"
+                    ? `สัปดาห์ที่ ${data.matchweek}${data.totalMatchweeks ? `/${data.totalMatchweeks}` : ""}`
+                    : `Matchweek ${data.matchweek}${data.totalMatchweeks ? `/${data.totalMatchweeks}` : ""}`}
                 </span>
               )}
               {data?.date && (
@@ -1278,10 +1285,24 @@ export function MatchDetailModal({
                     <>
                       {/* Overlay Mode Switcher */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-xs text-[var(--text-muted)]">
-                          {lang === "th"
-                            ? "ขนาดโหนดแปรผันตามจำนวนการจ่ายบอล · ความหนาเส้นแปรผันตามคู่ส่งสำเร็จ"
-                            : "Node size ∝ pass volume · Edge thickness ∝ completed pass combinations"}
+                        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                          <span>
+                            {lang === "th"
+                              ? "ขนาดโหนดแปรผันตามจำนวนการจ่ายบอล · ความหนาเส้นแปรผันตามคู่ส่งสำเร็จ"
+                              : "Node size ∝ pass volume · Edge thickness ∝ completed pass combinations"}
+                          </span>
+                          {typeof tactical.source === "string" &&
+                            tactical.source.includes("model") && (
+                            <span
+                              className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                              style={{
+                                backgroundColor: "var(--warning-soft, rgba(217,119,6,0.14))",
+                                color: "var(--warning, #b45309)",
+                              }}
+                            >
+                              {lang === "th" ? "ข้อมูลโดยประมาณ" : "Estimated data"}
+                            </span>
+                          )}
                         </div>
                         <div
                           className="inline-flex rounded-full border p-0.5 text-xs font-semibold"
