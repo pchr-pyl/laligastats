@@ -83,16 +83,10 @@ export function ManagersClient() {
     if (managers.length === 0) return;
     const firstKey = eraKey(managers[0]);
     const secondKey = managers.length > 1 ? eraKey(managers[1]) : firstKey;
-    setSelectedEraKey((prev) =>
-      prev && managers.some((m) => eraKey(m) === prev) ? prev : firstKey
-    );
-    setH2hA((prev) =>
-      prev && managers.some((m) => eraKey(m) === prev) ? prev : firstKey
-    );
-    setH2hB((prev) =>
-      prev && managers.some((m) => eraKey(m) === prev) ? prev : secondKey
-    );
-  }, [managers]);
+    setSelectedEraKey(firstKey);
+    setH2hA(firstKey);
+    setH2hB(secondKey);
+  }, [slug, managers]);
 
   const kpis = useMemo(() => {
     const current = managers.find((m) => m.isCurrent) ?? managers[0] ?? null;
@@ -282,7 +276,7 @@ export function ManagersClient() {
                       stroke={accent}
                       strokeWidth={2.5}
                       fill="url(#mgrRollGrad)"
-                      dot={{ r: 2.5 }}
+                      dot={rollingSeries.length <= 45 ? { r: 2.5 } : false}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -326,13 +320,14 @@ export function ManagersClient() {
                     className="relative flex h-full items-center justify-center overflow-hidden px-2 text-xs font-bold text-white transition-all cursor-pointer"
                     style={{
                       width: `${widthPct}%`,
+                      minWidth: "20px",
                       backgroundColor: bg,
                       opacity: active ? 1 : 0.68,
                       outline: active ? "2px solid var(--text)" : "none",
                       outlineOffset: "-2px",
                     }}
                   >
-                    <span className="truncate">{era.name}</span>
+                    {widthPct >= 8 && <span className="truncate">{era.name}</span>}
                   </button>
                 );
               })}

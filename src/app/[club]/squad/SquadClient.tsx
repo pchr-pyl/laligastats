@@ -84,8 +84,8 @@ export function SquadClient() {
 
   useEffect(() => {
     if (seasons.length === 0) return;
-    setSelectedSeason((prev) => (prev && seasons.includes(prev) ? prev : seasons[0]));
-  }, [seasons]);
+    setSelectedSeason(seasons[0]);
+  }, [slug, seasons]);
 
   const players = useMemo<SquadPlayerRow[]>(() => {
     if (!dossier) return [];
@@ -113,16 +113,34 @@ export function SquadClient() {
     return sum > 0 ? sum : null;
   }, [dossier?.wages, selectedSeason, wagePlayers]);
 
+  const hasWageData = useMemo(() => {
+    if (totalAnnualWage === null || totalAnnualWage <= 0) return false;
+    return wagePlayers.some(
+      (p) =>
+        (typeof p.annualWageEur === "number" && p.annualWageEur > 0) ||
+        (typeof p.weeklyWageEur === "number" && p.weeklyWageEur > 0)
+    );
+  }, [totalAnnualWage, wagePlayers]);
+
+  const hasContractData = useMemo(
+    () => wagePlayers.some((p) => Boolean(p.contractUntil?.match(/\d{4}/))),
+    [wagePlayers]
+  );
+
   const kpis = useMemo(() => {
     const ages = players
       .map((p) => p.age)
       .filter((a): a is number => typeof a === "number" && Number.isFinite(a));
     const avgAge = ages.length > 0 ? ages.reduce((a, b) => a + b, 0) / ages.length : null;
-    const topEarner = [...wagePlayers].sort((a, b) => (b.annualWageEur ?? 0) - (a.annualWageEur ?? 0))[0] ?? null;
+    const topEarner = hasWageData
+      ? [...wagePlayers]
+          .filter((p) => typeof p.annualWageEur === "number" && p.annualWageEur > 0)
+          .sort((a, b) => (b.annualWageEur ?? 0) - (a.annualWageEur ?? 0))[0] ?? null
+      : null;
     const topScorer = [...players].sort((a, b) => b.goals - a.goals || b.minutes - a.minutes)[0] ?? null;
     const topAssister = [...players].sort((a, b) => b.assists - a.assists || b.minutes - a.minutes)[0] ?? null;
     return { avgAge, topEarner, topScorer, topAssister };
-  }, [players, wagePlayers]);
+  }, [hasWageData, players, wagePlayers]);
 
   const filteredPlayers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -262,10 +280,14 @@ export function SquadClient() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <KpiCard
           label={tr(lang, "Yearly Wage Bill", "ค่าเหนื่อยรวมต่อปี")}
-          title={dossier.wages?.source || tr(lang, "EUR Estimate", "ประมาณการ (EUR)")}
-          value={formatCurrencyEur(totalAnnualWage)}
+          title={
+            hasWageData
+              ? dossier.wages?.source || tr(lang, "Annual Payroll (EUR)", "ค่าเหนื่อยรายปี (EUR)")
+              : tr(lang, "Wage data not available", "ยังไม่มีข้อมูลค่าเหนื่อย")
+          }
+          value={hasWageData ? formatCurrencyEur(totalAnnualWage) : "—"}
           subtitle={
-            dossier.wages?.totalWeeklyEur
+            hasWageData && dossier.wages?.totalWeeklyEur
               ? `${formatCurrencyEur(dossier.wages.totalWeeklyEur)} / ${tr(lang, "wk", "สัปดาห์")}`
               : "—"
           }
@@ -287,10 +309,14 @@ export function SquadClient() {
         />
         <KpiCard
           label={tr(lang, "Top Earner", "ค่าเหนื่อยสูงสุด")}
-          title={kpis.topEarner?.name || "—"}
-          value={formatCurrencyEur(kpis.topEarner?.annualWageEur)}
+          title={
+            hasWageData && kpis.topEarner
+              ? kpis.topEarner.name
+              : tr(lang, "Wage data not available", "ยังไม่มีข้อมูลค่าเหนื่อย")
+          }
+          value={hasWageData && kpis.topEarner ? formatCurrencyEur(kpis.topEarner.annualWageEur) : "—"}
           subtitle={
-            kpis.topEarner?.weeklyWageEur
+            hasWageData && kpis.topEarner?.weeklyWageEur
               ? `${formatCurrencyEur(kpis.topEarner.weeklyWageEur)} / ${tr(lang, "wk", "สัปดาห์")}`
               : "—"
           }
@@ -537,39 +563,49 @@ export function SquadClient() {
         </div>
       </section>
 
-      {/* 3 Squad Structure & Financial Charts */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <ChartFrame
-          title={tr(lang, "Wage Bill Share by Position", "สัดส่วนค่าเหนื่อยตามตำแหน่ง")}
-          subtitle={tr(lang, "Percentage of total EUR payroll by position group", "เปอร์เซ็นต์ค่าเหนื่อยรวมตามกลุ่มตำแหน่ง")}
-          exportName={`${slug}-squad-wage-position`}
-          minHeight={250}
-        >
-          <div className="h-[250px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={wageByPosition} margin={{ top: 10, right: 12, left: -10, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                <XAxis dataKey="pos" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                <YAxis
-                  tick={{ fontSize: 11, fill: "var(--text-muted)" }}
-                  tickFormatter={(v) => `${v}%`}
-                />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  formatter={(val: unknown, _name: string, item: { payload?: { annualEur?: number } }) => [
-                    `${formatPercent(typeof val === "number" ? val : null)} (${formatCurrencyEur(item?.payload?.annualEur)})`,
-                    tr(lang, "Payroll Share", "สัดส่วนค่าเหนื่อย"),
-                  ]}
-                />
-                <Bar dataKey="sharePct" radius={[6, 6, 0, 0]} maxBarSize={42}>
-                  {wageByPosition.map((entry) => (
-                    <Cell key={entry.pos} fill={entry.color} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartFrame>
+      {/* Squad Structure & Financial Charts */}
+      <section
+        className={`grid grid-cols-1 gap-5 ${
+          hasWageData && hasContractData
+            ? "lg:grid-cols-3"
+            : hasWageData || hasContractData
+              ? "lg:grid-cols-2"
+              : "lg:grid-cols-1"
+        }`}
+      >
+        {hasWageData && (
+          <ChartFrame
+            title={tr(lang, "Wage Bill Share by Position", "สัดส่วนค่าเหนื่อยตามตำแหน่ง")}
+            subtitle={tr(lang, "Percentage of total EUR payroll by position group", "เปอร์เซ็นต์ค่าเหนื่อยรวมตามกลุ่มตำแหน่ง")}
+            exportName={`${slug}-squad-wage-position`}
+            minHeight={250}
+          >
+            <div className="h-[250px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={wageByPosition} margin={{ top: 10, right: 12, left: -10, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
+                  <XAxis dataKey="pos" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
+                  <YAxis
+                    tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+                    tickFormatter={(v) => `${v}%`}
+                  />
+                  <Tooltip
+                    contentStyle={TOOLTIP_STYLE}
+                    formatter={(val: unknown, _name: string, item: { payload?: { annualEur?: number } }) => [
+                      `${formatPercent(typeof val === "number" ? val : null)} (${formatCurrencyEur(item?.payload?.annualEur)})`,
+                      tr(lang, "Payroll Share", "สัดส่วนค่าเหนื่อย"),
+                    ]}
+                  />
+                  <Bar dataKey="sharePct" radius={[6, 6, 0, 0]} maxBarSize={42}>
+                    {wageByPosition.map((entry) => (
+                      <Cell key={entry.pos} fill={entry.color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </ChartFrame>
+        )}
 
         <ChartFrame
           title={tr(lang, "Squad Age Profile", "โครงสร้างอายุนักเตะในทีม")}
@@ -596,30 +632,34 @@ export function SquadClient() {
           </div>
         </ChartFrame>
 
-        <ChartFrame
-          title={tr(lang, "Contracts by Expiry Year", "ปีหมดสัญญาของนักเตะ")}
-          subtitle={tr(lang, "Squad headcount expiring each summer", "จำนวนนักเตะที่หมดสัญญาในแต่ละปี")}
-          exportName={`${slug}-squad-contracts`}
-          minHeight={250}
-        >
-          <div className="h-[250px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={contractExpiry} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                <XAxis dataKey="year" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  formatter={(val: unknown, _name: string, item: { payload?: { annualEur?: number } }) => [
-                    `${formatInt(typeof val === "number" ? val : null)} (${formatCurrencyEur(item?.payload?.annualEur)})`,
-                    tr(lang, "Expiring Contracts", "หมดสัญญา"),
-                  ]}
-                />
-                <Bar dataKey="players" fill="var(--info)" radius={[6, 6, 0, 0]} maxBarSize={36} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartFrame>
+        {hasContractData && (
+          <ChartFrame
+            title={tr(lang, "Contracts by Expiry Year", "ปีหมดสัญญาของนักเตะ")}
+            subtitle={tr(lang, "Squad headcount expiring each summer", "จำนวนนักเตะที่หมดสัญญาในแต่ละปี")}
+            exportName={`${slug}-squad-contracts`}
+            minHeight={250}
+          >
+            <div className="h-[250px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={contractExpiry} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
+                  <XAxis dataKey="year" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
+                  <Tooltip
+                    contentStyle={TOOLTIP_STYLE}
+                    formatter={(val: unknown, _name: string, item: { payload?: { annualEur?: number } }) => [
+                      hasWageData
+                        ? `${formatInt(typeof val === "number" ? val : null)} (${formatCurrencyEur(item?.payload?.annualEur)})`
+                        : formatInt(typeof val === "number" ? val : null),
+                      tr(lang, "Expiring Contracts", "หมดสัญญา"),
+                    ]}
+                  />
+                  <Bar dataKey="players" fill="var(--info)" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </ChartFrame>
+        )}
       </section>
 
       {/* 8-Column Squad Wages Table (EUR, strict 2-decimal %) */}
@@ -633,17 +673,36 @@ export function SquadClient() {
               {tr(lang, "Squad Wages (EUR)", "โครงสร้างค่าเหนื่อยนักเตะ (ยูโร)")}
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
-              {tr(
-                lang,
-                "8-column payroll ledger ordered by annual gross EUR · Strict 2-decimal share %",
-                "ตารางค่าเหนื่อย 8 คอลัมน์เรียงตามรายได้ต่อปี (EUR) · แสดงสัดส่วนทศนิยม 2 ตำแหน่ง"
-              )}
+              {hasWageData
+                ? tr(
+                    lang,
+                    "8-column payroll ledger ordered by annual gross EUR · Strict 2-decimal share %",
+                    "ตารางค่าเหนื่อย 8 คอลัมน์เรียงตามรายได้ต่อปี (EUR) · แสดงสัดส่วนทศนิยม 2 ตำแหน่ง"
+                  )
+                : tr(
+                    lang,
+                    "Wage data not available",
+                    "ยังไม่มีข้อมูลค่าเหนื่อย"
+                  )}
             </p>
           </div>
           <span className="font-display text-base font-bold tabular-nums text-[var(--text)]">
-            {tr(lang, "Total", "รวม")}: {formatCurrencyEur(totalAnnualWage)}
+            {tr(lang, "Total", "รวม")}: {hasWageData ? formatCurrencyEur(totalAnnualWage) : "—"}
           </span>
         </div>
+
+        {!hasWageData && (
+          <div
+            className="border-b px-5 py-3 text-xs text-[var(--text-muted)]"
+            style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border-light)" }}
+          >
+            {tr(
+              lang,
+              "Wage data not available — verified payroll figures have not been ingested for this squad yet.",
+              "ยังไม่มีข้อมูลค่าเหนื่อย — ยังไม่มีข้อมูลค่าเหนื่อยที่ยืนยันแล้วสำหรับขุมกำลังชุดนี้"
+            )}
+          </div>
+        )}
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] border-collapse text-left text-xs tabular-nums">

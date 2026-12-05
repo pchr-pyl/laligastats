@@ -130,8 +130,9 @@ def build_storylines(
             }
         )
 
-    if start_vs_history:
-        surger = max(start_vs_history, key=lambda r: r["delta"])
+    valid_svh = [r for r in start_vs_history if r.get("delta") is not None]
+    if valid_svh:
+        surger = max(valid_svh, key=lambda r: r["delta"])
         storylines.append(
             {
                 "id": "historical-overachiever",

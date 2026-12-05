@@ -4,9 +4,6 @@ Season-by-season analytics for La Liga clubs: league home, per-club season
 tables, match logs, attack / defense / squad / managers tabs, club and player
 comparison, and an insights page.
 
-Sibling project of [eplstats](https://github.com/pchr-pyl/eplstats) (Premier
-League version).
-
 Built with Next.js (App Router, static export), React, TypeScript, Tailwind CSS
 and Recharts. Hosted on Cloudflare Pages with Pages Functions + D1 for feedback
 and analytics.

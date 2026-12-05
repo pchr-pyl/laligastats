@@ -37,12 +37,11 @@
   "latestMatchweek": 15,
   "totalClubs": 33,
   "currentSeasonClubs": 20,
-  "updatedAt": "2026-12-05T14:29:13Z",
+  "updatedAt": "2026-12-05T18:33:54Z",
   "dataPhase": 2,
   "sources": [
-    "FBref (comp 12 La Liga + 2026-27 club player/schedule dumps)",
-    "OpenFootball es.1.json (2014-2015..2025-2026 historical backfill)",
-    "Understat La_liga (null fallback when blocked)",
-    "Capology EUR wage estimates"
+    "FBref (comp 12 La Liga + 2026-27 club dumps)",
+    "OpenFootball es.1.json (2014-2015..2025-2026)",
+    "FotMob league xG table (Understat fallback)"
   ]
 }

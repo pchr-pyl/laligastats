@@ -144,6 +144,7 @@ export default function HomePage() {
       (a, b) => (b.cleanSheets ?? 0) - (a.cleanSheets ?? 0) || a.ga - b.ga
     )[0];
 
+    const isLatestSeasonView = season === (manifest?.latestSeason || "2026-2027");
     const topScorerKpi = Array.isArray(leagueData.kpis)
       ? leagueData.kpis.find(
           (k) =>
@@ -152,7 +153,9 @@ export default function HomePage() {
         )
       : undefined;
 
-    const topScorerLeader = insightsData?.playerLeaders?.scorers?.[0] || null;
+    const topScorerLeader = isLatestSeasonView
+      ? insightsData?.playerLeaders?.scorers?.[0] || null
+      : null;
     const topScorerClubSlug =
       topScorerKpi?.clubSlug || topScorerLeader?.clubSlug || null;
     const topScorerClubInfo = topScorerClubSlug
@@ -299,15 +302,23 @@ export default function HomePage() {
         href: topScorerClubSlug ? `/${topScorerClubSlug}/` : "/insights/",
       },
     ];
-  }, [activeStandings, clubsMap, insightsData, lang, leagueData]);
+  }, [activeStandings, clubsMap, insightsData, lang, leagueData, manifest?.latestSeason, season]);
 
   const coverageStartYear = manifest?.coverageFrom
     ? manifest.coverageFrom.split("-")[0]
     : "2014";
-  const latestEndYear = (manifest?.latestSeason || season).split("-")[1] || "2027";
+  const latestSeason = manifest?.latestSeason || "2026-2027";
+  const latestEndYear = latestSeason.split("-")[1] || "2027";
   const seasonShort = shortSeasonCode(season);
   const availableSeasons =
-    manifest?.seasons && manifest.seasons.length > 0 ? manifest.seasons : [season];
+    manifest?.availableSeasons && manifest.availableSeasons.length > 0
+      ? manifest.availableSeasons
+      : manifest?.seasons && manifest.seasons.length > 0
+        ? manifest.seasons
+        : [season];
+  const isSeasonInProgress =
+    season === latestSeason &&
+    (leagueData ? (leagueData.latestMatchweek || 0) < (leagueData.totalMatchweeks || 38) : true);
 
   return (
     <div className="space-y-8">
@@ -325,16 +336,22 @@ export default function HomePage() {
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--border)",
-                color: "var(--brand)",
+                color: isSeasonInProgress ? "var(--brand)" : "var(--success)",
               }}
             >
               <span
                 className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: "var(--brand)" }}
+                style={{
+                  backgroundColor: isSeasonInProgress ? "var(--brand)" : "var(--success)",
+                }}
               />
-              {lang === "th"
-                ? `LA LIGA · ${manifest?.coverageFrom || coverageStartYear}–${latestEndYear} · กำลังแข่งขัน`
-                : `LA LIGA · ${manifest?.coverageFrom || coverageStartYear}–${latestEndYear} · IN PROGRESS`}
+              {isSeasonInProgress
+                ? lang === "th"
+                  ? `LA LIGA · ${manifest?.coverageFrom || coverageStartYear}–${latestEndYear} · กำลังแข่งขัน`
+                  : `LA LIGA · ${manifest?.coverageFrom || coverageStartYear}–${latestEndYear} · IN PROGRESS`
+                : lang === "th"
+                  ? `LA LIGA · ${season} · จบฤดูกาล`
+                  : `LA LIGA · ${season} · COMPLETED`}
             </div>
 
             <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">

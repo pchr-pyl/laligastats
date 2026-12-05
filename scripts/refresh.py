@@ -18,6 +18,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_all import build_all
 from fetch_fbref import fetch_historical_openfootball, fetch_season
+from fetch_fotmob_table import fetch_fotmob_table
 from fetch_tactical import fetch_tactical
 from fetch_understat import fetch_understat
 from la_liga_config import (
@@ -41,6 +42,38 @@ FORBIDDEN_PATTERNS = [
     re.compile(r"\bCarabao Cup\b", re.IGNORECASE),
     re.compile(r"\beplstats\b", re.IGNORECASE),
 ]
+
+FABRICATED_SOURCE_VALUES = {
+    "model",
+    "phase1_featured_model",
+    "sofascore+model_passmap",
+    "capology estimate",
+    "estimated",
+}
+
+FABRICATED_TEXT_PATTERNS = [
+    re.compile(r'"phase1_featured_model"', re.IGNORECASE),
+    re.compile(r'"sofascore\+model_passmap"', re.IGNORECASE),
+    re.compile(r'"Capology estimate"', re.IGNORECASE),
+    re.compile(r'"source"\s*:\s*"model"', re.IGNORECASE),
+    re.compile(r'"source"\s*:\s*"estimated"', re.IGNORECASE),
+    re.compile(r'"wageSource"\s*:\s*"[^"]*estimate[^"]*"', re.IGNORECASE),
+]
+
+
+def _check_fabricated_sources(obj: Any, path: str, errors: list[str], limit: int = 25) -> None:
+    if len(errors) >= limit:
+        return
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("source", "wageSource") and isinstance(v, str):
+                if v.strip().lower() in FABRICATED_SOURCE_VALUES or "estimate" in v.strip().lower():
+                    errors.append(f"Fabricated source marker at {path}.{k}: {v!r}")
+            else:
+                _check_fabricated_sources(v, f"{path}.{k}", errors, limit)
+    elif isinstance(obj, list):
+        for idx, v in enumerate(obj):
+            _check_fabricated_sources(v, f"{path}[{idx}]", errors, limit)
 
 
 def _check_float_precision(obj: Any, path: str, errors: list[str], limit: int = 25) -> None:
@@ -99,7 +132,12 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
                 if m:
                     errors.append(f"Forbidden string {m.group(0)!r} found in {jf}")
 
-            _check_float_precision(obj, str(jf.relative_to(PUBLIC_DATA_DIR)), errors)
+            rel = str(jf.relative_to(PUBLIC_DATA_DIR))
+            for pat in FABRICATED_TEXT_PATTERNS:
+                if m := pat.search(raw_text):
+                    errors.append(f"Fabricated data marker {m.group(0)!r} found in {rel}")
+            _check_fabricated_sources(obj, rel, errors)
+            _check_float_precision(obj, rel, errors)
 
     # 2. Check manifest.json
     manifest_path = PUBLIC_DATA_DIR / "manifest.json"
@@ -224,6 +262,9 @@ def main() -> None:
         print(f"=== [2/5] Fetching Understat La_liga ({args.season}) ===")
         us_summary = fetch_understat(args.season)
         print(f"available={us_summary['available']} teams={len(us_summary['teams'])}")
+        if not us_summary["available"]:
+            fm_summary = fetch_fotmob_table(args.season)
+            print(f"fotmob_table available={fm_summary['available']} teams={len(fm_summary['teams'])}")
 
         print(f"=== [3/5] Mapping tactical match IDs ({args.season}) ===")
         tc_summary = fetch_tactical(args.season)

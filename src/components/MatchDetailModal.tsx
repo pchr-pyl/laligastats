@@ -251,10 +251,11 @@ export function getTacticalSourceLabel(
 ): string | null {
   if (!source) return null;
   const s = source.toLowerCase();
+  if (s === "sofascore") return "Sofascore";
   if (s === "whoscored+fotmob") return "WhoScored + FotMob";
   if (s === "whoscored") return "WhoScored";
   if (s === "fotmob") return "FotMob";
-  if (s === "model") return lang === "th" ? "โมเดลแท็กติก" : "Tactical Model";
+  if (s.includes("model")) return lang === "th" ? "โมเดลแท็กติก" : "Tactical Model";
   return source;
 }
 
@@ -1107,6 +1108,19 @@ export function MatchDetailModal({
 
               {/* 2. LINEUPS TAB */}
               {activeTab === "lineups" && (
+                (data.home.lineup?.length || 0) === 0 && (data.away.lineup?.length || 0) === 0 ? (
+                  <div
+                    className="flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-12 text-center"
+                    style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
+                  >
+                    <UserCheck size={28} className="mb-2.5 text-[var(--text-muted)]" />
+                    <p className="text-xs font-semibold text-[var(--text)]">
+                      {lang === "th"
+                        ? "ยังไม่มีข้อมูลรายละเอียดแมตช์นี้"
+                        : "Detailed match data not available yet"}
+                    </p>
+                  </div>
+                ) : (
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2">
@@ -1115,9 +1129,11 @@ export function MatchDetailModal({
                         style={{ backgroundColor: homeColor }}
                       />
                       <span className="font-bold text-[var(--text)]">{homeName}</span>
-                      <span className="rounded-full bg-[var(--bg-secondary)] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
-                        {data.home.formation || "4-3-3"}
-                      </span>
+                      {data.home.formation && (
+                        <span className="rounded-full bg-[var(--bg-secondary)] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
+                          {data.home.formation}
+                        </span>
+                      )}
                       {data.home.manager && (
                         <span className="text-[var(--text-muted)]">
                           · {lang === "th" ? "โค้ช:" : "Mgr:"} {data.home.manager}
@@ -1361,12 +1377,124 @@ export function MatchDetailModal({
                     ))}
                   </div>
                 </div>
+                )
               )}
 
               {/* 3. PASSING MAP & TACTICAL TAB */}
-              {activeTab === "passing" && (
-                <div className="space-y-5">
-                  {!tactical || (!tactical.passNetwork && momentum.length === 0) ? (
+              {activeTab === "passing" && (() => {
+                const hasPassNetwork = Boolean(
+                  tactical?.passNetwork &&
+                    ((tactical.passNetwork.home?.nodes?.length || 0) > 0 ||
+                      (tactical.passNetwork.away?.nodes?.length || 0) > 0)
+                );
+                const possStat = (data.stats || []).find((s) =>
+                  s.key.toLowerCase().includes("poss")
+                );
+                const tiltStat = (data.stats || []).find(
+                  (s) =>
+                    s.key.toLowerCase().includes("tilt") ||
+                    s.labelEn.toLowerCase().includes("field tilt")
+                );
+                const passAccStat = (data.stats || []).find((s) =>
+                  s.key.toLowerCase().includes("passpct")
+                );
+                const tacticalBars: Array<{
+                  key: string;
+                  label: string;
+                  homeVal: number;
+                  awayVal: number;
+                  format: "int" | "decimal" | "percent";
+                }> = [];
+
+                if (typeof possStat?.home === "number" && typeof possStat?.away === "number") {
+                  tacticalBars.push({
+                    key: "possession",
+                    label: lang === "th" ? "การครองบอล" : "Possession",
+                    homeVal: possStat.home,
+                    awayVal: possStat.away,
+                    format: "percent",
+                  });
+                }
+                const ftH = tactical?.fieldTilt?.home ?? tiltStat?.home;
+                const ftA = tactical?.fieldTilt?.away ?? tiltStat?.away;
+                if (typeof ftH === "number" && typeof ftA === "number") {
+                  tacticalBars.push({
+                    key: "fieldTilt",
+                    label: lang === "th" ? "ความกดดันแดนบน (Field Tilt)" : "Field Tilt",
+                    homeVal: ftH,
+                    awayVal: ftA,
+                    format: "percent",
+                  });
+                }
+                const paH = tactical?.passAcc?.home ?? passAccStat?.home;
+                const paA = tactical?.passAcc?.away ?? passAccStat?.away;
+                if (typeof paH === "number" && typeof paA === "number") {
+                  tacticalBars.push({
+                    key: "passAcc",
+                    label: lang === "th" ? "ความแม่นยำการจ่ายบอล" : "Pass Accuracy",
+                    homeVal: paH,
+                    awayVal: paA,
+                    format: "percent",
+                  });
+                }
+                if (
+                  typeof tactical?.boxTouches?.home === "number" &&
+                  typeof tactical?.boxTouches?.away === "number"
+                ) {
+                  tacticalBars.push({
+                    key: "boxTouches",
+                    label: lang === "th" ? "สัมผัสบอลในกรอบเขตโทษ" : "Touches in Box",
+                    homeVal: tactical.boxTouches.home,
+                    awayVal: tactical.boxTouches.away,
+                    format: "int",
+                  });
+                }
+                if (
+                  typeof tactical?.duelsWon?.home === "number" &&
+                  typeof tactical?.duelsWon?.away === "number"
+                ) {
+                  tacticalBars.push({
+                    key: "duelsWon",
+                    label: lang === "th" ? "ชนะการดวล" : "Duels Won",
+                    homeVal: tactical.duelsWon.home,
+                    awayVal: tactical.duelsWon.away,
+                    format: "int",
+                  });
+                }
+                if (
+                  typeof tactical?.dribbles?.home === "number" &&
+                  typeof tactical?.dribbles?.away === "number"
+                ) {
+                  tacticalBars.push({
+                    key: "dribbles",
+                    label: lang === "th" ? "เลี้ยงผ่านสำเร็จ" : "Successful Dribbles",
+                    homeVal: tactical.dribbles.home,
+                    awayVal: tactical.dribbles.away,
+                    format: "int",
+                  });
+                }
+                if (
+                  typeof tactical?.defensiveActions?.home?.ppda === "number" &&
+                  typeof tactical?.defensiveActions?.away?.ppda === "number"
+                ) {
+                  tacticalBars.push({
+                    key: "ppda",
+                    label: lang === "th" ? "ความเข้มข้นเพรสซิ่ง (PPDA)" : "PPDA",
+                    homeVal: tactical.defensiveActions.home.ppda,
+                    awayVal: tactical.defensiveActions.away.ppda,
+                    format: "decimal",
+                  });
+                }
+
+                const hasTopCards =
+                  topXgPlayers.length > 0 ||
+                  topKeyPassPlayers.length > 0 ||
+                  topDefPlayers.length > 0;
+                const hasAnyTacticalContent =
+                  hasPassNetwork || momentum.length > 0 || tacticalBars.length > 0;
+
+                if (!tactical || !hasAnyTacticalContent) {
+                  return (
                     <div
                       className="flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-12 text-center"
                       style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
@@ -1374,71 +1502,59 @@ export function MatchDetailModal({
                       <Activity size={32} className="mb-3 text-[var(--text-muted)]" />
                       <h4 className="font-display text-base font-bold text-[var(--text)]">
                         {lang === "th"
-                          ? "ยังไม่มีข้อมูลโครงข่ายการจ่ายบอลสำหรับแมตช์นี้"
-                          : "Passing Network & Tactical Tracking Pending"}
+                          ? "ยังไม่มีข้อมูลรายละเอียดแมตช์นี้"
+                          : "Detailed match data not available yet"}
                       </h4>
-                      <p className="mt-1 max-w-md text-xs text-[var(--text-muted)]">
-                        {lang === "th"
-                          ? "ระบบพร้อมรองรับข้อมูลจาก WhoScored / FotMob ในเฟส 3 สำหรับแผนผังจ่ายบอล โมเมนตัม และแผนที่โซนป้องกัน"
-                          : "Detailed pass network, defensive actions heatmap, and minute-by-minute momentum will appear automatically once WhoScored/FotMob Phase 3 tactical enrichment is synced."}
-                      </p>
                     </div>
-                  ) : (
-                    <>
-                      {/* Overlay Mode Switcher */}
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                          <span>
-                            {lang === "th"
-                              ? "ขนาดโหนดแปรผันตามจำนวนการจ่ายบอล · ความหนาเส้นแปรผันตามคู่ส่งสำเร็จ"
-                              : "Node size ∝ pass volume · Edge thickness ∝ completed pass combinations"}
-                          </span>
-                          {typeof tactical.source === "string" &&
-                            tactical.source.includes("model") && (
-                            <span
-                              className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                              style={{
-                                backgroundColor: "var(--warning-soft, rgba(217,119,6,0.14))",
-                                color: "var(--warning, #b45309)",
-                              }}
-                            >
-                              {lang === "th" ? "ข้อมูลโดยประมาณ" : "Estimated data"}
-                            </span>
-                          )}
-                        </div>
-                        <div
-                          className="inline-flex rounded-full border p-0.5 text-xs font-semibold"
-                          style={{
-                            backgroundColor: "var(--bg-secondary)",
-                            borderColor: "var(--border)",
-                          }}
-                        >
-                          {(
-                            [
-                              ["passNetwork", lang === "th" ? "โครงข่ายจ่ายบอล" : "Pass Network"],
-                              ["defensive", lang === "th" ? "เกมรับ" : "Defensive Actions"],
-                              ["territory", lang === "th" ? "พื้นที่ครองบอล" : "Territory Heatmap"],
-                            ] as const
-                          ).map(([mode, label]) => (
-                            <button
-                              key={mode}
-                              type="button"
-                              onClick={() => setTacticalOverlay(mode)}
-                              className="rounded-full px-3 py-1 transition-colors cursor-pointer"
-                              style={
-                                tacticalOverlay === mode
-                                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
-                                  : { color: "var(--text-muted)" }
-                              }
-                            >
-                              {label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                  );
+                }
 
-                      {/* Dual Pass Networks */}
-                      {tactical.passNetwork && (
+                return (
+                  <div className="space-y-5">
+                    {hasPassNetwork && tactical.passNetwork ? (
+                      <>
+                        {/* Overlay Mode Switcher — shown ONLY when pass network data exists */}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+                            <span>
+                              {lang === "th"
+                                ? "ขนาดโหนดแปรผันตามจำนวนการจ่ายบอล · ความหนาเส้นแปรผันตามคู่ส่งสำเร็จ"
+                                : "Node size ∝ pass volume · Edge thickness ∝ completed pass combinations"}
+                            </span>
+                            <TacticalSourcePill source={tactical.source} lang={lang} />
+                          </div>
+                          <div
+                            className="inline-flex rounded-full border p-0.5 text-xs font-semibold"
+                            style={{
+                              backgroundColor: "var(--bg-secondary)",
+                              borderColor: "var(--border)",
+                            }}
+                          >
+                            {(
+                              [
+                                ["passNetwork", lang === "th" ? "โครงข่ายจ่ายบอล" : "Pass Network"],
+                                ["defensive", lang === "th" ? "เกมรับ" : "Defensive Actions"],
+                                ["territory", lang === "th" ? "พื้นที่ครองบอล" : "Territory Heatmap"],
+                              ] as const
+                            ).map(([mode, label]) => (
+                              <button
+                                key={mode}
+                                type="button"
+                                onClick={() => setTacticalOverlay(mode)}
+                                className="rounded-full px-3 py-1 transition-colors cursor-pointer"
+                                style={
+                                  tacticalOverlay === mode
+                                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                                    : { color: "var(--text-muted)" }
+                                }
+                              >
+                                {label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Dual Pass Networks */}
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                           <PassNetworkPitch
                             teamName={homeName}
@@ -1447,6 +1563,9 @@ export function MatchDetailModal({
                             edges={tactical.passNetwork.home.edges}
                             overlay={tacticalOverlay}
                             lang={lang}
+                            territoryZones={tactical.territory?.home?.zones}
+                            defensiveZones={tactical.defensiveActions?.home?.zones}
+                            flip={false}
                           />
                           <PassNetworkPitch
                             teamName={awayName}
@@ -1455,11 +1574,31 @@ export function MatchDetailModal({
                             edges={tactical.passNetwork.away.edges}
                             overlay={tacticalOverlay}
                             lang={lang}
+                            territoryZones={tactical.territory?.away?.zones}
+                            defensiveZones={tactical.defensiveActions?.away?.zones}
+                            flip={true}
                           />
                         </div>
-                      )}
+                      </>
+                    ) : (
+                      <div
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-4"
+                        style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
+                      >
+                        <div className="flex items-center gap-2.5 text-xs text-[var(--text-muted)]">
+                          <GitBranch size={16} className="shrink-0" />
+                          <span>
+                            {lang === "th"
+                              ? "ยังไม่มีข้อมูลเครือข่ายการจ่ายบอล"
+                              : "Pass network data not available yet"}
+                          </span>
+                        </div>
+                        <TacticalSourcePill source={tactical.source} lang={lang} />
+                      </div>
+                    )}
 
-                      {/* Top 3 xG / xA / Defensive Actions */}
+                    {/* Top 3 xG / xA / Defensive Actions — shown only when player leaders exist */}
+                    {hasTopCards && (
                       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                         {[
                           {
@@ -1523,128 +1662,120 @@ export function MatchDetailModal({
                           </div>
                         ))}
                       </div>
+                    )}
 
-                      {/* Match Momentum SVG Bar Chart */}
-                      {momentum.length > 0 && (
-                        <div
-                          className="rounded-xl border p-4"
-                          style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
-                        >
-                          <div className="mb-2 flex items-center justify-between text-xs">
-                            <span className="font-display font-bold text-[var(--text)]">
-                              {lang === "th" ? "โมเมนตัมเกม (0'–90'+)" : "Match Momentum (0'–90'+)"}
+                    {/* Match Momentum SVG Bar Chart */}
+                    {momentum.length > 0 && (
+                      <div
+                        className="rounded-xl border p-4"
+                        style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
+                      >
+                        <div className="mb-2 flex items-center justify-between text-xs">
+                          <span className="font-display font-bold text-[var(--text)]">
+                            {lang === "th" ? "โมเมนตัมเกม (0'–90'+)" : "Match Momentum (0'–90'+)"}
+                          </span>
+                          <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
+                            <span className="inline-flex items-center gap-1">
+                              <span
+                                className="h-2 w-2 rounded-full"
+                                style={{ backgroundColor: homeColor }}
+                              />
+                              {homeName}
                             </span>
-                            <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
-                              <span className="inline-flex items-center gap-1">
-                                <span
-                                  className="h-2 w-2 rounded-full"
-                                  style={{ backgroundColor: homeColor }}
-                                />
-                                {homeName}
-                              </span>
-                              <span className="inline-flex items-center gap-1">
-                                <span
-                                  className="h-2 w-2 rounded-full"
-                                  style={{ backgroundColor: awayColor }}
-                                />
-                                {awayName}
-                              </span>
-                            </div>
+                            <span className="inline-flex items-center gap-1">
+                              <span
+                                className="h-2 w-2 rounded-full"
+                                style={{ backgroundColor: awayColor }}
+                              />
+                              {awayName}
+                            </span>
                           </div>
-                          <svg viewBox="0 0 950 140" className="h-32 w-full">
-                            <line
-                              x1="0"
-                              y1="70"
-                              x2="950"
-                              y2="70"
-                              stroke="var(--border)"
-                              strokeWidth="1.5"
-                            />
-                            <line
-                              x1="450"
-                              y1="10"
-                              x2="450"
-                              y2="130"
-                              stroke="var(--border)"
-                              strokeDasharray="4 4"
-                            />
-                            {momentum.map((m, idx) => {
-                              const x = Math.min(935, Math.max(5, (m.minute / 95) * 940));
-                              const mag = Math.min(58, Math.abs(m.value) * 0.65);
-                              const isHome = m.value >= 0;
-                              return (
-                                <rect
-                                  key={`${m.minute}-${idx}`}
-                                  x={x}
-                                  y={isHome ? 70 - mag : 70}
-                                  width={6.5}
-                                  height={Math.max(2, mag)}
-                                  rx={1.5}
-                                  fill={isHome ? homeColor : awayColor}
-                                  fillOpacity={0.88}
-                                />
-                              );
-                            })}
-                            <text x="6" y="135" fill="var(--text-muted)" fontSize="11">
-                              0&apos;
-                            </text>
-                            <text x="442" y="135" fill="var(--text-muted)" fontSize="11">
-                              HT
-                            </text>
-                            <text x="915" y="135" fill="var(--text-muted)" fontSize="11">
-                              90&apos;+
-                            </text>
-                          </svg>
                         </div>
-                      )}
+                        <svg viewBox="0 0 950 140" className="h-32 w-full">
+                          <line
+                            x1="0"
+                            y1="70"
+                            x2="950"
+                            y2="70"
+                            stroke="var(--border)"
+                            strokeWidth="1.5"
+                          />
+                          <line
+                            x1="450"
+                            y1="10"
+                            x2="450"
+                            y2="130"
+                            stroke="var(--border)"
+                            strokeDasharray="4 4"
+                          />
+                          {momentum.map((m, idx) => {
+                            const x = Math.min(935, Math.max(5, (m.minute / 95) * 940));
+                            const mag = Math.min(58, Math.abs(m.value) * 0.65);
+                            const isHome = m.value >= 0;
+                            return (
+                              <rect
+                                key={`${m.minute}-${idx}`}
+                                x={x}
+                                y={isHome ? 70 - mag : 70}
+                                width={6.5}
+                                height={Math.max(2, mag)}
+                                rx={1.5}
+                                fill={isHome ? homeColor : awayColor}
+                                fillOpacity={0.88}
+                              />
+                            );
+                          })}
+                          <text x="6" y="135" fill="var(--text-muted)" fontSize="11">
+                            0&apos;
+                          </text>
+                          <text x="442" y="135" fill="var(--text-muted)" fontSize="11">
+                            HT
+                          </text>
+                          <text x="915" y="135" fill="var(--text-muted)" fontSize="11">
+                            90&apos;+
+                          </text>
+                        </svg>
+                      </div>
+                    )}
 
-                      {/* Possession & Field Tilt Bars */}
+                    {/* Real Tactical Split Bars (no placeholder 50/50 fallbacks) */}
+                    {tacticalBars.length > 0 && (
                       <div
                         className="grid grid-cols-1 gap-4 rounded-xl border p-4 sm:grid-cols-2"
                         style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
                       >
-                        {(() => {
-                          const possStat = (data.stats || []).find((s) =>
-                            s.key.toLowerCase().includes("poss")
-                          );
-                          const tiltStat = (data.stats || []).find(
-                            (s) =>
-                              s.key.toLowerCase().includes("tilt") ||
-                              s.labelEn.toLowerCase().includes("field tilt")
-                          );
-                          const homeTilt =
-                            tiltStat?.home ??
-                            (possStat?.home ? Math.min(82, Math.max(18, possStat.home + 3)) : 52);
-                          const awayTilt = tiltStat?.away ?? 100 - homeTilt;
-                          return (
-                            <>
-                              <SplitStatBar
-                                label={lang === "th" ? "การครองบอล" : "Possession"}
-                                homeVal={possStat?.home ?? 50}
-                                awayVal={possStat?.away ?? 50}
-                                format="percent"
-                                homeColor={homeColor}
-                                awayColor={awayColor}
-                              />
-                              <SplitStatBar
-                                label={lang === "th" ? "ความกดดันแดนบน (Field Tilt)" : "Field Tilt"}
-                                homeVal={homeTilt}
-                                awayVal={awayTilt}
-                                format="percent"
-                                homeColor={homeColor}
-                                awayColor={awayColor}
-                              />
-                            </>
-                          );
-                        })()}
+                        {tacticalBars.map((bar) => (
+                          <SplitStatBar
+                            key={bar.key}
+                            label={bar.label}
+                            homeVal={bar.homeVal}
+                            awayVal={bar.awayVal}
+                            format={bar.format}
+                            homeColor={homeColor}
+                            awayColor={awayColor}
+                          />
+                        ))}
                       </div>
-                    </>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* 4. STATS TAB */}
               {activeTab === "stats" && (
+                (!data.stats || data.stats.length === 0) ? (
+                  <div
+                    className="flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-12 text-center"
+                    style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
+                  >
+                    <BarChart3 size={28} className="mb-2.5 text-[var(--text-muted)]" />
+                    <p className="text-xs font-semibold text-[var(--text)]">
+                      {lang === "th"
+                        ? "ยังไม่มีข้อมูลรายละเอียดแมตช์นี้"
+                        : "Detailed match data not available yet"}
+                    </p>
+                  </div>
+                ) : (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {(
                     [
@@ -1684,6 +1815,7 @@ export function MatchDetailModal({
                     </div>
                   ))}
                 </div>
+                )
               )}
 
               {/* 5. SHOT MAP & XG FLOW TAB */}
@@ -1691,26 +1823,33 @@ export function MatchDetailModal({
                 <div className="space-y-5">
                   {shots.length === 0 && xgFlow.length === 0 ? (
                     <div
-                      className="rounded-2xl border border-dashed px-6 py-12 text-center text-xs text-[var(--text-muted)]"
+                      className="flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-12 text-center"
                       style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
                     >
-                      {lang === "th"
-                        ? "ยังไม่มีพิกัดลูกยิงและกราฟ xG สะสมสำหรับแมตช์นี้"
-                        : "Shot coordinates and cumulative xG flow are not yet available for this match."}
+                      <Target size={28} className="mb-2.5 text-[var(--text-muted)]" />
+                      <p className="text-xs font-semibold text-[var(--text)]">
+                        {lang === "th"
+                          ? "ยังไม่มีข้อมูลรายละเอียดแมตช์นี้"
+                          : "Detailed match data not available yet"}
+                      </p>
                     </div>
                   ) : (
                     <>
                       {/* Dual/Full SVG Shot Map */}
+                      {shots.length > 0 && (
                       <div
                         className="rounded-xl border p-4"
                         style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
                       >
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="font-display font-bold text-[var(--text)]">
-                            {lang === "th"
-                              ? "แผนที่ลูกยิง (ทึบ = ประตู · โปร่ง = ไม่เข้า · ขนาด ∝ xG)"
-                              : "Shot Map (Filled = Goal · Hollow = Non-goal · Size ∝ xG)"}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display font-bold text-[var(--text)]">
+                              {lang === "th"
+                                ? "แผนที่ลูกยิง (ทึบ = ประตู · โปร่ง = ไม่เข้า · ขนาด ∝ xG)"
+                                : "Shot Map (Filled = Goal · Hollow = Non-goal · Size ∝ xG)"}
+                            </span>
+                            <TacticalSourcePill source={tactical?.source} lang={lang} />
+                          </div>
                           <div className="flex items-center gap-4 text-[11px]">
                             <span className="inline-flex items-center gap-1.5">
                               <span
@@ -1807,6 +1946,7 @@ export function MatchDetailModal({
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* Cumulative xG Flow SVG Step Chart */}
                       {xgFlow.length > 0 && (
@@ -1916,6 +2056,19 @@ export function MatchDetailModal({
 
               {/* 6. PLAYERS 21-COLUMN TABLE TAB */}
               {activeTab === "players" && (
+                extendedPlayers.length === 0 ? (
+                  <div
+                    className="flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-12 text-center"
+                    style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
+                  >
+                    <Users size={28} className="mb-2.5 text-[var(--text-muted)]" />
+                    <p className="text-xs font-semibold text-[var(--text)]">
+                      {lang === "th"
+                        ? "ยังไม่มีข้อมูลรายละเอียดแมตช์นี้"
+                        : "Detailed match data not available yet"}
+                    </p>
+                  </div>
+                ) : (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div
@@ -2063,6 +2216,7 @@ export function MatchDetailModal({
                     </div>
                   )}
                 </div>
+                )
               )}
 
               {/* 7. H2H TAB */}

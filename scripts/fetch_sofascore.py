@@ -251,7 +251,10 @@ def fetch_sofascore(season: str, limit: int | None = None, force: bool = False) 
             continue
         target = out_dir / f"{mid}.json"
         if target.exists() and not force:
-            continue
+            # Empty envelopes (blocked or failed requests) are retried.
+            old = json.loads(target.read_text(encoding="utf-8")).get("tactical") or {}
+            if old.get("shots") or old.get("momentum"):
+                continue
         todo.append(m)
     if limit:
         todo = todo[:limit]
@@ -354,6 +357,10 @@ def fetch_sofascore(season: str, limit: int | None = None, force: bool = False) 
                 shots = _normalize_shotmap(got.get("shotmap") or [])
                 momentum = _normalize_momentum(got.get("graph") or {})
                 xgflow = _build_xgflow(shots)
+                if not shots and not momentum:
+                    print(f"  [{mid}] empty response, not saved")
+                    stats["skipped"] += 1
+                    continue
                 envelope = {
                     "tactical": {
                         "source": "sofascore",

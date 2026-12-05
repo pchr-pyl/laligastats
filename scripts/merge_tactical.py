@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Merge WhoScored + FotMob + structured model tactical payloads into public/data/match/<id>.json.
+"""Merge ONLY real fetched tactical payloads (Sofascore / FotMob / WhoScored) into public/data/match/<id>.json.
 
-Supports:
-- Combined `whoscored+fotmob`, WhoScored-only, FotMob-only, and transparent `model` fallback envelopes.
-- Merging `passNetwork`, `shots`, `xgFlow`, `momentum`, `defensiveActions`, `territory`,
-  `fieldTilt`, `passAcc`, `boxTouches`, `duelsWon`, `dribbles` into `match.tactical`.
-- Idempotently enriching `match.stats` with bilingual EN/TH tactical comparison bars
-  (`fieldTilt`, `boxTouches`, `duelsWon`, `dribbles`, `ppda`).
-- Strict 2-decimal precision (`round2` / `sanitize_numbers`) with integers preserved as integers.
+Data-integrity rules:
+- NEVER fabricate or fall back to model/estimated/RNG tactical data.
+- Rejects any raw file whose source is `model`, `phase1_featured_model`, `estimated`,
+  or `sofascore+model_passmap`.
+- Skips empty envelopes (no real non-empty tactical fields) and leaves `tactical: null`.
+- If a real tactical payload lacks `passNetwork`, keeps `passNetwork: null` (never preserves
+  stale model passmaps or labels `sofascore+model_passmap`).
+- Idempotently enriches `match.stats` with bilingual EN/TH tactical comparison bars when
+  real values are present, preserving strict 2-decimal precision (`round2`) and exact integers.
 
 Usage:
   python scripts/merge_tactical.py --season 2026-2027
@@ -44,6 +46,23 @@ TACTICAL_FIELDS = (
     "dribbles",
 )
 
+ALLOWED_REAL_SOURCES = {
+    "sofascore",
+    "fotmob",
+    "whoscored",
+    "whoscored+fotmob",
+    "sofascore+fotmob",
+    "sofascore+whoscored",
+}
+
+FORBIDDEN_SOURCE_TOKENS = (
+    "model",
+    "estimated",
+    "capology",
+    "sample",
+    "synthetic",
+)
+
 STAT_DEFINITIONS: dict[str, tuple[str, str, str]] = {
     "fieldTilt": ("Field Tilt", "ความกดดันแดนบน (Field Tilt)", "percent"),
     "boxTouches": ("Touches in Box", "สัมผัสบอลในกรอบเขตโทษ", "int"),
@@ -52,6 +71,23 @@ STAT_DEFINITIONS: dict[str, tuple[str, str, str]] = {
     "ppda": ("PPDA (Pressing Intensity)", "ความเข้มข้นการเพรสซิ่ง (PPDA)", "decimal"),
     "passPct": ("Pass Accuracy", "ความแม่นยำการจ่ายบอล", "percent"),
 }
+
+
+def _is_real_source(source: str | None) -> bool:
+    if not source:
+        return False
+    low = source.strip().lower()
+    if any(tok in low for tok in FORBIDDEN_SOURCE_TOKENS):
+        return False
+    return low in ALLOWED_REAL_SOURCES
+
+
+def _is_non_empty(val: Any) -> bool:
+    if val is None:
+        return False
+    if isinstance(val, (list, dict, str)):
+        return len(val) > 0
+    return True
 
 
 def _upsert_stat(
@@ -90,31 +126,12 @@ def _upsert_stat(
 
 
 def _extract_tactical_payload(raw_tact: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
-    """Extract normalized tactical fields supporting unified, WhoScored-only, and FotMob-only files."""
+    """Extract ONLY real fetched tactical fields (Sofascore / WhoScored / FotMob)."""
     ws = raw_tact.get("whoscored") if isinstance(raw_tact.get("whoscored"), dict) else None
     fm = raw_tact.get("fotmob") if isinstance(raw_tact.get("fotmob"), dict) else None
     unified = raw_tact.get("tactical") if isinstance(raw_tact.get("tactical"), dict) else None
 
     if not unified and not ws and not fm:
-        return None, None
-
-    merged: dict[str, Any] = {}
-    if unified:
-        for k in TACTICAL_FIELDS:
-            if unified.get(k) not in (None, [], {}):
-                merged[k] = unified[k]
-
-    if ws:
-        for k in TACTICAL_FIELDS + ("ppda", "zones", "heatmap"):
-            if k in ws and ws[k] is not None:
-                merged[k] = ws[k]
-
-    if fm:
-        for k in TACTICAL_FIELDS + ("shotMap",):
-            if k in fm and fm[k] is not None:
-                merged[k] = fm[k]
-
-    if not merged:
         return None, None
 
     if ws and fm:
@@ -124,11 +141,30 @@ def _extract_tactical_payload(raw_tact: dict[str, Any]) -> tuple[dict[str, Any] 
     elif fm:
         source = "fotmob"
     else:
-        source = str(
-            (unified or {}).get("source")
-            or raw_tact.get("source")
-            or "model"
-        )
+        raw_src = (unified or {}).get("source") or raw_tact.get("source")
+        source = str(raw_src).strip().lower() if raw_src else None
+
+    if not _is_real_source(source):
+        return None, None
+
+    merged: dict[str, Any] = {}
+    if unified:
+        for k in TACTICAL_FIELDS:
+            if _is_non_empty(unified.get(k)):
+                merged[k] = unified[k]
+
+    if ws:
+        for k in TACTICAL_FIELDS + ("ppda", "zones", "heatmap"):
+            if _is_non_empty(ws.get(k)):
+                merged[k] = ws[k]
+
+    if fm:
+        for k in TACTICAL_FIELDS + ("shotMap",):
+            if _is_non_empty(fm.get(k)):
+                merged[k] = fm[k]
+
+    if not merged:
+        return None, None
 
     return merged, source
 
@@ -138,6 +174,7 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
     match_dir = PUBLIC_DATA_DIR / "match"
     merged_count = 0
     skipped_count = 0
+    cleared_count = 0
     source_counts: dict[str, int] = {}
 
     if not tactical_dir.exists() or not match_dir.exists():
@@ -145,6 +182,7 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
             "season": season,
             "merged": 0,
             "skipped": 0,
+            "cleared": 0,
             "sources": source_counts,
         }
 
@@ -162,27 +200,40 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
 
         extracted, source = _extract_tactical_payload(raw_tact)
         if not extracted or not source:
+            # Clear any stale/fabricated tactical block if present
+            existing_tact = match_data.get("tactical")
+            if isinstance(existing_tact, dict) and not _is_real_source(existing_tact.get("source")):
+                match_data["tactical"] = None
+                if isinstance(match_data.get("provenance"), dict):
+                    match_data["provenance"]["tactical"] = None
+                write_json(target, match_data)
+                cleared_count += 1
             skipped_count += 1
             continue
 
-        tactical = match_data.get("tactical") if isinstance(match_data.get("tactical"), dict) else {}
-        has_model_passmap = (
-            isinstance(tactical.get("passNetwork"), dict)
-            and "passNetwork" not in extracted
-        )
-        tactical["available"] = True
-        tactical["source"] = f"{source}+model_passmap" if has_model_passmap else source
+        # Build clean tactical payload strictly from real fetched fields (never retain stale model passmaps)
+        tactical: dict[str, Any] = {
+            "available": True,
+            "source": source,
+            "passNetwork": extracted.get("passNetwork", None),
+            "shots": extracted.get("shots", None),
+            "xgFlow": extracted.get("xgFlow", None),
+            "momentum": extracted.get("momentum", None),
+        }
         for k, v in extracted.items():
-            tactical[k] = v
+            if k not in tactical:
+                tactical[k] = v
 
         match_data["tactical"] = sanitize_numbers(tactical)
 
-        # Enrich match.stats with bilingual tactical split bars (idempotent upsert)
+        if isinstance(match_data.get("provenance"), dict):
+            match_data["provenance"]["tactical"] = source
+
+        # Enrich match.stats with real bilingual tactical split bars when present
         stats = match_data.get("stats") if isinstance(match_data.get("stats"), list) else []
         if isinstance(tactical.get("fieldTilt"), dict):
             _upsert_stat(stats, "fieldTilt", tactical["fieldTilt"].get("home"), tactical["fieldTilt"].get("away"))
         if isinstance(tactical.get("passAcc"), dict):
-            # Only fill passPct if missing
             if not any(str(s.get("key") or "") == "passPct" for s in stats):
                 _upsert_stat(stats, "passPct", tactical["passAcc"].get("home"), tactical["passAcc"].get("away"))
         if isinstance(tactical.get("boxTouches"), dict):
@@ -198,36 +249,59 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
                 _upsert_stat(stats, "ppda", h_def.get("ppda"), a_def.get("ppda"))
         match_data["stats"] = sanitize_numbers(stats)
 
-        # Only set top-level headline xG from live external feeds (never silently fabricate from model)
-        if source in ("fotmob", "whoscored", "whoscored+fotmob"):
-            xg_flow = tactical.get("xgFlow")
-            if isinstance(xg_flow, list) and xg_flow:
-                last_pt = xg_flow[-1]
-                if (match_data.get("home") or {}).get("xg") is None and last_pt.get("homeXg") is not None:
-                    match_data["home"]["xg"] = round2(float(last_pt["homeXg"]))
-                if (match_data.get("away") or {}).get("xg") is None and last_pt.get("awayXg") is not None:
-                    match_data["away"]["xg"] = round2(float(last_pt["awayXg"]))
+        # Populate top-level headline xG from real fetched xG flow if currently null
+        xg_flow = tactical.get("xgFlow")
+        if isinstance(xg_flow, list) and xg_flow:
+            last_pt = xg_flow[-1]
+            if (match_data.get("home") or {}).get("xg") is None and last_pt.get("homeXg") is not None:
+                match_data["home"]["xg"] = round2(float(last_pt["homeXg"]))
+            if (match_data.get("away") or {}).get("xg") is None and last_pt.get("awayXg") is not None:
+                match_data["away"]["xg"] = round2(float(last_pt["awayXg"]))
 
         write_json(target, match_data)
         merged_count += 1
         source_counts[source] = source_counts.get(source, 0) + 1
 
+    # Keep both fixture views in sync with the reports opened by the match cards.
+    league_path = PUBLIC_DATA_DIR / "league-mw" / f"{season}.json"
+    if league_path.exists():
+        league = json.loads(league_path.read_text(encoding="utf-8"))
+        tactical_ids = {
+            f["id"] for f in league.get("fixtures", [])
+            if f.get("hasDetail") and (report := match_dir / f"{f['id']}.json").exists()
+            and _is_real_source(
+                (json.loads(report.read_text(encoding="utf-8")).get("tactical") or {}).get("source")
+            )
+        }
+        fixture_views = [league.get("fixtures", [])]
+        fixture_views.extend(week.get("matches", []) for week in league.get("matchweeks", {}).values())
+        changed = False
+        for fixtures in fixture_views:
+            for fixture in fixtures:
+                available = fixture.get("id") in tactical_ids
+                if fixture.get("hasTactical") != available:
+                    fixture["hasTactical"] = available
+                    changed = True
+        if changed:
+            write_json(league_path, league)
+
     return {
         "season": season,
         "merged": merged_count,
         "skipped": skipped_count,
+        "cleared": cleared_count,
         "sources": source_counts,
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Merge tactical data into public/data/match JSONs.")
+    parser = argparse.ArgumentParser(description="Merge real tactical data into public/data/match JSONs.")
     parser.add_argument("--season", default=LATEST_SEASON, help="Target season (default: 2026-2027)")
     args = parser.parse_args()
     res = merge_tactical(args.season)
     print(
         f"[merge_tactical] season={res['season']} merged={res['merged']} "
-        f"skipped={res['skipped']} sources={json.dumps(res['sources'])}"
+        f"skipped={res['skipped']} cleared={res['cleared']} sources={json.dumps(res['sources'])}"
     )
 
 

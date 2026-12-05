@@ -8,6 +8,7 @@ import {
   formatDateShort,
   formatDecimal,
   formatInt,
+  formatPercent,
   formatSignedInt,
 } from "@/lib/format";
 import type { EuropeClubCampaign, RoundMatchSummary } from "@/lib/types";
@@ -324,7 +325,7 @@ export function EuropeSpotlight({
                                 <div>
                                   <div className="text-[var(--text-muted)]">Win %</div>
                                   <div className="font-bold text-[var(--success)]">
-                                    {formatDecimal(winRate)}%
+                                    {formatPercent(winRate)}
                                   </div>
                                 </div>
                               </div>

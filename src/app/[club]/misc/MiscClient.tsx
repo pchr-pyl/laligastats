@@ -16,6 +16,7 @@ import {
   computeResultForMatch,
   filterMatchesByComp,
   getDayOfWeekShort,
+  getDefenseMetricForSeason,
   getMatchComp,
   getMiscMetricForSeason,
   getPlayedMatches,
@@ -47,7 +48,7 @@ function sumOptional(
 }
 
 export function MiscClient() {
-  const { dossier, compGroup } = useClubDossier();
+  const { slug, dossier, compGroup } = useClubDossier();
   const lang = useAppStore((s) => s.lang);
 
   const seasonRows = useMemo(
@@ -71,8 +72,8 @@ export function MiscClient() {
 
   useEffect(() => {
     if (seasons.length === 0) return;
-    setSelectedSeason((prev) => (prev && seasons.includes(prev) ? prev : seasons[0]));
-  }, [seasons]);
+    setSelectedSeason(seasons[0]);
+  }, [slug, seasons]);
 
   const seasonMatches = useMemo(() => {
     if (!dossier || !selectedSeason) return [] as ExtendedClubMatchRow[];
@@ -92,6 +93,10 @@ export function MiscClient() {
 
   const miscRow = useMemo(
     () => (dossier && selectedSeason ? getMiscMetricForSeason(dossier, selectedSeason) : null),
+    [dossier, selectedSeason]
+  );
+  const defRow = useMemo(
+    () => (dossier && selectedSeason ? getDefenseMetricForSeason(dossier, selectedSeason) : null),
     [dossier, selectedSeason]
   );
   const seasonRow = useMemo(
@@ -151,8 +156,10 @@ export function MiscClient() {
       crossesTotal: crsMatch,
       interceptionsTotal: intMatch,
       tacklesWonTotal: tklMatch,
+      intPer90: isUnfiltered ? defRow?.interceptionsPer90 ?? null : null,
+      tklPer90: isUnfiltered ? defRow?.tacklesPer90 ?? null : null,
     };
-  }, [filteredMatches, miscRow, resultFilter, seasonMatches.length, seasonRow, venueFilter]);
+  }, [defRow, filteredMatches, miscRow, resultFilter, seasonMatches.length, seasonRow, venueFilter]);
 
   if (!dossier || seasons.length === 0) {
     return (
@@ -296,9 +303,15 @@ export function MiscClient() {
           value={
             kpis.interceptionsTotal !== null || kpis.tacklesWonTotal !== null
               ? `${formatInt(kpis.interceptionsTotal)} · ${formatInt(kpis.tacklesWonTotal)}`
-              : "—"
+              : kpis.intPer90 !== null || kpis.tklPer90 !== null
+                ? `${formatDecimal(kpis.intPer90)} · ${formatDecimal(kpis.tklPer90)}`
+                : "—"
           }
-          subtitle={tr(lang, "Interceptions · Tackles Won", "ตัดบอล · แท็กเกิลชนะ")}
+          subtitle={
+            kpis.interceptionsTotal !== null || kpis.tacklesWonTotal !== null
+              ? tr(lang, "Interceptions · Tackles Won", "ตัดบอล · แท็กเกิลชนะ")
+              : tr(lang, "Per 90 (Int · TklW)", "ต่อ 90 นาที (ตัดบอล · ปะทะชนะ)")
+          }
           accentColor="var(--chart-neutral)"
         />
       </section>
@@ -330,16 +343,16 @@ export function MiscClient() {
                 className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
                 style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
               >
-                <th className="sticky left-0 z-10 bg-[var(--bg-secondary)] px-3 py-2.5">Date</th>
-                <th className="px-2.5 py-2.5">Time</th>
-                <th className="px-2.5 py-2.5">Comp</th>
-                <th className="px-2.5 py-2.5">Round</th>
-                <th className="px-2 py-2.5">Day</th>
-                <th className="px-2 py-2.5">Venue</th>
-                <th className="px-2 py-2.5 text-center">Result</th>
+                <th className="sticky left-0 z-10 bg-[var(--bg-secondary)] px-3 py-2.5">{tr(lang, "Date", "วันที่")}</th>
+                <th className="px-2.5 py-2.5">{tr(lang, "Time", "เวลา")}</th>
+                <th className="px-2.5 py-2.5">{tr(lang, "Comp", "รายการ")}</th>
+                <th className="px-2.5 py-2.5">{tr(lang, "Round", "รอบ")}</th>
+                <th className="px-2 py-2.5">{tr(lang, "Day", "วัน")}</th>
+                <th className="px-2 py-2.5">{tr(lang, "Venue", "สนาม")}</th>
+                <th className="px-2 py-2.5 text-center">{tr(lang, "Result", "ผล")}</th>
                 <th className="px-2 py-2.5 text-right">GF</th>
                 <th className="px-2 py-2.5 text-right">GA</th>
-                <th className="px-3 py-2.5">Opponent</th>
+                <th className="px-3 py-2.5">{tr(lang, "Opponent", "คู่แข่ง")}</th>
                 <th className="px-2 py-2.5 text-right">CrdY</th>
                 <th className="px-2 py-2.5 text-right">CrdR</th>
                 <th className="px-2 py-2.5 text-right">2CrdY</th>

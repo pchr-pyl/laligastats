@@ -47,8 +47,8 @@ function FormChip({ result }: { result: ResultCode }) {
 
 function getZoneBorderColor(rank: number, zone?: StandingsRow["zone"]): string {
   if (zone === "ucl" || (!zone && rank <= 4)) return "#2563eb";
-  if (zone === "uel" || (!zone && rank === 5)) return "#d97706";
-  if (zone === "uecl" || (!zone && rank === 6)) return "#10b981";
+  if (zone === "uel" || (!zone && (rank === 5 || rank === 6))) return "#d97706";
+  if (zone === "uecl" || (!zone && rank === 7)) return "#10b981";
   if (zone === "relegation" || (!zone && rank >= 18)) return "#dc2626";
   return "transparent";
 }
@@ -65,7 +65,8 @@ export function StandingsTable({
   const [query, setQuery] = useState("");
 
   const maxMw = Math.max(1, data.latestMatchweek || 1);
-  const snapshot = data.matchweeks?.[String(selectedMw)];
+  const clampedMw = Math.min(maxMw, Math.max(1, selectedMw));
+  const snapshot = data.matchweeks?.[String(clampedMw)];
   const baseRows: StandingsRow[] = snapshot?.standings || data.standings || [];
 
   // Map each club slug -> Next opponent in selectedMw + 1 (or first scheduled match > selectedMw)
@@ -595,11 +596,11 @@ export function StandingsTable({
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-xs bg-[#d97706]" />
-          {t(lang, "home.zoneUel")} (5)
+          {t(lang, "home.zoneUel")} (5–6)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-xs bg-[#10b981]" />
-          {t(lang, "home.zoneUecl")} (6)
+          {t(lang, "home.zoneUecl")} (7)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-xs bg-[#dc2626]" />

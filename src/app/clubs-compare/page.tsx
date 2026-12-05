@@ -132,8 +132,36 @@ export default function ClubsComparePage() {
 
   const clubs = useMemo(() => data?.clubs ?? [], [data]);
 
+  // Lazily fetch real 13-season club dossiers for selected clubs so multi-season charts show exact per-season stats and Segunda gaps
+  useEffect(() => {
+    let cancelled = false;
+    const missing = selectedSlugs.filter((slug) => !dossiers[slug]);
+    if (missing.length === 0) return;
+
+    Promise.all(
+      missing.map((slug) =>
+        fetchClubDossier(slug)
+          .then((d) => [slug, d] as const)
+          .catch(() => null)
+      )
+    ).then((results) => {
+      if (cancelled) return;
+      const updates: Record<string, ClubDossierData> = {};
+      for (const item of results) {
+        if (item) updates[item[0]] = item[1];
+      }
+      if (Object.keys(updates).length > 0) {
+        setDossiers((prev) => ({ ...prev, ...updates }));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSlugs, dossiers]);
+
   const availableSeasons = useMemo(() => {
-    if (manifest?.seasons?.length) return manifest.seasons;
+    if (manifest?.seasons?.length) return [...manifest.seasons].sort();
     const set = new Set<string>();
     if (data?.season) set.add(data.season);
     for (const c of clubs) {
@@ -143,19 +171,25 @@ export default function ClubsComparePage() {
   }, [manifest, data, clubs]);
 
   const presets = useMemo(() => {
+    const valid = new Set(clubs.map((c) => c.slug));
+    if (data?.presets?.length) {
+      const fromData = data.presets
+        .map((p) => ({
+          ...p,
+          slugs: p.slugs.filter((s) => valid.has(s)),
+        }))
+        .filter((p) => p.slugs.length >= 2);
+      if (fromData.length > 0) return fromData;
+    }
     const top4 = [...clubs]
       .sort((a, b) => a.rank - b.rank)
       .slice(0, 4)
       .map((c) => c.slug);
-    const valid = new Set(clubs.map((c) => c.slug));
     return DEFAULT_LALIGA_PRESETS.map((p) => ({
       ...p,
-      slugs:
-        p.id === "top-4"
-          ? top4
-          : p.slugs.filter((s) => valid.has(s)),
+      slugs: p.id === "top-4" ? top4 : p.slugs.filter((s) => valid.has(s)),
     })).filter((p) => p.slugs.length >= 2);
-  }, [clubs]);
+  }, [data, clubs]);
 
   const selectedClubs: ClubCompareEntry[] = useMemo(() => {
     const bySlug = new Map(clubs.map((c) => [c.slug, c]));

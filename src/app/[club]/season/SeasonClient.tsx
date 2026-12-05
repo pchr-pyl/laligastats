@@ -759,7 +759,7 @@ export function SeasonClient() {
                     <td className="px-2.5 py-2.5 text-right">
                       {typeof m.possession === "number" ? formatPercent(m.possession) : "—"}
                     </td>
-                    <td className="px-3 py-2.5 text-right">{formatInt(m.shots)}</td>
+                    <td className="px-3 py-2.5 text-right">{formatCountOrDecimal(m.shots)}</td>
                   </tr>
                 );
               })}

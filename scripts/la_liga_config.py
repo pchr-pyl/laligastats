@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import tempfile
+import time
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -49,6 +51,15 @@ FBREF_SCHEDULE_URL_TMPL = (
 )
 FBREF_KEEPERADV_URL_TMPL = (
     "https://fbref.com/en/comps/12/{season}/keepersadv/{season}-La-Liga-Stats"
+)
+FBREF_PASSING_URL_TMPL = (
+    "https://fbref.com/en/comps/12/{season}/passing/{season}-La-Liga-Stats"
+)
+FBREF_DEFENSE_URL_TMPL = (
+    "https://fbref.com/en/comps/12/{season}/defense/{season}-La-Liga-Stats"
+)
+FBREF_POSSESSION_URL_TMPL = (
+    "https://fbref.com/en/comps/12/{season}/possession/{season}-La-Liga-Stats"
 )
 
 OPENFOOTBALL_URL_TMPL = (
@@ -344,8 +355,25 @@ def load_managers() -> dict[str, list[dict[str, Any]]]:
 def write_json(path: Path, payload: Any, *, indent: int | None = 2) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     cleaned = sanitize_numbers(payload)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(cleaned, f, ensure_ascii=False, indent=indent)
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False
+    ) as f:
+        temp_path = Path(f.name)
+        try:
+            json.dump(cleaned, f, ensure_ascii=False, indent=indent)
+            f.close()
+            for attempt in range(4):
+                try:
+                    temp_path.replace(path)
+                    break
+                except OSError as exc:
+                    # Windows file watchers can briefly lock generated datasets.
+                    if os.name != "nt" or exc.winerror not in (5, 32, 33) or attempt == 3:
+                        raise
+                    time.sleep(0.15 * (attempt + 1))
+        finally:
+            f.close()
+            temp_path.unlink(missing_ok=True)
 
 
 def get_coverage_from() -> str:

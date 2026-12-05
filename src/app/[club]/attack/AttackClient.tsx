@@ -31,6 +31,7 @@ import {
   computeResultForMatch,
   computeSeasonPaceRankings,
   filterMatchesByComp,
+  formatCountOrDecimal,
   formatSeasonShort,
   getAttackMetricForSeason,
   getClubAccent,
@@ -89,8 +90,8 @@ export function AttackClient() {
 
   useEffect(() => {
     if (seasons.length === 0) return;
-    setSelectedSeason((prev) => (prev && seasons.includes(prev) ? prev : seasons[0]));
-  }, [seasons]);
+    setSelectedSeason(seasons[0]);
+  }, [slug, seasons]);
 
   const compMatches = useMemo(
     () => filterMatchesByComp(dossier?.matches || [], compGroup),
@@ -973,7 +974,7 @@ export function AttackClient() {
                     <td className="px-2.5 py-2.5 text-right font-bold">{formatInt(m.gf)}</td>
                     <td className="px-2.5 py-2.5 text-right">{formatDecimal(m.xg)}</td>
                     <td className="px-2.5 py-2.5 text-right">{formatSignedDecimal(diff)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(m.shots)}</td>
+                    <td className="px-2.5 py-2.5 text-right">{formatCountOrDecimal(m.shots)}</td>
                     <td className="px-2.5 py-2.5 text-right">{formatInt(sot)}</td>
                     <td className="px-3 py-2.5 text-right">
                       {typeof m.possession === "number" ? formatPercent(m.possession) : "—"}

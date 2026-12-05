@@ -35,6 +35,7 @@ import {
   computeResultForMatch,
   computeSeasonPaceRankings,
   filterMatchesByComp,
+  formatCountOrDecimal,
   formatSeasonShort,
   getClubAccent,
   getDefenseMetricForSeason,
@@ -94,8 +95,8 @@ export function DefenseClient() {
 
   useEffect(() => {
     if (seasons.length === 0) return;
-    setSelectedSeason((prev) => (prev && seasons.includes(prev) ? prev : seasons[0]));
-  }, [seasons]);
+    setSelectedSeason(seasons[0]);
+  }, [slug, seasons]);
 
   const compMatches = useMemo(
     () => filterMatchesByComp(dossier?.matches || [], compGroup),
@@ -813,7 +814,7 @@ export function DefenseClient() {
                     >
                       {formatSignedDecimal(prevDiff)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(m.shotsAgainst)}</td>
+                    <td className="px-2.5 py-2.5 text-right">{formatCountOrDecimal(m.shotsAgainst)}</td>
                     <td className="px-2.5 py-2.5 text-right">{formatInt(sota)}</td>
                     <td className="px-2.5 py-2.5 text-right">{formatInt(saves)}</td>
                     <td className="px-3 py-2.5 text-right">

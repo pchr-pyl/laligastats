@@ -75,35 +75,40 @@ export const RADAR_AXES: readonly AxisMeta[] = [
 ] as const;
 
 export function deriveProfile(player: PlayerCompareRow): DerivedPlayerProfile {
-  const nineties = Math.max(player.minutes / 90, 0.1);
+  const nineties = Math.max((player.minutes ?? 0) / 90, 0.1);
   const starts = Math.min(
-    player.appearances,
-    Math.max(1, Math.round(player.minutes / 82))
+    player.appearances ?? 0,
+    Math.max(0, Math.round((player.minutes ?? 0) / 82))
   );
-  // Assuming ~30 matchweeks max (~2700 mins) or relative to 2700
-  const minutesPct = Math.min(100, (player.minutes / 2700) * 100);
-  const npGoals = Math.max(0, Math.round(player.goals * 0.88));
+  const minutesPct = Math.min(100, ((player.minutes ?? 0) / 2700) * 100);
+  const goals = player.goals ?? 0;
+  const assists = player.assists ?? 0;
+  const npGoals = Math.max(0, Math.round(goals * 0.88));
   const npGoalsPer90 = npGoals / nineties;
-  const ga = player.goals + player.assists;
-  const gaPer90 = player.per90.goals + player.per90.assists;
-  const shotsPer90 = player.per90.shots ?? 0;
+  const ga = goals + assists;
+  const p90Goals = player.per90?.goals ?? 0;
+  const p90Assists = player.per90?.assists ?? 0;
+  const gaPer90 = p90Goals + p90Assists;
+  const shotsPer90 = player.per90?.shots ?? 0;
   const shotsTotal = Math.round(shotsPer90 * nineties);
-  const sotPer90 =
-    player.per90.sot != null ? player.per90.sot : shotsPer90 * 0.38;
+  const sotPer90 = player.per90?.sot ?? 0;
   const sotTotal = Math.round(sotPer90 * nineties);
   const shotAccuracyPct =
-    shotsPer90 > 0 ? Math.min(100, (sotPer90 / shotsPer90) * 100) : 0;
+    shotsPer90 > 0 && sotPer90 > 0
+      ? Math.min(100, (sotPer90 / shotsPer90) * 100)
+      : 0;
   const goalsPerShotPct =
-    shotsPer90 > 0 ? Math.min(100, (player.per90.goals / shotsPer90) * 100) : 0;
-  // Combine clean ball-winning with passing composure for discipline
-  const disciplineScore = Math.max(
-    10,
-    Math.min(
-      99,
-      (player.per90.passPct * 0.55) +
-        Math.min(35, (player.per90.interceptions + player.per90.tackles) * 7.5)
-    )
-  );
+    shotsPer90 > 0 ? Math.min(100, (p90Goals / shotsPer90) * 100) : 0;
+  const passPct = player.per90?.passPct ?? 0;
+  const tackles = player.per90?.tackles ?? 0;
+  const interceptions = player.per90?.interceptions ?? 0;
+  const disciplineScore =
+    passPct > 0 || tackles > 0 || interceptions > 0
+      ? Math.max(
+          10,
+          Math.min(99, passPct * 0.55 + Math.min(35, (interceptions + tackles) * 7.5))
+        )
+      : 0;
 
   return {
     player,
@@ -120,15 +125,15 @@ export function deriveProfile(player: PlayerCompareRow): DerivedPlayerProfile {
     goalsPerShotPct,
     disciplineScore,
     axesRaw: {
-      goals: player.per90.goals,
+      goals: p90Goals,
       npGoals: npGoalsPer90,
       ga: gaPer90,
-      assists: player.per90.assists,
+      assists: p90Assists,
       shots: shotsPer90,
       sot: sotPer90,
       accuracy: shotAccuracyPct,
       goalsPerShot: goalsPerShotPct,
-      minutes: player.minutes,
+      minutes: player.minutes ?? 0,
       discipline: disciplineScore,
     },
   };

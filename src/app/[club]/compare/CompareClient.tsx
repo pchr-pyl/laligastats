@@ -76,17 +76,18 @@ export function CompareClient() {
 
   useEffect(() => {
     if (seasonsDesc.length === 0) return;
-    setSelectedSeasons((prev) => {
-      const valid = prev.filter((s) => seasonsDesc.includes(s));
-      if (valid.length > 0) return valid;
-      const latest = seasonsDesc[0];
-      const best = bestSeasonRow?.season;
-      const init = [latest];
-      if (best && best !== latest) init.push(best);
-      else if (seasonsDesc[1]) init.push(seasonsDesc[1]);
-      return init;
-    });
-  }, [bestSeasonRow?.season, seasonsDesc]);
+    const latest = seasonsDesc[0];
+    const best = bestSeasonRow?.season;
+    const init = [latest];
+    if (best && best !== latest) init.push(best);
+    else if (seasonsDesc[1]) init.push(seasonsDesc[1]);
+    setSelectedSeasons(init);
+    const latestMp =
+      matchesBySeason.get(latest)?.length ||
+      seasonRows.find((r) => r.season === latest)?.mp ||
+      15;
+    setAlignN(Math.max(1, Math.min(38, latestMp)));
+  }, [slug, compGroup, bestSeasonRow?.season, seasonsDesc]);
 
   const matchesBySeason = useMemo(() => {
     const map = new Map<string, ExtendedClubMatchRow[]>();
@@ -488,7 +489,7 @@ export function CompareClient() {
                   name={formatSeasonShort(s)}
                   stroke={SEASON_COLORS[idx % SEASON_COLORS.length]}
                   strokeWidth={idx === 0 ? 3 : 2.2}
-                  dot={{ r: 3 }}
+                  dot={alignN <= 20 ? { r: 3 } : false}
                   connectNulls
                 />
               ))}

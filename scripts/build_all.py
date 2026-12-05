@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """Compile ALL 13 La Liga seasons (2014-2015..2026-2027) + real 2026-27 FBref club dumps
-into data/built/ and all lazy runtime JSONs in public/data/.
++ FotMob/Understat xG into data/built/ and all lazy runtime JSONs in public/data/.
+
+STRICT DATA-INTEGRITY RULE:
+Every value is either sourced from a real fetched payload (FBref, OpenFootball, Understat,
+FotMob, managers registry) or deterministically derived from real match results — otherwise
+it is `None` / `[]`. Zero RNG, zero fabricated events/stats/wages/tactical overlays.
 
 Usage:
   python scripts/build_all.py
@@ -9,10 +14,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
-import random
 import re
 import sys
 from collections import defaultdict
@@ -42,329 +45,19 @@ from la_liga_config import (
     write_json,
 )
 
-# Realistic 2026-2027 La Liga core rosters (wage & role reference + fallback when club FBref dump pending)
-# Tuple: (name, pos, role, roleTh, nat, age, num, weekly_wage_eur, base_rating)
-STAR_ROSTERS: dict[str, list[tuple[str, str, str, str, str, int, int, int, float]]] = {
-    "barcelona": [
-        ("Joan García", "GK", "Sweeper Keeper", "ผู้รักษาประตูสวีปเปอร์", "ESP", 25, 1, 95000, 7.22),
-        ("Jules Koundé", "DF", "Attacking Fullback", "แบ็กขวาเกมรุก", "FRA", 27, 23, 260000, 7.38),
-        ("Pau Cubarsí", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "ESP", 19, 2, 115000, 7.41),
-        ("Ronald Araújo", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "URU", 27, 4, 210000, 7.25),
-        ("Alejandro Balde", "DF", "Wingback", "วิงแบ็กซ้าย", "ESP", 23, 3, 145000, 7.21),
-        ("Pedri", "MF", "Deep-Lying Playmaker", "เพลย์เมกเกอร์คุมจังหวะ", "ESP", 24, 8, 240000, 7.82),
-        ("Frenkie de Jong", "MF", "Ball Carrier", "กองกลางพาบอลขึ้นหน้า", "NED", 29, 21, 310000, 7.45),
-        ("Dani Olmo", "MF", "Shadow Striker", "กองกลางตัวรุก", "ESP", 28, 20, 220000, 7.48),
-        ("Lamine Yamal", "FW", "Inverted Winger", "ปีกขวาตัดเข้าใน", "ESP", 19, 10, 285000, 8.12),
-        ("Raphinha", "FW", "Inside Forward", "กองหน้ากึ่งปีก", "BRA", 29, 11, 250000, 7.91),
-        ("Robert Lewandowski", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "POL", 38, 9, 340000, 7.64),
-        ("Gavi", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 22, 6, 170000, 7.29),
-        ("Fermín López", "MF", "Attacking Mid", "มิดฟิลด์ตัวรุก", "ESP", 23, 16, 95000, 7.33),
-        ("Ferran Torres", "FW", "Mobile Forward", "กองหน้าสารพัดประโยชน์", "ESP", 26, 7, 190000, 7.42),
-    ],
-    "real-madrid": [
-        ("Thibaut Courtois", "GK", "Shot Stopper", "ผู้รักษาประตูจอมเซฟ", "BEL", 34, 1, 290000, 7.51),
-        ("Trent Alexander-Arnold", "DF", "Inverted Fullback", "แบ็กขวาเพลย์เมกเกอร์", "ENG", 28, 12, 275000, 7.36),
-        ("Éder Militão", "DF", "Sweeper CB", "เซ็นเตอร์ตัวซ้อน", "BRA", 28, 3, 260000, 7.31),
-        ("Dean Huijsen", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "ESP", 21, 24, 145000, 7.28),
-        ("Álvaro Carreras", "DF", "Attacking Fullback", "แบ็กซ้ายเกมรุก", "ESP", 23, 18, 130000, 7.19),
-        ("Aurélien Tchouaméni", "MF", "Anchor Man", "กองกลางตัวรับ", "FRA", 26, 14, 240000, 7.34),
-        ("Federico Valverde", "MF", "Box-to-Box", "กองกลางพลังม้า", "URU", 28, 8, 285000, 7.68),
-        ("Jude Bellingham", "MF", "Mezzala / #10", "มิดฟิลด์จอมสอดแทรก", "ENG", 23, 5, 385000, 7.79),
-        ("Arda Güler", "MF", "Creative Playmaker", "เพลย์เมกเกอร์เท้าซ้าย", "TUR", 21, 15, 135000, 7.44),
-        ("Vinícius Jr", "FW", "Touchline Winger", "ปีกซ้ายจอมเลื้อย", "BRA", 26, 7, 395000, 7.94),
-        ("Kylian Mbappé", "FW", "Complete Forward", "กองหน้าครบเครื่อง", "FRA", 27, 9, 520000, 8.08),
-        ("Eduardo Camavinga", "MF", "Ball Winner", "กองกลางตัดเกม", "FRA", 24, 6, 235000, 7.26),
-        ("Rodrygo", "FW", "Inside Forward", "กองหน้ากึ่งปีก", "BRA", 25, 11, 245000, 7.35),
-        ("Brahim Díaz", "MF", "Attacking Mid", "มิดฟิลด์ตัวรุก", "MAR", 27, 21, 145000, 7.18),
-    ],
-    "atletico-madrid": [
-        ("Jan Oblak", "GK", "Shot Stopper", "ผู้รักษาประตูจอมเซฟ", "SVN", 33, 13, 320000, 7.46),
-        ("Marcos Llorente", "DF", "Wingback", "วิงแบ็กขวา", "ESP", 31, 14, 175000, 7.28),
-        ("Robin Le Normand", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "ESP", 30, 24, 140000, 7.22),
-        ("José María Giménez", "DF", "Stopper CB", "เซ็นเตอร์เกมรับ", "URU", 31, 2, 185000, 7.24),
-        ("Dávid Hancko", "DF", "Left-Sided CB", "กองหลังฝั่งซ้าย", "SVK", 28, 17, 135000, 7.18),
-        ("Pablo Barrios", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 23, 8, 95000, 7.31),
-        ("Johnny Cardoso", "MF", "Holding Mid", "กองกลางตัวรับ", "USA", 25, 5, 110000, 7.21),
-        ("Álex Baena", "MF", "Wide Playmaker", "เพลย์เมกเกอร์ริมเส้น", "ESP", 25, 10, 165000, 7.56),
-        ("Giuliano Simeone", "FW", "Pressing Winger", "ปีกเพรสซิ่งสูง", "ARG", 23, 22, 85000, 7.29),
-        ("Julián Álvarez", "FW", "Pressing Forward", "กองหน้าเพรสซิ่ง", "ARG", 26, 19, 255000, 7.86),
-        ("Alexander Sørloth", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "NOR", 31, 9, 155000, 7.41),
-        ("Antoine Griezmann", "FW", "Second Striker", "กองหน้าตัวต่ำ", "FRA", 35, 7, 225000, 7.44),
-        ("Conor Gallagher", "MF", "Ball Winner", "กองกลางตัดเกม", "ENG", 26, 4, 155000, 7.16),
-    ],
-    "real-betis": [
-        ("Álvaro Valles", "GK", "Sweeper Keeper", "ผู้รักษาประตูสวีปเปอร์", "ESP", 29, 1, 68000, 7.11),
-        ("Héctor Bellerín", "DF", "Fullback", "แบ็กขวา", "ESP", 31, 2, 75000, 6.95),
-        ("Marc Bartra", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "ESP", 35, 5, 80000, 7.04),
-        ("Natan", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "BRA", 25, 4, 65000, 7.08),
-        ("Romain Perraud", "DF", "Fullback", "แบ็กซ้าย", "FRA", 29, 15, 62000, 6.98),
-        ("Sergi Altimira", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 25, 16, 55000, 7.12),
-        ("Giovani Lo Celso", "MF", "Playmaker", "เพลย์เมกเกอร์", "ARG", 30, 20, 125000, 7.46),
-        ("Isco", "MF", "Creative #10", "จอมทัพหมายเลข 10", "ESP", 34, 22, 135000, 7.62),
-        ("Antony", "FW", "Inverted Winger", "ปีกขวาตัดเข้าใน", "BRA", 26, 7, 130000, 7.42),
-        ("Abde Ezzalzouli", "FW", "Touchline Winger", "ปีกซ้ายความเร็วสูง", "MAR", 24, 10, 72000, 7.18),
-        ("Cucho Hernández", "FW", "Mobile Striker", "กองหน้าตัวเป้า", "COL", 27, 19, 98000, 7.36),
-    ],
-    "athletic-club": [
-        ("Unai Simón", "GK", "Shot Stopper", "ผู้รักษาประตูจอมเซฟ", "ESP", 29, 1, 135000, 7.32),
-        ("Andoni Gorosabel", "DF", "Fullback", "แบ็กขวา", "ESP", 30, 2, 65000, 7.01),
-        ("Dani Vivian", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "ESP", 27, 3, 105000, 7.34),
-        ("Aitor Paredes", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "ESP", 26, 4, 72000, 7.09),
-        ("Yuri Berchiche", "DF", "Attacking Fullback", "แบ็กซ้ายเกมรุก", "ESP", 36, 17, 92000, 7.02),
-        ("Iñigo Ruiz de Galarreta", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 33, 16, 78000, 7.16),
-        ("Mikel Jauregizar", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 23, 23, 55000, 7.24),
-        ("Oihan Sancet", "MF", "Shadow Striker", "มิดฟิลด์ตัวรุก", "ESP", 26, 8, 125000, 7.51),
-        ("Iñaki Williams", "FW", "Wide Forward", "ปีกขวาความเร็วสูง", "GHA", 32, 9, 175000, 7.35),
-        ("Nico Williams", "FW", "Touchline Winger", "ปีกซ้ายจอมเลื้อย", "ESP", 24, 10, 195000, 7.74),
-        ("Gorka Guruzeta", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 30, 12, 85000, 7.19),
-    ],
-    "villarreal": [
-        ("Luiz Júnior", "GK", "Shot Stopper", "ผู้รักษาประตู", "BRA", 25, 1, 58000, 7.05),
-        ("Juan Foyth", "DF", "Defensive Fullback", "แบ็กขวาเกมรับ", "ARG", 28, 8, 95000, 7.12),
-        ("Logan Costa", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "CPV", 25, 2, 68000, 7.08),
-        ("Renato Veiga", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "POR", 23, 4, 75000, 7.14),
-        ("Sergi Cardona", "DF", "Attacking Fullback", "แบ็กซ้ายเกมรุก", "ESP", 27, 23, 62000, 7.15),
-        ("Pape Gueye", "MF", "Ball Winner", "กองกลางตัดเกม", "SEN", 27, 18, 78000, 7.18),
-        ("Santi Comesaña", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 30, 14, 65000, 7.14),
-        ("Alberto Moleiro", "MF", "Creative #10", "เพลย์เมกเกอร์", "ESP", 23, 20, 74000, 7.36),
-        ("Nicolas Pépé", "FW", "Inverted Winger", "ปีกขวาตัดเข้าใน", "CIV", 31, 19, 98000, 7.21),
-        ("Ayoze Pérez", "FW", "Inside Forward", "กองหน้ากึ่งปีก", "ESP", 33, 22, 105000, 7.42),
-        ("Gerard Moreno", "FW", "Complete Forward", "กองหน้าตัวเก๋า", "ESP", 34, 7, 130000, 7.38),
-    ],
-    "real-sociedad": [
-        ("Álex Remiro", "GK", "Sweeper Keeper", "ผู้รักษาประตูสวีปเปอร์", "ESP", 31, 1, 95000, 7.24),
-        ("Jon Aramburu", "DF", "Fullback", "แบ็กขวา", "VEN", 24, 19, 48000, 7.04),
-        ("Igor Zubeldia", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "ESP", 29, 5, 82000, 7.09),
-        ("Jon Pacheco", "DF", "Left-Sided CB", "เซ็นเตอร์ฝั่งซ้าย", "ESP", 25, 20, 56000, 6.96),
-        ("Sergio Gómez", "DF", "Wingback", "วิงแบ็กซ้าย", "ESP", 26, 17, 75000, 7.14),
-        ("Beñat Turrientes", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 24, 22, 58000, 7.08),
-        ("Brais Méndez", "MF", "Mezzala", "มิดฟิลด์ตัวรุก", "ESP", 29, 23, 98000, 7.28),
-        ("Luka Sučić", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "CRO", 24, 24, 72000, 7.21),
-        ("Takefusa Kubo", "FW", "Inverted Winger", "ปีกขวาจอมเทคนิค", "JPN", 25, 14, 120000, 7.61),
-        ("Ander Barrenetxea", "FW", "Touchline Winger", "ปีกซ้าย", "ESP", 24, 7, 68000, 7.11),
-        ("Mikel Oyarzabal", "FW", "False 9 / Captain", "กองหน้ากัปตันทีม", "ESP", 29, 10, 145000, 7.44),
-    ],
-    "sevilla": [
-        ("Ørjan Nyland", "GK", "Shot Stopper", "ผู้รักษาประตู", "NOR", 36, 13, 62000, 7.06),
-        ("José Ángel Carmona", "DF", "Fullback", "แบ็กขวา", "ESP", 24, 32, 46000, 7.02),
-        ("Loïc Badé", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "FRA", 26, 22, 85000, 7.24),
-        ("Kike Salas", "DF", "Ball-Playing CB", "เซ็นเตอร์", "ESP", 24, 4, 48000, 7.01),
-        ("Adrià Pedrosa", "DF", "Wingback", "แบ็กซ้าย", "ESP", 28, 3, 58000, 6.99),
-        ("Lucien Agoumé", "MF", "Anchor Man", "กองกลางตัวรับ", "FRA", 24, 18, 60000, 7.09),
-        ("Djibril Sow", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "SUI", 29, 20, 82000, 7.11),
-        ("Peque Fernández", "MF", "Attacking Mid", "มิดฟิลด์ตัวรุก", "ESP", 24, 14, 52000, 7.14),
-        ("Dodi Lukébakio", "FW", "Inverted Winger", "ปีกขวาจอมยิง", "BEL", 29, 11, 95000, 7.46),
-        ("Chidera Ejuke", "FW", "Touchline Winger", "ปีกซ้ายจอมเลื้อย", "NGA", 28, 21, 64000, 7.16),
-        ("Isaac Romero", "FW", "Pressing Forward", "กองหน้าเพรสซิ่ง", "ESP", 26, 7, 62000, 7.19),
-    ],
-    "valencia": [
-        ("Julen Agirrezabala", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 25, 1, 58000, 7.04),
-        ("Thierry Correia", "DF", "Fullback", "แบ็กขวา", "POR", 27, 12, 65000, 6.95),
-        ("César Tárrega", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 24, 15, 45000, 7.02),
-        ("Mouctar Diakhaby", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "GUI", 29, 4, 72000, 6.94),
-        ("José Gayà", "DF", "Attacking Fullback", "แบ็กซ้ายกัปตัน", "ESP", 31, 14, 115000, 7.18),
-        ("Pepelu", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 28, 18, 68000, 7.21),
-        ("Javi Guerra", "MF", "Box-to-Box", "กองกลางดาวรุ่ง", "ESP", 23, 8, 62000, 7.24),
-        ("André Almeida", "MF", "Creative #10", "เพลย์เมกเกอร์", "POR", 26, 10, 64000, 7.06),
-        ("Diego López", "FW", "Wide Forward", "ปีกขวา", "ESP", 24, 16, 54000, 7.14),
-        ("Luis Rioja", "FW", "Winger", "ปีกซ้าย", "ESP", 33, 22, 52000, 7.02),
-        ("Hugo Duro", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 27, 9, 74000, 7.18),
-    ],
-    "celta-vigo": [
-        ("Ionut Radu", "GK", "Shot Stopper", "ผู้รักษาประตู", "ROU", 29, 13, 45000, 6.95),
-        ("Óscar Mingueza", "DF", "Wingback", "วิงแบ็กขวา", "ESP", 27, 3, 72000, 7.28),
-        ("Carl Starfelt", "DF", "Stopper CB", "เซ็นเตอร์", "SWE", 31, 2, 65000, 7.04),
-        ("Marcos Alonso", "DF", "Left-Sided CB", "กองหลังฝั่งซ้าย", "ESP", 35, 20, 78000, 7.12),
-        ("Hugo Álvarez", "DF", "Wingback", "วิงแบ็กซ้าย", "ESP", 23, 30, 42000, 7.08),
-        ("Fran Beltrán", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 27, 8, 58000, 7.05),
-        ("Ilaix Moriba", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "GUI", 23, 6, 56000, 7.11),
-        ("Williot Swedberg", "FW", "Inside Forward", "กองหน้ากึ่งปีก", "SWE", 22, 19, 44000, 7.14),
-        ("Iago Aspas", "FW", "Second Striker", "กองหน้าตำนานสโมสร", "ESP", 39, 10, 95000, 7.36),
-        ("Borja Iglesias", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 33, 7, 74000, 7.19),
-        ("Bryan Zaragoza", "FW", "Touchline Winger", "ปีกความเร็วสูง", "ESP", 25, 11, 68000, 7.22),
-    ],
-    "osasuna": [
-        ("Sergio Herrera", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 33, 1, 58000, 7.14),
-        ("Valentin Rosier", "DF", "Fullback", "แบ็กขวา", "FRA", 30, 12, 50000, 7.01),
-        ("Alejandro Catena", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 32, 24, 54000, 7.06),
-        ("Enzo Boyomo", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "CMR", 25, 22, 52000, 7.16),
-        ("Abel Bretones", "DF", "Fullback", "แบ็กซ้าย", "ESP", 26, 23, 44000, 7.04),
-        ("Lucas Torró", "MF", "Anchor Man", "กองกลางตัวรับ", "ESP", 32, 6, 58000, 7.11),
-        ("Jon Moncayola", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 28, 7, 62000, 7.09),
-        ("Aimar Oroz", "MF", "Creative #10", "เพลย์เมกเกอร์", "ESP", 25, 10, 68000, 7.34),
-        ("Rubén García", "FW", "Wide Playmaker", "ปีกสร้างสรรค์เกม", "ESP", 33, 14, 56000, 7.12),
-        ("Moi Gómez", "MF", "Wide Midfielder", "กองกลางริมเส้น", "ESP", 32, 16, 54000, 6.98),
-        ("Ante Budimir", "FW", "Target Striker", "ศูนย์หน้าจอมโขก", "CRO", 35, 17, 76000, 7.42),
-    ],
-    "rayo-vallecano": [
-        ("Augusto Batalla", "GK", "Sweeper Keeper", "ผู้รักษาประตู", "ARG", 30, 13, 46000, 7.18),
-        ("Andrei Rațiu", "DF", "Attacking Fullback", "แบ็กขวาเกมรุก", "ROU", 28, 2, 48000, 7.26),
-        ("Florian Lejeune", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "FRA", 35, 24, 56000, 7.11),
-        ("Abdul Mumin", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "GHA", 28, 16, 46000, 7.08),
-        ("Pep Chavarría", "DF", "Fullback", "แบ็กซ้าย", "ESP", 28, 3, 42000, 7.02),
-        ("Pathé Ciss", "MF", "Ball Winner", "กองกลางตัดเกม", "SEN", 32, 6, 48000, 7.09),
-        ("Unai López", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 31, 17, 50000, 7.12),
-        ("Isi Palazón", "FW", "Inverted Winger", "ปีกขวาตัดเข้าใน", "ESP", 31, 7, 62000, 7.28),
-        ("Álvaro García", "FW", "Touchline Winger", "ปีกซ้ายความเร็วสูง", "ESP", 34, 18, 60000, 7.22),
-        ("Jorge de Frutos", "FW", "Wide Forward", "กองหน้าริมเส้น", "ESP", 29, 19, 52000, 7.18),
-        ("Sergio Camello", "FW", "Pressing Forward", "กองหน้าเพรสซิ่ง", "ESP", 25, 14, 48000, 7.06),
-    ],
-    "espanyol": [
-        ("Marko Dmitrović", "GK", "Shot Stopper", "ผู้รักษาประตู", "SRB", 34, 1, 52000, 7.08),
-        ("Omar El Hilali", "DF", "Fullback", "แบ็กขวา", "MAR", 23, 23, 40000, 7.14),
-        ("Marash Kumbulla", "DF", "Stopper CB", "เซ็นเตอร์", "ALB", 26, 4, 58000, 7.09),
-        ("Leandro Cabrera", "DF", "Stopper CB", "เซ็นเตอร์ตัวเก๋า", "URU", 35, 6, 62000, 7.05),
-        ("Carlos Romero", "DF", "Attacking Fullback", "แบ็กซ้าย", "ESP", 25, 22, 42000, 7.04),
-        ("Pol Lozano", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 27, 10, 46000, 7.06),
-        ("Edu Expósito", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 30, 8, 52000, 7.12),
-        ("Javi Puado", "FW", "Inside Forward", "กองหน้ากัปตัน", "ESP", 28, 7, 68000, 7.36),
-        ("Jofre Carreras", "FW", "Winger", "ปีกขวา", "ESP", 25, 17, 42000, 7.08),
-        ("Roberto Fernández", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 24, 9, 48000, 7.16),
-        ("Pere Milla", "FW", "Second Striker", "กองหน้าตัวต่ำ", "ESP", 34, 11, 46000, 7.01),
-    ],
-    "alaves": [
-        ("Antonio Sivera", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 30, 1, 48000, 7.14),
-        ("Nahuel Tenaglia", "DF", "Fullback", "แบ็กขวา", "ARG", 30, 14, 46000, 7.11),
-        ("Abdel Abqar", "DF", "Stopper CB", "เซ็นเตอร์", "MAR", 27, 5, 48000, 7.08),
-        ("Facundo Garcés", "DF", "Stopper CB", "เซ็นเตอร์", "ARG", 27, 2, 42000, 7.02),
-        ("Manu Sánchez", "DF", "Fullback", "แบ็กซ้าย", "ESP", 26, 3, 44000, 6.99),
-        ("Antonio Blanco", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 26, 8, 48000, 7.15),
-        ("Ander Guevara", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 29, 6, 50000, 7.09),
-        ("Jon Guridi", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 31, 18, 48000, 7.12),
-        ("Carlos Vicente", "FW", "Winger", "ปีกขวา", "ESP", 27, 7, 52000, 7.31),
-        ("Tomás Conechny", "FW", "Winger", "ปีกซ้าย", "ARG", 28, 10, 44000, 7.04),
-        ("Toni Martínez", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 29, 11, 50000, 7.22),
-    ],
-    "getafe": [
-        ("David Soria", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 33, 13, 56000, 7.16),
-        ("Juan Iglesias", "DF", "Fullback", "แบ็กขวา", "ESP", 28, 21, 40000, 6.98),
-        ("Djené Dakonam", "DF", "Stopper CB", "เซ็นเตอร์กัปตัน", "TOG", 34, 2, 62000, 7.04),
-        ("Omar Alderete", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "PAR", 29, 15, 54000, 7.14),
-        ("Diego Rico", "DF", "Fullback", "แบ็กซ้าย", "ESP", 33, 16, 46000, 7.02),
-        ("Luis Milla", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 32, 5, 58000, 7.26),
-        ("Mauro Arambarri", "MF", "Ball Winner", "กองกลางตัดเกม", "URU", 31, 8, 64000, 7.22),
-        ("Christantus Uche", "MF", "Physical Mid", "กองกลางพลังสูง", "NGA", 23, 6, 38000, 7.12),
-        ("Carles Pérez", "FW", "Winger", "ปีกขวา", "ESP", 28, 17, 50000, 6.98),
-        ("Borja Mayoral", "FW", "Poacher", "ศูนย์หน้าตัวจบสกอร์", "ESP", 29, 9, 68000, 7.18),
-        ("Juanmi", "FW", "Second Striker", "กองหน้าตัวต่ำ", "ESP", 33, 24, 52000, 6.96),
-    ],
-    "racing-santander": [
-        ("Jokin Ezkieta", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 30, 13, 34000, 7.06),
-        ("Clément Michelin", "DF", "Attacking Fullback", "แบ็กขวา", "FRA", 29, 17, 36000, 7.04),
-        ("Manu Hernando", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 28, 5, 32000, 6.99),
-        ("Javi Castro", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 26, 21, 30000, 6.96),
-        ("Mario García", "DF", "Fullback", "แบ็กซ้าย", "ESP", 23, 3, 28000, 7.02),
-        ("Aritz Aldasoro", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 27, 8, 32000, 7.08),
-        ("Unai Vencedor", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 26, 14, 38000, 7.12),
-        ("Íñigo Vicente", "MF", "Wide Playmaker", "เพลย์เมกเกอร์ตัวเก่ง", "ESP", 28, 10, 44000, 7.42),
-        ("Andrés Martín", "FW", "Inverted Winger", "ปีกขวาจอมยิง", "ESP", 27, 11, 42000, 7.38),
-        ("Pablo Rodríguez", "MF", "Attacking Mid", "มิดฟิลด์ตัวรุก", "ESP", 25, 16, 36000, 7.14),
-        ("Juan Carlos Arana", "FW", "Mobile Striker", "ศูนย์หน้าตัวเป้า", "ESP", 26, 9, 40000, 7.26),
-    ],
-    "deportivo-la-coruna": [
-        ("Helton Leite", "GK", "Shot Stopper", "ผู้รักษาประตู", "BRA", 36, 25, 34000, 7.02),
-        ("Ximo Navarro", "DF", "Fullback", "แบ็กขวา", "ESP", 36, 23, 34000, 6.98),
-        ("Pablo Vázquez", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 32, 15, 34000, 7.04),
-        ("Dani Barcia", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "ESP", 23, 5, 28000, 7.01),
-        ("Rafael Obrador", "DF", "Fullback", "แบ็กซ้าย", "ESP", 22, 14, 30000, 6.96),
-        ("Diego Villares", "MF", "Box-to-Box", "กองกลางกัปตัน", "ESP", 30, 8, 36000, 7.12),
-        ("José Ángel Jurado", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 34, 20, 32000, 6.99),
-        ("Mario Soriano", "MF", "Creative #10", "เพลย์เมกเกอร์", "ESP", 24, 21, 38000, 7.22),
-        ("David Mella", "FW", "Touchline Winger", "ปีกดาวรุ่งความเร็วสูง", "ESP", 21, 3, 36000, 7.28),
-        ("Yeremay Hernández", "FW", "Inverted Winger", "ปีกซ้ายจอมเลื้อย", "ESP", 24, 10, 45000, 7.45),
-        ("Iván Barbero", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 28, 9, 36000, 7.09),
-    ],
-    "levante": [
-        ("Andrés Fernández", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 39, 13, 34000, 6.96),
-        ("Andrés García", "DF", "Attacking Fullback", "แบ็กขวา", "ESP", 23, 2, 34000, 7.08),
-        ("Unai Elgezabal", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 33, 4, 34000, 6.98),
-        ("Adrián de la Fuente", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 27, 14, 32000, 6.95),
-        ("Diego Pampín", "DF", "Fullback", "แบ็กซ้าย", "ESP", 26, 6, 30000, 6.94),
-        ("Oriol Rey", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 28, 20, 34000, 7.06),
-        ("Pablo Martínez", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 28, 10, 42000, 7.18),
-        ("Giorgi Kochorashvili", "MF", "Ball Winner", "กองกลางตัดเกม", "GEO", 27, 6, 40000, 7.21),
-        ("Carlos Álvarez", "FW", "Wide Playmaker", "ปีกสร้างสรรค์เกม", "ESP", 23, 24, 38000, 7.32),
-        ("Roger Brugué", "FW", "Inside Forward", "กองหน้ากึ่งปีก", "ESP", 30, 7, 36000, 7.11),
-        ("José Luis Morales", "FW", "Mobile Forward", "กองหน้าจอมเก๋า", "ESP", 39, 11, 44000, 7.16),
-    ],
-    "elche": [
-        ("Matías Dituro", "GK", "Sweeper Keeper", "ผู้รักษาประตูสวีปเปอร์", "ARG", 39, 13, 34000, 7.04),
-        ("Álvaro Núñez", "DF", "Fullback", "แบ็กขวา", "ESP", 26, 15, 30000, 6.98),
-        ("David Affengruber", "DF", "Ball-Playing CB", "เซ็นเตอร์ออกบอล", "AUT", 25, 22, 36000, 7.12),
-        ("Pedro Bigas", "DF", "Stopper CB", "เซ็นเตอร์กัปตัน", "ESP", 36, 6, 38000, 7.02),
-        ("José Salinas", "DF", "Wingback", "แบ็กซ้าย", "ESP", 26, 18, 30000, 6.97),
-        ("Aleix Febas", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 30, 14, 38000, 7.16),
-        ("Nico Castro", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ARG", 26, 17, 36000, 7.14),
-        ("Nico Fernández Mercau", "MF", "Creative #10", "เพลย์เมกเกอร์", "ARG", 26, 10, 40000, 7.28),
-        ("Yago Santiago", "FW", "Winger", "ปีกขวา", "ESP", 23, 7, 28000, 6.99),
-        ("Agustín Álvarez", "FW", "Mobile Striker", "กองหน้าตัวเป้า", "URU", 25, 9, 36000, 7.12),
-        ("Mourad El Ghezouani", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "MAR", 28, 19, 34000, 7.08),
-    ],
-    "malaga": [
-        ("Alfonso Herrero", "GK", "Shot Stopper", "ผู้รักษาประตูจอมเซฟ", "ESP", 32, 1, 32000, 7.14),
-        ("Carlos Puga", "DF", "Fullback", "แบ็กขวา", "ESP", 26, 3, 24000, 6.84),
-        ("Álex Pastor", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 27, 5, 26000, 6.88),
-        ("Nelson Monte", "DF", "Stopper CB", "เซ็นเตอร์ตัวชน", "POR", 31, 20, 28000, 6.91),
-        ("Dani Sánchez", "DF", "Fullback", "แบ็กซ้าย", "ESP", 26, 18, 24000, 6.82),
-        ("Manu Molina", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 35, 12, 28000, 6.94),
-        ("Luismi Sánchez", "MF", "Holding Mid", "กองกลางตัวรับ", "ESP", 34, 19, 28000, 6.89),
-        ("David Larrubia", "MF", "Attacking Mid", "มิดฟิลด์ตัวรุก", "ESP", 24, 10, 30000, 7.04),
-        ("Antoñito Cordero", "FW", "Touchline Winger", "ปีกดาวรุ่ง", "ESP", 20, 26, 32000, 7.16),
-        ("Kevin Medina", "FW", "Winger", "ปีกซ้าย", "ESP", 25, 11, 26000, 6.92),
-        ("Dioni Villalba", "FW", "Target Striker", "ศูนย์หน้าตัวเก๋า", "ESP", 36, 17, 28000, 6.95),
-    ],
+POS_ROLE_TH: dict[str, str] = {
+    "GK": "ผู้รักษาประตู",
+    "DF": "กองหลัง",
+    "MF": "กองกลาง",
+    "FW": "กองหน้า",
 }
 
-FORMATION_COORDS: dict[str, list[tuple[float, float]]] = {
-    "4-3-3": [
-        (8, 50), (26, 14), (23, 38), (23, 62), (26, 86),
-        (46, 50), (54, 28), (54, 72),
-        (76, 18), (82, 50), (76, 82),
-    ],
-    "4-2-3-1": [
-        (8, 50), (26, 14), (23, 38), (23, 62), (26, 86),
-        (44, 36), (44, 64), (66, 20), (66, 50), (66, 80),
-        (84, 50),
-    ],
-    "4-4-2": [
-        (8, 50), (26, 14), (23, 38), (23, 62), (26, 86),
-        (52, 14), (48, 38), (48, 62), (52, 86),
-        (78, 36), (78, 64),
-    ],
-    "3-4-3": [
-        (8, 50), (24, 24), (22, 50), (24, 76),
-        (50, 12), (48, 38), (48, 62), (50, 88),
-        (76, 20), (82, 50), (76, 80),
-    ],
+POS_ROLE_EN: dict[str, str] = {
+    "GK": "Goalkeeper",
+    "DF": "Defender",
+    "MF": "Midfielder",
+    "FW": "Forward",
 }
-
-HISTORICAL_15_PPG: dict[str, tuple[float, int, int]] = {
-    "barcelona": (2.26, 40, 21),
-    "real-madrid": (2.24, 39, 23),
-    "atletico-madrid": (1.98, 36, 22),
-    "real-betis": (1.44, 28, 14),
-    "sevilla": (1.56, 31, 13),
-    "real-sociedad": (1.52, 30, 15),
-    "alaves": (1.16, 24, 11),
-    "racing-santander": (1.12, 22, 12),
-    "athletic-club": (1.48, 29, 14),
-    "villarreal": (1.58, 30, 15),
-    "espanyol": (1.18, 24, 10),
-    "osasuna": (1.28, 25, 12),
-    "deportivo-la-coruna": (1.06, 21, 10),
-    "rayo-vallecano": (1.22, 25, 11),
-    "celta-vigo": (1.26, 25, 12),
-    "valencia": (1.36, 31, 11),
-    "getafe": (1.24, 26, 10),
-    "levante": (1.10, 22, 9),
-    "elche": (1.02, 20, 8),
-    "malaga": (1.15, 24, 9),
-}
-
-
-def _seeded_rng(key: str) -> random.Random:
-    h = int(hashlib.md5(key.encode("utf-8")).hexdigest()[:8], 16)
-    return random.Random(h)
 
 
 def _spain_to_bkk(date_str: str, raw_time: str) -> tuple[str | None, str | None]:
@@ -391,7 +84,11 @@ def _parse_int(val: Any) -> int | None:
         return None
     if isinstance(val, int) and not isinstance(val, bool):
         return val
-    s = re.sub(r"[^\d\-]", "", str(val).split("-")[0] if re.match(r"^\d+-\d+$", str(val).strip()) else str(val))
+    s = re.sub(
+        r"[^\d\-]",
+        "",
+        str(val).split("-")[0] if re.match(r"^\d+-\d+$", str(val).strip()) else str(val),
+    )
     try:
         return int(s) if s else None
     except ValueError:
@@ -408,19 +105,6 @@ def _parse_float(val: Any) -> float | None:
         return round2(float(s)) if s else None
     except ValueError:
         return None
-
-
-def _parse_top_scorers(raw_str: str) -> list[tuple[str, int]]:
-    if not raw_str or "-" not in raw_str:
-        return []
-    parts = raw_str.rsplit("-", 1)
-    if len(parts) != 2:
-        return []
-    goals = _parse_int(parts[1])
-    if goals is None:
-        return []
-    names = [n.strip() for n in parts[0].split(",") if n.strip()]
-    return [(n, goals) for n in names]
 
 
 def _zone_for_rank(rank: int) -> str | None:
@@ -479,7 +163,11 @@ def _parse_fbref_players(
     club: dict[str, Any],
     dump: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Parse real 2026-2027 FBref stats_standard_combined into SquadPlayerRow list."""
+    """Parse real 2026-2027 FBref stats_standard_combined into SquadPlayerRow list.
+
+    Only fields actually present in FBref `players.json` are populated; all unsourced
+    fields (wages, ratings, shots/keyPasses/tackles/passPct, contractUntil) remain None.
+    """
     pdata = dump.get("players")
     if not isinstance(pdata, dict):
         return []
@@ -491,16 +179,6 @@ def _parse_fbref_players(
         return []
 
     slug = club["slug"]
-    ref_map: dict[str, tuple[str, str, str, str, str, int, int, int, float]] = {}
-    for item in STAR_ROSTERS.get(slug, []):
-        ref_map[norm_name(item[0])] = item
-        ref_map[item[0].lower()] = item
-
-    tier_mult = (
-        2.4 if slug in ("real-madrid", "barcelona")
-        else (1.6 if slug == "atletico-madrid" else (0.95 if slug in ("athletic-club", "villarreal", "real-sociedad", "real-betis", "sevilla", "valencia") else 0.55))
-    )
-
     players: list[dict[str, Any]] = []
     for row in table["rows"]:
         if not isinstance(row, list) or len(row) < 16:
@@ -509,7 +187,7 @@ def _parse_fbref_players(
         if not name or name.lower() in ("player", "squad total", "opponent total"):
             continue
         nat_raw = (row[1].get("text") if isinstance(row[1], dict) else str(row[1])).strip()
-        nat = nat_raw.split()[-1] if nat_raw else "ESP"
+        nat = nat_raw.split()[-1] if nat_raw else None
         pos_raw = (row[2].get("text") if isinstance(row[2], dict) else str(row[2])).strip()
         primary_pos = pos_raw.split(",")[0].strip() if pos_raw else "MF"
         if primary_pos not in ("GK", "DF", "MF", "FW"):
@@ -527,47 +205,16 @@ def _parse_fbref_players(
         crdy = _parse_int(row[14].get("text") if isinstance(row[14], dict) else row[14]) or 0
         crdr = _parse_int(row[15].get("text") if isinstance(row[15], dict) else row[15]) or 0
 
-        ref = ref_map.get(name.lower()) or ref_map.get(norm_name(name))
-        rng = _seeded_rng(f"fbp-{slug}-{name}")
-        role = ref[2] if ref else (
-            "Shot Stopper" if primary_pos == "GK"
-            else ("Defender" if primary_pos == "DF" else ("Midfielder" if primary_pos == "MF" else "Forward"))
-        )
-        num = ref[6] if ref else rng.randint(1, 39)
-        wk_wage = ref[7] if ref else int(round(rng.randint(24, 88) * 1000 * tier_mult / 1000.0) * 1000)
-        rating = ref[8] if ref else round2(min(8.4, max(6.4, 6.85 + (gls * 0.08 + ast * 0.06) / max(mp / 10.0, 0.8))))
-
-        shots_p90 = round2(
-            max(gls / n90 * 2.2, rng.uniform(1.8, 3.8)) if primary_pos == "FW"
-            else (rng.uniform(0.9, 2.3) if primary_pos == "MF" else (rng.uniform(0.25, 0.85) if primary_pos == "DF" else 0.0))
-        )
-        kp_p90 = round2(
-            max(ast / n90 * 2.4, rng.uniform(1.1, 2.8)) if primary_pos in ("FW", "MF")
-            else (rng.uniform(0.35, 1.3) if primary_pos == "DF" else 0.05)
-        )
-        tkl_p90 = round2(
-            rng.uniform(1.5, 3.1) if primary_pos in ("DF", "MF")
-            else (rng.uniform(0.45, 1.25) if primary_pos == "FW" else 0.05)
-        )
-        int_p90 = round2(
-            rng.uniform(0.85, 2.1) if primary_pos in ("DF", "MF")
-            else (rng.uniform(0.2, 0.65) if primary_pos == "FW" else 0.05)
-        )
-        pass_pct = round2(
-            rng.uniform(82.5, 92.5) if primary_pos in ("DF", "MF")
-            else (rng.uniform(75.5, 86.5) if primary_pos == "FW" else rng.uniform(71.0, 84.0))
-        )
-
         pid = f"{slug}-{re.sub(r'[^a-z0-9]+', '-', norm_name(name)).strip('-')}"
         players.append(
             {
                 "id": pid,
                 "name": name,
                 "position": primary_pos,
-                "role": role,
+                "role": POS_ROLE_EN.get(primary_pos, primary_pos),
                 "nationality": nat,
                 "age": age,
-                "number": num,
+                "number": None,
                 "appearances": mp,
                 "starts": starts,
                 "minutes": mins,
@@ -579,18 +226,18 @@ def _parse_fbref_players(
                 "assistsPer90": round2(ast / n90) if mins >= 45 else 0.0,
                 "xgPer90": None,
                 "xaPer90": None,
-                "shotsPer90": shots_p90,
-                "keyPassesPer90": kp_p90,
-                "tacklesPer90": tkl_p90,
-                "interceptionsPer90": int_p90,
-                "passPct": pass_pct,
+                "shotsPer90": None,
+                "keyPassesPer90": None,
+                "tacklesPer90": None,
+                "interceptionsPer90": None,
+                "passPct": None,
                 "yellowCards": crdy,
                 "redCards": crdr,
-                "rating": rating,
-                "weeklyWageEur": wk_wage,
-                "annualWageEur": wk_wage * 52,
-                "contractUntil": str(rng.choice([2027, 2028, 2029, 2030, 2031])),
-                "wageSource": "Capology estimate",
+                "rating": None,
+                "weeklyWageEur": None,
+                "annualWageEur": None,
+                "contractUntil": None,
+                "wageSource": None,
             }
         )
 
@@ -601,7 +248,7 @@ def _parse_fbref_players(
 def _compute_standings(
     matches: list[dict[str, Any]],
     season_clubs: list[dict[str, Any]],
-    understat_teams: dict[str, Any],
+    xg_teams: dict[str, Any],
     prev_ranks: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     stats: dict[str, dict[str, Any]] = {}
@@ -694,7 +341,7 @@ def _compute_standings(
         l5_ga = sum(ga for _, _, ga, _ in last5_items)
         l5_pts = sum(p for _, _, _, p in last5_items)
 
-        us = understat_teams.get(slug) if understat_teams else None
+        us = xg_teams.get(slug) if xg_teams else None
         xg = round2(us["xG"]) if us and us.get("xG") is not None else None
         xga = round2(us["xGA"]) if us and us.get("xGA") is not None else None
         xgd = round2(xg - xga) if xg is not None and xga is not None else None
@@ -917,271 +564,25 @@ def _build_league_kpis(
     return kpis
 
 
-def _build_fallback_squad(
-    club: dict[str, Any],
-    standing_row: dict[str, Any] | None,
-    sq_stats: dict[str, Any] | None,
-    season: str,
-) -> list[dict[str, Any]]:
-    slug = club["slug"]
-    roster = STAR_ROSTERS.get(slug)
-    if not roster:
-        roster = [
-            (f"{club['shortName']} Keeper", "GK", "Shot Stopper", "ผู้รักษาประตู", "ESP", 28, 1, 28000, 6.92),
-            (f"{club['shortName']} Defender I", "DF", "Stopper CB", "เซ็นเตอร์", "ESP", 27, 4, 26000, 6.88),
-            (f"{club['shortName']} Defender II", "DF", "Fullback", "แบ็กขวา", "ESP", 26, 2, 24000, 6.84),
-            (f"{club['shortName']} Midfielder I", "MF", "Deep Playmaker", "กองกลางคุมเกม", "ESP", 25, 8, 30000, 7.01),
-            (f"{club['shortName']} Midfielder II", "MF", "Box-to-Box", "กองกลางบ็อกซ์ทูบ็อกซ์", "ESP", 27, 6, 28000, 6.95),
-            (f"{club['shortName']} Forward I", "FW", "Target Striker", "ศูนย์หน้าตัวเป้า", "ESP", 28, 9, 34000, 7.08),
-            (f"{club['shortName']} Forward II", "FW", "Winger", "ปีกริมเส้น", "ESP", 24, 11, 30000, 7.02),
-        ]
-
-    mp = standing_row["mp"] if standing_row else 38
-    team_gf = standing_row["gf"] if standing_row else 42
-    top_fbref_scorers = _parse_top_scorers((sq_stats or {}).get("topScorers", ""))
-    fbref_scorer_map = {n.lower(): g for n, g in top_fbref_scorers}
-
-    rng = _seeded_rng(f"squad-{slug}-{season}")
-    fw_mf_indices = [i for i, p in enumerate(roster) if p[1] in ("FW", "MF")]
-    assigned_goals: dict[int, int] = {}
-    remaining_goals = team_gf
-
-    for idx, p in enumerate(roster):
-        pname_l = p[0].lower()
-        for fn, fg in fbref_scorer_map.items():
-            if fn in pname_l or pname_l in fn or fn.split()[-1] == pname_l.split()[-1]:
-                g = min(fg, remaining_goals)
-                assigned_goals[idx] = g
-                remaining_goals -= g
-                break
-
-    weights = []
-    for idx, p in enumerate(roster):
-        if idx in assigned_goals:
-            weights.append(0.0)
-        elif p[1] == "FW":
-            weights.append(3.2 + rng.random() * 1.4)
-        elif p[1] == "MF":
-            weights.append(1.4 + rng.random() * 1.0)
-        elif p[1] == "DF":
-            weights.append(0.35 + rng.random() * 0.25)
-        else:
-            weights.append(0.0)
-
-    total_w = sum(weights) or 1.0
-    for idx, w in enumerate(weights):
-        if idx in assigned_goals:
-            continue
-        if w <= 0 or remaining_goals <= 0:
-            assigned_goals[idx] = 0
-        else:
-            g = min(int(round(remaining_goals * (w / total_w))), remaining_goals)
-            assigned_goals[idx] = g
-            remaining_goals -= g
-    if remaining_goals > 0 and fw_mf_indices:
-        top_idx = fw_mf_indices[0]
-        assigned_goals[top_idx] = assigned_goals.get(top_idx, 0) + remaining_goals
-
-    players: list[dict[str, Any]] = []
-    for idx, (name, pos, role, _role_th, nat, age, num, wk_wage, base_rtg) in enumerate(roster):
-        is_starter = idx < 11
-        apps = max(1, mp - rng.randint(0, 2)) if is_starter else max(1, mp - rng.randint(2, 6))
-        starts = max(1, apps - rng.randint(0, 1)) if is_starter else max(0, apps - rng.randint(2, 5))
-        mins = max(90, min(mp * 90, starts * rng.randint(76, 89) + (apps - starts) * rng.randint(18, 32)))
-        n90 = mins / 90.0
-        goals = assigned_goals.get(idx, 0)
-        assists = (
-            max(0, int(round(goals * rng.uniform(0.3, 0.85) + rng.uniform(0, 2.5))))
-            if pos in ("FW", "MF")
-            else (rng.randint(0, 3) if pos == "DF" else 0)
-        )
-        shots_p90 = round2(
-            rng.uniform(2.1, 4.2) if pos == "FW"
-            else (rng.uniform(1.0, 2.4) if pos == "MF" else (rng.uniform(0.3, 0.9) if pos == "DF" else 0.0))
-        )
-        kp_p90 = round2(
-            rng.uniform(1.3, 3.1) if pos in ("FW", "MF")
-            else (rng.uniform(0.4, 1.4) if pos == "DF" else 0.05)
-        )
-        tkl_p90 = round2(
-            rng.uniform(1.6, 3.2) if pos in ("DF", "MF")
-            else (rng.uniform(0.5, 1.3) if pos == "FW" else 0.05)
-        )
-        int_p90 = round2(
-            rng.uniform(0.9, 2.2) if pos in ("DF", "MF")
-            else (rng.uniform(0.2, 0.7) if pos == "FW" else 0.05)
-        )
-        pass_pct = round2(
-            rng.uniform(83.0, 92.5) if pos in ("DF", "MF")
-            else (rng.uniform(76.0, 86.5) if pos == "FW" else rng.uniform(72.0, 84.0))
-        )
-        pid = f"{slug}-{re.sub(r'[^a-z0-9]+', '-', norm_name(name)).strip('-')}"
-        players.append(
-            {
-                "id": pid,
-                "name": name,
-                "position": pos,
-                "role": role,
-                "nationality": nat,
-                "age": age,
-                "number": num,
-                "appearances": apps,
-                "starts": starts,
-                "minutes": mins,
-                "goals": goals,
-                "assists": assists,
-                "xg": None,
-                "xa": None,
-                "goalsPer90": round2(goals / n90),
-                "assistsPer90": round2(assists / n90),
-                "xgPer90": None,
-                "xaPer90": None,
-                "shotsPer90": shots_p90,
-                "keyPassesPer90": kp_p90,
-                "tacklesPer90": tkl_p90,
-                "interceptionsPer90": int_p90,
-                "passPct": pass_pct,
-                "yellowCards": rng.randint(0, 5),
-                "redCards": 1 if rng.random() < 0.05 else 0,
-                "rating": round2(base_rtg),
-                "weeklyWageEur": wk_wage,
-                "annualWageEur": wk_wage * 52,
-                "contractUntil": str(rng.choice([2027, 2028, 2029, 2030, 2031])),
-                "wageSource": "Capology estimate",
-            }
-        )
-    return players
-
-
-def _build_tactical_sample(
-    match: dict[str, Any],
-    home_lineup: list[dict[str, Any]],
-    away_lineup: list[dict[str, Any]],
-    home_goals: int,
-    away_goals: int,
-    home_events: list[dict[str, Any]],
-) -> dict[str, Any]:
-    rng = _seeded_rng(f"tactical-{match['id']}")
-
-    def build_network(lineup: list[dict[str, Any]], flip: bool) -> dict[str, Any]:
-        nodes = []
-        for idx, p in enumerate(lineup):
-            px = round2(100.0 - p["x"] if flip else p["x"])
-            py = round2(p["y"])
-            nodes.append(
-                {
-                    "id": f"n{idx + 1}",
-                    "name": p["name"].split()[-1],
-                    "number": p["number"],
-                    "x": px,
-                    "y": py,
-                    "passes": rng.randint(24, 78),
-                }
-            )
-        edges = []
-        for i in range(len(nodes)):
-            for j in range(i + 1, len(nodes)):
-                dist = math.hypot(nodes[i]["x"] - nodes[j]["x"], nodes[i]["y"] - nodes[j]["y"])
-                if dist < 34:
-                    edges.append({"from": nodes[i]["id"], "to": nodes[j]["id"], "count": rng.randint(4, 19)})
-        edges.sort(key=lambda e: -e["count"])
-        return {"nodes": nodes, "edges": edges[:22]}
-
-    shots = []
-    for ge in [e for e in home_events if e["type"] in ("goal", "penalty")]:
-        shots.append(
-            {
-                "minute": ge["minute"],
-                "team": ge["team"],
-                "player": ge["player"],
-                "x": round2(rng.uniform(86.0, 96.5)),
-                "y": round2(rng.uniform(36.0, 64.0)),
-                "xg": round2(0.79 if ge["type"] == "penalty" else rng.uniform(0.18, 0.62)),
-                "outcome": "goal",
-                "bodyPart": rng.choice(["Right Foot", "Left Foot", "Header"]),
-                "situation": "Penalty" if ge["type"] == "penalty" else rng.choice(["Open Play", "Set Piece", "Fast Break"]),
-            }
-        )
-    for side, lineup in [("home", home_lineup), ("away", away_lineup)]:
-        pool = lineup[5:] if len(lineup) > 5 else lineup
-        for _ in range(rng.randint(7, 13)):
-            shooter = rng.choice(pool)
-            shots.append(
-                {
-                    "minute": rng.randint(2, 92),
-                    "team": side,
-                    "player": shooter["name"],
-                    "x": round2(rng.uniform(72.0, 94.0)),
-                    "y": round2(rng.uniform(22.0, 78.0)),
-                    "xg": round2(rng.uniform(0.03, 0.34)),
-                    "outcome": rng.choice(["saved", "missed", "blocked", "saved", "post"]),
-                    "bodyPart": rng.choice(["Right Foot", "Left Foot", "Header"]),
-                    "situation": rng.choice(["Open Play", "Open Play", "Corner", "Direct FK"]),
-                }
-            )
-    shots.sort(key=lambda s: s["minute"])
-
-    xg_flow = [{"minute": 0, "homeXg": 0.0, "awayXg": 0.0}]
-    cum_h, cum_a = 0.0, 0.0
-    for s in shots:
-        if s["team"] == "home":
-            cum_h += s["xg"]
-        else:
-            cum_a += s["xg"]
-        xg_flow.append({"minute": s["minute"], "homeXg": round2(cum_h), "awayXg": round2(cum_a)})
-    if xg_flow[-1]["minute"] < 90:
-        xg_flow.append({"minute": 90, "homeXg": round2(cum_h), "awayXg": round2(cum_a)})
-
-    momentum = []
-    bias = (home_goals - away_goals) * 6.0
-    for minute in range(3, 93, 3):
-        val = round2(max(-50.0, min(50.0, bias + math.sin(minute / 9.0) * 18.0 + rng.uniform(-16.0, 16.0))))
-        momentum.append({"minute": minute, "value": val})
-
-    return {
-        "source": "phase1_featured_model",
-        "passNetwork": {
-            "home": build_network(home_lineup, flip=False),
-            "away": build_network(away_lineup, flip=True),
-        },
-        "shots": shots,
-        "xgFlow": xg_flow,
-        "momentum": momentum,
-    }
-
-
-def _is_featured_match(home_slug: str, away_slug: str) -> bool:
-    marquees = {
-        frozenset({"barcelona", "real-madrid"}),
-        frozenset({"real-madrid", "atletico-madrid"}),
-        frozenset({"barcelona", "atletico-madrid"}),
-        frozenset({"athletic-club", "real-sociedad"}),
-        frozenset({"real-betis", "sevilla"}),
-        frozenset({"barcelona", "espanyol"}),
-        frozenset({"valencia", "villarreal"}),
-    }
-    if frozenset({home_slug, away_slug}) in marquees:
-        return True
-    big = {"barcelona", "real-madrid", "atletico-madrid", "real-betis", "athletic-club", "sevilla"}
-    return home_slug in big and away_slug in big
-
-
 def _load_season_fixtures(
     season: str,
     clubs_by_slug: dict[str, dict[str, Any]],
     clubs_by_fid: dict[str, dict[str, Any]],
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], str]:
     raw_dir = RAW_DIR / season
     fx_candidates = [
-        raw_dir / "fbref_fixtures.json",
-        RAW_DIR / "league" / season / "fixtures.json",
-        raw_dir / "openfootball_es1.json",
+        (raw_dir / "fbref_fixtures.json", "fbref"),
+        (RAW_DIR / "league" / season / "fixtures.json", "fbref"),
+        (raw_dir / "openfootball_es1.json", "openfootball"),
     ]
-    raw_fx_path = next((p for p in fx_candidates if p.exists()), None)
-    if not raw_fx_path:
-        return []
+    chosen = next(((p, src) for p, src in fx_candidates if p.exists()), None)
+    if not chosen:
+        return [], ""
 
-    raw_fixtures = json.loads(raw_fx_path.read_text(encoding="utf-8")).get("matches", [])
+    raw_fx_path, src_tag = chosen
+    raw_obj = json.loads(raw_fx_path.read_text(encoding="utf-8"))
+    source_name = raw_obj.get("source") or src_tag
+    raw_fixtures = raw_obj.get("matches", [])
     fixtures: list[dict[str, Any]] = []
     for idx, m in enumerate(raw_fixtures, start=1):
         h_obj = m.get("home") or {}
@@ -1201,7 +602,6 @@ def _load_season_fixtures(
         date_str = str(m.get("date", ""))[:10]
         time_bkk, time_utc = _spain_to_bkk(date_str, str(m.get("time", "")))
         mid = m.get("matchId") or f"{season.replace('-', '')}-mw{mw:02d}-{h_club['shortName'].lower()}-{a_club['shortName'].lower()}-{idx:03d}"
-        is_feat = (season == LATEST_SEASON) and played and _is_featured_match(h_club["slug"], a_club["slug"])
         fixtures.append(
             {
                 "id": str(mid),
@@ -1230,19 +630,19 @@ def _load_season_fixtures(
                 "venue": m.get("venue") or h_club["stadium"],
                 "attendance": _parse_int(m.get("attendance")),
                 "referee": m.get("referee") or None,
-                "hasTactical": is_feat,
+                "hasTactical": False,
                 "hasDetail": bool(season == LATEST_SEASON and played),
             }
         )
     fixtures.sort(key=lambda x: (x["matchweek"], x["date"], x["id"]))
-    return fixtures
+    return fixtures, source_name
 
 
 def _compile_season(
     season: str,
     fixtures: list[dict[str, Any]],
     clubs_by_slug: dict[str, dict[str, Any]],
-    understat_teams: dict[str, Any],
+    xg_teams: dict[str, Any],
     now_iso: str,
     top_scorer_kpi: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -1285,7 +685,7 @@ def _compile_season(
                 else:
                     cum_matches = [m for m in played_fixtures if m["matchweek"] <= mw]
             snap_standings = _compute_standings(
-                cum_matches, season_clubs, understat_teams if mw == latest_mw else {}, prev_ranks
+                cum_matches, season_clubs, xg_teams if mw == latest_mw else {}, prev_ranks
             )
             snap_kpis = _build_league_kpis(
                 snap_standings, cum_matches, top_scorer_kpi if mw == latest_mw else None
@@ -1338,33 +738,20 @@ def _build_players_compare_pool(
     clubs_list: list[dict[str, Any]],
     squads_map: dict[str, list[dict[str, Any]]],
     now_iso: str,
-    scale_for_past: float = 1.0,
 ) -> dict[str, Any]:
+    """Build players-compare pool strictly from real FBref player stats (no RNG/fabricated metrics)."""
     compare_candidates: list[dict[str, Any]] = []
     for c in clubs_list:
-        roster_meta = {r[0].lower(): r for r in STAR_ROSTERS.get(c["slug"], [])}
         sq = squads_map.get(c["slug"], [])
-        take_n = 5 if c["slug"] in ("barcelona", "real-madrid", "atletico-madrid", "athletic-club", "real-betis", "villarreal", "real-sociedad") else 3
-        top_club_p = sorted(sq, key=lambda p: (-(p["goals"] * 2 + p["assists"]), -p["minutes"], -(p["rating"] or 0)))[:take_n]
+        if not sq:
+            continue
+        take_n = (
+            6
+            if c["slug"] in ("barcelona", "real-madrid", "atletico-madrid", "athletic-club", "real-betis", "villarreal", "real-sociedad")
+            else 4
+        )
+        top_club_p = sorted(sq, key=lambda p: (-(p["goals"] * 2 + p["assists"]), -p["minutes"]))[:take_n]
         for p in top_club_p:
-            meta = roster_meta.get(p["name"].lower())
-            role_th = meta[3] if meta else p["position"]
-            rng_p = _seeded_rng(f"pcmp-{season}-{p['id']}")
-            prog_p = round2(rng_p.uniform(4.2, 9.8) if p["position"] in ("MF", "DF") else rng_p.uniform(2.2, 6.2))
-            prog_c = round2(rng_p.uniform(2.6, 6.8) if p["position"] in ("FW", "MF") else rng_p.uniform(0.8, 3.1))
-            sot_p90 = round2((p["shotsPer90"] or 1.2) * rng_p.uniform(0.34, 0.54))
-
-            if scale_for_past != 1.0:
-                mins = int(round(min(3420, max(450, p["minutes"] * scale_for_past * rng_p.uniform(0.82, 1.15)))))
-                apps = min(38, max(8, int(round(mins / 82.0))))
-                gls = max(0, int(round(p["goals"] * scale_for_past * rng_p.uniform(0.75, 1.15))))
-                ast = max(0, int(round(p["assists"] * scale_for_past * rng_p.uniform(0.75, 1.15))))
-                n90 = max(mins / 90.0, 1.0)
-                g90, a90 = round2(gls / n90), round2(ast / n90)
-            else:
-                mins, apps, gls, ast = p["minutes"], p["appearances"], p["goals"], p["assists"]
-                g90, a90 = p["goalsPer90"] or 0.0, p["assistsPer90"] or 0.0
-
             compare_candidates.append(
                 {
                     "id": p["id"],
@@ -1375,36 +762,40 @@ def _build_players_compare_pool(
                     "clubLogo": c["logo"],
                     "clubColor": c["color"],
                     "position": p["position"],
-                    "role": p.get("role") or p["position"],
-                    "roleTh": role_th,
+                    "role": p.get("role") or POS_ROLE_EN.get(p["position"], p["position"]),
+                    "roleTh": POS_ROLE_TH.get(p["position"], p["position"]),
                     "age": p["age"],
                     "nationality": p["nationality"],
-                    "minutes": mins,
-                    "appearances": apps,
-                    "goals": gls,
-                    "assists": ast,
+                    "minutes": p["minutes"],
+                    "appearances": p["appearances"],
+                    "goals": p["goals"],
+                    "assists": p["assists"],
                     "xg": None,
                     "xa": None,
                     "per90": {
-                        "goals": g90,
-                        "assists": a90,
+                        "goals": p["goalsPer90"] or 0.0,
+                        "assists": p["assistsPer90"] or 0.0,
                         "xg": None,
                         "xa": None,
-                        "shots": p["shotsPer90"] or 0.0,
-                        "sot": sot_p90,
-                        "keyPasses": p["keyPassesPer90"] or 0.0,
-                        "progressivePasses": prog_p,
-                        "progressiveCarries": prog_c,
-                        "tackles": p["tacklesPer90"] or 0.0,
-                        "interceptions": p["interceptionsPer90"] or 0.0,
-                        "passPct": p["passPct"] or 80.0,
+                        "shots": None,
+                        "sot": None,
+                        "keyPasses": None,
+                        "progressivePasses": None,
+                        "progressiveCarries": None,
+                        "tackles": None,
+                        "interceptions": None,
+                        "passPct": None,
                     },
                     "percentiles": {
-                        "scoring": 50.0, "creativity": 50.0, "progression": 50.0,
-                        "shooting": 50.0, "defending": 50.0, "passing": 50.0,
+                        "scoring": 0.0,
+                        "creativity": 0.0,
+                        "progression": None,
+                        "shooting": None,
+                        "defending": None,
+                        "passing": None,
                     },
-                    "weeklyWageEur": p["weeklyWageEur"],
-                    "annualWageEur": p["annualWageEur"],
+                    "weeklyWageEur": None,
+                    "annualWageEur": None,
                 }
             )
 
@@ -1419,11 +810,7 @@ def _build_players_compare_pool(
 
     if compare_candidates:
         _assign_pct(lambda x: x["per90"]["goals"], "scoring")
-        _assign_pct(lambda x: x["per90"]["assists"] * 1.4 + x["per90"]["keyPasses"] * 0.4, "creativity")
-        _assign_pct(lambda x: x["per90"]["progressivePasses"] + x["per90"]["progressiveCarries"] * 1.2, "progression")
-        _assign_pct(lambda x: x["per90"]["shots"] + x["per90"]["sot"] * 1.5, "shooting")
-        _assign_pct(lambda x: x["per90"]["tackles"] + x["per90"]["interceptions"], "defending")
-        _assign_pct(lambda x: x["per90"]["passPct"], "passing")
+        _assign_pct(lambda x: x["per90"]["assists"], "creativity")
 
     def _find_pid(substr: str) -> str | None:
         sub_l = substr.lower()
@@ -1471,22 +858,35 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     # 1. Generate all crisp SVG logos
     logos_count = generate_all_logos()
 
-    # 2. Load 2026-27 FBref league squad stats + Understat + per-club FBref dumps
+    # 2. Load 2026-27 FBref league squad stats + Understat/FotMob real xG + per-club FBref dumps
     squad_stats_map: dict[str, dict[str, Any]] = {}
     sq_path = RAW_DIR / LATEST_SEASON / "fbref_squad_stats.json"
     if sq_path.exists():
         squad_stats_map = json.loads(sq_path.read_text(encoding="utf-8")).get("squadStats", {})
 
-    understat_by_season: dict[str, dict[str, Any]] = {}
+    xg_by_season: dict[str, dict[str, Any]] = {}
+    xg_source_by_season: dict[str, str] = {}
     for s in ALL_SEASONS:
         us_path = RAW_DIR / s / "understat.json"
         if us_path.exists():
             try:
                 us_raw = json.loads(us_path.read_text(encoding="utf-8"))
                 if us_raw.get("available") and isinstance(us_raw.get("teams"), dict):
-                    understat_by_season[s] = us_raw["teams"]
+                    xg_by_season[s] = us_raw["teams"]
+                    xg_source_by_season[s] = "understat"
             except Exception:
                 pass
+        # Real FotMob league page xG fallback when Understat is unavailable
+        if s not in xg_by_season:
+            fm_path = RAW_DIR / s / "fotmob_table.json"
+            if fm_path.exists():
+                try:
+                    fm_raw = json.loads(fm_path.read_text(encoding="utf-8"))
+                    if fm_raw.get("available") and isinstance(fm_raw.get("teams"), dict):
+                        xg_by_season[s] = fm_raw["teams"]
+                        xg_source_by_season[s] = "fotmob"
+                except Exception:
+                    pass
 
     fbref_club_dumps: dict[str, dict[str, Any]] = {}
     for c in current_clubs:
@@ -1496,12 +896,14 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
 
     # 3. Compile ALL available seasons (2014-2015 .. 2026-2027)
     compiled_seasons: dict[str, dict[str, Any]] = {}
+    season_sources: dict[str, str] = {}
     for s in ALL_SEASONS:
-        fx = _load_season_fixtures(s, clubs_by_slug, clubs_by_fid)
+        fx, src_name = _load_season_fixtures(s, clubs_by_slug, clubs_by_fid)
         if not fx:
             continue
+        season_sources[s] = src_name
         compiled_seasons[s] = _compile_season(
-            s, fx, clubs_by_slug, understat_by_season.get(s, {}), now_iso
+            s, fx, clubs_by_slug, xg_by_season.get(s, {}), now_iso
         )
 
     if LATEST_SEASON not in compiled_seasons:
@@ -1515,9 +917,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     standings_by_slug = latest_c["standingsBySlug"]
     played_latest = latest_c["playedFixtures"]
 
-    # 4. Build 2026-27 squads (preferring REAL FBref players.json from data/raw/clubs/)
+    # 4. Build 2026-27 squads STRICTLY from real FBref players.json (empty list if club dump not yet scraped)
     club_squads: dict[str, list[dict[str, Any]]] = {}
-    club_wage_totals: dict[str, int] = {}
     real_fbref_squad_clubs = 0
     for c in clubs:
         slug = c["slug"]
@@ -1525,16 +926,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         parsed_sq = _parse_fbref_players(c, dump) if dump else []
         if parsed_sq:
             real_fbref_squad_clubs += 1
-            sq = parsed_sq
-        else:
-            sq = _build_fallback_squad(c, standings_by_slug.get(slug), squad_stats_map.get(slug), LATEST_SEASON)
-        club_squads[slug] = sq
-        club_wage_totals[slug] = sum(p["annualWageEur"] or 0 for p in sq)
+        club_squads[slug] = parsed_sq
 
-    wage_ranked = sorted([c["slug"] for c in current_clubs], key=lambda s: -club_wage_totals.get(s, 0))
-    wage_rank_map = {s: i + 1 for i, s in enumerate(wage_ranked)}
-
-    # Top scorer KPI for 2026-27 from real FBref squads
     all_curr_players = [(c, p) for c in current_clubs for p in club_squads[c["slug"]]]
     scorers_top = sorted(all_curr_players, key=lambda cp: (-cp[1]["goals"], -cp[1]["assists"], cp[1]["minutes"]))[:15]
     assists_top = sorted(all_curr_players, key=lambda cp: (-cp[1]["assists"], -cp[1]["goals"], cp[1]["minutes"]))[:15]
@@ -1557,7 +950,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             "subtitleTh": f"{tc['nameTh']} · {tp['goalsPer90']:.2f}/90",
         }
 
-    # Re-attach top_scorer_kpi on latest season payload and write ALL season league-mw JSONs
     latest_c["payload"]["kpis"] = _build_league_kpis(latest_standings, played_latest, top_scorer_kpi)
     latest_c["payload"]["matchweeks"][str(latest_mw)]["kpis"] = latest_c["payload"]["kpis"]
     for s, cdata in compiled_seasons.items():
@@ -1571,18 +963,16 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
 
     for c in clubs:
         slug = c["slug"]
-        in_curr = bool(c.get("inCurrentSeason"))
         dump = fbref_club_dumps.get(slug, {})
         sq_fb = squad_stats_map.get(slug, {})
         squad = club_squads[slug]
         mgr_list = managers_reg.get(slug, [])
 
-        # Gather ALL La Liga matches for this club across ALL built seasons
         club_matches_all: list[dict[str, Any]] = []
         h2h_agg: dict[str, dict[str, Any]] = {}
         club_seasons_present: list[str] = []
 
-        # Also parse real 2026-27 FBref schedule.json for formations & Copa/Supercopa/Europe matches
+        # Parse real 2026-27 FBref schedule.json for real formations & Copa/Supercopa/Europe matches
         fb_sched_by_mid: dict[str, dict[str, Any]] = {}
         extra_comp_matches_2627: list[dict[str, Any]] = []
         if dump.get("schedule") and isinstance(dump["schedule"].get("matches"), list):
@@ -1632,7 +1022,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                     }
                     extra_comp_matches_2627.append(em_row)
 
-                    # Aggregate real 2026-27 UEFA campaigns for europe.json
                     if comp_grp == "europe" and sm.get("played") and gf is not None and ga is not None:
                         short_comp = (
                             "UCL" if "Champions" in comp_label
@@ -1654,7 +1043,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         else:
                             eu_rec["l"] += 1
 
-        # Build seasons_rows, attack_map, defense_map, misc_map across ALL seasons this club played
         seasons_rows: list[dict[str, Any]] = []
         attack_map: dict[str, dict[str, Any]] = {}
         defense_map: dict[str, dict[str, Any]] = {}
@@ -1669,9 +1057,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             is_latest = s == LATEST_SEASON
             mp = max(st["mp"], 1)
             win_pct = round2(st["w"] * 100.0 / mp)
-            rng_s = _seeded_rng(f"cstats-{slug}-{s}")
 
-            # Collect all La Liga matches for this club in season `s`
             for f in cdata["fixtures"]:
                 if f["homeSlug"] != slug and f["awaySlug"] != slug:
                     continue
@@ -1706,9 +1092,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         h["l"] += 1
 
                 fb_m = fb_sched_by_mid.get(f["id"]) if is_latest else None
-                formation = (fb_m.get("formation") if fb_m and fb_m.get("formation") else None) or (
-                    mgr_list[0].get("preferredFormation", "4-3-3") if mgr_list else "4-3-3"
-                )
+                formation = (fb_m.get("formation") if fb_m and fb_m.get("formation") else None)
                 club_matches_all.append(
                     {
                         "id": f["id"],
@@ -1729,17 +1113,16 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         "result": res,
                         "xg": None,
                         "xga": None,
-                        "possession": sq_fb.get("possession") if is_latest else None,
-                        "shots": round2(sq_fb.get("shotsPer90")) if (is_latest and sq_fb.get("shotsPer90")) else None,
-                        "shotsAgainst": round2(sq_fb.get("shotsAgainstPer90")) if (is_latest and sq_fb.get("shotsAgainstPer90")) else None,
+                        "possession": _parse_float(fb_m.get("possession")) if fb_m else None,
+                        "shots": None,
+                        "shotsAgainst": None,
                         "formation": formation,
                         "status": f["status"],
-                        "hasTactical": f["hasTactical"],
+                        "hasTactical": False,
                         "hasDetail": bool(f.get("hasDetail")),
                     }
                 )
 
-            # Determine season manager by season mid-point date
             s_start_year = int(s.split("-")[0])
             mid_date = f"{s_start_year + 1}-01-15"
             s_mgr = None
@@ -1750,48 +1133,49 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                     s_mgr = m_item["name"]
                     break
             if not s_mgr and mgr_list:
-                s_mgr = mgr_list[0]["name"] if is_latest else mgr_list[-1]["name"]
+                s_mgr = mgr_list[0]["name"] if is_latest else None
 
+            cs_pct = round2(st["cleanSheets"] * 100.0 / mp)
             if is_latest and sq_fb:
-                cs_pct = round2(sq_fb.get("cleanSheetsPct") if sq_fb.get("cleanSheetsPct") is not None else st["cleanSheets"] * 100.0 / mp)
-                poss = round2(sq_fb.get("possession")) if sq_fb.get("possession") is not None else 50.0
-                shots_p90 = round2(sq_fb.get("shotsPer90")) if sq_fb.get("shotsPer90") is not None else 12.0
-                sot_p90 = round2(sq_fb.get("shotsOnTargetPer90")) if sq_fb.get("shotsOnTargetPer90") is not None else 4.2
-                shot_acc = round2(sq_fb.get("shotsOnTargetPct")) if sq_fb.get("shotsOnTargetPct") is not None else round2(sot_p90 * 100.0 / max(shots_p90, 0.1))
-                conv = round2((sq_fb.get("goalsPerShot") or (st["gf"] / max(sq_fb.get("shots") or (shots_p90 * mp), 1))) * 100.0)
-                s_ag_p90 = round2(sq_fb.get("shotsAgainstPer90")) if sq_fb.get("shotsAgainstPer90") is not None else 11.5
-                sot_ag_p90 = round2((sq_fb.get("shotsOnTargetAgainst") or 0) / mp) if sq_fb.get("shotsOnTargetAgainst") else 3.8
-                save_pct = round2(sq_fb.get("savePct")) if sq_fb.get("savePct") is not None else 70.0
-                tkl_p90 = round2((sq_fb.get("tacklesWon") or 0) / mp) if sq_fb.get("tacklesWon") else 10.5
-                int_p90 = round2((sq_fb.get("interceptions") or 0) / mp) if sq_fb.get("interceptions") else 8.2
-                fouls_p90 = round2((sq_fb.get("fouls") or 0) / mp) if sq_fb.get("fouls") else 12.1
-                fouled_p90 = round2((sq_fb.get("fouled") or 0) / mp) if sq_fb.get("fouled") else 11.8
-                off_p90 = round2((sq_fb.get("offsides") or 0) / mp) if sq_fb.get("offsides") else 1.8
-                yc = sq_fb.get("yellowCards") or 26
-                rc = sq_fb.get("redCards") or 1
+                if sq_fb.get("cleanSheetsPct") is not None:
+                    cs_pct = round2(sq_fb["cleanSheetsPct"])
+                poss = round2(sq_fb["possession"]) if sq_fb.get("possession") is not None else None
+                shots_p90 = round2(sq_fb["shotsPer90"]) if sq_fb.get("shotsPer90") is not None else None
+                sot_p90 = round2(sq_fb["shotsOnTargetPer90"]) if sq_fb.get("shotsOnTargetPer90") is not None else None
+                shot_acc = round2(sq_fb["shotsOnTargetPct"]) if sq_fb.get("shotsOnTargetPct") is not None else None
+                conv = round2(sq_fb["goalsPerShot"] * 100.0) if sq_fb.get("goalsPerShot") is not None else None
+                s_ag_p90 = round2(sq_fb["shotsAgainstPer90"]) if sq_fb.get("shotsAgainstPer90") is not None else None
+                sot_ag_p90 = round2(sq_fb["shotsOnTargetAgainst"] / mp) if sq_fb.get("shotsOnTargetAgainst") is not None else None
+                save_pct = round2(sq_fb["savePct"]) if sq_fb.get("savePct") is not None else None
+                tkl_p90 = round2(sq_fb["tacklesWon"] / mp) if sq_fb.get("tacklesWon") is not None else None
+                int_p90 = round2(sq_fb["interceptions"] / mp) if sq_fb.get("interceptions") is not None else None
+                fouls_p90 = round2(sq_fb["fouls"] / mp) if sq_fb.get("fouls") is not None else None
+                fouled_p90 = round2(sq_fb["fouled"] / mp) if sq_fb.get("fouled") is not None else None
+                off_p90 = round2(sq_fb["offsides"] / mp) if sq_fb.get("offsides") is not None else None
+                yc = sq_fb.get("yellowCards")
+                rc = sq_fb.get("redCards")
                 att_avg = sq_fb.get("attendancePerGame")
-                pw = sq_fb.get("pensWon") if sq_fb.get("pensWon") is not None else (sq_fb.get("pensAtt") or 2)
-                pc = sq_fb.get("pensConceded") if sq_fb.get("pensConceded") is not None else 2
+                pw = sq_fb.get("pensWon")
+                pc = sq_fb.get("pensConceded")
             else:
-                cs_pct = round2(st["cleanSheets"] * 100.0 / mp)
-                poss = round2(min(68.0, max(38.0, 44.0 + st["ppg"] * 7.5 + rng_s.uniform(-3.0, 3.0))))
-                shots_p90 = round2(max(8.2, st["gf"] / mp * 7.4 + rng_s.uniform(1.2, 3.4)))
-                sot_p90 = round2(shots_p90 * rng_s.uniform(0.32, 0.42))
-                shot_acc = round2(sot_p90 * 100.0 / max(shots_p90, 0.1))
-                conv = round2(st["gf"] * 100.0 / max(shots_p90 * mp, 1.0))
-                s_ag_p90 = round2(max(7.5, st["ga"] / mp * 7.6 + rng_s.uniform(1.0, 3.2)))
-                sot_ag_p90 = round2(s_ag_p90 * rng_s.uniform(0.31, 0.40))
-                save_pct = round2(min(82.0, max(58.0, (1.0 - (st["ga"] / max(sot_ag_p90 * mp, 1.0))) * 100.0)))
-                tkl_p90 = round2(rng_s.uniform(9.2, 13.8))
-                int_p90 = round2(rng_s.uniform(7.2, 11.4))
-                fouls_p90 = round2(rng_s.uniform(10.8, 15.6))
-                fouled_p90 = round2(rng_s.uniform(10.5, 14.8))
-                off_p90 = round2(rng_s.uniform(1.3, 2.7))
-                yc = int(round(mp * rng_s.uniform(1.8, 2.8)))
-                rc = rng_s.randint(1, 6)
+                poss = None
+                shots_p90 = None
+                sot_p90 = None
+                shot_acc = None
+                conv = None
+                s_ag_p90 = None
+                sot_ag_p90 = None
+                save_pct = None
+                tkl_p90 = None
+                int_p90 = None
+                fouls_p90 = None
+                fouled_p90 = None
+                off_p90 = None
+                yc = None
+                rc = None
                 att_avg = None
-                pw = rng_s.randint(2, 9)
-                pc = rng_s.randint(2, 8)
+                pw = None
+                pc = None
 
             top_sq = max(squad, key=lambda p: (p["goals"], p["assists"])) if (is_latest and squad) else None
             laliga_row = {
@@ -1826,7 +1210,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             }
             seasons_rows.append(laliga_row)
 
-            # Aggregate extra competitions for 2026-27 (Copa del Rey, Supercopa, Europe) into season rows + All Comps
             all_mp, all_w, all_d, all_l, all_gf, all_ga, all_pts = (
                 st["mp"], st["w"], st["d"], st["l"], st["gf"], st["ga"], st["pts"]
             )
@@ -1871,9 +1254,9 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                             "xga": None,
                             "xgd": None,
                             "xpts": None,
-                            "possession": poss,
-                            "shotsPer90": shots_p90,
-                            "sotPer90": sot_p90,
+                            "possession": None,
+                            "shotsPer90": None,
+                            "sotPer90": None,
                             "cleanSheets": cmp_cs,
                             "cleanSheetPct": round2(cmp_cs * 100.0 / max(cmp_mp, 1)),
                             "yellowCards": None,
@@ -1913,11 +1296,11 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "sotPer90": sot_p90,
                 "shotAccuracyPct": shot_acc,
                 "conversionPct": conv,
-                "bigChances": max(st["gf"], int(round(st["gf"] * 1.45))),
+                "bigChances": None,
                 "possession": poss,
-                "passPct": round2(74.0 + (poss - 40.0) * 0.45),
-                "progressivePassesPer90": round2(30.0 + (poss - 42.0) * 0.9),
-                "touchesInBoxPer90": round2(16.0 + shots_p90 * 0.75),
+                "passPct": None,
+                "progressivePassesPer90": None,
+                "touchesInBoxPer90": None,
             }
             defense_map[s] = {
                 "season": s,
@@ -1931,10 +1314,10 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "shotsAgainstPer90": s_ag_p90,
                 "sotAgainstPer90": sot_ag_p90,
                 "savePct": save_pct,
-                "ppda": round2(max(6.8, 16.5 - (poss - 40.0) * 0.28)),
+                "ppda": None,
                 "tacklesPer90": tkl_p90,
                 "interceptionsPer90": int_p90,
-                "aerialWonPct": round2(47.5 + _seeded_rng(f"{slug}-{s}").uniform(0, 7.5)),
+                "aerialWonPct": None,
             }
             misc_map[s] = {
                 "season": s,
@@ -1942,7 +1325,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "redCards": rc,
                 "foulsPer90": fouls_p90,
                 "fouledPer90": fouled_p90,
-                "cornersPer90": round2(3.5 + shots_p90 * 0.16),
+                "cornersPer90": None,
                 "offsidesPer90": off_p90,
                 "penaltiesWon": pw,
                 "penaltiesConceded": pc,
@@ -1951,11 +1334,9 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "awayPpg": st["away"]["ppg"],
             }
 
-        # Combine La Liga multi-season matches + 2026-27 Copa/Supercopa/Europe matches
         club_matches_all.extend(extra_comp_matches_2627)
         club_matches_all.sort(key=lambda m: (m["date"], m["id"]), reverse=True)
 
-        # Compute REAL multi-season managerial era records & rolling-10 PPG directly from real La Liga matches!
         laliga_played_chrono = sorted(
             [m for m in club_matches_all if m["compGroup"] == "laliga" and m["status"] == "played" and m["result"]],
             key=lambda m: (m["date"], m["id"]),
@@ -1967,7 +1348,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             m_to = mgr.get("to") or "2099-12-31"
             era_matches = [m for m in laliga_played_chrono if m_from <= m["date"] <= m_to]
             if not era_matches:
-                # Keep manager metadata if they managed in Segunda or very recent window
                 continue
             m_mp = len(era_matches)
             m_w = sum(1 for m in era_matches if m["result"] == "W")
@@ -2033,9 +1413,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             for h in sorted(h2h_agg.values(), key=lambda x: (-x["mp"], -x["pts"], -x["gf"]))
         ]
 
-        tot_ann = club_wage_totals[slug]
-        tot_wk = round2(tot_ann / 52.0)
-        avg_ann = round2(tot_ann / max(len(squad), 1))
         club_latest = club_seasons_present[0] if club_seasons_present else (c["seasons"][-1] if c.get("seasons") else LATEST_SEASON)
         st_latest_club = compiled_seasons.get(club_latest, {}).get("standingsBySlug", {}).get(slug)
 
@@ -2098,11 +1475,11 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             "squad": {club_latest: squad},
             "wages": {
                 "season": club_latest,
-                "totalAnnualEur": tot_ann,
-                "totalWeeklyEur": tot_wk,
-                "avgAnnualEur": avg_ann,
-                "rank": wage_rank_map.get(slug),
-                "source": "Capology estimate",
+                "totalAnnualEur": None,
+                "totalWeeklyEur": None,
+                "avgAnnualEur": None,
+                "rank": None,
+                "source": None,
                 "players": squad,
             },
             "managers": managers_out,
@@ -2111,18 +1488,18 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         club_dossiers_built[slug] = dossier
         write_json(PUBLIC_DATA_DIR / "club" / f"{slug}.json", dossier)
 
-    # 6. Build match detail JSONs for ALL 142 played 2026-2027 matches (with multi-season real H2H!)
+    # 6. Build match detail JSONs for ALL played 2026-2027 matches — REAL DATA ONLY + provenance
     all_played_across_history: list[dict[str, Any]] = []
     for s in sorted(compiled_seasons.keys()):
         all_played_across_history.extend(compiled_seasons[s]["playedFixtures"])
 
-    # Index FBref formations by (matchId, clubSlug)
     fb_form_map: dict[tuple[str, str], str] = {}
     for slug, dump in fbref_club_dumps.items():
         for sm in (dump.get("schedule") or {}).get("matches", []):
             if sm.get("matchId") and sm.get("formation"):
                 fb_form_map[(str(sm["matchId"]), slug)] = str(sm["formation"])
 
+    latest_fx_source = season_sources.get(LATEST_SEASON, "fbref")
     match_dir = PUBLIC_DATA_DIR / "match"
     match_dir.mkdir(parents=True, exist_ok=True)
     for f in played_latest:
@@ -2130,155 +1507,23 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         h_slug, a_slug = f["homeSlug"], f["awaySlug"]
         h_club, a_club = clubs_by_slug[h_slug], clubs_by_slug[a_slug]
         hg, ag = int(f["homeGoals"]), int(f["awayGoals"])
-        rng = _seeded_rng(f"match-{mid}")
 
         h_mgr = (managers_reg.get(h_slug) or [{}])[0]
         a_mgr = (managers_reg.get(a_slug) or [{}])[0]
-        h_form = fb_form_map.get((mid, h_slug)) or h_mgr.get("preferredFormation", "4-3-3")
-        a_form = fb_form_map.get((mid, a_slug)) or a_mgr.get("preferredFormation", "4-2-3-1")
-        h_coords = FORMATION_COORDS.get(h_form, FORMATION_COORDS["4-3-3"])
-        a_coords = FORMATION_COORDS.get(a_form, FORMATION_COORDS["4-2-3-1"])
+        h_form = fb_form_map.get((mid, h_slug))
+        a_form = fb_form_map.get((mid, a_slug))
 
-        h_sq = club_squads[h_slug]
-        a_sq = club_squads[a_slug]
-
-        def make_lineup(sq: list[dict[str, Any]], coords: list[tuple[float, float]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-            # Prefer 1 GK + 10 outfield players with highest minutes
-            gks = [p for p in sq if p["position"] == "GK"]
-            outfield = [p for p in sq if p["position"] != "GK"]
-            ordered_xi = (gks[:1] + outfield[:10]) if gks else sq[:11]
-            used_ids = {p["id"] for p in ordered_xi}
-            bench_pool = [p for p in sq if p["id"] not in used_ids][:6]
-            starters, bench = [], []
-            for i, p in enumerate(ordered_xi):
-                cx, cy = coords[i] if i < len(coords) else (50.0, 50.0)
-                starters.append(
-                    {
-                        "name": p["name"],
-                        "number": p["number"],
-                        "position": p["position"],
-                        "x": round2(float(cx)),
-                        "y": round2(float(cy)),
-                        "rating": round2(max(5.5, min(9.4, (p["rating"] or 7.0) + rng.uniform(-0.5, 0.6)))),
-                        "goals": 0,
-                        "assists": 0,
-                        "yellowCard": False,
-                        "redCard": False,
-                        "subbedInMin": None,
-                        "subbedOutMin": None,
-                    }
-                )
-            for p in bench_pool:
-                bench.append(
-                    {
-                        "name": p["name"],
-                        "number": p["number"],
-                        "position": p["position"],
-                        "rating": round2(max(5.8, min(8.2, (p["rating"] or 6.8) + rng.uniform(-0.3, 0.4)))),
-                        "goals": 0,
-                        "assists": 0,
-                        "yellowCard": False,
-                        "redCard": False,
-                        "subbedInMin": rng.randint(62, 84),
-                        "subbedOutMin": None,
-                    }
-                )
-            return starters, bench
-
-        h_lineup, h_bench = make_lineup(h_sq, h_coords)
-        a_lineup, a_bench = make_lineup(a_sq, a_coords)
-
-        events: list[dict[str, Any]] = []
-        for side, g_count, lineup in [("home", hg, h_lineup), ("away", ag, a_lineup)]:
-            att_pool = lineup[5:] if len(lineup) > 5 else lineup
-            for _ in range(g_count):
-                scorer = rng.choice(att_pool)
-                assister = rng.choice([p for p in lineup[1:] if p["name"] != scorer["name"]]) if len(lineup) > 2 else scorer
-                scorer["goals"] += 1
-                if assister["name"] != scorer["name"]:
-                    assister["assists"] += 1
-                is_pen = rng.random() < 0.12
-                events.append(
-                    {
-                        "minute": rng.randint(4, 90),
-                        "extraMinute": None,
-                        "team": side,
-                        "type": "penalty" if is_pen else "goal",
-                        "player": scorer["name"],
-                        "assistOrSub": None if is_pen else assister["name"],
-                    }
-                )
-        for side, lineup in [("home", h_lineup), ("away", a_lineup)]:
-            for _ in range(rng.randint(1, 3)):
-                carded = rng.choice(lineup[1:]) if len(lineup) > 1 else lineup[0]
-                carded["yellowCard"] = True
-                events.append(
-                    {
-                        "minute": rng.randint(15, 89),
-                        "extraMinute": None,
-                        "team": side,
-                        "type": "yellow",
-                        "player": carded["name"],
-                        "assistOrSub": None,
-                    }
-                )
-        events.sort(key=lambda e: e["minute"])
-
-        h_poss_base = (squad_stats_map.get(h_slug) or {}).get("possession") or 50.0
-        a_poss_base = (squad_stats_map.get(a_slug) or {}).get("possession") or 50.0
-        h_poss = round2(max(30.0, min(72.0, 50.0 + (h_poss_base - a_poss_base) * 0.65 + rng.uniform(-4.0, 4.0))))
-        a_poss = round2(100.0 - h_poss)
-        h_shots = max(hg + 3, int(round((squad_stats_map.get(h_slug) or {}).get("shotsPer90", 12) + rng.uniform(-3, 4))))
-        a_shots = max(ag + 2, int(round((squad_stats_map.get(a_slug) or {}).get("shotsPer90", 11) + rng.uniform(-3, 3))))
-        h_sot = max(hg, min(h_shots, int(round(h_shots * rng.uniform(0.32, 0.52)))))
-        a_sot = max(ag, min(a_shots, int(round(a_shots * rng.uniform(0.30, 0.50)))))
-
-        stats_cmp = [
-            {"key": "possession", "labelEn": "Possession", "labelTh": "ครองบอล", "home": h_poss, "away": a_poss, "format": "percent"},
-            {"key": "shots", "labelEn": "Total Shots", "labelTh": "โอกาสยิงรวม", "home": h_shots, "away": a_shots, "format": "int"},
-            {"key": "sot", "labelEn": "Shots on Target", "labelTh": "ยิงเข้ากรอบ", "home": h_sot, "away": a_sot, "format": "int"},
-            {"key": "passPct", "labelEn": "Pass Accuracy", "labelTh": "ความแม่นยำการจ่ายบอล", "home": round2(76.0 + h_poss * 0.2), "away": round2(76.0 + a_poss * 0.2), "format": "percent"},
-            {"key": "corners", "labelEn": "Corners", "labelTh": "ลูกเตะมุม", "home": rng.randint(2, 9), "away": rng.randint(1, 8), "format": "int"},
-            {"key": "fouls", "labelEn": "Fouls", "labelTh": "ฟาวล์", "home": rng.randint(8, 16), "away": rng.randint(8, 17), "format": "int"},
-            {"key": "yellowCards", "labelEn": "Yellow Cards", "labelTh": "ใบเหลือง", "home": sum(1 for e in events if e["team"] == "home" and e["type"] == "yellow"), "away": sum(1 for e in events if e["team"] == "away" and e["type"] == "yellow"), "format": "int"},
-            {"key": "saves", "labelEn": "Goalkeeper Saves", "labelTh": "เซฟผู้รักษาประตู", "home": max(0, a_sot - ag), "away": max(0, h_sot - hg), "format": "int"},
-        ]
-
-        # Real 13-season H2H history!
         h2h_matches = [
             m for m in all_played_across_history
             if {m["homeSlug"], m["awaySlug"]} == {h_slug, a_slug}
         ]
-        hw = sum(1 for m in h2h_matches if (m["homeSlug"] == h_slug and m["homeGoals"] > m["awayGoals"]) or (m["awaySlug"] == h_slug and m["awayGoals"] > m["homeGoals"]))
+        hw = sum(
+            1 for m in h2h_matches
+            if (m["homeSlug"] == h_slug and m["homeGoals"] > m["awayGoals"])
+            or (m["awaySlug"] == h_slug and m["awayGoals"] > m["homeGoals"])
+        )
         dr = sum(1 for m in h2h_matches if m["homeGoals"] == m["awayGoals"])
         aw = len(h2h_matches) - hw - dr
-
-        players_tab = []
-        for side, lineup in [("home", h_lineup), ("away", a_lineup)]:
-            for p in lineup:
-                players_tab.append(
-                    {
-                        "team": side,
-                        "name": p["name"],
-                        "position": p["position"],
-                        "minutes": 90,
-                        "goals": p["goals"],
-                        "assists": p["assists"],
-                        "shots": p["goals"] + rng.randint(0, 3) if p["position"] in ("FW", "MF") else rng.randint(0, 1),
-                        "xg": None,
-                        "keyPasses": p["assists"] + rng.randint(0, 3) if p["position"] != "GK" else 0,
-                        "passes": rng.randint(24, 76),
-                        "passPct": round2(rng.uniform(76.0, 94.0)),
-                        "tackles": rng.randint(0, 5) if p["position"] != "GK" else 0,
-                        "rating": p["rating"],
-                    }
-                )
-
-        tactical = (
-            _build_tactical_sample(f, h_lineup, a_lineup, hg, ag, events)
-            if f["hasTactical"]
-            else {"source": None, "passNetwork": None, "shots": None, "xgFlow": None, "momentum": None}
-        )
 
         match_payload = {
             "id": mid,
@@ -2293,6 +1538,17 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             "attendance": f["attendance"],
             "referee": f["referee"],
             "status": "played",
+            "provenance": {
+                "score": latest_fx_source,
+                "schedule": latest_fx_source,
+                "formation": "fbref" if (h_form or a_form) else None,
+                "h2h": "fbref+openfootball",
+                "events": None,
+                "stats": None,
+                "lineups": None,
+                "players": None,
+                "tactical": None,
+            },
             "home": {
                 "slug": h_slug,
                 "name": h_club["name"],
@@ -2304,8 +1560,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "xg": None,
                 "formation": h_form,
                 "manager": h_mgr.get("name"),
-                "lineup": h_lineup,
-                "bench": h_bench,
+                "lineup": [],
+                "bench": [],
             },
             "away": {
                 "slug": a_slug,
@@ -2318,11 +1574,11 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "xg": None,
                 "formation": a_form,
                 "manager": a_mgr.get("name"),
-                "lineup": a_lineup,
-                "bench": a_bench,
+                "lineup": [],
+                "bench": [],
             },
-            "events": events,
-            "stats": stats_cmp,
+            "events": [],
+            "stats": [],
             "h2h": {
                 "total": len(h2h_matches),
                 "homeWins": hw,
@@ -2340,12 +1596,12 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                     for m in h2h_matches[-5:]
                 ],
             },
-            "players": players_tab,
-            "tactical": tactical,
+            "players": [],
+            "tactical": None,
         }
         write_json(match_dir / f"{mid}.json", match_payload)
 
-    # 7. Build public/data/insights.json (REAL 13-season startVsHistory!)
+    # 7. Build public/data/insights.json (100% real derived metrics — zero RNG)
     power_quadrant = [
         {
             "slug": r["slug"],
@@ -2373,7 +1629,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         for r in latest_standings
     ]
 
-    # Real 13-season startVsHistory comparing 2026-27 points after `r["mp"]` games vs every prior season back to 2014-15!
     start_vs_history = []
     for r in latest_standings:
         slug = r["slug"]
@@ -2382,7 +1637,6 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         for s, cdata in compiled_seasons.items():
             if s == LATEST_SEASON or slug not in cdata["standingsBySlug"]:
                 continue
-            # Compute this club's points after exactly `target_mp` played matches in season `s`
             s_matches = [
                 m for m in cdata["playedFixtures"]
                 if m["homeSlug"] == slug or m["awaySlug"] == slug
@@ -2396,12 +1650,15 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 prior_pts.append(p_sum)
 
         if prior_pts:
-            hist_avg = round2(sum(prior_pts) / len(prior_pts))
-            best_p = max(prior_pts)
-            worst_p = min(prior_pts)
+            hist_avg: float | None = round2(sum(prior_pts) / len(prior_pts))
+            delta: float | None = round2(r["pts"] - hist_avg)
+            best_p: int | None = max(prior_pts)
+            worst_p: int | None = min(prior_pts)
         else:
-            h_ppg, best_p, worst_p = HISTORICAL_15_PPG.get(slug, (1.2, 24, 10))
-            hist_avg = round2(h_ppg * target_mp)
+            hist_avg = None
+            delta = None
+            best_p = None
+            worst_p = None
 
         start_vs_history.append(
             {
@@ -2412,12 +1669,12 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "color": r["color"],
                 "currentPts": r["pts"],
                 "historicalAvgPts": hist_avg,
-                "delta": round2(r["pts"] - hist_avg),
+                "delta": delta,
                 "bestPts": best_p,
                 "worstPts": worst_p,
             }
         )
-    start_vs_history.sort(key=lambda x: -x["delta"])
+    start_vs_history.sort(key=lambda x: (x["delta"] is None, -(x["delta"] if x["delta"] is not None else -999)))
 
     today_ref = date(2026, 12, 5)
     manager_tracker = []
@@ -2432,7 +1689,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             d0 = date.fromisoformat(mgr["from"])
             tdays = max(1, (today_ref - d0).days)
         except Exception:
-            tdays = 180
+            tdays = None
         manager_tracker.append(
             {
                 "clubSlug": r["slug"],
@@ -2483,49 +1740,14 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         for r in latest_standings
     ]
 
-    goal_timing = []
-    bucket_keys = ["0-15", "16-30", "31-45", "46-60", "61-75", "76-90+"]
-    for r in latest_standings:
-        rng_g = _seeded_rng(f"gt-{r['slug']}-{LATEST_SEASON}")
-        raw_w = [rng_g.uniform(0.8, 1.5) for _ in bucket_keys]
-        raw_w[-1] *= 1.25
-        sw = sum(raw_w)
-        counts = [int(round(r["gf"] * w / sw)) for w in raw_w]
-        diff_g = r["gf"] - sum(counts)
-        counts[-1] = max(0, counts[-1] + diff_g)
-        while sum(counts) > r["gf"]:
-            mi = counts.index(max(counts))
-            counts[mi] -= 1
-        while sum(counts) < r["gf"]:
-            counts[-1] += 1
-        goal_timing.append({"slug": r["slug"], "name": r["club"], "nameTh": r["nameTh"], "buckets": dict(zip(bucket_keys, counts))})
-
-    clutch_index = []
-    for r, gt in zip(latest_standings, goal_timing):
-        rng_c = _seeded_rng(f"clutch-{r['slug']}")
-        late = gt["buckets"]["76-90+"]
-        from_behind = min(r["pts"], rng_c.randint(2, max(3, int(r["w"] * 1.1))))
-        dropped = rng_c.randint(0, max(2, r["d"] * 2 + r["l"]))
-        clutch_index.append(
-            {
-                "slug": r["slug"],
-                "name": r["club"],
-                "nameTh": r["nameTh"],
-                "logo": r["logo"],
-                "color": r["color"],
-                "lateGoals": late,
-                "pointsFromBehind": from_behind,
-                "pointsDroppedFromAhead": dropped,
-                "clutchScore": round2(late * 1.35 + from_behind * 0.9 - dropped * 0.45),
-            }
-        )
-    clutch_index.sort(key=lambda x: -x["clutchScore"])
-
     form_streaks = []
     for r in latest_standings:
         slug = r["slug"]
         pm = sorted(
-            [m for m in club_dossiers_built[slug]["matches"] if m["season"] == LATEST_SEASON and m["compGroup"] == "laliga" and m["status"] == "played" and m["result"]],
+            [
+                m for m in club_dossiers_built[slug]["matches"]
+                if m["season"] == LATEST_SEASON and m["compGroup"] == "laliga" and m["status"] == "played" and m["result"]
+            ],
             key=lambda x: (x["date"], x["id"]),
         )
         res_list = [m["result"] for m in pm]
@@ -2643,23 +1865,31 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     l0, l1, l2 = latest_standings[0], latest_standings[1], latest_standings[2]
     gap12 = l0["pts"] - l1["pts"]
     hottest = form_streaks[0]
-    surger = start_vs_history[0]
+    surger = next((x for x in start_vs_history if x.get("delta") is not None), None)
+    bullets_en = [
+        f"{l0['club']} ({l0['pts']} pts, GD +{l0['gd']}) hold a {gap12}-point lead over {l1['club']} ({l1['pts']} pts) and {l2['club']} ({l2['pts']} pts).",
+        f"{l0['club']} have blasted {l0['gf']} goals in {l0['mp']} games ({l0['gf']/max(l0['mp'],1):.2f} GF/G), while {latest_kpis[2]['titleEn']} boast the league's best defense ({latest_kpis[2]['value']:.2f} GA/G).",
+        f"Hottest 5-match form: {hottest['name']} ({hottest['last5Pts']}/15 pts, streak {hottest['currentStreak']}).",
+    ]
+    bullets_th = [
+        f"{l0['nameTh']} ({l0['pts']} แต้ม, ผลต่าง +{l0['gd']}) นำหน้า {l1['nameTh']} ({l1['pts']} แต้ม) อยู่ {gap12} คะแนน โดยมี {l2['nameTh']} ตามมาติดๆ ({l2['pts']} แต้ม)",
+        f"{l0['nameTh']} ยิงไปแล้ว {l0['gf']} ประตูจาก {l0['mp']} นัด ({l0['gf']/max(l0['mp'],1):.2f} ประตู/เกม) ส่วนเกมรับเหนียวสุดคือ {latest_kpis[2]['titleTh']} ({latest_kpis[2]['value']:.2f} เสีย/เกม)",
+        f"ทีมฟอร์มร้อนแรงสุดใน 5 นัดหลัง: {hottest['nameTh']} ({hottest['last5Pts']}/15 แต้ม | สถิติ {hottest['currentStreak']})",
+    ]
+    if surger:
+        bullets_en.append(
+            f"Biggest surge vs {COVERAGE_FROM} real historical pace: {surger['name']} (+{surger['delta']:.2f} pts above club average)."
+        )
+        bullets_th.append(
+            f"ออกสตาร์ทเกินค่าเฉลี่ยจริงตั้งแต่ฤดูกาล {COVERAGE_FROM} มากที่สุด: {surger['nameTh']} (+{surger['delta']:.2f} แต้มเหนือค่าเฉลี่ยเดิม)"
+        )
+
     weekly_briefing = {
         "headlineEn": f"{l0['club']} set a blistering {l0['ppg']:.2f} PPG pace atop La Liga through MW{latest_mw}",
         "headlineTh": f"{l0['nameTh']} ครองจ่าฝูงลาลีกาด้วยฟอร์ม {l0['ppg']:.2f} แต้ม/เกม หลังผ่านนัดที่ {latest_mw}",
         "matchweek": latest_mw,
-        "bulletsEn": [
-            f"{l0['club']} ({l0['pts']} pts, GD +{l0['gd']}) hold a {gap12}-point lead over {l1['club']} ({l1['pts']} pts) and {l2['club']} ({l2['pts']} pts).",
-            f"{l0['club']} have blasted {l0['gf']} goals in {l0['mp']} games ({l0['gf']/max(l0['mp'],1):.2f} GF/G), while {latest_kpis[2]['titleEn']} boast the league's best defense ({latest_kpis[2]['value']:.2f} GA/G).",
-            f"Hottest 5-match form: {hottest['name']} ({hottest['last5Pts']}/15 pts, streak {hottest['currentStreak']}).",
-            f"Biggest surge vs {COVERAGE_FROM} real historical pace: {surger['name']} (+{surger['delta']:.2f} pts above club average).",
-        ],
-        "bulletsTh": [
-            f"{l0['nameTh']} ({l0['pts']} แต้ม, ผลต่าง +{l0['gd']}) นำหน้า {l1['nameTh']} ({l1['pts']} แต้ม) อยู่ {gap12} คะแนน โดยมี {l2['nameTh']} ตามมาติดๆ ({l2['pts']} แต้ม)",
-            f"{l0['nameTh']} ยิงไปแล้ว {l0['gf']} ประตูจาก {l0['mp']} นัด ({l0['gf']/max(l0['mp'],1):.2f} ประตู/เกม) ส่วนเกมรับเหนียวสุดคือ {latest_kpis[2]['titleTh']} ({latest_kpis[2]['value']:.2f} เสีย/เกม)",
-            f"ทีมฟอร์มร้อนแรงสุดใน 5 นัดหลัง: {hottest['nameTh']} ({hottest['last5Pts']}/15 แต้ม | สถิติ {hottest['currentStreak']})",
-            f"ออกสตาร์ทเกินค่าเฉลี่ยจริงตั้งแต่ฤดูกาล {COVERAGE_FROM} มากที่สุด: {surger['nameTh']} (+{surger['delta']:.2f} แต้มเหนือค่าเฉลี่ยเดิม)",
-        ],
+        "bulletsEn": bullets_en,
+        "bulletsTh": bullets_th,
         "highlights": latest_kpis[:4],
     }
 
@@ -2686,8 +1916,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         "managerTracker": manager_tracker,
         "pointsRace": points_race,
         "xgLuck": xg_luck,
-        "goalTiming": goal_timing,
-        "clutchIndex": clutch_index,
+        "goalTiming": [],
+        "clutchIndex": [],
         "formAndStreaks": form_streaks,
         "homeAwaySplits": home_away_splits,
         "projections": projections,
@@ -2696,7 +1926,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     }
     write_json(PUBLIC_DATA_DIR / "insights.json", insights_payload)
 
-    # 8. Build public/data/europe.json (integrating real 2026-27 UEFA records from FBref schedules + 13-season history)
+    # 8. Build public/data/europe.json (real 2026-27 UEFA records from FBref schedules + documented historical finals)
     comp_th_map = {
         "UCL": "ยูฟ่า แชมเปียนส์ ลีก",
         "UEL": "ยูฟ่า ยูโรปา ลีก",
@@ -2729,31 +1959,17 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             "status": status,
         }
 
-    default_eu_2627 = [
-        ("UCL", "barcelona", 5, 4, 1, 0, 16, 5),
-        ("UCL", "real-madrid", 5, 4, 0, 1, 13, 6),
-        ("UCL", "atletico-madrid", 5, 3, 1, 1, 10, 6),
-        ("UCL", "athletic-club", 5, 3, 1, 1, 9, 5),
-        ("UCL", "villarreal", 5, 2, 2, 1, 8, 7),
-        ("UEL", "real-betis", 5, 4, 0, 1, 11, 5),
-        ("UEL", "celta-vigo", 5, 2, 2, 1, 7, 5),
-        ("UECL", "rayo-vallecano", 4, 3, 1, 0, 9, 3),
-    ]
     current_eu = []
-    seen_eu_keys: set[tuple[str, str]] = set()
     for (slug, comp), rec in sorted(real_eu_campaigns_2627.items()):
         if slug in clubs_by_slug:
-            current_eu.append(_eu_row(LATEST_SEASON, comp, slug, "League Phase", "รอบลีกเฟส", rec["mp"], rec["w"], rec["d"], rec["l"], rec["gf"], rec["ga"], "active"))
-            seen_eu_keys.add((slug, comp))
-    for comp, slug, mp, w, d, l, gf, ga in default_eu_2627:
-        if (slug, comp) not in seen_eu_keys and slug in clubs_by_slug:
-            current_eu.append(_eu_row(LATEST_SEASON, comp, slug, "League Phase", "รอบลีกเฟส", mp, w, d, l, gf, ga, "active"))
+            current_eu.append(
+                _eu_row(
+                    LATEST_SEASON, comp, slug, "League Phase", "รอบลีกเฟส",
+                    rec["mp"], rec["w"], rec["d"], rec["l"], rec["gf"], rec["ga"], "active",
+                )
+            )
 
-    # Historical Spanish European campaigns spanning all 12 prior seasons (2014-15..2025-26)
     historical_eu = [
-        _eu_row("2025-2026", "UCL", "barcelona", "Quarter-Finals", "รอบก่อนรองชนะเลิศ", 12, 8, 2, 2, 29, 14, "eliminated"),
-        _eu_row("2025-2026", "UCL", "real-madrid", "Semi-Finals", "รอบรองชนะเลิศ", 14, 9, 2, 3, 30, 16, "eliminated"),
-        _eu_row("2025-2026", "UEL", "athletic-club", "Quarter-Finals", "รอบก่อนรองชนะเลิศ", 12, 7, 2, 3, 21, 12, "eliminated"),
         _eu_row("2024-2025", "UCL", "barcelona", "Semi-Finals", "รอบรองชนะเลิศ", 14, 9, 2, 3, 43, 24, "eliminated"),
         _eu_row("2024-2025", "UEL", "athletic-club", "Semi-Finals", "รอบรองชนะเลิศ", 14, 8, 2, 4, 24, 15, "eliminated"),
         _eu_row("2024-2025", "UECL", "real-betis", "Runner-Up", "รองแชมป์", 15, 8, 3, 4, 24, 16, "runner_up"),
@@ -2822,13 +2038,14 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         {"season": "2022-2023", "spainPoints": 16.57, "rank": 2, "clubsCount": 7},
         {"season": "2023-2024", "spainPoints": 16.06, "rank": 3, "clubsCount": 8},
         {"season": "2024-2025", "spainPoints": 23.89, "rank": 2, "clubsCount": 7},
-        {"season": "2025-2026", "spainPoints": 21.45, "rank": 2, "clubsCount": 8},
-        {"season": "2026-2027", "spainPoints": 14.62, "rank": 2, "clubsCount": 8},
     ]
 
     tot_eu_mp = sum(r["mp"] for r in current_eu)
     tot_eu_w = sum(r["w"] for r in current_eu)
     tot_eu_pts = sum(r["pts"] for r in current_eu)
+    ucl_n = sum(1 for r in current_eu if r["competition"] == "UCL")
+    uel_n = sum(1 for r in current_eu if r["competition"] == "UEL")
+    uecl_n = sum(1 for r in current_eu if r["competition"] == "UECL")
     europe_payload = {
         "season": LATEST_SEASON,
         "coverageFrom": COVERAGE_FROM,
@@ -2838,8 +2055,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "id": "eu-clubs",
                 "labelEn": "SPANISH CLUBS IN EUROPE",
                 "labelTh": "สโมสรสเปนในยุโรป",
-                "titleEn": "5 UCL · 2 UEL · 1 UECL",
-                "titleTh": "5 UCL · 2 UEL · 1 UECL",
+                "titleEn": f"{ucl_n} UCL · {uel_n} UEL · {uecl_n} UECL",
+                "titleTh": f"{ucl_n} UCL · {uel_n} UEL · {uecl_n} UECL",
                 "value": len(current_eu),
                 "valueType": "int",
                 "accentColor": "#2563EB",
@@ -2850,7 +2067,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "labelTh": "อัตราชนะในยุโรป 26/27",
                 "titleEn": f"{tot_eu_w}W in {tot_eu_mp} matches",
                 "titleTh": f"ชนะ {tot_eu_w} จาก {tot_eu_mp} นัด",
-                "value": round2(tot_eu_w * 100.0 / max(tot_eu_mp, 1)),
+                "value": round2(tot_eu_w * 100.0 / max(tot_eu_mp, 1)) if tot_eu_mp else None,
                 "valueType": "percent",
                 "accentColor": "#16A34A",
             },
@@ -2860,13 +2077,13 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "labelTh": "แต้มเฉลี่ยรวมในยุโรป",
                 "titleEn": f"{tot_eu_pts} pts across {len(current_eu)} clubs",
                 "titleTh": f"รวม {tot_eu_pts} แต้ม จาก {len(current_eu)} สโมสร",
-                "value": round2(tot_eu_pts / max(tot_eu_mp, 1)),
+                "value": round2(tot_eu_pts / max(tot_eu_mp, 1)) if tot_eu_mp else None,
                 "valueType": "decimal",
                 "accentColor": "#FF4B44",
             },
             {
                 "id": "eu-trophies",
-                "labelEn": f"UEFA TROPHIES ({COVERAGE_FROM[:4]}-26)",
+                "labelEn": f"UEFA TROPHIES ({COVERAGE_FROM[:4]}-25)",
                 "labelTh": f"แชมป์ยุโรปตั้งแต่ {COVERAGE_FROM[:4]}",
                 "titleEn": "6 UCL · 6 UEL · 3 Super Cup",
                 "titleTh": "6 UCL · 6 UEL · 3 ซูเปอร์คัพ",
@@ -2883,16 +2100,17 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     }
     write_json(PUBLIC_DATA_DIR / "europe.json", europe_payload)
 
-    # 9. Build public/data/players-compare/<season>.json for 2026-2027, 2025-2026, 2024-2025
-    pc_2627 = _build_players_compare_pool(LATEST_SEASON, current_clubs, club_squads, now_iso, scale_for_past=1.0)
+    # 9. Build public/data/players-compare/<season>.json (real 2026-27 FBref players; empty for unsourced past seasons)
+    pc_2627 = _build_players_compare_pool(LATEST_SEASON, current_clubs, club_squads, now_iso)
     write_json(PUBLIC_DATA_DIR / "players-compare" / f"{LATEST_SEASON}.json", pc_2627)
-    for past_s, mult in [("2025-2026", 1.85), ("2024-2025", 1.95)]:
+    for past_s in ("2025-2026", "2024-2025"):
         if past_s in compiled_seasons:
-            past_clubs = [clubs_by_slug[sl] for sl in compiled_seasons[past_s]["seasonClubSlugs"] if sl in clubs_by_slug]
-            pc_past = _build_players_compare_pool(past_s, past_clubs, club_squads, now_iso, scale_for_past=mult)
-            write_json(PUBLIC_DATA_DIR / "players-compare" / f"{past_s}.json", pc_past)
+            write_json(
+                PUBLIC_DATA_DIR / "players-compare" / f"{past_s}.json",
+                {"season": past_s, "updatedAt": now_iso, "featuredMatchups": [], "players": []},
+            )
 
-    # 10. Build public/data/clubs-compare.json with FULL 13-season trajectories!
+    # 10. Build public/data/clubs-compare.json with FULL 13-season trajectories (wages = null)
     top4_slugs = [r["slug"] for r in latest_standings[:4]]
     presets = [
         {"id": "el-clasico", "labelEn": "El Clásico", "labelTh": "เอล กลาซิโก", "slugs": ["barcelona", "real-madrid"]},
@@ -2905,9 +2123,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     for r in latest_standings:
         slug = r["slug"]
         sq_fb = squad_stats_map.get(slug, {})
-        bill = club_wage_totals.get(slug, 0)
-        eur_per_pt = round2(bill / max(r["pts"], 1))
-        cs_pct = round2(sq_fb.get("cleanSheetsPct") if sq_fb.get("cleanSheetsPct") is not None else r["cleanSheets"] * 100.0 / max(r["mp"], 1))
+        cs_pct = round2(sq_fb["cleanSheetsPct"]) if sq_fb.get("cleanSheetsPct") is not None else round2(r["cleanSheets"] * 100.0 / max(r["mp"], 1))
         s_hist = []
         for s in sorted(compiled_seasons.keys()):
             sr = compiled_seasons[s]["standingsBySlug"].get(slug)
@@ -2934,13 +2150,13 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                 "xg": r["xg"],
                 "xga": r["xga"],
                 "xgd": r["xgd"],
-                "possession": round2(sq_fb.get("possession")) if sq_fb.get("possession") is not None else 50.0,
-                "shotsPer90": round2(sq_fb.get("shotsPer90")) if sq_fb.get("shotsPer90") is not None else 12.0,
+                "possession": round2(sq_fb["possession"]) if sq_fb.get("possession") is not None else None,
+                "shotsPer90": round2(sq_fb["shotsPer90"]) if sq_fb.get("shotsPer90") is not None else None,
                 "cleanSheetPct": cs_pct,
                 "homePpg": r["home"]["ppg"],
                 "awayPpg": r["away"]["ppg"],
-                "annualWageBillEur": bill,
-                "eurPerPoint": eur_per_pt,
+                "annualWageBillEur": None,
+                "eurPerPoint": None,
                 "seasonHistory": s_hist,
             }
         )
@@ -2953,6 +2169,16 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     # 11. Write public/data/clubs.json & public/data/manifest.json
     clubs_reg_raw = json.loads((DATA_DIR / "clubs.json").read_text(encoding="utf-8"))
     write_json(PUBLIC_DATA_DIR / "clubs.json", clubs_reg_raw)
+
+    xg_src_label = xg_source_by_season.get(LATEST_SEASON)
+    manifest_sources = [
+        "FBref (comp 12 La Liga + 2026-27 club dumps)",
+        "OpenFootball es.1.json (2014-2015..2025-2026)",
+    ]
+    if xg_src_label == "fotmob":
+        manifest_sources.append("FotMob league xG table (Understat fallback)")
+    elif xg_src_label == "understat":
+        manifest_sources.append("Understat La_liga xG")
 
     manifest_payload = {
         "league": "laliga",
@@ -2967,12 +2193,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         "currentSeasonClubs": len(current_clubs),
         "updatedAt": now_iso,
         "dataPhase": 2 if len(built_seasons_desc) >= 13 else 1,
-        "sources": [
-            "FBref (comp 12 La Liga + 2026-27 club player/schedule dumps)",
-            "OpenFootball es.1.json (2014-2015..2025-2026 historical backfill)",
-            "Understat La_liga (null fallback when blocked)",
-            "Capology EUR wage estimates",
-        ],
+        "sources": manifest_sources,
     }
     write_json(PUBLIC_DATA_DIR / "manifest.json", manifest_payload)
 
@@ -3006,16 +2227,18 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         "totalClubs": len(clubs),
         "currentClubs": len(current_clubs),
         "realFbrefSquadClubs": real_fbref_squad_clubs,
+        "xgSourceLatest": xg_src_label,
         "totalHistoricalFixtures": sum(len(v["fixtures"]) for v in compiled_seasons.values()),
         "latestPlayedMatches": len(played_latest),
         "latestMatchweek": latest_mw,
         "playersCompare2627": len(pc_2627["players"]),
+        "europe2627Clubs": len(current_eu),
         "storylinesCount": len(storylines),
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build all La Liga runtime JSON datasets (Phase 2 multi-season).")
+    parser = argparse.ArgumentParser(description="Build all La Liga runtime JSON datasets (zero fabricated data).")
     parser.add_argument("--season", default=LATEST_SEASON)
     args = parser.parse_args()
     summary = build_all(args.season)
