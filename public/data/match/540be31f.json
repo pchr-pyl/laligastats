@@ -992,7 +992,7 @@
     }
   ],
   "tactical": {
-    "source": "sofascore+model_passmap",
+    "source": "phase1_featured_model",
     "passNetwork": {
       "home": {
         "nodes": [
@@ -1373,9 +1373,456 @@
         ]
       }
     },
-    "shots": [],
-    "xgFlow": [],
-    "momentum": [],
-    "available": true
+    "shots": [
+      {
+        "minute": 2,
+        "team": "away",
+        "player": "Marc Bartra",
+        "x": 88.13,
+        "y": 77.88,
+        "xg": 0.05,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 11,
+        "team": "home",
+        "player": "Robbie Ure",
+        "x": 96.4,
+        "y": 52.89,
+        "xg": 0.48,
+        "outcome": "goal",
+        "bodyPart": "Right Foot",
+        "situation": "Fast Break"
+      },
+      {
+        "minute": 17,
+        "team": "away",
+        "player": "Isco",
+        "x": 77.68,
+        "y": 54.77,
+        "xg": 0.17,
+        "outcome": "missed",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 24,
+        "team": "away",
+        "player": "Marc Roca",
+        "x": 96.23,
+        "y": 42.49,
+        "xg": 0.6,
+        "outcome": "goal",
+        "bodyPart": "Right Foot",
+        "situation": "Set Piece"
+      },
+      {
+        "minute": 25,
+        "team": "away",
+        "player": "Marc Roca",
+        "x": 73.97,
+        "y": 45.84,
+        "xg": 0.19,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Corner"
+      },
+      {
+        "minute": 30,
+        "team": "home",
+        "player": "Félix Correia",
+        "x": 77.96,
+        "y": 40.95,
+        "xg": 0.32,
+        "outcome": "blocked",
+        "bodyPart": "Header",
+        "situation": "Corner"
+      },
+      {
+        "minute": 32,
+        "team": "home",
+        "player": "Castrin",
+        "x": 74.87,
+        "y": 45.95,
+        "xg": 0.07,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 38,
+        "team": "away",
+        "player": "Pablo Fornals",
+        "x": 93.52,
+        "y": 56.39,
+        "xg": 0.22,
+        "outcome": "post",
+        "bodyPart": "Right Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 40,
+        "team": "home",
+        "player": "Félix Correia",
+        "x": 83.65,
+        "y": 57.33,
+        "xg": 0.19,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 62,
+        "team": "home",
+        "player": "Castrin",
+        "x": 92.91,
+        "y": 68.55,
+        "xg": 0.06,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 65,
+        "team": "home",
+        "player": "Lucas Stassin",
+        "x": 91.48,
+        "y": 46.24,
+        "xg": 0.15,
+        "outcome": "blocked",
+        "bodyPart": "Left Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 66,
+        "team": "away",
+        "player": "Troy Parrott",
+        "x": 92.21,
+        "y": 74.36,
+        "xg": 0.04,
+        "outcome": "blocked",
+        "bodyPart": "Left Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 67,
+        "team": "away",
+        "player": "Marc Roca",
+        "x": 78.91,
+        "y": 71.48,
+        "xg": 0.28,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 69,
+        "team": "home",
+        "player": "Youssouf Fofana",
+        "x": 92.31,
+        "y": 22.79,
+        "xg": 0.23,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 70,
+        "team": "away",
+        "player": "Marc Bartra",
+        "x": 91.21,
+        "y": 68.88,
+        "xg": 0.24,
+        "outcome": "missed",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 73,
+        "team": "home",
+        "player": "Robbie Ure",
+        "x": 93.52,
+        "y": 26.19,
+        "xg": 0.18,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 73,
+        "team": "away",
+        "player": "Marc Roca",
+        "x": 77.92,
+        "y": 47.9,
+        "xg": 0.19,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Corner"
+      },
+      {
+        "minute": 79,
+        "team": "home",
+        "player": "Chidera Ejuke",
+        "x": 90.94,
+        "y": 62.26,
+        "xg": 0.1,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 83,
+        "team": "away",
+        "player": "Troy Parrott",
+        "x": 76.76,
+        "y": 73.79,
+        "xg": 0.08,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 92,
+        "team": "away",
+        "player": "Troy Parrott",
+        "x": 88.57,
+        "y": 74.54,
+        "xg": 0.25,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 0,
+        "homeXg": 0.0,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 2,
+        "homeXg": 0.0,
+        "awayXg": 0.05
+      },
+      {
+        "minute": 11,
+        "homeXg": 0.48,
+        "awayXg": 0.05
+      },
+      {
+        "minute": 17,
+        "homeXg": 0.48,
+        "awayXg": 0.22
+      },
+      {
+        "minute": 24,
+        "homeXg": 0.48,
+        "awayXg": 0.82
+      },
+      {
+        "minute": 25,
+        "homeXg": 0.48,
+        "awayXg": 1.01
+      },
+      {
+        "minute": 30,
+        "homeXg": 0.8,
+        "awayXg": 1.01
+      },
+      {
+        "minute": 32,
+        "homeXg": 0.87,
+        "awayXg": 1.01
+      },
+      {
+        "minute": 38,
+        "homeXg": 0.87,
+        "awayXg": 1.23
+      },
+      {
+        "minute": 40,
+        "homeXg": 1.06,
+        "awayXg": 1.23
+      },
+      {
+        "minute": 62,
+        "homeXg": 1.12,
+        "awayXg": 1.23
+      },
+      {
+        "minute": 65,
+        "homeXg": 1.27,
+        "awayXg": 1.23
+      },
+      {
+        "minute": 66,
+        "homeXg": 1.27,
+        "awayXg": 1.27
+      },
+      {
+        "minute": 67,
+        "homeXg": 1.27,
+        "awayXg": 1.55
+      },
+      {
+        "minute": 69,
+        "homeXg": 1.5,
+        "awayXg": 1.55
+      },
+      {
+        "minute": 70,
+        "homeXg": 1.5,
+        "awayXg": 1.79
+      },
+      {
+        "minute": 73,
+        "homeXg": 1.68,
+        "awayXg": 1.79
+      },
+      {
+        "minute": 73,
+        "homeXg": 1.68,
+        "awayXg": 1.98
+      },
+      {
+        "minute": 79,
+        "homeXg": 1.78,
+        "awayXg": 1.98
+      },
+      {
+        "minute": 83,
+        "homeXg": 1.78,
+        "awayXg": 2.06
+      },
+      {
+        "minute": 92,
+        "homeXg": 1.78,
+        "awayXg": 2.31
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 3,
+        "value": -8.86
+      },
+      {
+        "minute": 6,
+        "value": 22.97
+      },
+      {
+        "minute": 9,
+        "value": 3.26
+      },
+      {
+        "minute": 12,
+        "value": 27.93
+      },
+      {
+        "minute": 15,
+        "value": 6.32
+      },
+      {
+        "minute": 18,
+        "value": 30.0
+      },
+      {
+        "minute": 21,
+        "value": 18.41
+      },
+      {
+        "minute": 24,
+        "value": 17.94
+      },
+      {
+        "minute": 27,
+        "value": 17.65
+      },
+      {
+        "minute": 30,
+        "value": 11.22
+      },
+      {
+        "minute": 33,
+        "value": -10.47
+      },
+      {
+        "minute": 36,
+        "value": -11.61
+      },
+      {
+        "minute": 39,
+        "value": -13.05
+      },
+      {
+        "minute": 42,
+        "value": -29.06
+      },
+      {
+        "minute": 45,
+        "value": -8.62
+      },
+      {
+        "minute": 48,
+        "value": -28.9
+      },
+      {
+        "minute": 51,
+        "value": -14.5
+      },
+      {
+        "minute": 54,
+        "value": 8.4
+      },
+      {
+        "minute": 57,
+        "value": -13.77
+      },
+      {
+        "minute": 60,
+        "value": 5.15
+      },
+      {
+        "minute": 63,
+        "value": 21.68
+      },
+      {
+        "minute": 66,
+        "value": 20.8
+      },
+      {
+        "minute": 69,
+        "value": 31.26
+      },
+      {
+        "minute": 72,
+        "value": 24.24
+      },
+      {
+        "minute": 75,
+        "value": 17.34
+      },
+      {
+        "minute": 78,
+        "value": -2.75
+      },
+      {
+        "minute": 81,
+        "value": -6.46
+      },
+      {
+        "minute": 84,
+        "value": 17.03
+      },
+      {
+        "minute": 87,
+        "value": -19.12
+      },
+      {
+        "minute": 90,
+        "value": -4.87
+      }
+    ]
   }
 }

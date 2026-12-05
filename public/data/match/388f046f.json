@@ -1000,7 +1000,7 @@
     }
   ],
   "tactical": {
-    "source": "sofascore+model_passmap",
+    "source": "phase1_featured_model",
     "passNetwork": {
       "home": {
         "nodes": [
@@ -1371,9 +1371,605 @@
         ]
       }
     },
-    "shots": [],
-    "xgFlow": [],
-    "momentum": [],
-    "available": true
+    "shots": [
+      {
+        "minute": 5,
+        "team": "home",
+        "player": "Julián Álvarez",
+        "x": 93.77,
+        "y": 65.57,
+        "xg": 0.3,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 7,
+        "team": "home",
+        "player": "Julián Álvarez",
+        "x": 87.14,
+        "y": 39.06,
+        "xg": 0.16,
+        "outcome": "saved",
+        "bodyPart": "Right Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 9,
+        "team": "away",
+        "player": "João Cancelo",
+        "x": 82.38,
+        "y": 25.23,
+        "xg": 0.08,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 16,
+        "team": "home",
+        "player": "Pablo Barrios",
+        "x": 91.98,
+        "y": 50.84,
+        "xg": 0.33,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 18,
+        "team": "away",
+        "player": "Eric García",
+        "x": 91.04,
+        "y": 37.18,
+        "xg": 0.19,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 19,
+        "team": "away",
+        "player": "Anthony Gordon",
+        "x": 90.03,
+        "y": 52.86,
+        "xg": 0.18,
+        "outcome": "goal",
+        "bodyPart": "Header",
+        "situation": "Set Piece"
+      },
+      {
+        "minute": 19,
+        "team": "home",
+        "player": "Marc Pubill",
+        "x": 76.58,
+        "y": 66.41,
+        "xg": 0.3,
+        "outcome": "post",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 21,
+        "team": "away",
+        "player": "João Cancelo",
+        "x": 92.73,
+        "y": 50.55,
+        "xg": 0.21,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 29,
+        "team": "away",
+        "player": "João Cancelo",
+        "x": 75.98,
+        "y": 39.08,
+        "xg": 0.31,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 32,
+        "team": "home",
+        "player": "Julián Álvarez",
+        "x": 80.66,
+        "y": 75.47,
+        "xg": 0.16,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 35,
+        "team": "away",
+        "player": "Eric García",
+        "x": 92.86,
+        "y": 31.73,
+        "xg": 0.28,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 37,
+        "team": "away",
+        "player": "Eric García",
+        "x": 91.93,
+        "y": 70.12,
+        "xg": 0.15,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 37,
+        "team": "away",
+        "player": "João Cancelo",
+        "x": 85.84,
+        "y": 65.46,
+        "xg": 0.11,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 38,
+        "team": "away",
+        "player": "Rodri",
+        "x": 90.39,
+        "y": 27.98,
+        "xg": 0.19,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 41,
+        "team": "away",
+        "player": "Fermin López",
+        "x": 84.97,
+        "y": 42.18,
+        "xg": 0.07,
+        "outcome": "post",
+        "bodyPart": "Header",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 52,
+        "team": "home",
+        "player": "Marc Pubill",
+        "x": 83.03,
+        "y": 32.09,
+        "xg": 0.07,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 58,
+        "team": "home",
+        "player": "Álex Baena",
+        "x": 80.93,
+        "y": 69.46,
+        "xg": 0.22,
+        "outcome": "blocked",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 58,
+        "team": "away",
+        "player": "Fermin López",
+        "x": 88.44,
+        "y": 40.17,
+        "xg": 0.1,
+        "outcome": "saved",
+        "bodyPart": "Right Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 59,
+        "team": "away",
+        "player": "João Cancelo",
+        "x": 74.84,
+        "y": 63.25,
+        "xg": 0.09,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 69,
+        "team": "home",
+        "player": "Koke",
+        "x": 87.49,
+        "y": 23.89,
+        "xg": 0.23,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 69,
+        "team": "home",
+        "player": "Pablo Barrios",
+        "x": 84.29,
+        "y": 60.17,
+        "xg": 0.04,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 74,
+        "team": "home",
+        "player": "Pablo Barrios",
+        "x": 95.12,
+        "y": 54.3,
+        "xg": 0.52,
+        "outcome": "goal",
+        "bodyPart": "Left Foot",
+        "situation": "Fast Break"
+      },
+      {
+        "minute": 74,
+        "team": "home",
+        "player": "Marc Pubill",
+        "x": 73.73,
+        "y": 57.16,
+        "xg": 0.23,
+        "outcome": "blocked",
+        "bodyPart": "Right Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 77,
+        "team": "away",
+        "player": "Raphinha",
+        "x": 89.02,
+        "y": 37.13,
+        "xg": 0.26,
+        "outcome": "goal",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 78,
+        "team": "home",
+        "player": "Marc Pubill",
+        "x": 72.41,
+        "y": 35.26,
+        "xg": 0.11,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 78,
+        "team": "away",
+        "player": "Raphinha",
+        "x": 73.76,
+        "y": 32.51,
+        "xg": 0.2,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 80,
+        "team": "home",
+        "player": "Álex Baena",
+        "x": 75.45,
+        "y": 72.16,
+        "xg": 0.11,
+        "outcome": "saved",
+        "bodyPart": "Right Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 80,
+        "team": "home",
+        "player": "Álex Baena",
+        "x": 90.18,
+        "y": 44.46,
+        "xg": 0.19,
+        "outcome": "missed",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 87,
+        "team": "away",
+        "player": "Eric García",
+        "x": 76.72,
+        "y": 35.84,
+        "xg": 0.24,
+        "outcome": "missed",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 0,
+        "homeXg": 0.0,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 5,
+        "homeXg": 0.3,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 7,
+        "homeXg": 0.46,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 9,
+        "homeXg": 0.46,
+        "awayXg": 0.08
+      },
+      {
+        "minute": 16,
+        "homeXg": 0.79,
+        "awayXg": 0.08
+      },
+      {
+        "minute": 18,
+        "homeXg": 0.79,
+        "awayXg": 0.27
+      },
+      {
+        "minute": 19,
+        "homeXg": 0.79,
+        "awayXg": 0.45
+      },
+      {
+        "minute": 19,
+        "homeXg": 1.09,
+        "awayXg": 0.45
+      },
+      {
+        "minute": 21,
+        "homeXg": 1.09,
+        "awayXg": 0.66
+      },
+      {
+        "minute": 29,
+        "homeXg": 1.09,
+        "awayXg": 0.97
+      },
+      {
+        "minute": 32,
+        "homeXg": 1.25,
+        "awayXg": 0.97
+      },
+      {
+        "minute": 35,
+        "homeXg": 1.25,
+        "awayXg": 1.25
+      },
+      {
+        "minute": 37,
+        "homeXg": 1.25,
+        "awayXg": 1.4
+      },
+      {
+        "minute": 37,
+        "homeXg": 1.25,
+        "awayXg": 1.51
+      },
+      {
+        "minute": 38,
+        "homeXg": 1.25,
+        "awayXg": 1.7
+      },
+      {
+        "minute": 41,
+        "homeXg": 1.25,
+        "awayXg": 1.77
+      },
+      {
+        "minute": 52,
+        "homeXg": 1.32,
+        "awayXg": 1.77
+      },
+      {
+        "minute": 58,
+        "homeXg": 1.54,
+        "awayXg": 1.77
+      },
+      {
+        "minute": 58,
+        "homeXg": 1.54,
+        "awayXg": 1.87
+      },
+      {
+        "minute": 59,
+        "homeXg": 1.54,
+        "awayXg": 1.96
+      },
+      {
+        "minute": 69,
+        "homeXg": 1.77,
+        "awayXg": 1.96
+      },
+      {
+        "minute": 69,
+        "homeXg": 1.81,
+        "awayXg": 1.96
+      },
+      {
+        "minute": 74,
+        "homeXg": 2.33,
+        "awayXg": 1.96
+      },
+      {
+        "minute": 74,
+        "homeXg": 2.56,
+        "awayXg": 1.96
+      },
+      {
+        "minute": 77,
+        "homeXg": 2.56,
+        "awayXg": 2.22
+      },
+      {
+        "minute": 78,
+        "homeXg": 2.67,
+        "awayXg": 2.22
+      },
+      {
+        "minute": 78,
+        "homeXg": 2.67,
+        "awayXg": 2.42
+      },
+      {
+        "minute": 80,
+        "homeXg": 2.78,
+        "awayXg": 2.42
+      },
+      {
+        "minute": 80,
+        "homeXg": 2.97,
+        "awayXg": 2.42
+      },
+      {
+        "minute": 87,
+        "homeXg": 2.97,
+        "awayXg": 2.66
+      },
+      {
+        "minute": 90,
+        "homeXg": 2.97,
+        "awayXg": 2.66
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 3,
+        "value": 5.84
+      },
+      {
+        "minute": 6,
+        "value": -2.52
+      },
+      {
+        "minute": 9,
+        "value": 19.46
+      },
+      {
+        "minute": 12,
+        "value": 16.3
+      },
+      {
+        "minute": 15,
+        "value": 16.38
+      },
+      {
+        "minute": 18,
+        "value": 8.68
+      },
+      {
+        "minute": 21,
+        "value": -4.64
+      },
+      {
+        "minute": 24,
+        "value": -4.53
+      },
+      {
+        "minute": 27,
+        "value": -13.25
+      },
+      {
+        "minute": 30,
+        "value": -22.49
+      },
+      {
+        "minute": 33,
+        "value": -10.95
+      },
+      {
+        "minute": 36,
+        "value": -14.41
+      },
+      {
+        "minute": 39,
+        "value": -37.98
+      },
+      {
+        "minute": 42,
+        "value": -15.53
+      },
+      {
+        "minute": 45,
+        "value": -33.07
+      },
+      {
+        "minute": 48,
+        "value": -32.55
+      },
+      {
+        "minute": 51,
+        "value": -20.44
+      },
+      {
+        "minute": 54,
+        "value": -3.82
+      },
+      {
+        "minute": 57,
+        "value": -11.97
+      },
+      {
+        "minute": 60,
+        "value": 15.4
+      },
+      {
+        "minute": 63,
+        "value": 2.33
+      },
+      {
+        "minute": 66,
+        "value": 0.39
+      },
+      {
+        "minute": 69,
+        "value": 21.81
+      },
+      {
+        "minute": 72,
+        "value": 0.63
+      },
+      {
+        "minute": 75,
+        "value": -1.44
+      },
+      {
+        "minute": 78,
+        "value": 6.64
+      },
+      {
+        "minute": 81,
+        "value": -0.86
+      },
+      {
+        "minute": 84,
+        "value": -5.19
+      },
+      {
+        "minute": 87,
+        "value": -7.2
+      },
+      {
+        "minute": 90,
+        "value": -0.12
+      }
+    ]
   }
 }

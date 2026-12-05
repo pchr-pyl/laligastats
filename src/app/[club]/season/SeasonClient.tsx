@@ -606,6 +606,15 @@ export function SeasonClient() {
             exportName={`${slug}-${selectedSeason}-possession`}
             minHeight={260}
           >
+            {!hasMatchPoss ? (
+              <div className="flex h-[220px] items-center justify-center px-4 text-center text-xs text-[var(--text-muted)]">
+                {tr(
+                  lang,
+                  `Per-match possession is not available for ${selectedSeason}.`,
+                  `ยังไม่มีข้อมูลการครองบอลรายนัดสำหรับฤดูกาล ${selectedSeason}`
+                )}
+              </div>
+            ) : (
             <div className="h-[260px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={matchChartSeries} margin={{ top: 8, right: 12, left: -12, bottom: 4 }}>
@@ -636,6 +645,7 @@ export function SeasonClient() {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            )}
           </ChartFrame>
         </section>
       )}

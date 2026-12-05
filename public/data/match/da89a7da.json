@@ -1016,7 +1016,7 @@
     }
   ],
   "tactical": {
-    "source": "sofascore+model_passmap",
+    "source": "phase1_featured_model",
     "passNetwork": {
       "home": {
         "nodes": [
@@ -1397,9 +1397,477 @@
         ]
       }
     },
-    "shots": [],
-    "xgFlow": [],
-    "momentum": [],
-    "available": true
+    "shots": [
+      {
+        "minute": 3,
+        "team": "away",
+        "player": "Castrin",
+        "x": 79.88,
+        "y": 72.19,
+        "xg": 0.32,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 11,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 86.25,
+        "y": 37.32,
+        "xg": 0.23,
+        "outcome": "blocked",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 11,
+        "team": "away",
+        "player": "Chidera Ejuke",
+        "x": 90.16,
+        "y": 71.83,
+        "xg": 0.11,
+        "outcome": "saved",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 14,
+        "team": "home",
+        "player": "Ibrahima Konaté",
+        "x": 86.33,
+        "y": 56.75,
+        "xg": 0.2,
+        "outcome": "goal",
+        "bodyPart": "Left Foot",
+        "situation": "Fast Break"
+      },
+      {
+        "minute": 14,
+        "team": "away",
+        "player": "Chidera Ejuke",
+        "x": 86.14,
+        "y": 32.58,
+        "xg": 0.1,
+        "outcome": "blocked",
+        "bodyPart": "Right Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 15,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 93.88,
+        "y": 67.57,
+        "xg": 0.13,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 16,
+        "team": "home",
+        "player": "Bernardo Silva",
+        "x": 91.89,
+        "y": 47.27,
+        "xg": 0.57,
+        "outcome": "goal",
+        "bodyPart": "Right Foot",
+        "situation": "Fast Break"
+      },
+      {
+        "minute": 19,
+        "team": "away",
+        "player": "Youssouf Fofana",
+        "x": 92.69,
+        "y": 52.25,
+        "xg": 0.3,
+        "outcome": "goal",
+        "bodyPart": "Right Foot",
+        "situation": "Fast Break"
+      },
+      {
+        "minute": 24,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 87.05,
+        "y": 40.26,
+        "xg": 0.6,
+        "outcome": "goal",
+        "bodyPart": "Header",
+        "situation": "Set Piece"
+      },
+      {
+        "minute": 28,
+        "team": "home",
+        "player": "Dean Huijsen",
+        "x": 72.77,
+        "y": 33.68,
+        "xg": 0.15,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 36,
+        "team": "home",
+        "player": "Bernardo Silva",
+        "x": 78.09,
+        "y": 41.21,
+        "xg": 0.2,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 36,
+        "team": "away",
+        "player": "Castrin",
+        "x": 75.87,
+        "y": 65.37,
+        "xg": 0.33,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 37,
+        "team": "home",
+        "player": "Vinicius Júnior",
+        "x": 81.58,
+        "y": 32.19,
+        "xg": 0.04,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Corner"
+      },
+      {
+        "minute": 43,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 82.12,
+        "y": 72.5,
+        "xg": 0.14,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 52,
+        "team": "home",
+        "player": "Yan Diomandé",
+        "x": 76.14,
+        "y": 47.72,
+        "xg": 0.25,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 58,
+        "team": "away",
+        "player": "Youssouf Fofana",
+        "x": 74.61,
+        "y": 28.59,
+        "xg": 0.22,
+        "outcome": "blocked",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 59,
+        "team": "away",
+        "player": "Félix Correia",
+        "x": 76.87,
+        "y": 62.3,
+        "xg": 0.2,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 65,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 75.27,
+        "y": 25.12,
+        "xg": 0.05,
+        "outcome": "blocked",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 70,
+        "team": "home",
+        "player": "Ibrahima Konaté",
+        "x": 93.0,
+        "y": 57.32,
+        "xg": 0.35,
+        "outcome": "goal",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 87,
+        "team": "away",
+        "player": "Robbie Ure",
+        "x": 73.07,
+        "y": 44.19,
+        "xg": 0.22,
+        "outcome": "post",
+        "bodyPart": "Right Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 89,
+        "team": "away",
+        "player": "Youssouf Fofana",
+        "x": 72.76,
+        "y": 70.39,
+        "xg": 0.04,
+        "outcome": "post",
+        "bodyPart": "Right Foot",
+        "situation": "Direct FK"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 0,
+        "homeXg": 0.0,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 3,
+        "homeXg": 0.0,
+        "awayXg": 0.32
+      },
+      {
+        "minute": 11,
+        "homeXg": 0.23,
+        "awayXg": 0.32
+      },
+      {
+        "minute": 11,
+        "homeXg": 0.23,
+        "awayXg": 0.43
+      },
+      {
+        "minute": 14,
+        "homeXg": 0.43,
+        "awayXg": 0.43
+      },
+      {
+        "minute": 14,
+        "homeXg": 0.43,
+        "awayXg": 0.53
+      },
+      {
+        "minute": 15,
+        "homeXg": 0.56,
+        "awayXg": 0.53
+      },
+      {
+        "minute": 16,
+        "homeXg": 1.13,
+        "awayXg": 0.53
+      },
+      {
+        "minute": 19,
+        "homeXg": 1.13,
+        "awayXg": 0.83
+      },
+      {
+        "minute": 24,
+        "homeXg": 1.73,
+        "awayXg": 0.83
+      },
+      {
+        "minute": 28,
+        "homeXg": 1.88,
+        "awayXg": 0.83
+      },
+      {
+        "minute": 36,
+        "homeXg": 2.08,
+        "awayXg": 0.83
+      },
+      {
+        "minute": 36,
+        "homeXg": 2.08,
+        "awayXg": 1.16
+      },
+      {
+        "minute": 37,
+        "homeXg": 2.12,
+        "awayXg": 1.16
+      },
+      {
+        "minute": 43,
+        "homeXg": 2.26,
+        "awayXg": 1.16
+      },
+      {
+        "minute": 52,
+        "homeXg": 2.51,
+        "awayXg": 1.16
+      },
+      {
+        "minute": 58,
+        "homeXg": 2.51,
+        "awayXg": 1.38
+      },
+      {
+        "minute": 59,
+        "homeXg": 2.51,
+        "awayXg": 1.58
+      },
+      {
+        "minute": 65,
+        "homeXg": 2.56,
+        "awayXg": 1.58
+      },
+      {
+        "minute": 70,
+        "homeXg": 2.91,
+        "awayXg": 1.58
+      },
+      {
+        "minute": 87,
+        "homeXg": 2.91,
+        "awayXg": 1.8
+      },
+      {
+        "minute": 89,
+        "homeXg": 2.91,
+        "awayXg": 1.84
+      },
+      {
+        "minute": 90,
+        "homeXg": 2.91,
+        "awayXg": 1.84
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 3,
+        "value": 36.35
+      },
+      {
+        "minute": 6,
+        "value": 21.13
+      },
+      {
+        "minute": 9,
+        "value": 30.69
+      },
+      {
+        "minute": 12,
+        "value": 31.34
+      },
+      {
+        "minute": 15,
+        "value": 34.58
+      },
+      {
+        "minute": 18,
+        "value": 47.05
+      },
+      {
+        "minute": 21,
+        "value": 26.89
+      },
+      {
+        "minute": 24,
+        "value": 19.32
+      },
+      {
+        "minute": 27,
+        "value": 21.75
+      },
+      {
+        "minute": 30,
+        "value": 6.73
+      },
+      {
+        "minute": 33,
+        "value": 6.29
+      },
+      {
+        "minute": 36,
+        "value": -10.34
+      },
+      {
+        "minute": 39,
+        "value": 3.88
+      },
+      {
+        "minute": 42,
+        "value": -0.95
+      },
+      {
+        "minute": 45,
+        "value": -12.2
+      },
+      {
+        "minute": 48,
+        "value": 5.51
+      },
+      {
+        "minute": 51,
+        "value": 5.41
+      },
+      {
+        "minute": 54,
+        "value": 24.4
+      },
+      {
+        "minute": 57,
+        "value": 29.3
+      },
+      {
+        "minute": 60,
+        "value": 37.34
+      },
+      {
+        "minute": 63,
+        "value": 22.49
+      },
+      {
+        "minute": 66,
+        "value": 32.8
+      },
+      {
+        "minute": 69,
+        "value": 49.47
+      },
+      {
+        "minute": 72,
+        "value": 22.43
+      },
+      {
+        "minute": 75,
+        "value": 36.54
+      },
+      {
+        "minute": 78,
+        "value": 20.26
+      },
+      {
+        "minute": 81,
+        "value": 29.12
+      },
+      {
+        "minute": 84,
+        "value": 21.74
+      },
+      {
+        "minute": 87,
+        "value": 27.38
+      },
+      {
+        "minute": 90,
+        "value": -1.26
+      }
+    ]
   }
 }

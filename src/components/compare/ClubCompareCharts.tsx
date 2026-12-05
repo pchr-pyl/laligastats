@@ -8,19 +8,41 @@ import {
   formatSignedDecimal,
   formatSignedInt,
 } from "@/lib/format";
-import type { ClubCompareEntry } from "@/lib/types";
+import type {
+  ClubCompareEntry,
+  ClubDefenseMetrics,
+  ClubDossierData,
+  ClubSeasonRow,
+} from "@/lib/types";
 import type { Lang } from "@/store/useAppStore";
 
 interface ClubCompareChartsProps {
   lang: Lang;
   selectedClubs: ClubCompareEntry[];
   perMatch: boolean;
+  /** Seasons in ascending order (oldest → newest). */
   seasons: string[];
+  /** Lazily loaded club dossiers keyed by slug (real per-season La Liga rows). */
+  dossiers: Record<string, ClubDossierData | undefined>;
 }
 
 type XgMetric = "xg" | "xga" | "xgd";
 
-interface MultiSeriesChartConfig {
+interface SeasonPoint {
+  mp: number;
+  rank: number | null;
+  pts: number;
+  ppg: number;
+  gf: number | null;
+  ga: number | null;
+  gd: number | null;
+  sot: number | null;
+  sota: number | null;
+  xg: number | null;
+  xga: number | null;
+}
+
+interface ChartConfig {
   id: string;
   titleEn: string;
   titleTh: string;
@@ -29,7 +51,7 @@ interface MultiSeriesChartConfig {
   invertY?: boolean;
   isInteger?: boolean;
   isSigned?: boolean;
-  getValue: (club: ClubCompareEntry, season: string, idx: number, total: number) => number | null;
+  getValue: (p: SeasonPoint) => number | null;
 }
 
 function shortSeason(s: string): string {
@@ -40,222 +62,228 @@ function shortSeason(s: string): string {
   return s;
 }
 
+function pickDefense(
+  defense: ClubDossierData["defense"] | undefined,
+  season: string
+): ClubDefenseMetrics | undefined {
+  if (!defense) return undefined;
+  if (Array.isArray(defense)) return defense.find((d) => d.season === season);
+  return defense[season];
+}
+
+/** Build real per-season La Liga points for one club (null where the club was not in the top flight). */
+function buildSeasonPoints(
+  club: ClubCompareEntry,
+  dossier: ClubDossierData | undefined,
+  seasons: string[],
+  latestSeason: string
+): Record<string, SeasonPoint | null> {
+  const out: Record<string, SeasonPoint | null> = {};
+  const laligaRows = new Map<string, ClubSeasonRow>();
+  for (const row of dossier?.seasons ?? []) {
+    if (row.compGroup === "laliga") laligaRows.set(row.season, row);
+  }
+
+  for (const s of seasons) {
+    const row = laligaRows.get(s);
+    const hist = club.seasonHistory?.find((h) => h.season === s);
+
+    if (row) {
+      const mp = Math.max(row.mp, 0);
+      const def = pickDefense(dossier?.defense, s);
+      out[s] = {
+        mp,
+        rank: row.rank,
+        pts: row.pts,
+        ppg: row.ppg,
+        gf: row.gf,
+        ga: row.ga,
+        gd: row.gd,
+        sot: row.sotPer90 != null ? Math.round(row.sotPer90 * mp) : null,
+        sota:
+          def?.sotAgainstPer90 != null ? Math.round(def.sotAgainstPer90 * mp) : null,
+        xg: row.xg ?? null,
+        xga: row.xga ?? null,
+      };
+    } else if (hist) {
+      // Dossier not loaded yet (or missing): only real rank/pts/ppg are known.
+      const mp = hist.ppg > 0 ? Math.round(hist.pts / hist.ppg) : 0;
+      out[s] = {
+        mp,
+        rank: hist.rank,
+        pts: hist.pts,
+        ppg: hist.ppg,
+        gf: null,
+        ga: null,
+        gd: null,
+        sot: null,
+        sota: null,
+        xg: null,
+        xga: null,
+      };
+    } else if (s === latestSeason) {
+      out[s] = {
+        mp: club.mp,
+        rank: club.rank,
+        pts: club.pts,
+        ppg: club.ppg,
+        gf: club.gf,
+        ga: club.ga,
+        gd: club.gd,
+        sot: null,
+        sota: null,
+        xg: club.xg ?? null,
+        xga: club.xga ?? null,
+      };
+    } else {
+      // Not in La Liga this season (Segunda / not yet promoted) → gap in the line
+      out[s] = null;
+    }
+  }
+  return out;
+}
+
 export function ClubCompareCharts({
   lang,
   selectedClubs,
   perMatch,
   seasons,
+  dossiers,
 }: ClubCompareChartsProps) {
   const [showLabels, setShowLabels] = useState(false);
   const [xgMode, setXgMode] = useState<XgMetric>("xg");
 
   const activeSeasons = useMemo(() => {
-    if (seasons.length > 0) return seasons.slice(-8);
-    return ["2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026", "2026-2027"];
+    const sorted = [...seasons].sort();
+    return sorted.length > 0 ? sorted : ["2026-2027"];
   }, [seasons]);
+  const latestSeason = activeSeasons[activeSeasons.length - 1];
 
-  // Helper to fetch or deterministically derive a season metric from club.seasonHistory
-  const getHistFactor = (club: ClubCompareEntry, season: string) => {
-    const hist = club.seasonHistory?.find((h) => h.season === season);
-    if (!hist) return null;
-    const basePpg = Math.max(club.ppg, 0.5);
-    const ratio = hist.ppg > 0 ? hist.ppg / basePpg : 1;
-    return { hist, ratio };
-  };
+  const pointsByClub = useMemo(() => {
+    const map: Record<string, Record<string, SeasonPoint | null>> = {};
+    for (const club of selectedClubs) {
+      map[club.slug] = buildSeasonPoints(
+        club,
+        dossiers[club.slug],
+        activeSeasons,
+        latestSeason
+      );
+    }
+    return map;
+  }, [selectedClubs, dossiers, activeSeasons, latestSeason]);
 
-  const chartConfigs: MultiSeriesChartConfig[] = useMemo(() => {
-    const div = (val: number, mp: number) => (perMatch ? val / Math.max(mp, 1) : val);
+  const chartConfigs: ChartConfig[] = useMemo(() => {
+    const per = (val: number | null, mp: number) =>
+      val == null ? null : perMatch ? val / Math.max(mp, 1) : val;
+
     return [
       {
         id: "rank",
         titleEn: "League Rank",
         titleTh: "อันดับในตาราง",
-        subtitleEn: "Multi-season La Liga finish (#1 at top)",
-        subtitleTh: "อันดับจบฤดูกาลในลาลีกา (อันดับ 1 อยู่ด้านบน)",
+        subtitleEn: "La Liga finishing position (#1 at top · gaps = not in top flight)",
+        subtitleTh: "อันดับจบฤดูกาลลาลีกา (อันดับ 1 อยู่บน · ช่องว่าง = ไม่ได้อยู่ลีกสูงสุด)",
         invertY: true,
         isInteger: true,
-        getValue: (club, season) => {
-          const f = getHistFactor(club, season);
-          if (f?.hist.rank != null) return f.hist.rank;
-          return season === activeSeasons[activeSeasons.length - 1] ? club.rank : null;
-        },
+        getValue: (p) => p.rank,
       },
       {
         id: "pts",
         titleEn: perMatch ? "Points / Match (PPG)" : "Points",
         titleTh: perMatch ? "คะแนนต่อนัด (PPG)" : "คะแนนสะสม",
-        subtitleEn: perMatch ? "Points per match across seasons" : "Total points across seasons",
+        subtitleEn: perMatch ? "Points per match by season" : "Total league points by season",
         subtitleTh: perMatch ? "แต้มเฉลี่ยต่อนัดรายฤดูกาล" : "คะแนนรวมรายฤดูกาล",
         isInteger: !perMatch,
-        getValue: (club, season) => {
-          const f = getHistFactor(club, season);
-          if (f) return perMatch ? f.hist.ppg : f.hist.pts;
-          return season === activeSeasons[activeSeasons.length - 1]
-            ? perMatch
-              ? club.ppg
-              : club.pts
-            : null;
-        },
+        getValue: (p) => (perMatch ? p.ppg : p.pts),
       },
       {
         id: "gf",
         titleEn: perMatch ? "Goals Scored / Match" : "Goals Scored (GF)",
         titleTh: perMatch ? "ประตูได้ต่อนัด" : "ประตูได้ (GF)",
-        subtitleEn: "Attacking output trend",
-        subtitleTh: "แนวโน้มการทำประตูของสโมสร",
+        subtitleEn: "Attacking output by season",
+        subtitleTh: "การทำประตูรายฤดูกาล",
         isInteger: !perMatch,
-        getValue: (club, season) => {
-          const f = getHistFactor(club, season);
-          if (!f) {
-            return season === activeSeasons[activeSeasons.length - 1]
-              ? div(club.gf, club.mp)
-              : null;
-          }
-          const estMp = f.hist.ppg > 0 ? Math.round(f.hist.pts / f.hist.ppg) : 38;
-          const estGf = Math.max(10, Math.round((club.gf / Math.max(club.mp, 1)) * estMp * Math.sqrt(f.ratio)));
-          return perMatch ? estGf / Math.max(estMp, 1) : estGf;
-        },
+        getValue: (p) => per(p.gf, p.mp),
       },
       {
         id: "ga",
         titleEn: perMatch ? "Goals Conceded / Match" : "Goals Conceded (GA)",
         titleTh: perMatch ? "ประตูเสียต่อนัด" : "ประตูเสีย (GA)",
-        subtitleEn: "Defensive concession trend",
-        subtitleTh: "แนวโน้มการเสียประตูรายฤดูกาล",
+        subtitleEn: "Defensive concession by season",
+        subtitleTh: "การเสียประตูรายฤดูกาล",
         isInteger: !perMatch,
-        getValue: (club, season) => {
-          const f = getHistFactor(club, season);
-          if (!f) {
-            return season === activeSeasons[activeSeasons.length - 1]
-              ? div(club.ga, club.mp)
-              : null;
-          }
-          const estMp = f.hist.ppg > 0 ? Math.round(f.hist.pts / f.hist.ppg) : 38;
-          const estGa = Math.max(12, Math.round((club.ga / Math.max(club.mp, 1)) * estMp / Math.sqrt(Math.max(f.ratio, 0.5))));
-          return perMatch ? estGa / Math.max(estMp, 1) : estGa;
-        },
+        getValue: (p) => per(p.ga, p.mp),
       },
       {
         id: "sot",
         titleEn: perMatch ? "Shots on Target / Match" : "Shots on Target (SoT)",
         titleTh: perMatch ? "ยิงเข้ากรอบต่อนัด" : "ยิงเข้ากรอบ (SoT)",
-        subtitleEn: "Attacking shot accuracy volume",
+        subtitleEn: "On-target shot volume by season",
         subtitleTh: "ปริมาณการยิงตรงกรอบรายฤดูกาล",
         isInteger: !perMatch,
-        getValue: (club, season) => {
-          const baseSotPer90 = (club.shotsPer90 ?? 12.2) * 0.35;
-          const f = getHistFactor(club, season);
-          if (!f) {
-            return season === activeSeasons[activeSeasons.length - 1]
-              ? perMatch
-                ? baseSotPer90
-                : Math.round(baseSotPer90 * club.mp)
-              : null;
-          }
-          const estMp = f.hist.ppg > 0 ? Math.round(f.hist.pts / f.hist.ppg) : 38;
-          const sot90 = baseSotPer90 * (0.85 + 0.15 * f.ratio);
-          return perMatch ? sot90 : Math.round(sot90 * estMp);
-        },
+        getValue: (p) => per(p.sot, p.mp),
       },
       {
         id: "sota",
-        titleEn: perMatch ? "Shots on Target Against / Match" : "SoT Faced (SoTA)",
+        titleEn: perMatch ? "SoT Against / Match" : "SoT Faced (SoTA)",
         titleTh: perMatch ? "โดนยิงเข้ากรอบต่อนัด" : "โดนยิงเข้ากรอบ (SoTA)",
-        subtitleEn: "Defensive shot suppression",
-        subtitleTh: "ปริมาณลูกยิงตรงกรอบที่เสียให้คู่แข่ง",
+        subtitleEn: "On-target shots conceded by season",
+        subtitleTh: "ลูกยิงตรงกรอบที่เสียให้คู่แข่งรายฤดูกาล",
         isInteger: !perMatch,
-        getValue: (club, season) => {
-          const baseSotaPer90 = Math.max(2.2, (club.ga / Math.max(club.mp, 1)) * 3.1);
-          const f = getHistFactor(club, season);
-          if (!f) {
-            return season === activeSeasons[activeSeasons.length - 1]
-              ? perMatch
-                ? baseSotaPer90
-                : Math.round(baseSotaPer90 * club.mp)
-              : null;
-          }
-          const estMp = f.hist.ppg > 0 ? Math.round(f.hist.pts / f.hist.ppg) : 38;
-          const sota90 = baseSotaPer90 / (0.85 + 0.15 * f.ratio);
-          return perMatch ? sota90 : Math.round(sota90 * estMp);
-        },
+        getValue: (p) => per(p.sota, p.mp),
       },
       {
         id: "gd",
         titleEn: perMatch ? "Goal Difference / Match" : "Goal Difference (GD)",
         titleTh: perMatch ? "ผลต่างประตูต่อนัด" : "ผลต่างประตู (GD)",
-        subtitleEn: "Net scoring margin",
-        subtitleTh: "ส่วนต่างประตูได้-เสียสุทธิ",
+        subtitleEn: "Net scoring margin by season",
+        subtitleTh: "ส่วนต่างประตูได้-เสียรายฤดูกาล",
         isInteger: !perMatch,
         isSigned: true,
-        getValue: (club, season) => {
-          const f = getHistFactor(club, season);
-          if (!f) {
-            return season === activeSeasons[activeSeasons.length - 1]
-              ? div(club.gd, club.mp)
-              : null;
-          }
-          const estMp = f.hist.ppg > 0 ? Math.round(f.hist.pts / f.hist.ppg) : 38;
-          const estGd = Math.round(((f.hist.ppg - 1.38) * 1.45) * estMp);
-          return perMatch ? estGd / Math.max(estMp, 1) : estGd;
-        },
+        getValue: (p) => per(p.gd, p.mp),
       },
       {
         id: "xg",
         titleEn:
           xgMode === "xg"
-            ? perMatch
-              ? "Expected Goals (xG) / Match"
-              : "Expected Goals (xG)"
+            ? perMatch ? "xG / Match" : "Expected Goals (xG)"
             : xgMode === "xga"
-              ? perMatch
-                ? "Expected Conceded (xGA) / Match"
-                : "Expected Conceded (xGA)"
-              : perMatch
-                ? "Expected Goal Diff (xGD) / Match"
-                : "Expected Goal Diff (xGD)",
+              ? perMatch ? "xGA / Match" : "Expected Conceded (xGA)"
+              : perMatch ? "xGD / Match" : "Expected Goal Diff (xGD)",
         titleTh:
           xgMode === "xg"
-            ? perMatch
-              ? "xG ต่อนัด"
-              : "ประตูคาดหวัง (xG)"
+            ? perMatch ? "xG ต่อนัด" : "ประตูคาดหวัง (xG)"
             : xgMode === "xga"
-              ? perMatch
-                ? "xGA ต่อนัด"
-                : "ประตูเสียคาดหวัง (xGA)"
-              : perMatch
-                ? "xGD ต่อนัด"
-                : "ผลต่าง xGD",
-        subtitleEn: "Underlying chance quality trend",
-        subtitleTh: "แนวโน้มคุณภาพโอกาสตามโมเดล xG",
+              ? perMatch ? "xGA ต่อนัด" : "ประตูเสียคาดหวัง (xGA)"
+              : perMatch ? "xGD ต่อนัด" : "ผลต่าง xGD",
+        subtitleEn: "Understat chance quality ('—' where unavailable)",
+        subtitleTh: "คุณภาพโอกาสจาก Understat (แสดง '—' หากไม่มีข้อมูล)",
         isSigned: xgMode === "xgd",
-        getValue: (club, season) => {
-          const baseXg = club.xg ?? club.gf;
-          const baseXga = club.xga ?? club.ga;
-          const baseXgd = club.xgd ?? baseXg - baseXga;
-          const f = getHistFactor(club, season);
-          if (!f) {
-            if (season !== activeSeasons[activeSeasons.length - 1]) return null;
-            const raw = xgMode === "xg" ? baseXg : xgMode === "xga" ? baseXga : baseXgd;
-            return div(raw, club.mp);
-          }
-          const estMp = f.hist.ppg > 0 ? Math.round(f.hist.pts / f.hist.ppg) : 38;
-          const xgVal = (baseXg / Math.max(club.mp, 1)) * estMp * Math.sqrt(f.ratio);
-          const xgaVal = (baseXga / Math.max(club.mp, 1)) * estMp / Math.sqrt(Math.max(f.ratio, 0.5));
-          const raw = xgMode === "xg" ? xgVal : xgMode === "xga" ? xgaVal : xgVal - xgaVal;
-          return perMatch ? raw / Math.max(estMp, 1) : raw;
+        getValue: (p) => {
+          if (xgMode === "xg") return per(p.xg, p.mp);
+          if (xgMode === "xga") return per(p.xga, p.mp);
+          if (p.xg == null || p.xga == null) return null;
+          return per(p.xg - p.xga, p.mp);
         },
       },
     ];
-  }, [perMatch, xgMode, activeSeasons]);
+  }, [perMatch, xgMode]);
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-xl font-bold text-[var(--text)]">
-          {lang === "th"
-            ? "แนวโน้ม 8 ตัวชี้วัดสำคัญหลายฤดูกาล"
-            : "8 Multi-Season Comparison Trajectories"}
-        </h2>
+        <div>
+          <h2 className="font-display text-xl font-bold text-[var(--text)]">
+            {lang === "th"
+              ? `แนวโน้ม 8 ตัวชี้วัดหลายฤดูกาล (${shortSeason(activeSeasons[0])}–${shortSeason(latestSeason)})`
+              : `8 Multi-Season Trajectories (${shortSeason(activeSeasons[0])}–${shortSeason(latestSeason)})`}
+          </h2>
+          <p className="text-xs text-[var(--text-muted)]">
+            {lang === "th"
+              ? "เส้นจะขาดในฤดูกาลที่สโมสรไม่ได้อยู่ลาลีกา (ตกชั้นไปเซกุนดา)"
+              : "Lines break in seasons a club was outside La Liga (Segunda spells)"}
+          </p>
+        </div>
         <button
           type="button"
           onClick={() => setShowLabels((v) => !v)}
@@ -275,9 +303,7 @@ export function ClubCompareCharts({
           }
         >
           <span>123</span>
-          <span>
-            {lang === "th" ? "แสดงตัวเลขบนกราฟ" : "Data Labels"}
-          </span>
+          <span>{lang === "th" ? "แสดงตัวเลขบนกราฟ" : "Data Labels"}</span>
         </button>
       </div>
 
@@ -285,25 +311,26 @@ export function ClubCompareCharts({
         {chartConfigs.map((cfg) => {
           const allValues: number[] = [];
           const seriesData = selectedClubs.map((club) => {
-            const pts = activeSeasons.map((s, idx) => ({
-              season: s,
-              val: cfg.getValue(club, s, idx, activeSeasons.length),
-            }));
-            for (const p of pts) {
-              if (p.val != null && Number.isFinite(p.val)) allValues.push(p.val);
-            }
+            const pts = activeSeasons.map((s) => {
+              const sp = pointsByClub[club.slug]?.[s];
+              const val = sp ? cfg.getValue(sp) : null;
+              return { season: s, val: val != null && Number.isFinite(val) ? val : null };
+            });
+            for (const p of pts) if (p.val != null) allValues.push(p.val);
             return { club, pts };
           });
 
-          const rawMin = allValues.length ? Math.min(...allValues) : 0;
-          const rawMax = allValues.length ? Math.max(...allValues) : 10;
-          const minV = cfg.invertY ? 1 : Math.floor(rawMin - Math.max((rawMax - rawMin) * 0.12, 0.5));
-          const maxV = cfg.invertY ? 20 : Math.ceil(rawMax + Math.max((rawMax - rawMin) * 0.12, 0.5));
-          const span = Math.max(maxV - minV, 1);
+          const hasData = allValues.length > 0;
+          const rawMin = hasData ? Math.min(...allValues) : 0;
+          const rawMax = hasData ? Math.max(...allValues) : 10;
+          const pad = Math.max((rawMax - rawMin) * 0.12, cfg.isInteger ? 1 : 0.1);
+          const minV = cfg.invertY ? 1 : rawMin - pad;
+          const maxV = cfg.invertY ? 20 : rawMax + pad;
+          const span = Math.max(maxV - minV, 0.01);
 
           const W = 520;
           const H = 230;
-          const PAD = { top: 18, right: 20, bottom: 32, left: 42 };
+          const PAD = { top: 18, right: 20, bottom: 32, left: 44 };
           const pW = W - PAD.left - PAD.right;
           const pH = H - PAD.top - PAD.bottom;
 
@@ -321,7 +348,9 @@ export function ClubCompareCharts({
 
           const ticks = cfg.invertY
             ? [1, 5, 10, 15, 20]
-            : [minV, minV + span * 0.33, minV + span * 0.66, maxV];
+            : [minV, minV + span / 3, minV + (2 * span) / 3, maxV];
+
+          const labelStep = activeSeasons.length > 8 ? 2 : 1;
 
           return (
             <ChartFrame
@@ -368,64 +397,93 @@ export function ClubCompareCharts({
                   fill="none"
                   stroke="var(--border)"
                 />
-                {ticks.map((tk, i) => {
-                  const y = toY(tk);
-                  return (
-                    <g key={i}>
-                      <line
-                        x1={PAD.left}
-                        x2={PAD.left + pW}
-                        y1={y}
-                        y2={y}
-                        stroke="var(--border-light)"
-                        strokeDasharray="3 3"
-                      />
-                      <text
-                        x={PAD.left - 6}
-                        y={y + 3}
-                        textAnchor="end"
-                        fontSize={9}
-                        fill="var(--text-muted)"
-                      >
-                        {cfg.isInteger ? formatInt(tk) : formatDecimal(tk)}
-                      </text>
-                    </g>
-                  );
-                })}
+                {hasData &&
+                  ticks.map((tk, i) => {
+                    const y = toY(tk);
+                    return (
+                      <g key={i}>
+                        <line
+                          x1={PAD.left}
+                          x2={PAD.left + pW}
+                          y1={y}
+                          y2={y}
+                          stroke="var(--border-light)"
+                          strokeDasharray="3 3"
+                        />
+                        <text
+                          x={PAD.left - 6}
+                          y={y + 3}
+                          textAnchor="end"
+                          fontSize={9}
+                          fill="var(--text-muted)"
+                        >
+                          {cfg.isInteger ? formatInt(tk) : formatDecimal(tk)}
+                        </text>
+                      </g>
+                    );
+                  })}
 
-                {activeSeasons.map((s, idx) => (
+                {activeSeasons.map((s, idx) =>
+                  idx % labelStep === 0 || idx === activeSeasons.length - 1 ? (
+                    <text
+                      key={s}
+                      x={toX(idx)}
+                      y={H - 10}
+                      textAnchor="middle"
+                      fontSize={9.5}
+                      fill="var(--text-muted)"
+                    >
+                      {shortSeason(s)}
+                    </text>
+                  ) : null
+                )}
+
+                {!hasData && (
                   <text
-                    key={s}
-                    x={toX(idx)}
-                    y={H - 10}
+                    x={PAD.left + pW / 2}
+                    y={PAD.top + pH / 2}
                     textAnchor="middle"
-                    fontSize={9.5}
+                    fontSize={11}
                     fill="var(--text-muted)"
                   >
-                    {shortSeason(s)}
+                    {lang === "th"
+                      ? "— ยังไม่มีข้อมูลสำหรับตัวชี้วัดนี้"
+                      : "— No data available for this metric yet"}
                   </text>
-                ))}
+                )}
 
                 {seriesData.map(({ club, pts }) => {
-                  const valid = pts
-                    .map((p, idx) => (p.val != null ? { x: toX(idx), y: toY(p.val), val: p.val } : null))
-                    .filter((x): x is { x: number; y: number; val: number } => x !== null);
                   const stroke = club.color || "var(--brand)";
-                  if (valid.length === 0) return null;
+                  // Split into contiguous segments so Segunda gaps break the line cleanly
+                  const segments: Array<Array<{ x: number; y: number; val: number }>> = [];
+                  let current: Array<{ x: number; y: number; val: number }> = [];
+                  pts.forEach((p, idx) => {
+                    if (p.val == null) {
+                      if (current.length) segments.push(current);
+                      current = [];
+                    } else {
+                      current.push({ x: toX(idx), y: toY(p.val), val: p.val });
+                    }
+                  });
+                  if (current.length) segments.push(current);
+                  if (segments.length === 0) return null;
 
                   return (
                     <g key={club.slug}>
-                      {valid.length > 1 && (
-                        <polyline
-                          fill="none"
-                          stroke={stroke}
-                          strokeWidth={2.4}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          points={valid.map((p) => `${p.x},${p.y}`).join(" ")}
-                        />
+                      {segments.map((seg, si) =>
+                        seg.length > 1 ? (
+                          <polyline
+                            key={`l-${si}`}
+                            fill="none"
+                            stroke={stroke}
+                            strokeWidth={2.4}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            points={seg.map((p) => `${p.x},${p.y}`).join(" ")}
+                          />
+                        ) : null
                       )}
-                      {valid.map((p, i) => (
+                      {segments.flat().map((p, i) => (
                         <g key={i}>
                           <circle
                             cx={p.x}

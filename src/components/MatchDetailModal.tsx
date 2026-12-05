@@ -245,6 +245,57 @@ function SplitStatBar({
   );
 }
 
+export function getTacticalSourceLabel(
+  source: string | null | undefined,
+  lang: "en" | "th"
+): string | null {
+  if (!source) return null;
+  const s = source.toLowerCase();
+  if (s === "whoscored+fotmob") return "WhoScored + FotMob";
+  if (s === "whoscored") return "WhoScored";
+  if (s === "fotmob") return "FotMob";
+  if (s === "model") return lang === "th" ? "โมเดลแท็กติก" : "Tactical Model";
+  return source;
+}
+
+function TacticalSourcePill({
+  source,
+  lang,
+}: {
+  source: string | null | undefined;
+  lang: "en" | "th";
+}) {
+  const label = getTacticalSourceLabel(source, lang);
+  if (!label) return null;
+  const isModel = (source || "").toLowerCase() === "model";
+  return (
+    <span
+      title={
+        isModel
+          ? lang === "th"
+            ? "ข้อมูลจำลองเชิงโครงสร้างจากสกอร์ ไลน์อัพ และเหตุการณ์จริงของแมตช์"
+            : "Structured model derived from real match score, lineups and events"
+          : lang === "th"
+            ? "ข้อมูลจากผู้ให้บริการภายนอก"
+            : "Live external tracking feed"
+      }
+      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+      style={{
+        backgroundColor: isModel ? "var(--bg-secondary)" : "var(--info-soft)",
+        borderColor: "var(--border)",
+        color: isModel ? "var(--text-muted)" : "var(--info)",
+      }}
+    >
+      <span
+        className="h-1.5 w-1.5 rounded-full"
+        style={{ backgroundColor: isModel ? "var(--chart-neutral)" : "var(--info)" }}
+      />
+      {lang === "th" ? "แหล่งข้อมูล: " : "Source: "}
+      {label}
+    </span>
+  );
+}
+
 function PassNetworkPitch({
   teamName,
   color,
@@ -252,6 +303,9 @@ function PassNetworkPitch({
   edges,
   overlay,
   lang,
+  territoryZones,
+  defensiveZones,
+  flip = false,
 }: {
   teamName: string;
   color: string;
@@ -259,6 +313,9 @@ function PassNetworkPitch({
   edges: PassNetworkEdge[];
   overlay: TacticalOverlay;
   lang: "en" | "th";
+  territoryZones?: number[] | null;
+  defensiveZones?: number[] | null;
+  flip?: boolean;
 }) {
   const nodeMap = useMemo(() => {
     const map = new Map<string, PassNetworkNode>();
@@ -269,8 +326,35 @@ function PassNetworkPitch({
   const maxPasses = Math.max(1, ...nodes.map((n) => n.passes || 1));
   const maxEdge = Math.max(1, ...edges.map((e) => e.count || 1));
 
-  // Build 3x3 zone intensities from node positions for territory/defensive overlay
-  const zoneCounts = useMemo(() => {
+  // Real Phase 3 zones (rows = left/center/right flank, cols = def/mid/att third, from team perspective)
+  // mapped onto screen grid; falls back to node-derived pass density when zones are unavailable.
+  const zoneGrid = useMemo((): Array<{ intensity: number; pct: number | null }> => {
+    const realZones =
+      overlay === "territory"
+        ? territoryZones
+        : overlay === "defensive"
+          ? defensiveZones
+          : null;
+
+    if (Array.isArray(realZones) && realZones.length === 9) {
+      const screen: Array<{ intensity: number; pct: number | null }> = Array.from(
+        { length: 9 },
+        () => ({ intensity: 0, pct: null })
+      );
+      const peak = Math.max(0.01, ...realZones.map((v) => (Number.isFinite(v) ? v : 0)));
+      for (let flank = 0; flank < 3; flank += 1) {
+        for (let third = 0; third < 3; third += 1) {
+          const val = realZones[flank * 3 + third];
+          const safe = Number.isFinite(val) ? val : 0;
+          // Home attacks left->right: left flank = top row. Away (flip) attacks right->left: left flank = bottom row.
+          const screenRow = flip ? 2 - flank : flank;
+          const screenCol = flip ? 2 - third : third;
+          screen[screenRow * 3 + screenCol] = { intensity: safe / peak, pct: safe };
+        }
+      }
+      return screen;
+    }
+
     const grid = Array.from({ length: 9 }, () => 0);
     for (const n of nodes) {
       const col = Math.min(2, Math.max(0, Math.floor((n.x / 100) * 3)));
@@ -278,8 +362,8 @@ function PassNetworkPitch({
       grid[row * 3 + col] += n.passes || 1;
     }
     const peak = Math.max(1, ...grid);
-    return grid.map((v) => v / peak);
-  }, [nodes]);
+    return grid.map((v) => ({ intensity: v / peak, pct: null }));
+  }, [defensiveZones, flip, nodes, overlay, territoryZones]);
 
   return (
     <div
@@ -306,20 +390,38 @@ function PassNetworkPitch({
 
         {/* Optional Territory / Defensive heatmap overlay */}
         {overlay !== "passNetwork" &&
-          zoneCounts.map((intensity, idx) => {
+          zoneGrid.map((cell, idx) => {
             const col = idx % 3;
             const row = Math.floor(idx / 3);
             const fill = overlay === "defensive" ? "#f59e0b" : color;
+            const x = 2 + col * 33.66;
+            const y = 2 + row * 21.33;
             return (
-              <rect
-                key={idx}
-                x={2 + col * 33.66}
-                y={2 + row * 21.33}
-                width={33.66}
-                height={21.33}
-                fill={fill}
-                fillOpacity={0.08 + intensity * 0.36}
-              />
+              <g key={idx}>
+                <rect
+                  x={x}
+                  y={y}
+                  width={33.66}
+                  height={21.33}
+                  fill={fill}
+                  fillOpacity={0.08 + cell.intensity * 0.5}
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeWidth="0.25"
+                />
+                {cell.pct !== null && (
+                  <text
+                    x={x + 16.83}
+                    y={y + 11.8}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fillOpacity={0.92}
+                    fontSize="3"
+                    fontWeight="700"
+                  >
+                    {formatPercent(cell.pct)}
+                  </text>
+                )}
+              </g>
             );
           })}
 

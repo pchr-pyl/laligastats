@@ -992,7 +992,7 @@
     }
   ],
   "tactical": {
-    "source": "sofascore+model_passmap",
+    "source": "phase1_featured_model",
     "passNetwork": {
       "home": {
         "nodes": [
@@ -1353,9 +1353,456 @@
         ]
       }
     },
-    "shots": [],
-    "xgFlow": [],
-    "momentum": [],
-    "available": true
+    "shots": [
+      {
+        "minute": 7,
+        "team": "away",
+        "player": "Alex Freeman",
+        "x": 88.26,
+        "y": 57.03,
+        "xg": 0.08,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 11,
+        "team": "home",
+        "player": "Filip Ugrinic",
+        "x": 79.42,
+        "y": 51.39,
+        "xg": 0.22,
+        "outcome": "blocked",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 11,
+        "team": "away",
+        "player": "Alex Freeman",
+        "x": 88.16,
+        "y": 28.69,
+        "xg": 0.15,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 27,
+        "team": "home",
+        "player": "Arnau Martinez",
+        "x": 79.9,
+        "y": 39.86,
+        "xg": 0.15,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 33,
+        "team": "away",
+        "player": "Sergi Cardona",
+        "x": 80.72,
+        "y": 39.41,
+        "xg": 0.32,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 34,
+        "team": "home",
+        "player": "Guido Rodríguez",
+        "x": 79.85,
+        "y": 44.28,
+        "xg": 0.22,
+        "outcome": "missed",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 36,
+        "team": "home",
+        "player": "Luis Rioja",
+        "x": 93.19,
+        "y": 34.54,
+        "xg": 0.09,
+        "outcome": "blocked",
+        "bodyPart": "Header",
+        "situation": "Corner"
+      },
+      {
+        "minute": 37,
+        "team": "home",
+        "player": "Luis Rioja",
+        "x": 91.1,
+        "y": 42.31,
+        "xg": 0.44,
+        "outcome": "goal",
+        "bodyPart": "Left Foot",
+        "situation": "Fast Break"
+      },
+      {
+        "minute": 45,
+        "team": "home",
+        "player": "Guido Rodríguez",
+        "x": 77.54,
+        "y": 57.17,
+        "xg": 0.08,
+        "outcome": "post",
+        "bodyPart": "Header",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 53,
+        "team": "home",
+        "player": "César Tárrega",
+        "x": 82.69,
+        "y": 55.34,
+        "xg": 0.21,
+        "outcome": "saved",
+        "bodyPart": "Right Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 55,
+        "team": "away",
+        "player": "Pau Navarro",
+        "x": 73.35,
+        "y": 37.99,
+        "xg": 0.08,
+        "outcome": "blocked",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 56,
+        "team": "away",
+        "player": "Pau Navarro",
+        "x": 76.54,
+        "y": 53.27,
+        "xg": 0.17,
+        "outcome": "post",
+        "bodyPart": "Left Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 59,
+        "team": "away",
+        "player": "Santi Comesaña",
+        "x": 82.96,
+        "y": 76.57,
+        "xg": 0.28,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 61,
+        "team": "away",
+        "player": "Sergi Cardona",
+        "x": 87.13,
+        "y": 50.78,
+        "xg": 0.2,
+        "outcome": "goal",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 63,
+        "team": "home",
+        "player": "Pablo Maffeo",
+        "x": 90.59,
+        "y": 69.72,
+        "xg": 0.24,
+        "outcome": "blocked",
+        "bodyPart": "Right Foot",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 64,
+        "team": "away",
+        "player": "Pau Navarro",
+        "x": 85.55,
+        "y": 50.58,
+        "xg": 0.06,
+        "outcome": "saved",
+        "bodyPart": "Left Foot",
+        "situation": "Direct FK"
+      },
+      {
+        "minute": 67,
+        "team": "home",
+        "player": "Pablo Maffeo",
+        "x": 79.49,
+        "y": 66.2,
+        "xg": 0.11,
+        "outcome": "blocked",
+        "bodyPart": "Header",
+        "situation": "Open Play"
+      },
+      {
+        "minute": 88,
+        "team": "away",
+        "player": "Pau Navarro",
+        "x": 91.77,
+        "y": 42.28,
+        "xg": 0.61,
+        "outcome": "goal",
+        "bodyPart": "Header",
+        "situation": "Set Piece"
+      },
+      {
+        "minute": 91,
+        "team": "home",
+        "player": "Luis Rioja",
+        "x": 76.16,
+        "y": 67.58,
+        "xg": 0.07,
+        "outcome": "saved",
+        "bodyPart": "Right Foot",
+        "situation": "Corner"
+      },
+      {
+        "minute": 91,
+        "team": "away",
+        "player": "Pau Navarro",
+        "x": 90.17,
+        "y": 32.21,
+        "xg": 0.27,
+        "outcome": "blocked",
+        "bodyPart": "Right Foot",
+        "situation": "Direct FK"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 0,
+        "homeXg": 0.0,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 7,
+        "homeXg": 0.0,
+        "awayXg": 0.08
+      },
+      {
+        "minute": 11,
+        "homeXg": 0.22,
+        "awayXg": 0.08
+      },
+      {
+        "minute": 11,
+        "homeXg": 0.22,
+        "awayXg": 0.23
+      },
+      {
+        "minute": 27,
+        "homeXg": 0.37,
+        "awayXg": 0.23
+      },
+      {
+        "minute": 33,
+        "homeXg": 0.37,
+        "awayXg": 0.55
+      },
+      {
+        "minute": 34,
+        "homeXg": 0.59,
+        "awayXg": 0.55
+      },
+      {
+        "minute": 36,
+        "homeXg": 0.68,
+        "awayXg": 0.55
+      },
+      {
+        "minute": 37,
+        "homeXg": 1.12,
+        "awayXg": 0.55
+      },
+      {
+        "minute": 45,
+        "homeXg": 1.2,
+        "awayXg": 0.55
+      },
+      {
+        "minute": 53,
+        "homeXg": 1.41,
+        "awayXg": 0.55
+      },
+      {
+        "minute": 55,
+        "homeXg": 1.41,
+        "awayXg": 0.63
+      },
+      {
+        "minute": 56,
+        "homeXg": 1.41,
+        "awayXg": 0.8
+      },
+      {
+        "minute": 59,
+        "homeXg": 1.41,
+        "awayXg": 1.08
+      },
+      {
+        "minute": 61,
+        "homeXg": 1.41,
+        "awayXg": 1.28
+      },
+      {
+        "minute": 63,
+        "homeXg": 1.65,
+        "awayXg": 1.28
+      },
+      {
+        "minute": 64,
+        "homeXg": 1.65,
+        "awayXg": 1.34
+      },
+      {
+        "minute": 67,
+        "homeXg": 1.76,
+        "awayXg": 1.34
+      },
+      {
+        "minute": 88,
+        "homeXg": 1.76,
+        "awayXg": 1.95
+      },
+      {
+        "minute": 91,
+        "homeXg": 1.83,
+        "awayXg": 1.95
+      },
+      {
+        "minute": 91,
+        "homeXg": 1.83,
+        "awayXg": 2.22
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 3,
+        "value": -3.78
+      },
+      {
+        "minute": 6,
+        "value": -2.17
+      },
+      {
+        "minute": 9,
+        "value": 19.24
+      },
+      {
+        "minute": 12,
+        "value": 5.63
+      },
+      {
+        "minute": 15,
+        "value": 11.76
+      },
+      {
+        "minute": 18,
+        "value": 21.35
+      },
+      {
+        "minute": 21,
+        "value": 0.86
+      },
+      {
+        "minute": 24,
+        "value": 15.04
+      },
+      {
+        "minute": 27,
+        "value": 9.72
+      },
+      {
+        "minute": 30,
+        "value": -11.62
+      },
+      {
+        "minute": 33,
+        "value": -6.49
+      },
+      {
+        "minute": 36,
+        "value": -19.94
+      },
+      {
+        "minute": 39,
+        "value": -8.34
+      },
+      {
+        "minute": 42,
+        "value": -30.14
+      },
+      {
+        "minute": 45,
+        "value": -20.25
+      },
+      {
+        "minute": 48,
+        "value": -33.79
+      },
+      {
+        "minute": 51,
+        "value": -31.38
+      },
+      {
+        "minute": 54,
+        "value": -12.61
+      },
+      {
+        "minute": 57,
+        "value": 6.52
+      },
+      {
+        "minute": 60,
+        "value": -10.13
+      },
+      {
+        "minute": 63,
+        "value": 16.19
+      },
+      {
+        "minute": 66,
+        "value": 6.71
+      },
+      {
+        "minute": 69,
+        "value": 5.73
+      },
+      {
+        "minute": 72,
+        "value": 13.29
+      },
+      {
+        "minute": 75,
+        "value": 1.29
+      },
+      {
+        "minute": 78,
+        "value": -2.77
+      },
+      {
+        "minute": 81,
+        "value": -11.79
+      },
+      {
+        "minute": 84,
+        "value": -4.27
+      },
+      {
+        "minute": 87,
+        "value": -9.24
+      },
+      {
+        "minute": 90,
+        "value": -16.46
+      }
+    ]
   }
 }
