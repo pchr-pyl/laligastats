@@ -168,14 +168,33 @@ def render_club_svg(club: dict[str, Any]) -> str:
 """
 
 
+def _is_generated_placeholder(path: Path) -> bool:
+    """Our generated heraldic SVGs use `clip-path=\"url(#clip-...\"`; real
+    crest SVGs fetched by fetch_crests.py don't, so they are preserved."""
+    try:
+        content = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    if "url(#clip-" in content:
+        return True
+    # Generated laliga.svg has no clip path; identify by its fixed 64x64 shield markup
+    return 'aria-label="La Liga"' in content and 'viewBox="0 0 64 64"' in content
+
+
 def generate_all_logos() -> int:
     PUBLIC_LOGOS_DIR.mkdir(parents=True, exist_ok=True)
-    (PUBLIC_LOGOS_DIR / "laliga.svg").write_text(render_laliga_svg(), encoding="utf-8")
+    laliga_path = PUBLIC_LOGOS_DIR / "laliga.svg"
+    if not laliga_path.exists() or _is_generated_placeholder(laliga_path):
+        laliga_path.write_text(render_laliga_svg(), encoding="utf-8")
     clubs = load_clubs()
+    n = 1
     for club in clubs:
         out_path = PUBLIC_LOGOS_DIR / f"{club['slug']}.svg"
+        if out_path.exists() and not _is_generated_placeholder(out_path):
+            continue
         out_path.write_text(render_club_svg(club), encoding="utf-8")
-    return len(clubs) + 1
+        n += 1
+    return n
 
 
 if __name__ == "__main__":
