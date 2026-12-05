@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Plus, RefreshCw, Share2, Trash2, X } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import { fetchClubsCompare, fetchManifest } from "@/lib/data";
+import { fetchClubsCompare, fetchClubDossier, fetchManifest } from "@/lib/data";
 import {
   formatDecimal,
   formatInt,
@@ -14,7 +14,12 @@ import {
 } from "@/lib/format";
 import { ClubCompareCharts } from "@/components/compare/ClubCompareCharts";
 import { ClubWageEfficiency } from "@/components/compare/ClubWageEfficiency";
-import type { ClubCompareEntry, ClubsCompareData, ManifestData } from "@/lib/types";
+import type {
+  ClubCompareEntry,
+  ClubsCompareData,
+  ClubDossierData,
+  ManifestData,
+} from "@/lib/types";
 
 const MAX_CLUBS = 8;
 
@@ -57,6 +62,7 @@ export default function ClubsComparePage() {
 
   const [data, setData] = useState<ClubsCompareData | null>(null);
   const [manifest, setManifest] = useState<ManifestData | null>(null);
+  const [dossiers, setDossiers] = useState<Record<string, ClubDossierData | undefined>>({});
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([
     "barcelona",
     "real-madrid",
@@ -157,6 +163,29 @@ export default function ClubsComparePage() {
       .map((s) => bySlug.get(s))
       .filter((c): c is ClubCompareEntry => Boolean(c));
   }, [clubs, selectedSlugs]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const missing = selectedClubs.filter((c) => !(c.slug in dossiers));
+    if (missing.length === 0) return;
+    for (const c of missing) {
+      fetchClubDossier(c.slug)
+        .then((d) => {
+          if (!cancelled) {
+            setDossiers((prev) => ({ ...prev, [c.slug]: d }));
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setDossiers((prev) => ({ ...prev, [c.slug]: undefined }));
+          }
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedClubs]);
 
   const unselectedClubs = useMemo(() => {
     const set = new Set(selectedSlugs);
@@ -509,6 +538,7 @@ export default function ClubsComparePage() {
             selectedClubs={selectedClubs}
             perMatch={perMatch}
             seasons={availableSeasons}
+            dossiers={dossiers}
           />
 
           {/* 15-Column Comparison League Table */}
