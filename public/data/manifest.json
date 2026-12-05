@@ -5,17 +5,44 @@
   "coverageFrom": "2014-2015",
   "latestSeason": "2026-2027",
   "seasons": [
-    "2026-2027"
+    "2026-2027",
+    "2025-2026",
+    "2024-2025",
+    "2023-2024",
+    "2022-2023",
+    "2021-2022",
+    "2020-2021",
+    "2019-2020",
+    "2018-2019",
+    "2017-2018",
+    "2016-2017",
+    "2015-2016",
+    "2014-2015"
+  ],
+  "availableSeasons": [
+    "2026-2027",
+    "2025-2026",
+    "2024-2025",
+    "2023-2024",
+    "2022-2023",
+    "2021-2022",
+    "2020-2021",
+    "2019-2020",
+    "2018-2019",
+    "2017-2018",
+    "2016-2017",
+    "2015-2016",
+    "2014-2015"
   ],
   "latestMatchweek": 15,
   "totalClubs": 33,
   "currentSeasonClubs": 20,
-  "updatedAt": "2026-12-05T13:24:00Z",
-  "dataPhase": 1,
+  "updatedAt": "2026-12-05T14:21:16Z",
+  "dataPhase": 2,
   "sources": [
-    "FBref (comp 12 La Liga)",
-    "OpenFootball es.1.json mirror",
+    "FBref (comp 12 La Liga + 2026-27 club player/schedule dumps)",
+    "OpenFootball es.1.json (2014-2015..2025-2026 historical backfill)",
     "Understat La_liga (null fallback when blocked)",
-    "Capology wage estimates"
+    "Capology EUR wage estimates"
   ]
 }

@@ -2,6 +2,7 @@
   "id": "11cd6c69",
   "season": "2026-2027",
   "matchweek": 4,
+  "totalMatchweeks": 38,
   "date": "2026-09-04",
   "timeBkk": "02:00",
   "compGroup": "laliga",
@@ -600,46 +601,6 @@
       "home": 7,
       "away": 6,
       "format": "int"
-    },
-    {
-      "key": "fieldTilt",
-      "labelEn": "Field Tilt",
-      "labelTh": "ความกดดันแดนบน (Field Tilt)",
-      "home": 49.14,
-      "away": 50.86,
-      "format": "percent"
-    },
-    {
-      "key": "boxTouches",
-      "labelEn": "Touches in Box",
-      "labelTh": "สัมผัสบอลในกรอบเขตโทษ",
-      "home": 27,
-      "away": 33,
-      "format": "int"
-    },
-    {
-      "key": "duelsWon",
-      "labelEn": "Duels Won",
-      "labelTh": "ชนะการดวล",
-      "home": 50,
-      "away": 62,
-      "format": "int"
-    },
-    {
-      "key": "dribbles",
-      "labelEn": "Successful Dribbles",
-      "labelTh": "เลี้ยงผ่านสำเร็จ",
-      "home": 9,
-      "away": 12,
-      "format": "int"
-    },
-    {
-      "key": "ppda",
-      "labelEn": "PPDA (Pressing Intensity)",
-      "labelTh": "ความเข้มข้นการเพรสซิ่ง (PPDA)",
-      "home": 12.03,
-      "away": 10.22,
-      "format": "decimal"
     }
   ],
   "h2h": {
@@ -1023,413 +984,383 @@
     }
   ],
   "tactical": {
-    "source": "sofascore",
+    "source": "sofascore+model_passmap",
     "passNetwork": {
       "home": {
         "nodes": [
           {
-            "id": "h1",
-            "name": "Álvaro Vallés",
+            "id": "n1",
+            "name": "Vallés",
             "number": 1,
-            "x": 7.43,
-            "y": 47.36,
-            "passes": 42
+            "x": 8.0,
+            "y": 50.0,
+            "passes": 63
           },
           {
-            "id": "h2",
+            "id": "n2",
             "name": "Natan",
             "number": 4,
-            "x": 27.06,
-            "y": 16.41,
-            "passes": 47
+            "x": 26.0,
+            "y": 14.0,
+            "passes": 28
           },
           {
-            "id": "h3",
-            "name": "Fran Garcia",
+            "id": "n3",
+            "name": "Garcia",
             "number": 22,
-            "x": 20.36,
-            "y": 38.93,
-            "passes": 51
-          },
-          {
-            "id": "h4",
-            "name": "Antony",
-            "number": 7,
-            "x": 26.5,
-            "y": 58.64,
+            "x": 23.0,
+            "y": 38.0,
             "passes": 45
           },
           {
-            "id": "h5",
-            "name": "Héctor Bellerín",
-            "number": 2,
-            "x": 21.42,
-            "y": 83.61,
-            "passes": 54
+            "id": "n4",
+            "name": "Antony",
+            "number": 7,
+            "x": 23.0,
+            "y": 62.0,
+            "passes": 50
           },
           {
-            "id": "h6",
-            "name": "Pablo Fornals",
+            "id": "n5",
+            "name": "Bellerín",
             "number": 2,
-            "x": 46.04,
-            "y": 37.34,
+            "x": 26.0,
+            "y": 86.0,
+            "passes": 43
+          },
+          {
+            "id": "n6",
+            "name": "Fornals",
+            "number": 2,
+            "x": 44.0,
+            "y": 36.0,
+            "passes": 24
+          },
+          {
+            "id": "n7",
+            "name": "Roca",
+            "number": 1,
+            "x": 44.0,
+            "y": 64.0,
+            "passes": 26
+          },
+          {
+            "id": "n8",
+            "name": "Ezzalzouli",
+            "number": 10,
+            "x": 66.0,
+            "y": 20.0,
+            "passes": 66
+          },
+          {
+            "id": "n9",
+            "name": "Isco",
+            "number": 22,
+            "x": 66.0,
+            "y": 50.0,
             "passes": 39
           },
           {
-            "id": "h7",
-            "name": "Marc Roca",
-            "number": 1,
-            "x": 45.43,
-            "y": 68.65,
-            "passes": 32
-          },
-          {
-            "id": "h8",
-            "name": "Abde Ezzalzouli",
-            "number": 10,
-            "x": 63.61,
-            "y": 24.99,
-            "passes": 48
-          },
-          {
-            "id": "h9",
-            "name": "Isco",
-            "number": 22,
-            "x": 66.5,
-            "y": 53.03,
-            "passes": 34
-          },
-          {
-            "id": "h10",
-            "name": "Marc Bartra",
+            "id": "n10",
+            "name": "Bartra",
             "number": 5,
-            "x": 64.06,
-            "y": 85.18,
-            "passes": 25
+            "x": 66.0,
+            "y": 80.0,
+            "passes": 55
           },
           {
-            "id": "h11",
-            "name": "Troy Parrott",
+            "id": "n11",
+            "name": "Parrott",
             "number": 9,
-            "x": 86.75,
-            "y": 49.43,
-            "passes": 26
+            "x": 84.0,
+            "y": 50.0,
+            "passes": 50
           }
         ],
         "edges": [
           {
-            "from": "h3",
-            "to": "h4",
+            "from": "n4",
+            "to": "n6",
+            "count": 19
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "count": 18
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "count": 18
+          },
+          {
+            "from": "n5",
+            "to": "n7",
+            "count": 18
+          },
+          {
+            "from": "n3",
+            "to": "n7",
+            "count": 17
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "count": 17
+          },
+          {
+            "from": "n9",
+            "to": "n11",
+            "count": 17
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "count": 16
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "count": 15
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "count": 14
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "count": 14
+          },
+          {
+            "from": "n7",
+            "to": "n9",
+            "count": 13
+          },
+          {
+            "from": "n6",
+            "to": "n9",
             "count": 12
           },
           {
-            "from": "h1",
-            "to": "h3",
+            "from": "n2",
+            "to": "n6",
             "count": 11
           },
           {
-            "from": "h4",
-            "to": "h5",
-            "count": 11
-          },
-          {
-            "from": "h2",
-            "to": "h3",
-            "count": 10
-          },
-          {
-            "from": "h2",
-            "to": "h6",
-            "count": 10
-          },
-          {
-            "from": "h5",
-            "to": "h7",
-            "count": 10
-          },
-          {
-            "from": "h6",
-            "to": "h8",
+            "from": "n1",
+            "to": "n3",
             "count": 9
           },
           {
-            "from": "h9",
-            "to": "h11",
+            "from": "n9",
+            "to": "n10",
             "count": 9
           },
           {
-            "from": "h1",
-            "to": "h4",
-            "count": 9
-          },
-          {
-            "from": "h3",
-            "to": "h6",
-            "count": 9
-          },
-          {
-            "from": "h4",
-            "to": "h6",
-            "count": 9
-          },
-          {
-            "from": "h4",
-            "to": "h7",
-            "count": 8
-          },
-          {
-            "from": "h6",
-            "to": "h9",
-            "count": 8
-          },
-          {
-            "from": "h4",
-            "to": "h8",
-            "count": 8
-          },
-          {
-            "from": "h8",
-            "to": "h9",
+            "from": "n7",
+            "to": "n10",
             "count": 7
           },
           {
-            "from": "h1",
-            "to": "h5",
-            "count": 7
-          },
-          {
-            "from": "h2",
-            "to": "h4",
-            "count": 7
-          },
-          {
-            "from": "h7",
-            "to": "h10",
+            "from": "n6",
+            "to": "n8",
             "count": 6
           },
           {
-            "from": "h7",
-            "to": "h9",
-            "count": 6
-          },
-          {
-            "from": "h6",
-            "to": "h7",
-            "count": 6
-          },
-          {
-            "from": "h1",
-            "to": "h2",
-            "count": 6
-          },
-          {
-            "from": "h9",
-            "to": "h10",
-            "count": 5
+            "from": "n4",
+            "to": "n7",
+            "count": 4
           }
         ]
       },
       "away": {
         "nodes": [
           {
-            "id": "a1",
-            "name": "Thibaut Courtois",
+            "id": "n1",
+            "name": "Courtois",
             "number": 1,
-            "x": 92.94,
-            "y": 52.26,
-            "passes": 44
+            "x": 92.0,
+            "y": 50.0,
+            "passes": 61
           },
           {
-            "id": "a2",
-            "name": "Kylian Mbappé",
+            "id": "n2",
+            "name": "Mbappé",
             "number": 9,
-            "x": 72.2,
-            "y": 15.16,
-            "passes": 63
+            "x": 74.0,
+            "y": 14.0,
+            "passes": 49
           },
           {
-            "id": "a3",
-            "name": "Jude Bellingham",
+            "id": "n3",
+            "name": "Bellingham",
             "number": 5,
-            "x": 76.85,
-            "y": 33.0,
-            "passes": 53
-          },
-          {
-            "id": "a4",
-            "name": "Federico Valverde",
-            "number": 8,
-            "x": 80.16,
-            "y": 61.74,
-            "passes": 66
-          },
-          {
-            "id": "a5",
-            "name": "Marc Cucurella",
-            "number": 18,
-            "x": 72.21,
-            "y": 80.57,
-            "passes": 46
-          },
-          {
-            "id": "a6",
-            "name": "Ibrahima Konaté",
-            "number": 39,
-            "x": 54.16,
-            "y": 34.23,
+            "x": 77.0,
+            "y": 38.0,
             "passes": 70
           },
           {
-            "id": "a7",
-            "name": "Dean Huijsen",
+            "id": "n4",
+            "name": "Valverde",
+            "number": 8,
+            "x": 77.0,
+            "y": 62.0,
+            "passes": 33
+          },
+          {
+            "id": "n5",
+            "name": "Cucurella",
+            "number": 18,
+            "x": 74.0,
+            "y": 86.0,
+            "passes": 26
+          },
+          {
+            "id": "n6",
+            "name": "Konaté",
+            "number": 39,
+            "x": 56.0,
+            "y": 36.0,
+            "passes": 65
+          },
+          {
+            "id": "n7",
+            "name": "Huijsen",
             "number": 24,
-            "x": 54.83,
-            "y": 61.0,
-            "passes": 35
+            "x": 56.0,
+            "y": 64.0,
+            "passes": 44
           },
           {
-            "id": "a8",
-            "name": "Vinicius Júnior",
+            "id": "n8",
+            "name": "Júnior",
             "number": 36,
-            "x": 33.75,
-            "y": 22.25,
-            "passes": 42
+            "x": 34.0,
+            "y": 20.0,
+            "passes": 56
           },
           {
-            "id": "a9",
-            "name": "Yan Diomandé",
+            "id": "n9",
+            "name": "Diomandé",
             "number": 32,
-            "x": 30.03,
-            "y": 54.39,
-            "passes": 41
+            "x": 34.0,
+            "y": 50.0,
+            "passes": 47
           },
           {
-            "id": "a10",
-            "name": "Arda Güler",
+            "id": "n10",
+            "name": "Güler",
             "number": 15,
-            "x": 37.83,
-            "y": 84.89,
-            "passes": 71
+            "x": 34.0,
+            "y": 80.0,
+            "passes": 38
           },
           {
-            "id": "a11",
-            "name": "Bernardo Silva",
+            "id": "n11",
+            "name": "Silva",
             "number": 37,
-            "x": 19.2,
-            "y": 52.37,
-            "passes": 54
+            "x": 16.0,
+            "y": 50.0,
+            "passes": 60
           }
         ],
         "edges": [
           {
-            "from": "a2",
-            "to": "a3",
+            "from": "n1",
+            "to": "n3",
+            "count": 18
+          },
+          {
+            "from": "n7",
+            "to": "n10",
+            "count": 18
+          },
+          {
+            "from": "n7",
+            "to": "n9",
+            "count": 17
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "count": 15
+          },
+          {
+            "from": "n2",
+            "to": "n3",
             "count": 14
           },
           {
-            "from": "a1",
-            "to": "a4",
-            "count": 13
-          },
-          {
-            "from": "a4",
-            "to": "a5",
-            "count": 13
-          },
-          {
-            "from": "a3",
-            "to": "a6",
-            "count": 12
-          },
-          {
-            "from": "a9",
-            "to": "a11",
+            "from": "n1",
+            "to": "n4",
             "count": 11
           },
           {
-            "from": "a2",
-            "to": "a6",
+            "from": "n6",
+            "to": "n8",
             "count": 11
           },
           {
-            "from": "a3",
-            "to": "a4",
+            "from": "n9",
+            "to": "n11",
             "count": 11
           },
           {
-            "from": "a6",
-            "to": "a8",
+            "from": "n4",
+            "to": "n7",
             "count": 10
           },
           {
-            "from": "a5",
-            "to": "a7",
-            "count": 10
-          },
-          {
-            "from": "a7",
-            "to": "a10",
-            "count": 10
-          },
-          {
-            "from": "a9",
-            "to": "a10",
-            "count": 10
-          },
-          {
-            "from": "a6",
-            "to": "a7",
+            "from": "n3",
+            "to": "n4",
             "count": 9
           },
           {
-            "from": "a1",
-            "to": "a3",
-            "count": 9
-          },
-          {
-            "from": "a7",
-            "to": "a9",
-            "count": 9
-          },
-          {
-            "from": "a8",
-            "to": "a11",
-            "count": 9
-          },
-          {
-            "from": "a1",
-            "to": "a5",
-            "count": 9
-          },
-          {
-            "from": "a3",
-            "to": "a7",
-            "count": 9
-          },
-          {
-            "from": "a10",
-            "to": "a11",
-            "count": 9
-          },
-          {
-            "from": "a4",
-            "to": "a7",
-            "count": 8
-          },
-          {
-            "from": "a6",
-            "to": "a9",
-            "count": 8
-          },
-          {
-            "from": "a7",
-            "to": "a11",
+            "from": "n4",
+            "to": "n6",
             "count": 7
           },
           {
-            "from": "a8",
-            "to": "a9",
+            "from": "n6",
+            "to": "n9",
+            "count": 7
+          },
+          {
+            "from": "n2",
+            "to": "n6",
             "count": 6
+          },
+          {
+            "from": "n6",
+            "to": "n7",
+            "count": 6
+          },
+          {
+            "from": "n3",
+            "to": "n7",
+            "count": 5
+          },
+          {
+            "from": "n5",
+            "to": "n7",
+            "count": 5
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "count": 4
+          },
+          {
+            "from": "n8",
+            "to": "n9",
+            "count": 4
+          },
+          {
+            "from": "n9",
+            "to": "n10",
+            "count": 4
           }
         ]
       }
@@ -1437,110 +1368,6 @@
     "shots": [],
     "xgFlow": [],
     "momentum": [],
-    "available": true,
-    "defensiveActions": {
-      "home": {
-        "total": 90,
-        "tackles": 16,
-        "interceptions": 12,
-        "clearances": 13,
-        "recoveries": 49,
-        "highTurnovers": 7,
-        "ppda": 12.03,
-        "avgDefLine": 43.97,
-        "zones": [
-          14.91,
-          13.17,
-          5.01,
-          14.17,
-          15.84,
-          4.75,
-          13.67,
-          13.4,
-          5.08
-        ]
-      },
-      "away": {
-        "total": 109,
-        "tackles": 31,
-        "interceptions": 10,
-        "clearances": 20,
-        "recoveries": 48,
-        "highTurnovers": 9,
-        "ppda": 10.22,
-        "avgDefLine": 46.9,
-        "zones": [
-          13.0,
-          13.22,
-          4.84,
-          14.26,
-          16.62,
-          6.56,
-          12.27,
-          13.55,
-          5.68
-        ]
-      }
-    },
-    "territory": {
-      "home": {
-        "defThirdPct": 34.34,
-        "midThirdPct": 39.56,
-        "finalThirdPct": 26.1,
-        "leftFlankPct": 28.98,
-        "centerPct": 32.29,
-        "rightFlankPct": 38.73,
-        "zones": [
-          9.95,
-          11.46,
-          7.56,
-          11.09,
-          12.78,
-          8.43,
-          13.3,
-          15.32,
-          10.11
-        ]
-      },
-      "away": {
-        "defThirdPct": 32.72,
-        "midThirdPct": 41.69,
-        "finalThirdPct": 25.59,
-        "leftFlankPct": 31.65,
-        "centerPct": 35.4,
-        "rightFlankPct": 32.95,
-        "zones": [
-          10.36,
-          13.19,
-          8.1,
-          11.58,
-          14.76,
-          9.06,
-          10.78,
-          13.74,
-          8.43
-        ]
-      }
-    },
-    "fieldTilt": {
-      "home": 49.14,
-      "away": 50.86
-    },
-    "passAcc": {
-      "home": 85.1,
-      "away": 86.9
-    },
-    "boxTouches": {
-      "home": 27,
-      "away": 33
-    },
-    "duelsWon": {
-      "home": 50,
-      "away": 62
-    },
-    "dribbles": {
-      "home": 9,
-      "away": 12
-    }
+    "available": true
   }
 }

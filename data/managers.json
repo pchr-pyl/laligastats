@@ -1,316 +1,152 @@
 {
   "season": "2026-2027",
+  "coverageFrom": "2014-2015",
   "updatedAt": "2026-12-05",
   "managers": {
     "barcelona": [
-      {
-        "name": "Hansi Flick",
-        "nameTh": "ฮันซี ฟลิค",
-        "nationality": "GER",
-        "from": "2024-05-29",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      },
-      {
-        "name": "Xavi Hernández",
-        "nameTh": "ชาบี เอร์นานเดซ",
-        "nationality": "ESP",
-        "from": "2021-11-06",
-        "to": "2024-05-26",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      }
+      { "name": "Hansi Flick", "nameTh": "ฮันซี ฟลิค", "nationality": "GER", "from": "2024-05-29", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": ["La Liga 2024-25", "Copa del Rey 2024-25", "Supercopa 2025"] },
+      { "name": "Xavi Hernández", "nameTh": "ชาบี เอร์นานเดซ", "nationality": "ESP", "from": "2021-11-06", "to": "2024-05-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["La Liga 2022-23", "Supercopa 2023"] },
+      { "name": "Ronald Koeman", "nameTh": "โรนัลด์ คูมัน", "nationality": "NED", "from": "2020-08-19", "to": "2021-10-27", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["Copa del Rey 2020-21"] },
+      { "name": "Quique Setién", "nameTh": "กิเก เซเตียน", "nationality": "ESP", "from": "2020-01-13", "to": "2020-08-17", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Ernesto Valverde", "nameTh": "เอร์เนสโต บัลเบร์เด", "nationality": "ESP", "from": "2017-05-29", "to": "2020-01-13", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["La Liga 2017-18", "La Liga 2018-19", "Copa del Rey 2017-18"] },
+      { "name": "Luis Enrique", "nameTh": "ลุยส์ เอนริเก", "nationality": "ESP", "from": "2014-05-19", "to": "2017-05-29", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["UCL 2014-15", "La Liga 2014-15", "La Liga 2015-16", "Copa del Rey 2015, 2016, 2017"] }
     ],
     "real-madrid": [
-      {
-        "name": "Xabi Alonso",
-        "nameTh": "ชาบี อาลอนโซ",
-        "nationality": "ESP",
-        "from": "2025-06-01",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      },
-      {
-        "name": "Carlo Ancelotti",
-        "nameTh": "คาร์โล อันเชล็อตติ",
-        "nationality": "ITA",
-        "from": "2021-06-01",
-        "to": "2025-05-25",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      }
+      { "name": "Xabi Alonso", "nameTh": "ชาบี อาลอนโซ", "nationality": "ESP", "from": "2025-06-01", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Carlo Ancelotti (II)", "nameTh": "คาร์โล อันเชล็อตติ (สมัย 2)", "nationality": "ITA", "from": "2021-06-01", "to": "2025-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["UCL 2021-22", "UCL 2023-24", "La Liga 2021-22", "La Liga 2023-24"] },
+      { "name": "Zinedine Zidane (II)", "nameTh": "ซีเนอดีน ซีดาน (สมัย 2)", "nationality": "FRA", "from": "2019-03-11", "to": "2021-05-27", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["La Liga 2019-20", "Supercopa 2020"] },
+      { "name": "Santiago Solari", "nameTh": "ซานติอาโก โซลารี", "nationality": "ARG", "from": "2018-10-30", "to": "2019-03-11", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["Club World Cup 2018"] },
+      { "name": "Julen Lopetegui", "nameTh": "ฆูเลน โลเปเตกี", "nationality": "ESP", "from": "2018-06-14", "to": "2018-10-29", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Zinedine Zidane (I)", "nameTh": "ซีเนอดีน ซีดาน (สมัย 1)", "nationality": "FRA", "from": "2016-01-04", "to": "2018-05-31", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["UCL 2015-16", "UCL 2016-17", "UCL 2017-18", "La Liga 2016-17"] },
+      { "name": "Rafael Benítez", "nameTh": "ราฟาเอล เบนิเตซ", "nationality": "ESP", "from": "2015-06-03", "to": "2016-01-04", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Carlo Ancelotti (I)", "nameTh": "คาร์โล อันเชล็อตติ (สมัย 1)", "nationality": "ITA", "from": "2013-06-25", "to": "2015-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["UEFA Super Cup 2014", "Club World Cup 2014"] }
     ],
     "atletico-madrid": [
-      {
-        "name": "Diego Simeone",
-        "nameTh": "ดีเอโก ซิเมโอเน",
-        "nationality": "ARG",
-        "from": "2011-12-23",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-4-2"
-      }
+      { "name": "Diego Simeone", "nameTh": "ดีเอโก ซิเมโอเน", "nationality": "ARG", "from": "2011-12-23", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": ["La Liga 2020-21", "UEL 2017-18", "UEFA Super Cup 2018", "Supercopa 2014"] }
     ],
     "real-betis": [
-      {
-        "name": "Manuel Pellegrini",
-        "nameTh": "มานูเอล เปเยกรินี",
-        "nationality": "CHI",
-        "from": "2020-07-09",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
+      { "name": "Manuel Pellegrini", "nameTh": "มานูเอล เปเยกรินี", "nationality": "CHI", "from": "2020-07-09", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": ["Copa del Rey 2021-22"] },
+      { "name": "Rubi", "nameTh": "รูบี", "nationality": "ESP", "from": "2019-06-06", "to": "2020-06-21", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Quique Setién", "nameTh": "กิเก เซเตียน", "nationality": "ESP", "from": "2017-05-26", "to": "2019-05-19", "isCurrent": false, "role": "Head Coach", "preferredFormation": "3-4-3", "trophies": [] },
+      { "name": "Pepe Mel", "nameTh": "เปเป เมล", "nationality": "ESP", "from": "2014-12-20", "to": "2016-01-10", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
     ],
     "sevilla": [
-      {
-        "name": "Matías Almeyda",
-        "nameTh": "มาติอัส อัลเมย์ดา",
-        "nationality": "ARG",
-        "from": "2025-06-16",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      },
-      {
-        "name": "García Pimienta",
-        "nameTh": "การ์เซีย ปิเมียนตา",
-        "nationality": "ESP",
-        "from": "2024-06-02",
-        "to": "2025-04-13",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      }
+      { "name": "Matías Almeyda", "nameTh": "มาติอัส อัลเมย์ดา", "nationality": "ARG", "from": "2025-06-16", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "García Pimienta", "nameTh": "การ์เซีย ปิเมียนตา", "nationality": "ESP", "from": "2024-06-02", "to": "2025-04-13", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Quique Sánchez Flores", "nameTh": "กิเก ซานเชซ ฟลอเรส", "nationality": "ESP", "from": "2023-12-18", "to": "2024-05-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "3-5-2", "trophies": [] },
+      { "name": "José Luis Mendilibar", "nameTh": "โฆเซ ลุยส์ เมนดิลิบาร์", "nationality": "ESP", "from": "2023-03-21", "to": "2023-10-08", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": ["UEL 2022-23"] },
+      { "name": "Jorge Sampaoli (II)", "nameTh": "ฮอร์เก ซัมเปาลี (สมัย 2)", "nationality": "ARG", "from": "2022-10-06", "to": "2023-03-21", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Julen Lopetegui", "nameTh": "ฆูเลน โลเปเตกี", "nationality": "ESP", "from": "2019-06-04", "to": "2022-10-05", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["UEL 2019-20"] },
+      { "name": "Pablo Machín", "nameTh": "ปาโบล มาชิน", "nationality": "ESP", "from": "2018-05-28", "to": "2019-03-15", "isCurrent": false, "role": "Head Coach", "preferredFormation": "3-5-2", "trophies": [] },
+      { "name": "Jorge Sampaoli (I)", "nameTh": "ฮอร์เก ซัมเปาลี (สมัย 1)", "nationality": "ARG", "from": "2016-06-27", "to": "2017-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Unai Emery", "nameTh": "อูไน เอเมรี", "nationality": "ESP", "from": "2013-01-14", "to": "2016-06-12", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": ["UEL 2014-15", "UEL 2015-16"] }
     ],
     "real-sociedad": [
-      {
-        "name": "Sergio Francisco",
-        "nameTh": "เซร์คิโอ ฟรานซิสโก",
-        "nationality": "ESP",
-        "from": "2025-07-01",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      },
-      {
-        "name": "Imanol Alguacil",
-        "nameTh": "อิมานอล อัลกวาซิล",
-        "nationality": "ESP",
-        "from": "2018-12-26",
-        "to": "2025-05-25",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      }
-    ],
-    "alaves": [
-      {
-        "name": "Eduardo Coudet",
-        "nameTh": "เอดูอาร์โด กูเดต",
-        "nationality": "ARG",
-        "from": "2024-12-02",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      },
-      {
-        "name": "Luis García Plaza",
-        "nameTh": "ลุยส์ การ์เซีย ปลาซา",
-        "nationality": "ESP",
-        "from": "2022-05-23",
-        "to": "2024-12-02",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
-    ],
-    "racing-santander": [
-      {
-        "name": "José Alberto López",
-        "nameTh": "โฆเซ อัลเบร์โต โลเปซ",
-        "nationality": "ESP",
-        "from": "2022-12-13",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
+      { "name": "Sergio Francisco", "nameTh": "เซร์คิโอ ฟรานซิสโก", "nationality": "ESP", "from": "2025-07-01", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Imanol Alguacil", "nameTh": "อิมานอล อัลกวาซิล", "nationality": "ESP", "from": "2018-12-26", "to": "2025-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": ["Copa del Rey 2019-20"] },
+      { "name": "Asier Garitano", "nameTh": "อาเซียร์ การิตาโน", "nationality": "ESP", "from": "2018-05-24", "to": "2018-12-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Eusebio Sacristán", "nameTh": "อูเซบิโอ ซากริสตัน", "nationality": "ESP", "from": "2015-11-09", "to": "2018-03-18", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "David Moyes", "nameTh": "เดวิด มอยส์", "nationality": "SCO", "from": "2014-11-10", "to": "2015-11-09", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
     ],
     "athletic-club": [
-      {
-        "name": "Ernesto Valverde",
-        "nameTh": "เอร์เนสโต บัลเบร์เด",
-        "nationality": "ESP",
-        "from": "2022-06-30",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
+      { "name": "Ernesto Valverde (II)", "nameTh": "เอร์เนสโต บัลเบร์เด", "nationality": "ESP", "from": "2022-06-30", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": ["Copa del Rey 2023-24"] },
+      { "name": "Marcelino García Toral", "nameTh": "มาร์เซลิโน การ์เซีย โตราล", "nationality": "ESP", "from": "2021-01-04", "to": "2022-05-24", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": ["Supercopa 2021"] },
+      { "name": "Gaizka Garitano", "nameTh": "ไกซกา การิตาโน", "nationality": "ESP", "from": "2018-12-04", "to": "2021-01-03", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "José Ángel Ziganda", "nameTh": "โฆเซ อังเคล ซิกันดา", "nationality": "ESP", "from": "2017-05-24", "to": "2018-05-20", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Ernesto Valverde (I)", "nameTh": "เอร์เนสโต บัลเบร์เด (สมัย 1)", "nationality": "ESP", "from": "2013-06-20", "to": "2017-05-23", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": ["Supercopa 2015"] }
     ],
     "villarreal": [
-      {
-        "name": "Marcelino García Toral",
-        "nameTh": "มาร์เซลิโน การ์เซีย โตราล",
-        "nationality": "ESP",
-        "from": "2023-11-13",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-4-2"
-      }
-    ],
-    "espanyol": [
-      {
-        "name": "Manolo González",
-        "nameTh": "มาโนโล กอนซาเลซ",
-        "nationality": "ESP",
-        "from": "2024-03-12",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-4-2"
-      }
-    ],
-    "osasuna": [
-      {
-        "name": "Alessio Lisci",
-        "nameTh": "อาเลสซิโอ ลิสชี",
-        "nationality": "ITA",
-        "from": "2025-06-23",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      },
-      {
-        "name": "Vicente Moreno",
-        "nameTh": "บิเซนเต โมเรโน",
-        "nationality": "ESP",
-        "from": "2024-05-27",
-        "to": "2025-05-25",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      }
-    ],
-    "deportivo-la-coruna": [
-      {
-        "name": "Antonio Hidalgo",
-        "nameTh": "อันโตนิโอ อิดัลโก",
-        "nationality": "ESP",
-        "from": "2025-06-10",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
-    ],
-    "rayo-vallecano": [
-      {
-        "name": "Iñigo Pérez",
-        "nameTh": "อินญิโก เปเรซ",
-        "nationality": "ESP",
-        "from": "2024-02-14",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
-    ],
-    "celta-vigo": [
-      {
-        "name": "Claudio Giráldez",
-        "nameTh": "เกลาดิโอ คิรัลเดซ",
-        "nationality": "ESP",
-        "from": "2024-03-12",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "3-4-3"
-      }
+      { "name": "Marcelino García Toral (II)", "nameTh": "มาร์เซลิโน การ์เซีย โตราล", "nationality": "ESP", "from": "2023-11-13", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Quique Setién", "nameTh": "กิเก เซเตียน", "nationality": "ESP", "from": "2022-10-25", "to": "2023-09-05", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Unai Emery", "nameTh": "อูไน เอเมรี", "nationality": "ESP", "from": "2020-07-23", "to": "2022-10-24", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": ["UEL 2020-21"] },
+      { "name": "Javier Calleja", "nameTh": "ฆาเบียร์ กาเยฆา", "nationality": "ESP", "from": "2017-09-25", "to": "2020-07-20", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Fran Escribá", "nameTh": "ฟรัน เอสกริบา", "nationality": "ESP", "from": "2016-08-11", "to": "2017-09-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Marcelino García Toral (I)", "nameTh": "มาร์เซลิโน การ์เซีย โตราล (สมัย 1)", "nationality": "ESP", "from": "2013-01-14", "to": "2016-08-10", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] }
     ],
     "valencia": [
-      {
-        "name": "Carlos Corberán",
-        "nameTh": "การ์ลอส กอร์เบราน",
-        "nationality": "ESP",
-        "from": "2024-12-25",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      },
-      {
-        "name": "Rubén Baraja",
-        "nameTh": "รูเบน บาราฆา",
-        "nationality": "ESP",
-        "from": "2023-02-14",
-        "to": "2024-12-23",
-        "isCurrent": false,
-        "role": "Head Coach",
-        "preferredFormation": "4-4-2"
-      }
+      { "name": "Carlos Corberán", "nameTh": "การ์ลอส กอร์เบราน", "nationality": "ESP", "from": "2024-12-25", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Rubén Baraja", "nameTh": "รูเบน บาราฆา", "nationality": "ESP", "from": "2023-02-14", "to": "2024-12-23", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Gennaro Gattuso", "nameTh": "เจนนาโร กัตตูโซ", "nationality": "ITA", "from": "2022-06-09", "to": "2023-01-30", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "José Bordalás", "nameTh": "โฆเซ บอร์ดาลาส", "nationality": "ESP", "from": "2021-05-27", "to": "2022-06-03", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Javi Gracia", "nameTh": "ฆาบี กราเซีย", "nationality": "ESP", "from": "2020-07-27", "to": "2021-05-03", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Marcelino García Toral", "nameTh": "มาร์เซลิโน การ์เซีย โตราล", "nationality": "ESP", "from": "2017-05-11", "to": "2019-09-11", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": ["Copa del Rey 2018-19"] },
+      { "name": "Nuno Espírito Santo", "nameTh": "นูโน เอสปิริโต ซานโต", "nationality": "POR", "from": "2014-07-03", "to": "2015-11-29", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] }
+    ],
+    "celta-vigo": [
+      { "name": "Claudio Giráldez", "nameTh": "เกลาดิโอ คิรัลเดซ", "nationality": "ESP", "from": "2024-03-12", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "3-4-3", "trophies": [] },
+      { "name": "Rafael Benítez", "nameTh": "ราฟาเอล เบนิเตซ", "nationality": "ESP", "from": "2023-06-23", "to": "2024-03-12", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Carlos Carvalhal", "nameTh": "การ์ลอส การ์บัลฮาล", "nationality": "POR", "from": "2022-11-02", "to": "2023-06-10", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Eduardo Coudet", "nameTh": "เอดูอาร์โด กูเดต", "nationality": "ARG", "from": "2020-11-12", "to": "2022-11-02", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-1-3-2", "trophies": [] },
+      { "name": "Óscar García", "nameTh": "ออสการ์ การ์เซีย", "nationality": "ESP", "from": "2019-11-04", "to": "2020-11-09", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Eduardo Berizzo", "nameTh": "เอดูอาร์โด เบริซโซ", "nationality": "ARG", "from": "2014-05-19", "to": "2017-05-20", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] }
+    ],
+    "osasuna": [
+      { "name": "Alessio Lisci", "nameTh": "อาเลสซิโอ ลิสชี", "nationality": "ITA", "from": "2025-06-23", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Vicente Moreno", "nameTh": "บิเซนเต โมเรโน", "nationality": "ESP", "from": "2024-05-27", "to": "2025-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Jagoba Arrasate", "nameTh": "ฆาโกบา อาร์ราซาเต", "nationality": "ESP", "from": "2018-06-20", "to": "2024-05-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] }
+    ],
+    "alaves": [
+      { "name": "Eduardo Coudet", "nameTh": "เอดูอาร์โด กูเดต", "nationality": "ARG", "from": "2024-12-02", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Luis García Plaza", "nameTh": "ลุยส์ การ์เซีย ปลาซา", "nationality": "ESP", "from": "2022-05-23", "to": "2024-12-02", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Javier Calleja", "nameTh": "ฆาเบียร์ กาเยฆา", "nationality": "ESP", "from": "2021-04-05", "to": "2021-12-28", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Abelardo Fernández", "nameTh": "อาเบลาร์โด เฟร์นานเดซ", "nationality": "ESP", "from": "2017-12-01", "to": "2019-05-20", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Mauricio Pellegrino", "nameTh": "เมาริซิโอ เปเยกริโน", "nationality": "ARG", "from": "2016-06-26", "to": "2017-05-29", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
+    ],
+    "espanyol": [
+      { "name": "Manolo González", "nameTh": "มาโนโล กอนซาเลซ", "nationality": "ESP", "from": "2024-03-12", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Diego Martínez", "nameTh": "ดีเอโก มาร์ติเนซ", "nationality": "ESP", "from": "2022-05-31", "to": "2023-04-03", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Vicente Moreno", "nameTh": "บิเซนเต โมเรโน", "nationality": "ESP", "from": "2020-08-04", "to": "2022-05-13", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Rubi", "nameTh": "รูบี", "nationality": "ESP", "from": "2018-06-03", "to": "2019-06-06", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Quique Sánchez Flores", "nameTh": "กิเก ซานเชซ ฟลอเรส", "nationality": "ESP", "from": "2016-06-09", "to": "2018-04-20", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] }
+    ],
+    "rayo-vallecano": [
+      { "name": "Iñigo Pérez", "nameTh": "อินญิโก เปเรซ", "nationality": "ESP", "from": "2024-02-14", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Francisco Rodríguez", "nameTh": "ฟรานซิสโก โรดริเกซ", "nationality": "ESP", "from": "2023-06-28", "to": "2024-02-13", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Andoni Iraola", "nameTh": "อันโดนี อิราโอลา", "nationality": "ESP", "from": "2020-08-06", "to": "2023-06-04", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Paco Jémez", "nameTh": "ปาโก เฆเมซ", "nationality": "ESP", "from": "2012-06-22", "to": "2016-05-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
     ],
     "getafe": [
-      {
-        "name": "José Bordalás",
-        "nameTh": "โฆเซ บอร์ดาลาส",
-        "nationality": "ESP",
-        "from": "2023-04-29",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-4-2"
-      }
+      { "name": "José Bordalás (II)", "nameTh": "โฆเซ บอร์ดาลาส", "nationality": "ESP", "from": "2023-04-29", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Quique Sánchez Flores", "nameTh": "กิเก ซานเชซ ฟลอเรส", "nationality": "ESP", "from": "2021-10-06", "to": "2023-04-27", "isCurrent": false, "role": "Head Coach", "preferredFormation": "5-3-2", "trophies": [] },
+      { "name": "José Bordalás (I)", "nameTh": "โฆเซ บอร์ดาลาส (สมัย 1)", "nationality": "ESP", "from": "2016-09-27", "to": "2021-05-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] }
     ],
     "levante": [
-      {
-        "name": "Julián Calero",
-        "nameTh": "ฆูเลียน กาเลโร",
-        "nationality": "ESP",
-        "from": "2024-06-08",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-4-2"
-      }
+      { "name": "Julián Calero", "nameTh": "ฆูเลียน กาเลโร", "nationality": "ESP", "from": "2024-06-08", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Paco López", "nameTh": "ปาโก โลเปซ", "nationality": "ESP", "from": "2018-03-04", "to": "2021-10-03", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] }
     ],
     "elche": [
-      {
-        "name": "Eder Sarabia",
-        "nameTh": "เอเดร์ ซาราเบีย",
-        "nationality": "ESP",
-        "from": "2024-06-24",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-3-3"
-      }
+      { "name": "Eder Sarabia", "nameTh": "เอเดร์ ซาราเบีย", "nationality": "ESP", "from": "2024-06-24", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Francisco Rodríguez", "nameTh": "ฟรานซิสโก โรดริเกซ", "nationality": "ESP", "from": "2021-11-28", "to": "2022-10-04", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Fran Escribá", "nameTh": "ฟรัน เอสกริบา", "nationality": "ESP", "from": "2012-06-12", "to": "2015-06-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
+    ],
+    "racing-santander": [
+      { "name": "José Alberto López", "nameTh": "โฆเซ อัลเบร์โต โลเปซ", "nationality": "ESP", "from": "2022-12-13", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
+    ],
+    "deportivo-la-coruna": [
+      { "name": "Antonio Hidalgo", "nameTh": "อันโตนิโอ อิดัลโก", "nationality": "ESP", "from": "2025-06-10", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Víctor Sánchez", "nameTh": "บิกตอร์ ซานเชซ", "nationality": "ESP", "from": "2015-04-09", "to": "2016-05-30", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
     ],
     "malaga": [
-      {
-        "name": "Sergio Pellicer",
-        "nameTh": "เซร์คิโอ เปยีเซร์",
-        "nationality": "ESP",
-        "from": "2023-01-18",
-        "to": null,
-        "isCurrent": true,
-        "role": "Head Coach",
-        "preferredFormation": "4-2-3-1"
-      }
+      { "name": "Sergio Pellicer", "nameTh": "เซร์คิโอ เปยีเซร์", "nationality": "ESP", "from": "2023-01-18", "to": null, "isCurrent": true, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] },
+      { "name": "Javi Gracia", "nameTh": "ฆาบี กราเซีย", "nationality": "ESP", "from": "2014-05-30", "to": "2016-05-24", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
+    ],
+    "girona": [
+      { "name": "Míchel Sánchez", "nameTh": "มิเชล ซานเชซ", "nationality": "ESP", "from": "2021-07-09", "to": "2026-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-3-3", "trophies": [] },
+      { "name": "Pablo Machín", "nameTh": "ปาโบล มาชิน", "nationality": "ESP", "from": "2014-03-09", "to": "2018-05-28", "isCurrent": false, "role": "Head Coach", "preferredFormation": "3-4-2-1", "trophies": [] }
+    ],
+    "mallorca": [
+      { "name": "Jagoba Arrasate", "nameTh": "ฆาโกบา อาร์ราซาเต", "nationality": "ESP", "from": "2024-06-10", "to": "2026-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Javier Aguirre", "nameTh": "ฆาเบียร์ อากีร์เร", "nationality": "MEX", "from": "2022-03-24", "to": "2024-05-26", "isCurrent": false, "role": "Head Coach", "preferredFormation": "5-3-2", "trophies": [] }
+    ],
+    "eibar": [
+      { "name": "José Luis Mendilibar", "nameTh": "โฆเซ ลุยส์ เมนดิลิบาร์", "nationality": "ESP", "from": "2015-06-30", "to": "2021-05-25", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] }
+    ],
+    "granada": [
+      { "name": "Diego Martínez", "nameTh": "ดีเอโก มาร์ติเนซ", "nationality": "ESP", "from": "2018-06-14", "to": "2021-05-27", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-2-3-1", "trophies": [] }
+    ],
+    "cadiz": [
+      { "name": "Sergio González", "nameTh": "เซร์คิโอ กอนซาเลซ", "nationality": "ESP", "from": "2022-01-11", "to": "2024-01-20", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] },
+      { "name": "Álvaro Cervera", "nameTh": "อัลบาโร เซร์เบรา", "nationality": "ESP", "from": "2016-04-18", "to": "2022-01-11", "isCurrent": false, "role": "Head Coach", "preferredFormation": "4-4-2", "trophies": [] }
     ]
   }
 }
