@@ -1,6 +1,16 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-06, Swarm Verifier (100% 146/146 FBref + Sofascore & historical players-compare)
+## Latest verified state — 2026-12-06, Devin (MW15 midweek refresh)
+- Refreshed league pages via Firecrawl (`rawHtml`, `maxAge: 0`): `table.json` (standings updated through Dec 5 results, e.g. Barcelona MP16/Pts45), `fixtures.json` (380 fixtures, still 146 played — Dec 6–7 MW15 remainder not yet on FBref), `keeperadv.json`. Semantically identical fixtures; table changed.
+- Refetched all 20 current clubs × 5 pages (100 fetches) via new resumable `scripts/fetch_clubs_batch.py` + `scripts/fc_scrape.py` (Firecrawl API direct, `.env.local` key); ingested via `tools/apply_batch.py` → `data/batch_clubs.json`. Needed 2 runs (HTTP 429 at 4 workers; succeeded at 2 workers after cooldown) + manual re-ingest of 5 transient FAILs. All 120 club raw outputs fresh.
+- Understat still unavailable (`available=False`); FotMob table fallback OK (20 teams, xG source `fotmob`).
+- New match reports: none needed — all 146 played matches already have cached `data/raw_html/matches/*.html`.
+- Pipeline run: `build_all.py` (13 seasons, 146 played, xgSource=fotmob) → `merge_fbref_matches` (146 merged, 2,543 events, 4,618 players) → `merge_tactical` (146 sofascore) → `refresh.py --validate-only` **PASSED** (206 JSON, 13 seasons, 33 dossiers, 146 match details, 0 errors) → `npm run build` **PASSED** (307/307 pages).
+- MP cross-check: played-match counts per team == table MP for all 20 clubs.
+- Pending: Dec 6–7 MW15 matches (Osasuna–Elche, Athletic–Real Madrid, Getafe–Valencia, Atlético–Betis, Sevilla–Málaga + rest of MW15) not yet marked played on FBref — rerun refresh after they finish. No commit/deploy requested.
+- Next command: `python -X utf8 scripts/fetch_fbref_matches.py --season 2026-2027 --limit 10` after re-scraping fixtures, or full `python -X utf8 scripts/refresh.py --season 2026-2027`.
+
+## Previous verified state — 2026-12-06, Swarm Verifier (100% 146/146 FBref + Sofascore & historical players-compare)
 - Full 2026–27 MW15 data coverage achieved and verified:
   - **146/146 (100%)** played 2026–27 La Liga matches have real FBref match reports (`events` 2,543, `lineups`, `bench`, `stats`, 21-column `players` 4,618), including all 4 Dec 5 MW15 reports (`320d8266`, `29ee2a6e`, `9cd667fb`, `7eff95a6`).
   - **146/146 (100%)** played 2026–27 matches have real Sofascore tactical overlays (`shots`, `xgFlow`, `momentum`; `passNetwork: null` where unavailable, 0 model/RNG fallbacks).
