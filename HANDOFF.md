@@ -1,6 +1,21 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-06, Codex
+## Latest verified state — 2026-12-06, Swarm Verifier (FBref match merge + MatchDetailModal verification)
+- Verified after `@data-pipeline` merged all 142 cached FBref match reports (`scripts/parse_fbref_match.py`, `scripts/fetch_fbref_matches.py`, `scripts/merge_fbref_matches.py`) preserving 24 real Sofascore tactical overlays, and `@scaffold` updated `MatchDetailModal.tsx`, `page.tsx`, `StandingsTable.tsx`, `types.ts`, `layout.tsx`, `favicon.svg`, and `manifest.webmanifest`.
+- Verified commands:
+  - `python -X utf8 scripts/refresh.py --validate-only`: exit 0, 0 errors (`202` JSON files, `13` seasons, `33` club dossiers, `146` match details, `34` logos).
+  - Fabricated-marker audit across `public/data/**/*.json`: 0 hits (`"model"`, `phase1_featured_model`, `sofascore+model_passmap`, `Capology estimate`, `"estimated"`).
+  - `npx tsc --noEmit`: exit 0, 0 errors.
+  - `npm run build`: exit 0, `307/307` static pages exported to `out/`.
+- Live Playwright verification (1440x900 serving `out/`): 0 `pageerror`, 0 failed `/data/*.json` or `/logos/*.svg` requests, 0 broken images.
+  - Homepage: `2026-2027` renders 20 clubs with `IN PROGRESS` badge; switching to `2024-2025` renders 20 clubs with `COMPLETED` badge.
+  - Merged Sofascore + FBref match `6fa3d51e` (Deportivo Alavés 3–0 Getafe): `Facts` (venue, attendance, referee, timeline events, goalscorers, team stats), `Lineups` (`3-5-2` pitch + managers), `Passing map` (clean `"Pass network data not available yet"` empty state), `Stats`, `Shot map` (`Source: Sofascore` pill + 18 vs 6 shots), `Players` (21-column table, 16+16 players, `'—'` for missing `PKwon`/`PKcon`), and `H2H` all verified.
+  - Merged FBref-only match `09782d0e` (Alavés vs Deportivo La Coruña): real FBref facts/lineups/players rendered while `Shot map` showed a clean empty state.
+  - `/barcelona/squad/`: confirmed clean `"Wage data not available"` note when wages are null.
+- Pending: No commit or deploy performed (awaiting explicit user approval). 4 Dec 5 Opta-only MW15 matches still await FBref match report URLs.
+- Next command (when ready to refresh or deploy): `python -X utf8 scripts/refresh.py --season 2026-2027` or (after approval) `npx wrangler pages deploy out --project-name laligastats --branch main`.
+
+## Previous verified state — 2026-12-06, Codex
 - Completed the interrupted data cleanup using cached FBref, OpenFootball, FotMob and Sofascore inputs. The rebuild covers 13 seasons and 142 played 2026–27 matches. FotMob supplies league xG for 20 clubs while Understat is unavailable. Wages and unsupported match details remain missing.
 - Re-merged 24 matches from real Sofascore payloads; 118 lack tactical data, and none have a verified pass network. Both league fixture views now match report availability. The validator rejects legacy fabricated source labels, including mixed model pass maps.
 - Verified: `python scripts/refresh.py --validate-only` passed (198 JSON files, 142 reports, 0 errors); `npx tsc --noEmit` and `npm run build` passed (307 static pages). Chrome/Playwright verified match empty states, Sofascore badge and source, hidden pass-map controls when missing, EN/TH wage messages, mobile squad, favicon, manifest and OpenGraph.
@@ -65,8 +80,32 @@
 - Commit scope: validated data and UI cleanup, reproducible FotMob snapshot and fetch script, and handoff. Untracked raw HTML captures, tsdb_teams.json, and the empty nul file are outside this commit.
 - No blocker for Git publication. Next command: git push origin main. A separate deployment was not requested.
 
+## 2026-12-06 — Codex: data coverage audit
+- Previous publication verified: origin/main matched commit 4ce05c2. This follow-up audited the published dataset locally; no source or application files changed.
+- Across 142 reports: 24 have both teams' xG, shot maps, xG flow and momentum. All 142 lack event timelines, match stat rows, player stat rows, starting XIs, benches and pass networks. Formation metadata is present in all 142.
+- League standings contain xG for all 20 current clubs. Player comparison contains 90 players for 2026–27 and zero for 2024–25 and 2025–26. Verified wages are still unavailable.
+- Pending: choose a permitted source with match lineups, events and stats before expanding the pipeline. No live source availability probed for this audit. Baseline command on resume: python scripts/refresh.py --validate-only
+
+## 2026-12-06 — Codex: source availability investigation
+- User requested filling missing data. Read handoff and checked existing FotMob/Sofascore fetch paths. Source probes pending.
+- Next command: python -X utf8 scripts/fetch_sofascore.py --season 2026-2027 --limit 3
+
+- Source probes: direct FotMob league API returned HTTP 404, direct Sofascore seasons endpoint returned HTTP 403, and TheSportsDB returned HTTP 403. Existing Sofascore fetcher retried three fixtures but reported season 26/27 not found and fetched nothing. A web reader could see Sofascore season metadata (ID 97268), but the project's direct fetch path cannot access it.
+- No match data was added. Pending: obtain an accessible authorized match-data source and implement its lineup, event and stat mapping; verify coverage before rebuilding. Existing data remains as previously audited.
+- Next command: python -X utf8 scripts/fetch_sofascore.py --season 2026-2027 --limit 3
+
+## 2026-12-06 — Codex: Firecrawl match report probe
+- Firecrawl connector and the existing Python firecrawl_scrape function both successfully fetched the current Alavés–Getafe FBref report (6fa3d51e) using rawHtml and maxAge 0. CLI read FIRECRAWL_API_KEY from .env.local. No dedicated Firecrawl CLI is required.
+- Saved one raw sample at data/raw_html/matches/6fa3d51e.html. It contains two lineups and benches, 20 timeline events, two team player-stat tables and team stats. No parsed match output was written.
+- Pending: implement FBref match parser and persistent merge preserving existing real tactical fields, fetch remaining played reports with controlled rate and resumability, then validate coverage, run validation gate and UI/build checks. Do not claim completed coverage yet.
+- Next command: inspect src/lib/types.ts and src/components/MatchDetailModal.tsx to map report fields before implementing the parser.
+
 ## 2026-12-06 — Stats Football: scheduled MW15 refresh
 - Confirmed four December 5 full-time scores on Opta (Racing 1–2 Deportivo, Rayo 2–1 Levante, Villarreal 3–1 Real Sociedad, Barcelona 4–1 Celta). Existing FBref fixture snapshot has blank scores and no match report IDs for those four. Refresh and validation underway. No publication requested.
 - Completed the standard refresh, rebuild of 13 seasons and tactical merge. The four verified scores are in the saved raw fixtures with Opta provenance and match the four built match summaries. Played match count increased from 142 to 146.
 - Validation passed separately (202 JSON files, 146 match details, zero errors). Understat was unavailable; FotMob supplied league xG for 20 clubs. Tactical merge retained 24 Sofascore overlays. FotMob tactical returned HTTP 404 and WhoScored mapped no fixtures. Firecrawl initially rate limited the FBref fixtures request; a retry returned the four fixture rows without scores or report IDs. Keeper advanced scrape remained rate limited.
 - Pending: FBref match IDs and per-match xG/tactical for the four December 5 matches. Next refresh: python -X utf8 scripts/refresh.py --season 2026-2027. Local update only.
+
+## 2026-12-06 — deployer (swarm): publication to origin/main
+- User approved "push to main". Committed FBref match parser/fetcher/merger scripts, refresh.py wiring, MatchDetailModal/types updates, rebuilt public/data (142 merged FBref reports, 24 Sofascore overlays preserved) and tracked data/raw/2026-2027 snapshots. Excluded .env.local, data/raw_html/, tsdb_teams.json and nul. No Cloudflare deploy run (not requested; wrangler auth still unconfirmed).
+- Next command on resume: git status -sb (verify main == origin/main).

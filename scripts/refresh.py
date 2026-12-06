@@ -32,6 +32,7 @@ from la_liga_config import (
     load_clubs,
     load_dotenv_local,
 )
+from merge_fbref_matches import merge_fbref_matches
 from merge_tactical import merge_tactical
 
 FORBIDDEN_PATTERNS = [
@@ -254,6 +255,10 @@ def main() -> None:
         print("=== [Phase 2 2/2] Building all 13 seasons + real 2026-27 FBref club integration ===")
         build_summary = build_all(args.season)
         print(json.dumps(build_summary, ensure_ascii=False, indent=2))
+        fbm_summary = merge_fbref_matches(args.season)
+        print("merge_fbref_matches:", json.dumps(fbm_summary, ensure_ascii=False))
+        mg_summary = merge_tactical(args.season)
+        print("merge_tactical:", json.dumps(mg_summary, ensure_ascii=False))
     elif not args.validate_only:
         print(f"=== [1/5] Fetching FBref / fallback raw data ({args.season}) ===")
         fb_summary = fetch_season(args.season)
@@ -270,11 +275,15 @@ def main() -> None:
         tc_summary = fetch_tactical(args.season)
         print(f"played={tc_summary['playedMatches']} mapped={tc_summary['mappedMatches']}")
 
-        print(f"=== [4/5] Building all runtime JSON datasets & logos ({args.season}) ===")
+        print(f"=== [4/6] Building all runtime JSON datasets & logos ({args.season}) ===")
         build_summary = build_all(args.season)
         print(json.dumps(build_summary, ensure_ascii=False))
 
-        print(f"=== [5/5] Merging external tactical overlays ({args.season}) ===")
+        print(f"=== [5/6] Merging cached FBref match reports ({args.season}) ===")
+        fbm_summary = merge_fbref_matches(args.season)
+        print(json.dumps(fbm_summary, ensure_ascii=False))
+
+        print(f"=== [6/6] Merging external tactical overlays ({args.season}) ===")
         mg_summary = merge_tactical(args.season)
         print(json.dumps(mg_summary, ensure_ascii=False))
 

@@ -92,24 +92,41 @@ function getFormationCoords(
   formation: string | null | undefined,
   side: "home" | "away"
 ): Array<MatchLineupPlayer & { px: number; py: number }> {
-  const rows = (formation || "4-3-3")
+  if (!players || players.length === 0) return [];
+
+  // Extract clean numeric formation pattern even if FBref includes symbols like "4-4-2◆" or "4-2-3-1 (1)"
+  const matchedFormation = (formation || "").match(/\d+(?:-\d+)+/)?.[0] || "4-3-3";
+  const rows = matchedFormation
     .split("-")
     .map((n) => parseInt(n, 10))
     .filter((n) => Number.isFinite(n) && n > 0);
   const lines = rows.length > 0 ? [1, ...rows] : [1, 4, 3, 3];
 
+  // When explicit (x, y) coords are missing (e.g. FBref lineups), ensure GK occupies slot 0
+  const hasExplicitCoords = players.some(
+    (p) => typeof p.x === "number" && Number.isFinite(p.x) && typeof p.y === "number" && Number.isFinite(p.y)
+  );
+  const ordered = [...players];
+  if (!hasExplicitCoords) {
+    const gkIdx = ordered.findIndex((p) => (p.position || "").toUpperCase().includes("GK"));
+    if (gkIdx > 0) {
+      const [gk] = ordered.splice(gkIdx, 1);
+      ordered.unshift(gk);
+    }
+  }
+
   const placed: Array<MatchLineupPlayer & { px: number; py: number }> = [];
   let idx = 0;
 
-  for (let lineIdx = 0; lineIdx < lines.length && idx < players.length; lineIdx += 1) {
+  for (let lineIdx = 0; lineIdx < lines.length && idx < ordered.length; lineIdx += 1) {
     const count = lines[lineIdx];
     const lineProgress = lines.length > 1 ? lineIdx / (lines.length - 1) : 0;
     // Home occupies left half (x: 8 -> 45), Away occupies right half (x: 92 -> 55)
     const defaultX =
       side === "home" ? 8 + lineProgress * 37 : 92 - lineProgress * 37;
 
-    for (let slot = 0; slot < count && idx < players.length; slot += 1) {
-      const p = players[idx];
+    for (let slot = 0; slot < count && idx < ordered.length; slot += 1) {
+      const p = ordered[idx];
       idx += 1;
       const defaultY = ((slot + 1) / (count + 1)) * 84 + 8;
 
@@ -129,8 +146,8 @@ function getFormationCoords(
   }
 
   // Remaining players if formation count < lineup length
-  while (idx < players.length) {
-    const p = players[idx];
+  while (idx < ordered.length) {
+    const p = ordered[idx];
     idx += 1;
     placed.push({
       ...p,
@@ -1031,7 +1048,14 @@ export function MatchDetailModal({
                       </h4>
                       {goalEvents.length === 0 ? (
                         <p className="text-xs text-[var(--text-muted)]">
-                          {lang === "th" ? "ไม่มีประตูในแมตช์นี้" : "No goals recorded."}
+                          {events.length === 0 &&
+                          ((data.home.goals ?? 0) + (data.away.goals ?? 0) > 0)
+                            ? lang === "th"
+                              ? "ยังไม่มีข้อมูลรายละเอียดแมตช์นี้"
+                              : "Detailed match data not available yet"
+                            : lang === "th"
+                              ? "ไม่มีประตูในแมตช์นี้"
+                              : "No goals recorded."}
                         </p>
                       ) : (
                         <div className="grid grid-cols-2 gap-3 text-xs">
@@ -1146,9 +1170,11 @@ export function MatchDetailModal({
                           {lang === "th" ? "โค้ช:" : "Mgr:"} {data.away.manager} ·
                         </span>
                       )}
-                      <span className="rounded-full bg-[var(--bg-secondary)] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
-                        {data.away.formation || "4-4-2"}
-                      </span>
+                      {data.away.formation && (
+                        <span className="rounded-full bg-[var(--bg-secondary)] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
+                          {data.away.formation}
+                        </span>
+                      )}
                       <span className="font-bold text-[var(--text)]">{awayName}</span>
                       <span
                         className="h-3 w-3 rounded-full"
@@ -2192,12 +2218,12 @@ export function MatchDetailModal({
                                 {formatInt(p.goals)}
                               </td>
                               <td className="px-2 py-2 text-right">{formatInt(p.assists)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.pk ?? 0)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.pkAtt ?? 0)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.pk)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.pkAtt)}</td>
                               <td className="px-2 py-2 text-right">{formatInt(p.shots)}</td>
                               <td className="px-2 py-2 text-right">{formatInt(p.sot)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.yellowCards ?? 0)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.redCards ?? 0)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.yellowCards)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.redCards)}</td>
                               <td className="px-2 py-2 text-right">{formatInt(p.fouls)}</td>
                               <td className="px-2 py-2 text-right">{formatInt(p.fouled)}</td>
                               <td className="px-2 py-2 text-right">{formatInt(p.offsides)}</td>
@@ -2206,9 +2232,9 @@ export function MatchDetailModal({
                                 {formatInt(p.tacklesWon ?? p.tackles)}
                               </td>
                               <td className="px-2 py-2 text-right">{formatInt(p.interceptions)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.ownGoals ?? 0)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.pkWon ?? 0)}</td>
-                              <td className="px-2 py-2 text-right">{formatInt(p.pkCon ?? 0)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.ownGoals)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.pkWon)}</td>
+                              <td className="px-2 py-2 text-right">{formatInt(p.pkCon)}</td>
                             </tr>
                           ))}
                         </tbody>

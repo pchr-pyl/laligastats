@@ -551,19 +551,36 @@ export interface MatchDetailData {
   players?: Array<{
     team: "home" | "away";
     name: string;
+    number?: number | null;
     position: string;
     minutes: number;
     goals: number;
     assists: number;
-    shots?: number;
+    pk?: number | null;
+    pkAtt?: number | null;
+    shots?: number | null;
+    sot?: number | null;
+    yellowCards?: number | null;
+    redCards?: number | null;
+    fouls?: number | null;
+    fouled?: number | null;
+    offsides?: number | null;
+    crosses?: number | null;
+    tacklesWon?: number | null;
+    tackles?: number | null;
+    interceptions?: number | null;
+    ownGoals?: number | null;
+    pkWon?: number | null;
+    pkCon?: number | null;
     xg?: number | null;
-    keyPasses?: number;
-    passes?: number;
+    xa?: number | null;
+    keyPasses?: number | null;
+    passes?: number | null;
     passPct?: number | null;
-    tackles?: number;
     rating?: number | null;
   }>;
   tactical?: MatchTacticalData | null;
+  provenance?: Record<string, string | null>;
 }
 
 export interface StorylineItem {
