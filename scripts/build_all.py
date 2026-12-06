@@ -770,18 +770,18 @@ def _build_players_compare_pool(
                     "appearances": p["appearances"],
                     "goals": p["goals"],
                     "assists": p["assists"],
-                    "xg": None,
-                    "xa": None,
+                    "xg": p.get("xg"),
+                    "xa": p.get("xa"),
                     "per90": {
                         "goals": p["goalsPer90"] or 0.0,
                         "assists": p["assistsPer90"] or 0.0,
-                        "xg": None,
-                        "xa": None,
+                        "xg": p.get("xgPer90"),
+                        "xa": p.get("xaPer90"),
                         "shots": None,
                         "sot": None,
                         "keyPasses": None,
-                        "progressivePasses": None,
-                        "progressiveCarries": None,
+                        "progressivePasses": p.get("progressivePassesPer90"),
+                        "progressiveCarries": p.get("progressiveCarriesPer90"),
                         "tackles": None,
                         "interceptions": None,
                         "passPct": None,
@@ -811,6 +811,8 @@ def _build_players_compare_pool(
     if compare_candidates:
         _assign_pct(lambda x: x["per90"]["goals"], "scoring")
         _assign_pct(lambda x: x["per90"]["assists"], "creativity")
+        if all(x["per90"]["progressivePasses"] is not None and x["per90"]["progressiveCarries"] is not None for x in compare_candidates):
+            _assign_pct(lambda x: x["per90"]["progressivePasses"] + x["per90"]["progressiveCarries"], "progression")
 
     def _find_pid(substr: str) -> str | None:
         sub_l = substr.lower()
@@ -2100,15 +2102,26 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     }
     write_json(PUBLIC_DATA_DIR / "europe.json", europe_payload)
 
-    # 9. Build public/data/players-compare/<season>.json (real 2026-27 FBref players; empty for unsourced past seasons)
+    # 9. Build public/data/players-compare/<season>.json (real FBref players for 2026-27 + cached 2025-26/2024-25)
     pc_2627 = _build_players_compare_pool(LATEST_SEASON, current_clubs, club_squads, now_iso)
     write_json(PUBLIC_DATA_DIR / "players-compare" / f"{LATEST_SEASON}.json", pc_2627)
     for past_s in ("2025-2026", "2024-2025"):
         if past_s in compiled_seasons:
-            write_json(
-                PUBLIC_DATA_DIR / "players-compare" / f"{past_s}.json",
-                {"season": past_s, "updatedAt": now_iso, "featuredMatchups": [], "players": []},
-            )
+            hist_p_path = RAW_DIR / past_s / "fbref_players.json"
+            if hist_p_path.exists():
+                raw_hp = json.loads(hist_p_path.read_text(encoding="utf-8")).get("players", [])
+                by_club_hp: dict[str, list[dict[str, Any]]] = defaultdict(list)
+                for hp in raw_hp:
+                    if hp.get("clubSlug"):
+                        by_club_hp[hp["clubSlug"]].append(hp)
+                past_clubs = [clubs_by_slug[sl] for sl in compiled_seasons[past_s]["seasonClubSlugs"] if sl in clubs_by_slug]
+                pc_past = _build_players_compare_pool(past_s, past_clubs, by_club_hp, now_iso)
+                write_json(PUBLIC_DATA_DIR / "players-compare" / f"{past_s}.json", pc_past)
+            else:
+                write_json(
+                    PUBLIC_DATA_DIR / "players-compare" / f"{past_s}.json",
+                    {"season": past_s, "updatedAt": now_iso, "featuredMatchups": [], "players": []},
+                )
 
     # 10. Build public/data/clubs-compare.json with FULL 13-season trajectories (wages = null)
     top4_slugs = [r["slug"] for r in latest_standings[:4]]

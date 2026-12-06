@@ -2,10 +2,766 @@
   "tactical": {
     "source": "sofascore",
     "eventId": 16416329,
-    "shots": [],
-    "xgFlow": [],
-    "momentum": []
+    "shots": [
+      {
+        "minute": 5,
+        "team": "away",
+        "player": "Xavi Espart",
+        "x": 83.6,
+        "y": 52.1,
+        "xg": 0.05,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 9,
+        "team": "home",
+        "player": "Adrián de la Fuente",
+        "x": 70.7,
+        "y": 46.0,
+        "xg": 0.03,
+        "outcome": "saved",
+        "bodyPart": "right-foot",
+        "situation": "free-kick"
+      },
+      {
+        "minute": 12,
+        "team": "away",
+        "player": "Lamine Yamal",
+        "x": 98.3,
+        "y": 33.6,
+        "xg": 0.05,
+        "outcome": "missed",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 15,
+        "team": "home",
+        "player": "Petar Ratkov",
+        "x": 89.3,
+        "y": 57.9,
+        "xg": 0.08,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 16,
+        "team": "home",
+        "player": "Roger Brugué",
+        "x": 87.5,
+        "y": 49.3,
+        "xg": 0.08,
+        "outcome": "saved",
+        "bodyPart": "left-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 19,
+        "team": "away",
+        "player": "Lamine Yamal",
+        "x": 93.3,
+        "y": 48.5,
+        "xg": 0.77,
+        "outcome": "goal",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 35,
+        "team": "home",
+        "player": "Jon Ander Olasagasti",
+        "x": 94.8,
+        "y": 28.2,
+        "xg": 0.01,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 37,
+        "team": "home",
+        "player": "Víctor García",
+        "x": 96.8,
+        "y": 58.3,
+        "xg": 0.15,
+        "outcome": "missed",
+        "bodyPart": "left-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 44,
+        "team": "home",
+        "player": "Daniel Requena",
+        "x": 65.6,
+        "y": 67.5,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 48,
+        "team": "away",
+        "player": "Lamine Yamal",
+        "x": 88.5,
+        "y": 50.0,
+        "xg": 0.79,
+        "outcome": "goal",
+        "bodyPart": "left-foot",
+        "situation": "penalty"
+      },
+      {
+        "minute": 55,
+        "team": "home",
+        "player": "Roger Brugué",
+        "x": 80.5,
+        "y": 33.7,
+        "xg": 0.03,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 56,
+        "team": "away",
+        "player": "Raphinha",
+        "x": 87.7,
+        "y": 38.5,
+        "xg": 0.1,
+        "outcome": "missed",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 60,
+        "team": "home",
+        "player": "Iván Romero",
+        "x": 86.2,
+        "y": 47.4,
+        "xg": 0.35,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 61,
+        "team": "home",
+        "player": "Iván Romero",
+        "x": 96.0,
+        "y": 65.0,
+        "xg": 0.08,
+        "outcome": "saved",
+        "bodyPart": "right-foot",
+        "situation": "set-piece"
+      },
+      {
+        "minute": 61,
+        "team": "home",
+        "player": "Iván Romero",
+        "x": 92.1,
+        "y": 61.5,
+        "xg": 0.06,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "set-piece"
+      },
+      {
+        "minute": 65,
+        "team": "away",
+        "player": "Raphinha",
+        "x": 76.6,
+        "y": 44.4,
+        "xg": 0.13,
+        "outcome": "saved",
+        "bodyPart": "left-foot",
+        "situation": "free-kick"
+      },
+      {
+        "minute": 67,
+        "team": "away",
+        "player": "Karim Adeyemi",
+        "x": 87.0,
+        "y": 28.4,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 68,
+        "team": "away",
+        "player": "Karim Adeyemi",
+        "x": 85.0,
+        "y": 33.9,
+        "xg": 0.02,
+        "outcome": "saved",
+        "bodyPart": "right-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 74,
+        "team": "away",
+        "player": "Fermín López",
+        "x": 79.6,
+        "y": 39.9,
+        "xg": 0.01,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 79,
+        "team": "home",
+        "player": "Iván Romero",
+        "x": 96.0,
+        "y": 55.0,
+        "xg": 0.88,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 86,
+        "team": "away",
+        "player": "Karim Adeyemi",
+        "x": 96.2,
+        "y": 42.7,
+        "xg": 0.31,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 86,
+        "team": "away",
+        "player": "Eric García",
+        "x": 91.5,
+        "y": 69.9,
+        "xg": 0.04,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 88,
+        "team": "home",
+        "player": "Roger Brugué",
+        "x": 93.5,
+        "y": 41.9,
+        "xg": 0.49,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 88,
+        "team": "home",
+        "player": "Roger Brugué",
+        "x": 93.0,
+        "y": 34.6,
+        "xg": 0.27,
+        "outcome": "saved",
+        "bodyPart": "left-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 90,
+        "team": "away",
+        "player": "Karim Adeyemi",
+        "x": 87.8,
+        "y": 44.6,
+        "xg": 0.3,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 5,
+        "homeXg": 0.0,
+        "awayXg": 0.05
+      },
+      {
+        "minute": 9,
+        "homeXg": 0.03,
+        "awayXg": 0.05
+      },
+      {
+        "minute": 12,
+        "homeXg": 0.03,
+        "awayXg": 0.1
+      },
+      {
+        "minute": 15,
+        "homeXg": 0.11,
+        "awayXg": 0.1
+      },
+      {
+        "minute": 16,
+        "homeXg": 0.19,
+        "awayXg": 0.1
+      },
+      {
+        "minute": 19,
+        "homeXg": 0.19,
+        "awayXg": 0.87
+      },
+      {
+        "minute": 35,
+        "homeXg": 0.2,
+        "awayXg": 0.87
+      },
+      {
+        "minute": 37,
+        "homeXg": 0.35,
+        "awayXg": 0.87
+      },
+      {
+        "minute": 44,
+        "homeXg": 0.38,
+        "awayXg": 0.87
+      },
+      {
+        "minute": 48,
+        "homeXg": 0.38,
+        "awayXg": 1.66
+      },
+      {
+        "minute": 55,
+        "homeXg": 0.41,
+        "awayXg": 1.66
+      },
+      {
+        "minute": 56,
+        "homeXg": 0.41,
+        "awayXg": 1.76
+      },
+      {
+        "minute": 60,
+        "homeXg": 0.76,
+        "awayXg": 1.76
+      },
+      {
+        "minute": 61,
+        "homeXg": 0.9,
+        "awayXg": 1.76
+      },
+      {
+        "minute": 65,
+        "homeXg": 0.9,
+        "awayXg": 1.89
+      },
+      {
+        "minute": 67,
+        "homeXg": 0.9,
+        "awayXg": 1.91
+      },
+      {
+        "minute": 68,
+        "homeXg": 0.9,
+        "awayXg": 1.93
+      },
+      {
+        "minute": 74,
+        "homeXg": 0.9,
+        "awayXg": 1.94
+      },
+      {
+        "minute": 79,
+        "homeXg": 1.78,
+        "awayXg": 1.94
+      },
+      {
+        "minute": 86,
+        "homeXg": 1.78,
+        "awayXg": 2.29
+      },
+      {
+        "minute": 88,
+        "homeXg": 2.54,
+        "awayXg": 2.29
+      },
+      {
+        "minute": 90,
+        "homeXg": 2.54,
+        "awayXg": 2.59
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 1,
+        "value": -7.0
+      },
+      {
+        "minute": 2,
+        "value": -11.0
+      },
+      {
+        "minute": 3,
+        "value": -13.0
+      },
+      {
+        "minute": 4,
+        "value": -26.0
+      },
+      {
+        "minute": 5,
+        "value": -56.0
+      },
+      {
+        "minute": 6,
+        "value": -40.0
+      },
+      {
+        "minute": 7,
+        "value": -23.0
+      },
+      {
+        "minute": 8,
+        "value": -3.0
+      },
+      {
+        "minute": 9,
+        "value": 11.0
+      },
+      {
+        "minute": 10,
+        "value": 35.0
+      },
+      {
+        "minute": 11,
+        "value": 5.0
+      },
+      {
+        "minute": 12,
+        "value": -11.0
+      },
+      {
+        "minute": 13,
+        "value": -45.0
+      },
+      {
+        "minute": 14,
+        "value": -27.0
+      },
+      {
+        "minute": 15,
+        "value": -9.0
+      },
+      {
+        "minute": 16,
+        "value": -8.0
+      },
+      {
+        "minute": 17,
+        "value": 50.0
+      },
+      {
+        "minute": 18,
+        "value": 19.0
+      },
+      {
+        "minute": 19,
+        "value": -26.0
+      },
+      {
+        "minute": 20,
+        "value": -10.0
+      },
+      {
+        "minute": 21,
+        "value": -14.0
+      },
+      {
+        "minute": 22,
+        "value": -58.0
+      },
+      {
+        "minute": 23,
+        "value": -36.0
+      },
+      {
+        "minute": 24,
+        "value": -18.0
+      },
+      {
+        "minute": 25,
+        "value": -19.0
+      },
+      {
+        "minute": 26,
+        "value": -17.0
+      },
+      {
+        "minute": 27,
+        "value": -18.0
+      },
+      {
+        "minute": 28,
+        "value": -8.0
+      },
+      {
+        "minute": 29,
+        "value": -13.0
+      },
+      {
+        "minute": 30,
+        "value": -4.0
+      },
+      {
+        "minute": 31,
+        "value": -9.0
+      },
+      {
+        "minute": 32,
+        "value": -18.0
+      },
+      {
+        "minute": 33,
+        "value": -9.0
+      },
+      {
+        "minute": 34,
+        "value": -7.0
+      },
+      {
+        "minute": 35,
+        "value": 29.0
+      },
+      {
+        "minute": 36,
+        "value": 34.0
+      },
+      {
+        "minute": 37,
+        "value": 63.0
+      },
+      {
+        "minute": 38,
+        "value": 41.0
+      },
+      {
+        "minute": 39,
+        "value": 31.0
+      },
+      {
+        "minute": 40,
+        "value": 18.0
+      },
+      {
+        "minute": 41,
+        "value": 2.0
+      },
+      {
+        "minute": 42,
+        "value": -39.0
+      },
+      {
+        "minute": 43,
+        "value": -44.0
+      },
+      {
+        "minute": 44,
+        "value": -29.0
+      },
+      {
+        "minute": 45,
+        "value": 18.0
+      },
+      {
+        "minute": 45,
+        "value": 28.0
+      },
+      {
+        "minute": 46,
+        "value": -1.0
+      },
+      {
+        "minute": 47,
+        "value": -13.0
+      },
+      {
+        "minute": 48,
+        "value": -28.0
+      },
+      {
+        "minute": 49,
+        "value": -20.0
+      },
+      {
+        "minute": 50,
+        "value": 21.0
+      },
+      {
+        "minute": 51,
+        "value": -23.0
+      },
+      {
+        "minute": 52,
+        "value": -28.0
+      },
+      {
+        "minute": 53,
+        "value": -19.0
+      },
+      {
+        "minute": 54,
+        "value": -16.0
+      },
+      {
+        "minute": 55,
+        "value": -1.0
+      },
+      {
+        "minute": 56,
+        "value": 21.0
+      },
+      {
+        "minute": 57,
+        "value": 12.0
+      },
+      {
+        "minute": 58,
+        "value": -22.0
+      },
+      {
+        "minute": 59,
+        "value": -15.0
+      },
+      {
+        "minute": 60,
+        "value": -8.0
+      },
+      {
+        "minute": 61,
+        "value": 51.0
+      },
+      {
+        "minute": 62,
+        "value": 53.0
+      },
+      {
+        "minute": 63,
+        "value": 22.0
+      },
+      {
+        "minute": 64,
+        "value": 11.0
+      },
+      {
+        "minute": 65,
+        "value": -48.0
+      },
+      {
+        "minute": 66,
+        "value": -36.0
+      },
+      {
+        "minute": 67,
+        "value": -27.0
+      },
+      {
+        "minute": 68,
+        "value": -31.0
+      },
+      {
+        "minute": 69,
+        "value": -91.0
+      },
+      {
+        "minute": 70,
+        "value": -43.0
+      },
+      {
+        "minute": 71,
+        "value": -29.0
+      },
+      {
+        "minute": 72,
+        "value": -27.0
+      },
+      {
+        "minute": 73,
+        "value": -21.0
+      },
+      {
+        "minute": 74,
+        "value": -11.0
+      },
+      {
+        "minute": 75,
+        "value": -44.0
+      },
+      {
+        "minute": 76,
+        "value": -7.0
+      },
+      {
+        "minute": 77,
+        "value": -7.0
+      },
+      {
+        "minute": 78,
+        "value": -1.0
+      },
+      {
+        "minute": 79,
+        "value": -4.0
+      },
+      {
+        "minute": 80,
+        "value": 12.0
+      },
+      {
+        "minute": 81,
+        "value": 9.0
+      },
+      {
+        "minute": 82,
+        "value": 2.0
+      },
+      {
+        "minute": 83,
+        "value": 63.0
+      },
+      {
+        "minute": 84,
+        "value": 53.0
+      },
+      {
+        "minute": 85,
+        "value": 5.0
+      },
+      {
+        "minute": 86,
+        "value": -35.0
+      },
+      {
+        "minute": 87,
+        "value": -36.0
+      },
+      {
+        "minute": 88,
+        "value": -36.0
+      },
+      {
+        "minute": 89,
+        "value": -1.0
+      },
+      {
+        "minute": 90,
+        "value": -12.0
+      },
+      {
+        "minute": 90,
+        "value": 3.0
+      }
+    ]
   },
   "source": "sofascore",
-  "fetchedAt": "2026-12-05T14:14:07.763508+00:00"
+  "fetchedAt": "2026-12-06T15:55:28.653426+00:00"
 }

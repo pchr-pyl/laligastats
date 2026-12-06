@@ -12,15 +12,15 @@
   "referee": "Juan Martínez",
   "status": "played",
   "provenance": {
-    "score": "fbref+opta",
-    "schedule": "fbref+opta",
+    "score": "fbref",
+    "schedule": "fbref",
     "formation": "fbref",
     "h2h": "fbref+openfootball",
     "events": "fbref",
     "stats": "fbref",
     "lineups": "fbref",
     "players": "fbref",
-    "tactical": null
+    "tactical": "sofascore"
   },
   "home": {
     "slug": "real-madrid",
@@ -30,7 +30,7 @@
     "logo": "/logos/real-madrid.svg",
     "color": "#D4A017",
     "goals": 4,
-    "xg": null,
+    "xg": 2.66,
     "formation": "4-2-3-1",
     "manager": "José Mourinho",
     "lineup": [
@@ -322,7 +322,7 @@
     "logo": "/logos/malaga.svg",
     "color": "#009ADE",
     "goals": 0,
-    "xg": null,
+    "xg": 0.7,
     "formation": "4-4-2",
     "manager": "Juan Funes",
     "lineup": [
@@ -1778,5 +1778,887 @@
       "rating": null
     }
   ],
-  "tactical": null
+  "tactical": {
+    "available": true,
+    "source": "sofascore",
+    "passNetwork": null,
+    "shots": [
+      {
+        "minute": 1,
+        "team": "away",
+        "player": "David Larrubia",
+        "x": 84.9,
+        "y": 67.6,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 1,
+        "team": "home",
+        "player": "Trent Alexander-Arnold",
+        "x": 80.5,
+        "y": 70.3,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 4,
+        "team": "home",
+        "player": "Kylian Mbappé",
+        "x": 90.5,
+        "y": 55.0,
+        "xg": 0.11,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 11,
+        "team": "home",
+        "player": "Antonio Rüdiger",
+        "x": 90.7,
+        "y": 50.8,
+        "xg": 0.05,
+        "outcome": "blocked",
+        "bodyPart": "head",
+        "situation": "corner"
+      },
+      {
+        "minute": 14,
+        "team": "away",
+        "player": "Rafa Rodríguez",
+        "x": 58.3,
+        "y": 72.0,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 16,
+        "team": "away",
+        "player": "Joaquín Muñoz",
+        "x": 85.9,
+        "y": 23.5,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 19,
+        "team": "home",
+        "player": "Jude Bellingham",
+        "x": 94.5,
+        "y": 68.3,
+        "xg": 0.04,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "regular"
+      },
+      {
+        "minute": 26,
+        "team": "home",
+        "player": "Alfonso Herrero",
+        "x": 97.7,
+        "y": 50.3,
+        "xg": 0.0,
+        "outcome": "goal",
+        "bodyPart": "other",
+        "situation": "regular"
+      },
+      {
+        "minute": 26,
+        "team": "home",
+        "player": "Jude Bellingham",
+        "x": 90.6,
+        "y": 50.3,
+        "xg": 0.15,
+        "outcome": "saved",
+        "bodyPart": "head",
+        "situation": "regular"
+      },
+      {
+        "minute": 26,
+        "team": "home",
+        "player": "Kylian Mbappé",
+        "x": 90.8,
+        "y": 66.7,
+        "xg": 0.19,
+        "outcome": "saved",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 30,
+        "team": "home",
+        "player": "Kylian Mbappé",
+        "x": 90.1,
+        "y": 54.6,
+        "xg": 0.2,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 36,
+        "team": "home",
+        "player": "Vinícius Júnior",
+        "x": 86.1,
+        "y": 26.0,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 38,
+        "team": "home",
+        "player": "Vinícius Júnior",
+        "x": 79.7,
+        "y": 30.3,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 42,
+        "team": "away",
+        "player": "Rafa Rodríguez",
+        "x": 89.6,
+        "y": 61.7,
+        "xg": 0.08,
+        "outcome": "post",
+        "bodyPart": "right-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 43,
+        "team": "home",
+        "player": "Brahim Díaz",
+        "x": 94.0,
+        "y": 68.3,
+        "xg": 0.05,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 45,
+        "team": "away",
+        "player": "Rafa Rodríguez",
+        "x": 74.7,
+        "y": 69.9,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 45,
+        "team": "away",
+        "player": "Chupete",
+        "x": 86.2,
+        "y": 59.5,
+        "xg": 0.09,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 50,
+        "team": "home",
+        "player": "Kylian Mbappé",
+        "x": 78.8,
+        "y": 66.0,
+        "xg": 0.06,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 55,
+        "team": "home",
+        "player": "Jude Bellingham",
+        "x": 92.3,
+        "y": 29.5,
+        "xg": 0.02,
+        "outcome": "post",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 57,
+        "team": "home",
+        "player": "Trent Alexander-Arnold",
+        "x": 89.6,
+        "y": 65.4,
+        "xg": 0.07,
+        "outcome": "saved",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 59,
+        "team": "home",
+        "player": "Kylian Mbappé",
+        "x": 98.6,
+        "y": 46.6,
+        "xg": 0.42,
+        "outcome": "saved",
+        "bodyPart": "head",
+        "situation": "corner"
+      },
+      {
+        "minute": 59,
+        "team": "home",
+        "player": "Jude Bellingham",
+        "x": 90.8,
+        "y": 52.6,
+        "xg": 0.06,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 64,
+        "team": "away",
+        "player": "Juan Cruz",
+        "x": 79.0,
+        "y": 29.1,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 70,
+        "team": "home",
+        "player": "Jude Bellingham",
+        "x": 81.6,
+        "y": 45.6,
+        "xg": 0.13,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 72,
+        "team": "away",
+        "player": "David Larrubia",
+        "x": 79.1,
+        "y": 53.4,
+        "xg": 0.03,
+        "outcome": "saved",
+        "bodyPart": "left-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 76,
+        "team": "away",
+        "player": "Haitam Abaida",
+        "x": 81.7,
+        "y": 29.7,
+        "xg": 0.03,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 80,
+        "team": "away",
+        "player": "Chupete",
+        "x": 76.9,
+        "y": 43.4,
+        "xg": 0.04,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 83,
+        "team": "away",
+        "player": "David Larrubia",
+        "x": 89.9,
+        "y": 71.4,
+        "xg": 0.01,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "set-piece"
+      },
+      {
+        "minute": 85,
+        "team": "away",
+        "player": "Haitam Abaida",
+        "x": 81.9,
+        "y": 49.4,
+        "xg": 0.17,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "free-kick"
+      },
+      {
+        "minute": 88,
+        "team": "away",
+        "player": "Chupete",
+        "x": 80.7,
+        "y": 49.1,
+        "xg": 0.08,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 90,
+        "team": "away",
+        "player": "David Larrubia",
+        "x": 85.3,
+        "y": 55.0,
+        "xg": 0.06,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 90,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 96.7,
+        "y": 68.1,
+        "xg": 0.03,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "corner"
+      },
+      {
+        "minute": 90,
+        "team": "home",
+        "player": "Kylian Mbappé",
+        "x": 80.3,
+        "y": 32.7,
+        "xg": 0.04,
+        "outcome": "saved",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 90,
+        "team": "home",
+        "player": "Arda Güler",
+        "x": 95.7,
+        "y": 47.8,
+        "xg": 0.98,
+        "outcome": "goal",
+        "bodyPart": "left-foot",
+        "situation": "fast-break"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 1,
+        "homeXg": 0.02,
+        "awayXg": 0.02
+      },
+      {
+        "minute": 4,
+        "homeXg": 0.13,
+        "awayXg": 0.02
+      },
+      {
+        "minute": 11,
+        "homeXg": 0.18,
+        "awayXg": 0.02
+      },
+      {
+        "minute": 14,
+        "homeXg": 0.18,
+        "awayXg": 0.04
+      },
+      {
+        "minute": 16,
+        "homeXg": 0.18,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 19,
+        "homeXg": 0.22,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 26,
+        "homeXg": 0.56,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 30,
+        "homeXg": 0.76,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 36,
+        "homeXg": 0.78,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 38,
+        "homeXg": 0.8,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 42,
+        "homeXg": 0.8,
+        "awayXg": 0.14
+      },
+      {
+        "minute": 43,
+        "homeXg": 0.85,
+        "awayXg": 0.14
+      },
+      {
+        "minute": 45,
+        "homeXg": 0.85,
+        "awayXg": 0.26
+      },
+      {
+        "minute": 50,
+        "homeXg": 0.91,
+        "awayXg": 0.26
+      },
+      {
+        "minute": 55,
+        "homeXg": 0.93,
+        "awayXg": 0.26
+      },
+      {
+        "minute": 57,
+        "homeXg": 1.0,
+        "awayXg": 0.26
+      },
+      {
+        "minute": 59,
+        "homeXg": 1.48,
+        "awayXg": 0.26
+      },
+      {
+        "minute": 64,
+        "homeXg": 1.48,
+        "awayXg": 0.28
+      },
+      {
+        "minute": 70,
+        "homeXg": 1.61,
+        "awayXg": 0.28
+      },
+      {
+        "minute": 72,
+        "homeXg": 1.61,
+        "awayXg": 0.31
+      },
+      {
+        "minute": 76,
+        "homeXg": 1.61,
+        "awayXg": 0.34
+      },
+      {
+        "minute": 80,
+        "homeXg": 1.61,
+        "awayXg": 0.38
+      },
+      {
+        "minute": 83,
+        "homeXg": 1.61,
+        "awayXg": 0.39
+      },
+      {
+        "minute": 85,
+        "homeXg": 1.61,
+        "awayXg": 0.56
+      },
+      {
+        "minute": 88,
+        "homeXg": 1.61,
+        "awayXg": 0.64
+      },
+      {
+        "minute": 90,
+        "homeXg": 2.66,
+        "awayXg": 0.7
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 1,
+        "value": -1.0
+      },
+      {
+        "minute": 2,
+        "value": 14.0
+      },
+      {
+        "minute": 3,
+        "value": 16.0
+      },
+      {
+        "minute": 4,
+        "value": 26.0
+      },
+      {
+        "minute": 5,
+        "value": 6.0
+      },
+      {
+        "minute": 6,
+        "value": 8.0
+      },
+      {
+        "minute": 7,
+        "value": 14.0
+      },
+      {
+        "minute": 8,
+        "value": 19.0
+      },
+      {
+        "minute": 9,
+        "value": 22.0
+      },
+      {
+        "minute": 10,
+        "value": 21.0
+      },
+      {
+        "minute": 11,
+        "value": 26.0
+      },
+      {
+        "minute": 12,
+        "value": 45.0
+      },
+      {
+        "minute": 13,
+        "value": 53.0
+      },
+      {
+        "minute": 14,
+        "value": 8.0
+      },
+      {
+        "minute": 15,
+        "value": 17.0
+      },
+      {
+        "minute": 16,
+        "value": 14.0
+      },
+      {
+        "minute": 17,
+        "value": 11.0
+      },
+      {
+        "minute": 18,
+        "value": 1.0
+      },
+      {
+        "minute": 19,
+        "value": 30.0
+      },
+      {
+        "minute": 20,
+        "value": 17.0
+      },
+      {
+        "minute": 21,
+        "value": 9.0
+      },
+      {
+        "minute": 22,
+        "value": 5.0
+      },
+      {
+        "minute": 23,
+        "value": 3.0
+      },
+      {
+        "minute": 24,
+        "value": -2.0
+      },
+      {
+        "minute": 25,
+        "value": -2.0
+      },
+      {
+        "minute": 26,
+        "value": 34.0
+      },
+      {
+        "minute": 27,
+        "value": 60.0
+      },
+      {
+        "minute": 28,
+        "value": 45.0
+      },
+      {
+        "minute": 29,
+        "value": 98.0
+      },
+      {
+        "minute": 30,
+        "value": 67.0
+      },
+      {
+        "minute": 31,
+        "value": 66.0
+      },
+      {
+        "minute": 32,
+        "value": 34.0
+      },
+      {
+        "minute": 33,
+        "value": 11.0
+      },
+      {
+        "minute": 34,
+        "value": 31.0
+      },
+      {
+        "minute": 35,
+        "value": 45.0
+      },
+      {
+        "minute": 36,
+        "value": 35.0
+      },
+      {
+        "minute": 37,
+        "value": 35.0
+      },
+      {
+        "minute": 38,
+        "value": 59.0
+      },
+      {
+        "minute": 39,
+        "value": 40.0
+      },
+      {
+        "minute": 40,
+        "value": 46.0
+      },
+      {
+        "minute": 41,
+        "value": 37.0
+      },
+      {
+        "minute": 42,
+        "value": 9.0
+      },
+      {
+        "minute": 43,
+        "value": -57.0
+      },
+      {
+        "minute": 44,
+        "value": -34.0
+      },
+      {
+        "minute": 45,
+        "value": -20.0
+      },
+      {
+        "minute": 45,
+        "value": -13.0
+      },
+      {
+        "minute": 46,
+        "value": 6.0
+      },
+      {
+        "minute": 47,
+        "value": 19.0
+      },
+      {
+        "minute": 48,
+        "value": 34.0
+      },
+      {
+        "minute": 49,
+        "value": 19.0
+      },
+      {
+        "minute": 50,
+        "value": 17.0
+      },
+      {
+        "minute": 51,
+        "value": 2.0
+      },
+      {
+        "minute": 52,
+        "value": -15.0
+      },
+      {
+        "minute": 53,
+        "value": -9.0
+      },
+      {
+        "minute": 54,
+        "value": -2.0
+      },
+      {
+        "minute": 55,
+        "value": 61.0
+      },
+      {
+        "minute": 56,
+        "value": 40.0
+      },
+      {
+        "minute": 57,
+        "value": 60.0
+      },
+      {
+        "minute": 58,
+        "value": 51.0
+      },
+      {
+        "minute": 59,
+        "value": 76.0
+      },
+      {
+        "minute": 60,
+        "value": 40.0
+      },
+      {
+        "minute": 61,
+        "value": 42.0
+      },
+      {
+        "minute": 62,
+        "value": 19.0
+      },
+      {
+        "minute": 63,
+        "value": 21.0
+      },
+      {
+        "minute": 64,
+        "value": 37.0
+      },
+      {
+        "minute": 65,
+        "value": 27.0
+      },
+      {
+        "minute": 66,
+        "value": 11.0
+      },
+      {
+        "minute": 67,
+        "value": 19.0
+      },
+      {
+        "minute": 68,
+        "value": 17.0
+      },
+      {
+        "minute": 69,
+        "value": 14.0
+      },
+      {
+        "minute": 70,
+        "value": 37.0
+      },
+      {
+        "minute": 71,
+        "value": 17.0
+      },
+      {
+        "minute": 72,
+        "value": 2.0
+      },
+      {
+        "minute": 73,
+        "value": 10.0
+      },
+      {
+        "minute": 74,
+        "value": -35.0
+      },
+      {
+        "minute": 75,
+        "value": -22.0
+      },
+      {
+        "minute": 76,
+        "value": -13.0
+      },
+      {
+        "minute": 77,
+        "value": -9.0
+      },
+      {
+        "minute": 78,
+        "value": -6.0
+      },
+      {
+        "minute": 79,
+        "value": 7.0
+      },
+      {
+        "minute": 80,
+        "value": 45.0
+      },
+      {
+        "minute": 81,
+        "value": -30.0
+      },
+      {
+        "minute": 82,
+        "value": -16.0
+      },
+      {
+        "minute": 83,
+        "value": -51.0
+      },
+      {
+        "minute": 84,
+        "value": -31.0
+      },
+      {
+        "minute": 85,
+        "value": -22.0
+      },
+      {
+        "minute": 86,
+        "value": -19.0
+      },
+      {
+        "minute": 87,
+        "value": -3.0
+      },
+      {
+        "minute": 88,
+        "value": 2.0
+      },
+      {
+        "minute": 89,
+        "value": -28.0
+      },
+      {
+        "minute": 90,
+        "value": -47.0
+      },
+      {
+        "minute": 90,
+        "value": -17.0
+      }
+    ]
+  }
 }

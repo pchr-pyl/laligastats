@@ -1,6 +1,23 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-06, Swarm Verifier (FBref match merge + MatchDetailModal verification)
+## Latest verified state — 2026-12-06, Swarm Verifier (100% 146/146 FBref + Sofascore & historical players-compare)
+- Full 2026–27 MW15 data coverage achieved and verified:
+  - **146/146 (100%)** played 2026–27 La Liga matches have real FBref match reports (`events` 2,543, `lineups`, `bench`, `stats`, 21-column `players` 4,618), including all 4 Dec 5 MW15 reports (`320d8266`, `29ee2a6e`, `9cd667fb`, `7eff95a6`).
+  - **146/146 (100%)** played 2026–27 matches have real Sofascore tactical overlays (`shots`, `xgFlow`, `momentum`; `passNetwork: null` where unavailable, 0 model/RNG fallbacks).
+  - **Historical `players-compare`**: fetched 611 real FBref La Liga players for `2025-2026` and 601 for `2024-2025` via `scripts/fetch_fbref_historical_players.py`, compiled into `public/data/players-compare/2025-2026.json` (94 qualified players) and `2024-2025.json` (94 qualified players) alongside `2026-2027.json` (90 players).
+  - **Capology wages probe**: verified `https://www.capology.com/club/barcelona/salaries/` via Firecrawl (`rawHtml`, `maxAge: 0`) is accessible without paywall (1,009,273 bytes, EUR salary tables present); kept wages `null` for this release and ready to fetch all 20 clubs when requested.
+- Verified commands:
+  - `python -X utf8 scripts/refresh.py --validate-only`: exit 0, 0 errors (`206` JSON files, `13` seasons, `33` club dossiers, `146` match details, `34` logos).
+  - Fabricated-marker audit across `public/data/**/*.json`: 0 hits.
+  - `npx tsc --noEmit`: exit 0, 0 errors.
+  - `npm run build`: exit 0, `307/307` static pages exported to `out/`.
+- Live Playwright verification (1440x900 serving `out/`): 0 `pageerror`, 0 failed `/data/*.json` or `/logos/*.svg` requests, 0 broken images.
+  - `29ee2a6e` (Barcelona 4–1 Celta Vigo): verified `Facts`, `Lineups`, `Passing map` (clean empty state), `Shot map` (`Source: Sofascore`, 21 vs 8 shots), and `Players` (21-column table, 16+16 players).
+  - `/players-compare/`: verified smooth switching across `26/27`, `25/26` (Lamine Yamal vs Kylian Mbappé, strict 2-decimal Per 90, `'—'` for missing fields), and `24/25`.
+- Pending: Ready for `@deployer` final commit, push to `origin/main`, and Cloudflare Pages deploy (`npx wrangler pages deploy out --project-name laligastats --branch main`). Capology 20-club wages fetch optional upon request.
+- Next command: `npx wrangler pages deploy out --project-name laligastats --branch main` (after committing validated changes).
+
+## Previous verified state — 2026-12-06, Swarm Verifier (FBref match merge + MatchDetailModal verification)
 - Verified after `@data-pipeline` merged all 142 cached FBref match reports (`scripts/parse_fbref_match.py`, `scripts/fetch_fbref_matches.py`, `scripts/merge_fbref_matches.py`) preserving 24 real Sofascore tactical overlays, and `@scaffold` updated `MatchDetailModal.tsx`, `page.tsx`, `StandingsTable.tsx`, `types.ts`, `layout.tsx`, `favicon.svg`, and `manifest.webmanifest`.
 - Verified commands:
   - `python -X utf8 scripts/refresh.py --validate-only`: exit 0, 0 errors (`202` JSON files, `13` seasons, `33` club dossiers, `146` match details, `34` logos).

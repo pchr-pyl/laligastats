@@ -12,15 +12,15 @@
   "referee": "Francisco Hernández",
   "status": "played",
   "provenance": {
-    "score": "fbref+opta",
-    "schedule": "fbref+opta",
+    "score": "fbref",
+    "schedule": "fbref",
     "formation": "fbref",
     "h2h": "fbref+openfootball",
     "events": "fbref",
     "stats": "fbref",
     "lineups": "fbref",
     "players": "fbref",
-    "tactical": null
+    "tactical": "sofascore"
   },
   "home": {
     "slug": "athletic-club",
@@ -30,7 +30,7 @@
     "logo": "/logos/athletic-club.svg",
     "color": "#EE2523",
     "goals": 4,
-    "xg": null,
+    "xg": 0.73,
     "formation": "4-2-3-1",
     "manager": "Edin Terzić",
     "lineup": [
@@ -322,7 +322,7 @@
     "logo": "/logos/getafe.svg",
     "color": "#005999",
     "goals": 0,
-    "xg": null,
+    "xg": 0.43,
     "formation": "5-4-1",
     "manager": "Pepe Bordalás",
     "lineup": [
@@ -1868,5 +1868,671 @@
       "rating": null
     }
   ],
-  "tactical": null
+  "tactical": {
+    "available": true,
+    "source": "sofascore",
+    "passNetwork": null,
+    "shots": [
+      {
+        "minute": 5,
+        "team": "away",
+        "player": "Ramón Terrats",
+        "x": 84.8,
+        "y": 45.2,
+        "xg": 0.15,
+        "outcome": "saved",
+        "bodyPart": "left-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 10,
+        "team": "home",
+        "player": "Nico Williams",
+        "x": 86.6,
+        "y": 28.5,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 15,
+        "team": "away",
+        "player": "Nemanja Gudelj",
+        "x": 87.6,
+        "y": 53.1,
+        "xg": 0.01,
+        "outcome": "blocked",
+        "bodyPart": "head",
+        "situation": "corner"
+      },
+      {
+        "minute": 17,
+        "team": "home",
+        "player": "Álex Berenguer",
+        "x": 90.9,
+        "y": 12.9,
+        "xg": 0.04,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "free-kick"
+      },
+      {
+        "minute": 24,
+        "team": "home",
+        "player": "Nico Williams",
+        "x": 87.5,
+        "y": 67.7,
+        "xg": 0.08,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 26,
+        "team": "home",
+        "player": "Iñaki Williams",
+        "x": 88.5,
+        "y": 29.2,
+        "xg": 0.03,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 28,
+        "team": "home",
+        "player": "Iñaki Williams",
+        "x": 79.0,
+        "y": 36.6,
+        "xg": 0.05,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "fast-break"
+      },
+      {
+        "minute": 35,
+        "team": "home",
+        "player": "Iñaki Williams",
+        "x": 84.1,
+        "y": 60.2,
+        "xg": 0.3,
+        "outcome": "goal",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 45,
+        "team": "away",
+        "player": "Nemanja Gudelj",
+        "x": 77.9,
+        "y": 16.2,
+        "xg": 0.04,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "free-kick"
+      },
+      {
+        "minute": 47,
+        "team": "away",
+        "player": "Ivan Azón",
+        "x": 95.2,
+        "y": 33.3,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "head",
+        "situation": "assisted"
+      },
+      {
+        "minute": 52,
+        "team": "home",
+        "player": "Álex Berenguer",
+        "x": 92.5,
+        "y": 26.8,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "left-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 54,
+        "team": "away",
+        "player": "Nemanja Gudelj",
+        "x": 73.2,
+        "y": 44.6,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 58,
+        "team": "home",
+        "player": "Peio Canales",
+        "x": 81.0,
+        "y": 68.0,
+        "xg": 0.05,
+        "outcome": "blocked",
+        "bodyPart": "left-foot",
+        "situation": "set-piece"
+      },
+      {
+        "minute": 65,
+        "team": "away",
+        "player": "Martín Satriano",
+        "x": 90.3,
+        "y": 39.7,
+        "xg": 0.14,
+        "outcome": "blocked",
+        "bodyPart": "right-foot",
+        "situation": "assisted"
+      },
+      {
+        "minute": 70,
+        "team": "home",
+        "player": "Aitor Paredes",
+        "x": 93.1,
+        "y": 44.9,
+        "xg": 0.09,
+        "outcome": "goal",
+        "bodyPart": "head",
+        "situation": "corner"
+      },
+      {
+        "minute": 73,
+        "team": "away",
+        "player": "Enes Ünal",
+        "x": 74.5,
+        "y": 36.9,
+        "xg": 0.05,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "free-kick"
+      },
+      {
+        "minute": 88,
+        "team": "home",
+        "player": "Yuri Berchiche",
+        "x": 76.1,
+        "y": 68.2,
+        "xg": 0.01,
+        "outcome": "goal",
+        "bodyPart": "left-foot",
+        "situation": "set-piece"
+      },
+      {
+        "minute": 90,
+        "team": "home",
+        "player": "Dani Vivian",
+        "x": 80.9,
+        "y": 67.1,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "right-foot",
+        "situation": "set-piece"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 5,
+        "homeXg": 0.0,
+        "awayXg": 0.15
+      },
+      {
+        "minute": 10,
+        "homeXg": 0.03,
+        "awayXg": 0.15
+      },
+      {
+        "minute": 15,
+        "homeXg": 0.03,
+        "awayXg": 0.16
+      },
+      {
+        "minute": 17,
+        "homeXg": 0.07,
+        "awayXg": 0.16
+      },
+      {
+        "minute": 24,
+        "homeXg": 0.15,
+        "awayXg": 0.16
+      },
+      {
+        "minute": 26,
+        "homeXg": 0.18,
+        "awayXg": 0.16
+      },
+      {
+        "minute": 28,
+        "homeXg": 0.23,
+        "awayXg": 0.16
+      },
+      {
+        "minute": 35,
+        "homeXg": 0.53,
+        "awayXg": 0.16
+      },
+      {
+        "minute": 45,
+        "homeXg": 0.53,
+        "awayXg": 0.2
+      },
+      {
+        "minute": 47,
+        "homeXg": 0.53,
+        "awayXg": 0.22
+      },
+      {
+        "minute": 52,
+        "homeXg": 0.55,
+        "awayXg": 0.22
+      },
+      {
+        "minute": 54,
+        "homeXg": 0.55,
+        "awayXg": 0.24
+      },
+      {
+        "minute": 58,
+        "homeXg": 0.6,
+        "awayXg": 0.24
+      },
+      {
+        "minute": 65,
+        "homeXg": 0.6,
+        "awayXg": 0.38
+      },
+      {
+        "minute": 70,
+        "homeXg": 0.69,
+        "awayXg": 0.38
+      },
+      {
+        "minute": 73,
+        "homeXg": 0.69,
+        "awayXg": 0.43
+      },
+      {
+        "minute": 88,
+        "homeXg": 0.7,
+        "awayXg": 0.43
+      },
+      {
+        "minute": 90,
+        "homeXg": 0.73,
+        "awayXg": 0.43
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 1,
+        "value": 13.0
+      },
+      {
+        "minute": 2,
+        "value": 16.0
+      },
+      {
+        "minute": 3,
+        "value": 16.0
+      },
+      {
+        "minute": 4,
+        "value": 16.0
+      },
+      {
+        "minute": 5,
+        "value": 16.0
+      },
+      {
+        "minute": 6,
+        "value": 17.0
+      },
+      {
+        "minute": 7,
+        "value": -23.0
+      },
+      {
+        "minute": 8,
+        "value": -2.0
+      },
+      {
+        "minute": 9,
+        "value": 21.0
+      },
+      {
+        "minute": 10,
+        "value": 49.0
+      },
+      {
+        "minute": 11,
+        "value": 45.0
+      },
+      {
+        "minute": 12,
+        "value": 33.0
+      },
+      {
+        "minute": 13,
+        "value": 57.0
+      },
+      {
+        "minute": 14,
+        "value": 32.0
+      },
+      {
+        "minute": 15,
+        "value": 17.0
+      },
+      {
+        "minute": 16,
+        "value": -35.0
+      },
+      {
+        "minute": 17,
+        "value": 24.0
+      },
+      {
+        "minute": 18,
+        "value": 25.0
+      },
+      {
+        "minute": 19,
+        "value": 41.0
+      },
+      {
+        "minute": 20,
+        "value": 63.0
+      },
+      {
+        "minute": 21,
+        "value": 33.0
+      },
+      {
+        "minute": 22,
+        "value": 7.0
+      },
+      {
+        "minute": 23,
+        "value": 1.0
+      },
+      {
+        "minute": 24,
+        "value": 5.0
+      },
+      {
+        "minute": 25,
+        "value": -3.0
+      },
+      {
+        "minute": 26,
+        "value": -11.0
+      },
+      {
+        "minute": 27,
+        "value": -3.0
+      },
+      {
+        "minute": 28,
+        "value": 6.0
+      },
+      {
+        "minute": 29,
+        "value": 18.0
+      },
+      {
+        "minute": 30,
+        "value": 12.0
+      },
+      {
+        "minute": 31,
+        "value": -14.0
+      },
+      {
+        "minute": 32,
+        "value": 9.0
+      },
+      {
+        "minute": 33,
+        "value": -3.0
+      },
+      {
+        "minute": 34,
+        "value": 15.0
+      },
+      {
+        "minute": 35,
+        "value": -11.0
+      },
+      {
+        "minute": 36,
+        "value": 30.0
+      },
+      {
+        "minute": 37,
+        "value": 19.0
+      },
+      {
+        "minute": 38,
+        "value": 13.0
+      },
+      {
+        "minute": 39,
+        "value": 36.0
+      },
+      {
+        "minute": 40,
+        "value": 34.0
+      },
+      {
+        "minute": 41,
+        "value": 24.0
+      },
+      {
+        "minute": 42,
+        "value": 21.0
+      },
+      {
+        "minute": 43,
+        "value": 38.0
+      },
+      {
+        "minute": 44,
+        "value": 21.0
+      },
+      {
+        "minute": 45,
+        "value": 46.0
+      },
+      {
+        "minute": 45,
+        "value": -17.0
+      },
+      {
+        "minute": 46,
+        "value": -3.0
+      },
+      {
+        "minute": 47,
+        "value": -27.0
+      },
+      {
+        "minute": 48,
+        "value": -54.0
+      },
+      {
+        "minute": 49,
+        "value": -46.0
+      },
+      {
+        "minute": 50,
+        "value": -20.0
+      },
+      {
+        "minute": 51,
+        "value": 20.0
+      },
+      {
+        "minute": 52,
+        "value": 40.0
+      },
+      {
+        "minute": 53,
+        "value": 26.0
+      },
+      {
+        "minute": 54,
+        "value": -28.0
+      },
+      {
+        "minute": 55,
+        "value": -27.0
+      },
+      {
+        "minute": 56,
+        "value": -10.0
+      },
+      {
+        "minute": 57,
+        "value": -2.0
+      },
+      {
+        "minute": 58,
+        "value": 16.0
+      },
+      {
+        "minute": 59,
+        "value": 10.0
+      },
+      {
+        "minute": 60,
+        "value": -17.0
+      },
+      {
+        "minute": 61,
+        "value": -24.0
+      },
+      {
+        "minute": 62,
+        "value": -6.0
+      },
+      {
+        "minute": 63,
+        "value": 9.0
+      },
+      {
+        "minute": 64,
+        "value": -4.0
+      },
+      {
+        "minute": 65,
+        "value": 6.0
+      },
+      {
+        "minute": 66,
+        "value": -7.0
+      },
+      {
+        "minute": 67,
+        "value": -7.0
+      },
+      {
+        "minute": 68,
+        "value": -14.0
+      },
+      {
+        "minute": 69,
+        "value": 18.0
+      },
+      {
+        "minute": 70,
+        "value": 31.0
+      },
+      {
+        "minute": 71,
+        "value": 35.0
+      },
+      {
+        "minute": 72,
+        "value": 21.0
+      },
+      {
+        "minute": 73,
+        "value": 22.0
+      },
+      {
+        "minute": 74,
+        "value": -25.0
+      },
+      {
+        "minute": 75,
+        "value": -11.0
+      },
+      {
+        "minute": 76,
+        "value": -5.0
+      },
+      {
+        "minute": 77,
+        "value": 4.0
+      },
+      {
+        "minute": 78,
+        "value": 9.0
+      },
+      {
+        "minute": 79,
+        "value": 11.0
+      },
+      {
+        "minute": 80,
+        "value": 10.0
+      },
+      {
+        "minute": 81,
+        "value": 10.0
+      },
+      {
+        "minute": 82,
+        "value": 10.0
+      },
+      {
+        "minute": 83,
+        "value": 9.0
+      },
+      {
+        "minute": 84,
+        "value": 11.0
+      },
+      {
+        "minute": 85,
+        "value": 11.0
+      },
+      {
+        "minute": 86,
+        "value": 13.0
+      },
+      {
+        "minute": 87,
+        "value": 36.0
+      },
+      {
+        "minute": 88,
+        "value": 27.0
+      },
+      {
+        "minute": 89,
+        "value": 28.0
+      },
+      {
+        "minute": 90,
+        "value": 22.0
+      },
+      {
+        "minute": 90,
+        "value": 73.0
+      }
+    ]
+  }
 }
