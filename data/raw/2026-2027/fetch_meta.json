@@ -1,6 +1,6 @@
 {
   "season": "2026-2027",
-  "mode": "local_and_fallback",
+  "mode": "firecrawl",
   "competitions": [
     "12",
     "c569",
@@ -12,6 +12,7 @@
     "c719"
   ],
   "sources": [
+    "firecrawl:table",
     "fbref_raw_html:table",
     "fbref_local:fixtures",
     "fbref_local:table",

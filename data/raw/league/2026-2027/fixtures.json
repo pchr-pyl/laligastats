@@ -3567,15 +3567,21 @@
     "fbrefId": "2a60ed82",
     "fbrefSlug": "Deportivo-A-Coruna"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
+   "score": "1–2",
+   "homeScore": 1,
+   "awayScore": 2,
+   "played": true,
    "attendance": "",
    "venue": "Campos de Sport de El Sardinero",
    "referee": "",
    "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/dee3bbc8/2a60ed82/Racing-Santander-vs-Deportivo-A-Coruna-History"
+   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/dee3bbc8/2a60ed82/Racing-Santander-vs-Deportivo-A-Coruna-History",
+   "resultSource": {
+    "name": "Opta Analyst",
+    "sourceURL": "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match?scope=comp&id=34pl8szyvrbwcmfkuocjm3r6t&from=2026-12-01&to=2026-12-31",
+    "matchId": "8a8vsrlr6d5gym2m98r1rzrpw",
+    "lastUpdated": "2026-12-05T14:53:49Z"
+   }
   },
   {
    "matchweek": "15",
@@ -3592,15 +3598,21 @@
     "fbrefId": "9800b6a1",
     "fbrefSlug": "Levante"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
+   "score": "2–1",
+   "homeScore": 2,
+   "awayScore": 1,
+   "played": true,
    "attendance": "",
    "venue": "Campo de Fútbol de Vallecas",
    "referee": "",
    "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/98e8af82/9800b6a1/Rayo-Vallecano-vs-Levante-History"
+   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/98e8af82/9800b6a1/Rayo-Vallecano-vs-Levante-History",
+   "resultSource": {
+    "name": "Opta Analyst",
+    "sourceURL": "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match?scope=comp&id=34pl8szyvrbwcmfkuocjm3r6t&from=2026-12-01&to=2026-12-31",
+    "matchId": "8akbdss3jwwkjlg8ihfe1i8t0",
+    "lastUpdated": "2026-12-05T20:01:42Z"
+   }
   },
   {
    "matchweek": "15",
@@ -3617,15 +3629,21 @@
     "fbrefId": "e31d1cd9",
     "fbrefSlug": "Real-Sociedad"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
+   "score": "3–1",
+   "homeScore": 3,
+   "awayScore": 1,
+   "played": true,
    "attendance": "",
    "venue": "Estadio de la Cerámica",
    "referee": "",
    "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/e31d1cd9/2a8183b3/Real-Sociedad-vs-Villarreal-History"
+   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/e31d1cd9/2a8183b3/Real-Sociedad-vs-Villarreal-History",
+   "resultSource": {
+    "name": "Opta Analyst",
+    "sourceURL": "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match?scope=comp&id=34pl8szyvrbwcmfkuocjm3r6t&from=2026-12-01&to=2026-12-31",
+    "matchId": "8b7fzcxho9jrxln5drpsi0aac",
+    "lastUpdated": "2026-12-05T20:28:08Z"
+   }
   },
   {
    "matchweek": "15",
@@ -3642,15 +3660,21 @@
     "fbrefId": "f25da7fb",
     "fbrefSlug": "Celta-Vigo"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
+   "score": "4–1",
+   "homeScore": 4,
+   "awayScore": 1,
+   "played": true,
    "attendance": "",
    "venue": "Spotify Camp Nou",
    "referee": "",
    "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/f25da7fb/206d90db/Celta-Vigo-vs-Barcelona-History"
+   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/f25da7fb/206d90db/Celta-Vigo-vs-Barcelona-History",
+   "resultSource": {
+    "name": "Opta Analyst",
+    "sourceURL": "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match?scope=comp&id=34pl8szyvrbwcmfkuocjm3r6t&from=2026-12-01&to=2026-12-31",
+    "matchId": "899teboe6godfwrf7hshk1tzo",
+    "lastUpdated": "2026-12-05T23:03:24Z"
+   }
   },
   {
    "matchweek": "15",
@@ -9502,5 +9526,6 @@
    "matchId": null,
    "reportUrl": "https://fbref.com/en/stathead/matchup/teams/7848bd64/206d90db/Getafe-vs-Barcelona-History"
   }
- ]
+ ],
+ "source": "fbref+opta"
 }

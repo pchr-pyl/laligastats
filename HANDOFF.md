@@ -64,3 +64,9 @@
 - User authorized a commit and push to main. Local main matched origin/main before committing, and the data validation gate passed again with 198 JSON files and zero errors.
 - Commit scope: validated data and UI cleanup, reproducible FotMob snapshot and fetch script, and handoff. Untracked raw HTML captures, tsdb_teams.json, and the empty nul file are outside this commit.
 - No blocker for Git publication. Next command: git push origin main. A separate deployment was not requested.
+
+## 2026-12-06 — Stats Football: scheduled MW15 refresh
+- Confirmed four December 5 full-time scores on Opta (Racing 1–2 Deportivo, Rayo 2–1 Levante, Villarreal 3–1 Real Sociedad, Barcelona 4–1 Celta). Existing FBref fixture snapshot has blank scores and no match report IDs for those four. Refresh and validation underway. No publication requested.
+- Completed the standard refresh, rebuild of 13 seasons and tactical merge. The four verified scores are in the saved raw fixtures with Opta provenance and match the four built match summaries. Played match count increased from 142 to 146.
+- Validation passed separately (202 JSON files, 146 match details, zero errors). Understat was unavailable; FotMob supplied league xG for 20 clubs. Tactical merge retained 24 Sofascore overlays. FotMob tactical returned HTTP 404 and WhoScored mapped no fixtures. Firecrawl initially rate limited the FBref fixtures request; a retry returned the four fixture rows without scores or report IDs. Keeper advanced scrape remained rate limited.
+- Pending: FBref match IDs and per-match xG/tactical for the four December 5 matches. Next refresh: python -X utf8 scripts/refresh.py --season 2026-2027. Local update only.

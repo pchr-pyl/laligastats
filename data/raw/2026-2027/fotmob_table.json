@@ -2,18 +2,18 @@
   "season": "2026-2027",
   "league": "La Liga",
   "url": "https://www.fotmob.com/leagues/87/overview/laliga",
-  "fetchedAt": "2026-12-05T15:36:25.567497+00:00",
+  "fetchedAt": "2026-12-05T23:24:40.047356+00:00",
   "available": true,
   "source": "fotmob",
   "teams": {
     "barcelona": {
       "slug": "barcelona",
       "fotmobName": "Barcelona",
-      "played": 15,
-      "xG": 48.45,
-      "xGA": 15.41,
-      "xGD": 33.04,
-      "xPTS": 37.23
+      "played": 16,
+      "xG": 51.78,
+      "xGA": 16.44,
+      "xGD": 35.34,
+      "xPTS": 39.96
     },
     "real-madrid": {
       "slug": "real-madrid",
@@ -23,6 +23,15 @@
       "xGA": 14.4,
       "xGD": 22.75,
       "xPTS": 35.14
+    },
+    "villarreal": {
+      "slug": "villarreal",
+      "fotmobName": "Villarreal",
+      "played": 15,
+      "xG": 27.83,
+      "xGA": 17.72,
+      "xGD": 10.1,
+      "xPTS": 26.91
     },
     "atletico-madrid": {
       "slug": "atletico-madrid",
@@ -42,15 +51,6 @@
       "xGD": 6.57,
       "xPTS": 24.9
     },
-    "villarreal": {
-      "slug": "villarreal",
-      "fotmobName": "Villarreal",
-      "played": 14,
-      "xG": 25.5,
-      "xGA": 16.98,
-      "xGD": 8.53,
-      "xPTS": 24.43
-    },
     "alaves": {
       "slug": "alaves",
       "fotmobName": "Deportivo Alavés",
@@ -60,6 +60,24 @@
       "xGD": 0.8,
       "xPTS": 21.1
     },
+    "rayo-vallecano": {
+      "slug": "rayo-vallecano",
+      "fotmobName": "Rayo Vallecano",
+      "played": 14,
+      "xG": 19.92,
+      "xGA": 20.96,
+      "xGD": -1.03,
+      "xPTS": 19.95
+    },
+    "real-sociedad": {
+      "slug": "real-sociedad",
+      "fotmobName": "Real Sociedad",
+      "played": 16,
+      "xG": 23.37,
+      "xGA": 28.2,
+      "xGD": -4.82,
+      "xPTS": 19.8
+    },
     "sevilla": {
       "slug": "sevilla",
       "fotmobName": "Sevilla",
@@ -68,15 +86,6 @@
       "xGA": 17.86,
       "xGD": -0.87,
       "xPTS": 19.75
-    },
-    "real-sociedad": {
-      "slug": "real-sociedad",
-      "fotmobName": "Real Sociedad",
-      "played": 15,
-      "xG": 22.63,
-      "xGA": 25.87,
-      "xGD": -3.25,
-      "xPTS": 19.43
     },
     "osasuna": {
       "slug": "osasuna",
@@ -99,11 +108,11 @@
     "celta-vigo": {
       "slug": "celta-vigo",
       "fotmobName": "Celta Vigo",
-      "played": 14,
-      "xG": 16.12,
-      "xGA": 18.14,
-      "xGD": -2.02,
-      "xPTS": 18.0
+      "played": 15,
+      "xG": 17.15,
+      "xGA": 21.47,
+      "xGD": -4.33,
+      "xPTS": 18.2
     },
     "racing-santander": {
       "slug": "racing-santander",
@@ -122,15 +131,6 @@
       "xGA": 19.72,
       "xGD": -4.59,
       "xPTS": 17.76
-    },
-    "rayo-vallecano": {
-      "slug": "rayo-vallecano",
-      "fotmobName": "Rayo Vallecano",
-      "played": 13,
-      "xG": 17.08,
-      "xGA": 20.04,
-      "xGD": -2.96,
-      "xPTS": 17.34
     },
     "deportivo-la-coruna": {
       "slug": "deportivo-la-coruna",
@@ -153,11 +153,11 @@
     "levante": {
       "slug": "levante",
       "fotmobName": "Levante",
-      "played": 14,
-      "xG": 17.15,
-      "xGA": 26.25,
-      "xGD": -9.1,
-      "xPTS": 14.9
+      "played": 15,
+      "xG": 18.06,
+      "xGA": 29.09,
+      "xGD": -11.03,
+      "xPTS": 15.17
     },
     "valencia": {
       "slug": "valencia",
