@@ -3667,15 +3667,15 @@
     "fbrefId": "6c8b07df",
     "fbrefSlug": "Elche"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
-   "attendance": "",
+   "score": "2–0",
+   "homeScore": 2,
+   "awayScore": 0,
+   "played": true,
+   "attendance": "18,712",
    "venue": "Estadio El Sadar",
-   "referee": "",
-   "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/6c8b07df/03c57e2b/Elche-vs-Osasuna-History"
+   "referee": "Mateo Busquets",
+   "matchId": "913462d6",
+   "reportUrl": "https://fbref.com/en/matches/913462d6/Osasuna-Elche-December-6-2026-La-Liga"
   },
   {
    "matchweek": "15",
@@ -3692,15 +3692,15 @@
     "fbrefId": "53a2f082",
     "fbrefSlug": "Real-Madrid"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
-   "attendance": "",
+   "score": "1–1",
+   "homeScore": 1,
+   "awayScore": 1,
+   "played": true,
+   "attendance": "51,575",
    "venue": "San Mamés",
-   "referee": "",
-   "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/53a2f082/2b390eca/Real-Madrid-vs-Athletic-Club-History"
+   "referee": "Víctor García",
+   "matchId": "4c8c2269",
+   "reportUrl": "https://fbref.com/en/matches/4c8c2269/Athletic-Club-Real-Madrid-December-6-2026-La-Liga"
   },
   {
    "matchweek": "15",
@@ -3717,15 +3717,15 @@
     "fbrefId": "dcc91a7b",
     "fbrefSlug": "Valencia"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
-   "attendance": "",
+   "score": "0–3",
+   "homeScore": 0,
+   "awayScore": 3,
+   "played": true,
+   "attendance": "6,830",
    "venue": "Estadio Coliseum",
-   "referee": "",
-   "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/dcc91a7b/7848bd64/Valencia-vs-Getafe-History"
+   "referee": "Manuel Orellana",
+   "matchId": "43bcf968",
+   "reportUrl": "https://fbref.com/en/matches/43bcf968/Getafe-Valencia-December-6-2026-La-Liga"
   },
   {
    "matchweek": "15",
@@ -3742,15 +3742,15 @@
     "fbrefId": "fc536746",
     "fbrefSlug": "Real-Betis"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
-   "attendance": "",
+   "score": "5–6",
+   "homeScore": 5,
+   "awayScore": 6,
+   "played": true,
+   "attendance": "67,006",
    "venue": "Riyadh Air Metropolitano",
-   "referee": "",
-   "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/fc536746/db3b9613/Real-Betis-vs-Atletico-Madrid-History"
+   "referee": "Adrián Cordero",
+   "matchId": "d528e8fe",
+   "reportUrl": "https://fbref.com/en/matches/d528e8fe/Atletico-Madrid-Real-Betis-December-6-2026-La-Liga"
   },
   {
    "matchweek": "15",
@@ -3767,15 +3767,21 @@
     "fbrefId": "1c896955",
     "fbrefSlug": "Malaga"
    },
-   "score": "",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
+   "score": "6–1",
+   "homeScore": 6,
+   "awayScore": 1,
+   "played": true,
    "attendance": "",
    "venue": "Estadio Ramón Sánchez Pizjuán",
    "referee": "",
-   "matchId": null,
-   "reportUrl": "https://fbref.com/en/stathead/matchup/teams/ad2be733/1c896955/Sevilla-vs-Malaga-History"
+   "matchId": "10a8e8bc",
+   "reportUrl": "https://fbref.com/en/matches/10a8e8bc/Sevilla-Malaga-December-7-2026-La-Liga",
+   "resultSource": {
+    "name": "Opta Analyst",
+    "sourceURL": "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match?scope=comp&id=34pl8szyvrbwcmfkuocjm3r6t&from=2026-12-06&to=2026-12-08",
+    "matchId": "8avxktdkibtrz3ff239krynf8",
+    "lastUpdated": "2026-12-07T22:58:00Z"
+   }
   },
   {
    "matchweek": "8",
@@ -9502,5 +9508,6 @@
    "matchId": null,
    "reportUrl": "https://fbref.com/en/stathead/matchup/teams/7848bd64/206d90db/Getafe-vs-Barcelona-History"
   }
- ]
+ ],
+ "source": "fbref+opta"
 }

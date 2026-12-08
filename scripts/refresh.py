@@ -33,6 +33,7 @@ from la_liga_config import (
     load_dotenv_local,
 )
 from merge_fbref_matches import merge_fbref_matches
+from merge_laliga_match import merge_laliga_matches
 from merge_tactical import merge_tactical
 
 FORBIDDEN_PATTERNS = [
@@ -257,6 +258,8 @@ def main() -> None:
         print(json.dumps(build_summary, ensure_ascii=False, indent=2))
         fbm_summary = merge_fbref_matches(args.season)
         print("merge_fbref_matches:", json.dumps(fbm_summary, ensure_ascii=False))
+        ll_summary = merge_laliga_matches(args.season)
+        print("merge_laliga_match:", json.dumps(ll_summary, ensure_ascii=False))
         mg_summary = merge_tactical(args.season)
         print("merge_tactical:", json.dumps(mg_summary, ensure_ascii=False))
     elif not args.validate_only:
@@ -282,6 +285,10 @@ def main() -> None:
         print(f"=== [5/6] Merging cached FBref match reports ({args.season}) ===")
         fbm_summary = merge_fbref_matches(args.season)
         print(json.dumps(fbm_summary, ensure_ascii=False))
+
+        print(f"=== [6b/6] Merging LALIGA.com Opta match payloads ({args.season}) ===")
+        ll_summary = merge_laliga_matches(args.season)
+        print(json.dumps(ll_summary, ensure_ascii=False))
 
         print(f"=== [6/6] Merging external tactical overlays ({args.season}) ===")
         mg_summary = merge_tactical(args.season)

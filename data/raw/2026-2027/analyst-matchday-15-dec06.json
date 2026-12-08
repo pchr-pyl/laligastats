@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "sourceURL": "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match?scope=comp&id=34pl8szyvrbwcmfkuocjm3r6t&from=2026-12-01&to=2026-12-31",
+    "pageURL": "https://theanalyst.com/competition/la-liga/fixtures",
+    "scrapedAt": "2026-12-06T22:39:33+00:00"
+  },
+  "match": [
+    {
+      "matchInfo": {
+        "id": "89xbfsdapl3wbbjlorhaxhzbo",
+        "date": "2026-12-06Z",
+        "time": "13:00:00Z",
+        "lastUpdated": "2026-12-06T18:54:12Z",
+        "competition": {
+          "id": "34pl8szyvrbwcmfkuocjm3r6t",
+          "name": "Primera División"
+        },
+        "contestant": [
+          {
+            "id": "2l0ldgiwsgb8d6y3z0sfgjzyj",
+            "name": "Osasuna",
+            "shortName": "Osasuna",
+            "code": "OSA",
+            "position": "home"
+          },
+          {
+            "id": "4yg9ttzw0m51048doksv8uq5r",
+            "name": "Elche",
+            "shortName": "Elche",
+            "code": "ELC",
+            "position": "away"
+          }
+        ],
+        "tournamentCalendar": {
+          "id": "830epggffy1nfkfyrtpqdwhlg"
+        },
+        "venue": {
+          "longName": "Estadio El Sadar"
+        }
+      },
+      "liveData": {
+        "matchDetails": {
+          "matchStatus": "Played",
+          "periodId": 14,
+          "scores": {
+            "ft": {
+              "home": 2,
+              "away": 0
+            },
+            "total": {
+              "home": 2,
+              "away": 0
+            }
+          }
+        },
+        "card": [
+          {
+            "type": "YC",
+            "contestantId": "4yg9ttzw0m51048doksv8uq5r"
+          },
+          {
+            "type": "YC",
+            "contestantId": "2l0ldgiwsgb8d6y3z0sfgjzyj"
+          }
+        ]
+      }
+    },
+    {
+      "matchInfo": {
+        "id": "88mmeto6ws7bv6ys2ok9ccxsk",
+        "date": "2026-12-06Z",
+        "time": "15:15:00Z",
+        "lastUpdated": "2026-12-06T18:17:15Z",
+        "competition": {
+          "id": "34pl8szyvrbwcmfkuocjm3r6t",
+          "name": "Primera División"
+        },
+        "contestant": [
+          {
+            "id": "3czravw89omgc9o4s0w3l1bg5",
+            "name": "Athletic Club",
+            "shortName": "Athletic",
+            "code": "ATH",
+            "position": "home"
+          },
+          {
+            "id": "3kq9cckrnlogidldtdie2fkbl",
+            "name": "Real Madrid",
+            "shortName": "Real Madrid",
+            "code": "RMA",
+            "position": "away"
+          }
+        ],
+        "tournamentCalendar": {
+          "id": "830epggffy1nfkfyrtpqdwhlg"
+        },
+        "venue": {
+          "longName": "Estadio de San Mamés"
+        }
+      },
+      "liveData": {
+        "matchDetails": {
+          "matchStatus": "Played",
+          "periodId": 14,
+          "scores": {
+            "ft": {
+              "home": 1,
+              "away": 1
+            },
+            "total": {
+              "home": 1,
+              "away": 1
+            }
+          }
+        },
+        "card": [
+          {
+            "type": "YC",
+            "contestantId": "3kq9cckrnlogidldtdie2fkbl"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3czravw89omgc9o4s0w3l1bg5"
+          },
+          {
+            "type": "RC",
+            "contestantId": "3kq9cckrnlogidldtdie2fkbl"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3czravw89omgc9o4s0w3l1bg5"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3czravw89omgc9o4s0w3l1bg5"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3czravw89omgc9o4s0w3l1bg5"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3czravw89omgc9o4s0w3l1bg5"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3kq9cckrnlogidldtdie2fkbl"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3czravw89omgc9o4s0w3l1bg5"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3kq9cckrnlogidldtdie2fkbl"
+          }
+        ]
+      }
+    },
+    {
+      "matchInfo": {
+        "id": "89ldb64cyvajqwqekq1s60pas",
+        "date": "2026-12-06Z",
+        "time": "17:30:00Z",
+        "lastUpdated": "2026-12-06T19:24:54Z",
+        "competition": {
+          "id": "34pl8szyvrbwcmfkuocjm3r6t",
+          "name": "Primera División"
+        },
+        "contestant": [
+          {
+            "id": "1n1j0wsl763lq7ee1k0c11c02",
+            "name": "Getafe",
+            "shortName": "Getafe",
+            "code": "GET",
+            "position": "home"
+          },
+          {
+            "id": "ba5e91hjacvma2sjvixn00pjo",
+            "name": "Valencia",
+            "shortName": "Valencia",
+            "code": "VAL",
+            "position": "away"
+          }
+        ],
+        "tournamentCalendar": {
+          "id": "830epggffy1nfkfyrtpqdwhlg"
+        },
+        "venue": {
+          "longName": "Estadio Coliseum"
+        }
+      },
+      "liveData": {
+        "matchDetails": {
+          "matchStatus": "Played",
+          "periodId": 14,
+          "scores": {
+            "ft": {
+              "home": 0,
+              "away": 3
+            },
+            "total": {
+              "home": 0,
+              "away": 3
+            }
+          }
+        },
+        "card": [
+          {
+            "type": "YC",
+            "contestantId": "1n1j0wsl763lq7ee1k0c11c02"
+          },
+          {
+            "type": "YC",
+            "contestantId": "ba5e91hjacvma2sjvixn00pjo"
+          },
+          {
+            "type": "YC",
+            "contestantId": "1n1j0wsl763lq7ee1k0c11c02"
+          },
+          {
+            "type": "YC",
+            "contestantId": "1n1j0wsl763lq7ee1k0c11c02"
+          },
+          {
+            "type": "Y2C",
+            "contestantId": "1n1j0wsl763lq7ee1k0c11c02"
+          }
+        ]
+      }
+    },
+    {
+      "matchInfo": {
+        "id": "88y96g5j79u39pdy72if6jc44",
+        "date": "2026-12-06Z",
+        "time": "20:00:00Z",
+        "lastUpdated": "2026-12-06T22:03:02Z",
+        "competition": {
+          "id": "34pl8szyvrbwcmfkuocjm3r6t",
+          "name": "Primera División"
+        },
+        "contestant": [
+          {
+            "id": "4ku8o6uf87yd8iecdalipo6wd",
+            "name": "Atlético de Madrid",
+            "shortName": "Atlético",
+            "code": "ATM",
+            "position": "home"
+          },
+          {
+            "id": "ah8dala7suqqkj04n2l8xz4zd",
+            "name": "Real Betis",
+            "shortName": "Betis",
+            "code": "BET",
+            "position": "away"
+          }
+        ],
+        "tournamentCalendar": {
+          "id": "830epggffy1nfkfyrtpqdwhlg"
+        },
+        "venue": {
+          "longName": "Riyadh Air Metropolitano"
+        }
+      },
+      "liveData": {
+        "matchDetails": {
+          "matchStatus": "Played",
+          "periodId": 14,
+          "scores": {
+            "ft": {
+              "home": 5,
+              "away": 6
+            },
+            "total": {
+              "home": 5,
+              "away": 6
+            }
+          }
+        },
+        "card": [
+          {
+            "type": "YC",
+            "contestantId": "ah8dala7suqqkj04n2l8xz4zd"
+          },
+          {
+            "type": "YC",
+            "contestantId": "ah8dala7suqqkj04n2l8xz4zd"
+          }
+        ]
+      }
+    }
+  ]
+}
