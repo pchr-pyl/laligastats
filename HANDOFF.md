@@ -1,6 +1,11 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-08, Devin (MW15 publish)
+## Latest verified state — 2026-12-08, Devin (production UI + data audit)
+- Browser-verified production `laligastats.pages.dev` (Playwright, 1440x900): Results·Matchweek 15 renders all 10 matches with correct scores; opened Match Detail modal for each — all 10 show correct FT score, xG, venue, attendance, referee, events timeline, and tab bar (Facts/Lineups/Passing map/Stats/Shot map/Players/H2H). Sevilla–Málaga (`10a8e8bc`) additionally verified Stats (17 rows), Lineups pitch, Shot map (`Source: Sofascore`, 17 vs 10 shots, xG flow 2.33/0.38). 0 console errors.
+- Data audit: fetched all 151 played `public/data/match/*.json` from production and diffed vs validated local — 0 diffs on score/status/date; `league-mw/2026-2027.json` 380 fixtures identical, 151 played all scored. Minor observation: Sevilla–Málaga shot map shows Málaga 10 shots vs Stats tab Total Shots 9 (different counting scope, not a score error).
+- No code/data changes this session; working tree unchanged apart from pre-existing uncommitted icon/scratch files.
+
+## Previous verified state — 2026-12-08, Devin (MW15 publish)
 - Verified all 10 MW15 results vs Opta Analyst snapshots (`analyst-matchday-14-15-verify.json`, `-dec06`, `-dec07`, `-16-preview`): every played score matches `fixtures.json` and `public/data/league-mw/2026-2027.json` exactly. No post-MW15 results exist yet (MW16 Dec 11–14 + rescheduled Rayo–Athletic Dec 9 all still Fixture).
 - All 10 MW15 match JSONs present in `public/data/match/` with 11+11 lineups, events, stats, tactical=sofascore; Sevilla–Málaga (`10a8e8bc`) uses laliga.com/Opta provenance via `merge_laliga_match.py`.
 - Re-ran gates: `refresh.py --validate-only` 215 JSON / 151 match details / 0 errors; `npm run build` 307/307 pages.
