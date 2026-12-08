@@ -5,7 +5,7 @@
 - All 10 MW15 match JSONs present in `public/data/match/` with 11+11 lineups, events, stats, tactical=sofascore; Sevilla–Málaga (`10a8e8bc`) uses laliga.com/Opta provenance via `merge_laliga_match.py`.
 - Re-ran gates: `refresh.py --validate-only` 215 JSON / 151 match details / 0 errors; `npm run build` 307/307 pages.
 - Committed refresh data + pipeline code only (`scripts/{fetch_clubs_subset,merge_laliga_match,parse_laliga_match}.py`, `refresh.py` step 6b wiring, all `data/` + `public/data/` refresh outputs). Left uncommitted: unrelated PWA icon work (`src/app/layout.tsx`, `public/favicon.svg`, `manifest.webmanifest`, `favicon-32/icon-192/icon-512/apple-touch-icon`) and scratch files (`nul`, `nul_tmp.json`, `tsdb_teams.json`, `data/tmp_scrape/`, `data/raw_html/clubs_check/`).
-- Deploy via `npx wrangler pages deploy out --project-name laligastats --branch main`; production score check pending.
+- Deployed `npx wrangler pages deploy out --project-name laligastats --branch main` → https://8eb9eda7.laligastats.pages.dev. Production `laligastats.pages.dev/data/league-mw/2026-2027.json` verified: all 10 MW15 scores correct, `latestMatchweek=15`; spot-checked match JSONs `10a8e8bc`/`4c8c2269`/`d528e8fe` live with events, 11+11 lineups, tactical=sofascore. Homepage is client-rendered so scores verified via data JSON, not HTML.
 
 ## Previous verified state — 2026-12-06, Devin (MW15 midweek refresh)
 - Refreshed league pages via Firecrawl (`rawHtml`, `maxAge: 0`): `table.json` (standings updated through Dec 5 results, e.g. Barcelona MP16/Pts45), `fixtures.json` (380 fixtures, still 146 played — Dec 6–7 MW15 remainder not yet on FBref), `keeperadv.json`. Semantically identical fixtures; table changed.
