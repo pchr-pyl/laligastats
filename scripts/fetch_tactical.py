@@ -327,8 +327,11 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
                 continue
             tid = sh.get("teamId")
             side = "home" if (home_id is not None and tid == home_id) else "away"
-            raw_x = float(sh.get("x") or 85.0)
-            raw_y = float(sh.get("y") or 34.0)
+            xg_val = sh.get("expectedGoals")
+            if sh.get("x") is None or sh.get("y") is None or xg_val in (None, ""):
+                continue
+            raw_x = float(sh["x"])
+            raw_y = float(sh["y"])
             nx = round2(_clamp((raw_x / 105.0) * 100.0, 0.0, 100.0))
             ny = round2(_clamp((raw_y / 68.0) * 100.0, 0.0, 100.0))
             ev_type = str(sh.get("eventType") or "").lower()
@@ -336,29 +339,31 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
                 outcome = "goal"
             elif "post" in ev_type:
                 outcome = "post"
-            elif "block" in ev_type:
+            elif sh.get("isBlocked") or "block" in ev_type:
                 outcome = "blocked"
             elif "attemptsaved" in ev_type or "saved" in ev_type:
                 outcome = "saved"
             else:
                 outcome = "missed"
-            xg_val = sh.get("expectedGoals")
-            xg_num = round2(float(xg_val)) if xg_val not in (None, "") else None
             shots_out.append(
                 {
-                    "minute": int(sh.get("min") or 0),
+                    "minute": int(sh.get("min") or 0) + int(sh.get("minAdded") or 0),
                     "team": side,
                     "player": str(sh.get("playerName") or "Unknown"),
                     "x": nx,
                     "y": ny,
-                    "xg": xg_num if xg_num is not None else 0.0,
+                    "xg": float(xg_val),
+                    **({"ownGoal": True} if sh.get("isOwnGoal") else {}),
                     "outcome": outcome,
                     "bodyPart": str(sh.get("shotType") or ""),
                     "situation": str(sh.get("situation") or ""),
                 }
             )
     shots_out.sort(key=lambda s: s["minute"])
-    xg_flow = _build_xg_flow_from_shots(shots_out) if shots_out else None
+    xg_flow = (
+        _build_xg_flow_from_shots(shots_out)
+        if shots_out and len(shots_out) == len(raw_shots) else None
+    )
 
     momentum_out: list[dict[str, Any]] = []
     mf = content.get("matchFacts") or {}

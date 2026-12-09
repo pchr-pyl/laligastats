@@ -214,6 +214,7 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
     skipped_count = 0
     cleared_count = 0
     source_counts: dict[str, int] = {}
+    europe_tactical_by_club: dict[str, set[str]] = {}
 
     if not tactical_dir.exists() or not match_dir.exists():
         return {
@@ -303,6 +304,23 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
         write_json(target, match_data)
         merged_count += 1
         source_counts[source] = source_counts.get(source, 0) + 1
+        if match_data.get("compGroup") == "europe":
+            for side in ("home", "away"):
+                slug = match_data[side]["slug"]
+                europe_tactical_by_club.setdefault(slug, set()).add(mid)
+
+    for slug, match_ids in europe_tactical_by_club.items():
+        dossier_path = PUBLIC_DATA_DIR / "club" / f"{slug}.json"
+        if not dossier_path.exists():
+            continue
+        dossier = json.loads(dossier_path.read_text(encoding="utf-8"))
+        changed = False
+        for match in dossier["matches"]:
+            if match["id"] in match_ids and not match.get("hasTactical"):
+                match["hasTactical"] = True
+                changed = True
+        if changed:
+            write_json(dossier_path, dossier)
 
     # Keep both fixture views in sync with the reports opened by the match cards.
     league_path = PUBLIC_DATA_DIR / "league-mw" / f"{season}.json"

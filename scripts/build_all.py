@@ -962,6 +962,11 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     # 5. Build multi-season club dossiers: public/data/club/<slug>.json for ALL 33 clubs
     club_dossiers_built: dict[str, dict[str, Any]] = {}
     real_eu_campaigns_2627: dict[tuple[str, str], dict[str, Any]] = {}
+    europe_reports: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for path in sorted((RAW_DIR / LATEST_SEASON / "europe-matches").glob("*.json")):
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        report = entry["report"]
+        europe_reports[(entry["clubSlug"], report["date"], entry["opponentFbrefId"])] = report
 
     for c in clubs:
         slug = c["slug"]
@@ -995,6 +1000,16 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                     tbkk, _ = _spain_to_bkk(str(sm.get("date", "")), str(sm.get("time", "")))
                     ven_raw = str(sm.get("venue", "Home")).lower()
                     ven = "H" if ven_raw.startswith("h") else ("A" if ven_raw.startswith("a") else "N")
+                    report = (
+                        europe_reports.get((slug, sm.get("date"), opp_o.get("fbrefId")))
+                        if comp_grp == "europe" else None
+                    )
+                    played = sm.get("played")
+                    if report:
+                        club_side, opp_side = ("away", "home") if ven == "A" else ("home", "away")
+                        gf, ga = report[club_side]["goals"], report[opp_side]["goals"]
+                        res = "W" if gf > ga else ("L" if gf < ga else "D")
+                        played = True
                     em_row = {
                         "id": str(sm.get("matchId") or f"20262027-{comp_grp}-{slug[:4]}-{idx_sm:02d}"),
                         "season": LATEST_SEASON,
@@ -1018,13 +1033,25 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         "shots": None,
                         "shotsAgainst": None,
                         "formation": sm.get("formation") or None,
-                        "status": "played" if sm.get("played") else "scheduled",
+                        "status": "played" if played else "scheduled",
                         "hasTactical": False,
                         "hasDetail": False,
                     }
+                    if report:
+                        club_stats = {stat["key"]: stat for stat in report["stats"]}
+                        em_row.update(
+                            id=report["id"], timeBkk=report["timeBkk"],
+                            opponentSlug=report[opp_side]["slug"], opponentName=report[opp_side]["name"],
+                            opponentNameTh=report[opp_side]["nameTh"], opponentLogo=report[opp_side].get("logo"),
+                            xg=report[club_side]["xg"], xga=report[opp_side]["xg"],
+                            formation=report[club_side]["formation"],
+                            possession=club_stats["possession"][club_side],
+                            shots=club_stats["shots"][club_side], shotsAgainst=club_stats["shots"][opp_side],
+                            hasDetail=True,
+                        )
                     extra_comp_matches_2627.append(em_row)
 
-                    if comp_grp == "europe" and sm.get("played") and gf is not None and ga is not None:
+                    if comp_grp == "europe" and played and gf is not None and ga is not None:
                         short_comp = (
                             "UCL" if "Champions" in comp_label
                             else ("UEL" if "Europa" in comp_label else ("UECL" if "Conference" in comp_label else "Super Cup"))
@@ -1504,6 +1531,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     latest_fx_source = season_sources.get(LATEST_SEASON, "fbref")
     match_dir = PUBLIC_DATA_DIR / "match"
     match_dir.mkdir(parents=True, exist_ok=True)
+    for report in europe_reports.values():
+        write_json(match_dir / f"{report['id']}.json", report)
     for f in played_latest:
         mid = f["id"]
         h_slug, a_slug = f["homeSlug"], f["awaySlug"]
