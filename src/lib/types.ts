@@ -406,6 +406,7 @@ export interface MatchShotEvent {
   y: number;
   xg: number;
   outcome: "goal" | "saved" | "missed" | "blocked" | "post";
+  ownGoal?: boolean;
   bodyPart?: string;
   situation?: string;
 }

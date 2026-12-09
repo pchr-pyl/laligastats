@@ -135,6 +135,7 @@ def parse_laliga_match(match: dict[str, Any], page_props: dict[str, Any]) -> dic
         if not player:
             continue
         minute = int(ev.get("time") or ev.get("minute") or 0)
+        event_side = ("away" if side == "home" else "home") if etype == "own_goal" else side
         assist = None
         off_player = None
         if etype in ("goal", "penalty", "own_goal"):
@@ -152,7 +153,7 @@ def parse_laliga_match(match: dict[str, Any], page_props: dict[str, Any]) -> dic
             {
                 "minute": minute,
                 "extraMinute": None,
-                "team": side,
+                "team": event_side,
                 "type": etype,
                 "player": player,
                 "assistOrSub": assist if etype != "sub" else off_player,

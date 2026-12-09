@@ -618,7 +618,7 @@
     {
       "minute": 13,
       "extraMinute": null,
-      "team": "home",
+      "team": "away",
       "type": "own_goal",
       "player": "Kike Salas",
       "assistOrSub": null
@@ -2011,7 +2011,8 @@
         "xg": 0.0,
         "outcome": "goal",
         "bodyPart": "left-foot",
-        "situation": "regular"
+        "situation": "regular",
+        "ownGoal": true
       },
       {
         "minute": 13,

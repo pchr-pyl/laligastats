@@ -641,6 +641,18 @@ export function MatchDetailModal({
   const shots = tactical?.shots || [];
   const xgFlow = tactical?.xgFlow || [];
   const momentum = tactical?.momentum || [];
+  const shotCounts = {
+    home: { shots: 0, ownGoals: 0 },
+    away: { shots: 0, ownGoals: 0 },
+  };
+  for (const shot of shots) {
+    if (shot.team === "home" || shot.team === "away") {
+      if (shot.ownGoal) shotCounts[shot.team].ownGoals += 1;
+      else shotCounts[shot.team].shots += 1;
+    }
+  }
+  const shotCountLabel = (team: "home" | "away") =>
+    `${shotCounts[team].shots}${shotCounts[team].ownGoals > 0 ? ` + ${shotCounts[team].ownGoals} OG` : ""}`;
 
   const topXgPlayers = [...extendedPlayers]
     .filter((p) => typeof p.xg === "number")
@@ -1871,8 +1883,8 @@ export function MatchDetailModal({
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-display font-bold text-[var(--text)]">
                               {lang === "th"
-                                ? "แผนที่ลูกยิง (ทึบ = ประตู · โปร่ง = ไม่เข้า · ขนาด ∝ xG)"
-                                : "Shot Map (Filled = Goal · Hollow = Non-goal · Size ∝ xG)"}
+                                ? "แผนที่ลูกยิง (ทึบ = ประตู · โปร่ง = ไม่เข้า · ขนาด ∝ xG · จำนวนลูกยิงไม่รวม OG)"
+                                : "Shot Map (Filled = Goal · Hollow = Non-goal · Size ∝ xG · shot counts exclude OG)"}
                             </span>
                             <TacticalSourcePill source={tactical?.source} lang={lang} />
                           </div>
@@ -1882,14 +1894,14 @@ export function MatchDetailModal({
                                 className="h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: homeColor }}
                               />
-                              {homeName} ({shots.filter((s) => s.team === "home").length})
+                              {homeName} ({shotCountLabel("home")})
                             </span>
                             <span className="inline-flex items-center gap-1.5">
                               <span
                                 className="h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: awayColor }}
                               />
-                              {awayName} ({shots.filter((s) => s.team === "away").length})
+                              {awayName} ({shotCountLabel("away")})
                             </span>
                           </div>
                         </div>

@@ -29,6 +29,7 @@ from la_liga_config import (
     RAW_DIR,
     round2,
     sanitize_numbers,
+    strip_accents,
     write_json,
 )
 
@@ -88,6 +89,43 @@ def _is_non_empty(val: Any) -> bool:
     if isinstance(val, (list, dict, str)):
         return len(val) > 0
     return True
+
+
+def _person_key(name: Any) -> str:
+    return "".join(ch for ch in strip_accents(str(name or "")).lower() if ch.isalnum())
+
+
+def _mark_own_goal_shots(shots: Any, events: Any) -> Any:
+    if not isinstance(shots, list) or not shots:
+        return shots
+    og_events = [
+        e for e in (events or [])
+        if isinstance(e, dict) and e.get("type") == "own_goal"
+    ]
+    if not og_events:
+        return shots
+    exact = {
+        (str(e.get("team") or ""), _person_key(e.get("player")), int(e.get("minute") or 0))
+        for e in og_events
+    }
+    marked = []
+    for shot in shots:
+        if not isinstance(shot, dict):
+            marked.append(shot)
+            continue
+        minute = int(shot.get("minute") or 0)
+        key = (str(shot.get("team") or ""), _person_key(shot.get("player")), minute)
+        is_og = key in exact or (
+            shot.get("outcome") == "goal"
+            and any(
+                str(e.get("team") or "") == key[0]
+                and _person_key(e.get("player")) == key[1]
+                and abs(int(e.get("minute") or 0) - minute) <= 1
+                for e in og_events
+            )
+        )
+        marked.append({**shot, "ownGoal": True} if is_og else shot)
+    return marked
 
 
 def _upsert_stat(
@@ -210,6 +248,10 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
                 cleared_count += 1
             skipped_count += 1
             continue
+
+        events = match_data.get("events") if isinstance(match_data.get("events"), list) else []
+        if isinstance(extracted.get("shots"), list):
+            extracted["shots"] = _mark_own_goal_shots(extracted["shots"], events)
 
         # Build clean tactical payload strictly from real fetched fields (never retain stale model passmaps)
         tactical: dict[str, Any] = {
