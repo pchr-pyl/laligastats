@@ -667,6 +667,12 @@ def _compile_season(
     for f in fixtures:
         by_mw[f["matchweek"]].append(f)
 
+    # A resumed fixture keeps its actual date, while the original date anchors its round's snapshot.
+    reschedules_path = RAW_DIR / season / "fixture-reschedules.json"
+    reschedules = (
+        json.loads(reschedules_path.read_text(encoding="utf-8")) if reschedules_path.exists() else {}
+    )
+
     mw_snapshots: dict[str, dict[str, Any]] = {}
     prev_ranks: dict[str, int] | None = None
     rank_history: dict[str, list[dict[str, Any]]] = {c["slug"]: [] for c in season_clubs}
@@ -678,7 +684,10 @@ def _compile_season(
             if mw == latest_mw:
                 cum_matches = played_fixtures
             else:
-                mw_played_dates = [m["date"] for m in mw_matches if m["status"] == "played" and m["date"]]
+                mw_played_dates = [
+                    reschedules.get(m["id"], {}).get("originalDate", m["date"])
+                    for m in mw_matches if m["status"] == "played" and m["date"]
+                ]
                 cutoff_date = max(mw_played_dates) if mw_played_dates else "9999-12-31"
                 if season == LATEST_SEASON:
                     cum_matches = [m for m in played_fixtures if m["date"] <= cutoff_date]

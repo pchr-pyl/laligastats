@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 15,
-  "updatedAt": "2026-12-08T02:44:52Z",
+  "updatedAt": "2026-12-10T12:14:25Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.81 PPG pace atop La Liga through MW15",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.81 แต้ม/เกม หลังผ่านนัดที่ 15",
@@ -135,6 +135,17 @@
       "pts": 25
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "attack": 1.67,
+      "defense": 1.07,
+      "ppg": 1.53,
+      "pts": 23
+    },
+    {
       "slug": "real-sociedad",
       "name": "Real Sociedad",
       "nameTh": "เรอัล โซเซียดาด",
@@ -155,17 +166,6 @@
       "defense": 1.33,
       "ppg": 1.4,
       "pts": 21
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "attack": 1.43,
-      "defense": 1.14,
-      "ppg": 1.43,
-      "pts": 20
     },
     {
       "slug": "alaves",
@@ -217,9 +217,9 @@
       "nameTh": "ราโย บาเยกาโน",
       "logo": "/logos/rayo-vallecano.svg",
       "color": "#E53027",
-      "attack": 1.29,
-      "defense": 1.64,
-      "ppg": 1.29,
+      "attack": 1.2,
+      "defense": 1.87,
+      "ppg": 1.2,
       "pts": 18
     },
     {
@@ -647,6 +647,75 @@
       ]
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 19
+        },
+        {
+          "mw": 2,
+          "rank": 20
+        },
+        {
+          "mw": 3,
+          "rank": 12
+        },
+        {
+          "mw": 4,
+          "rank": 10
+        },
+        {
+          "mw": 5,
+          "rank": 9
+        },
+        {
+          "mw": 6,
+          "rank": 13
+        },
+        {
+          "mw": 7,
+          "rank": 10
+        },
+        {
+          "mw": 8,
+          "rank": 10
+        },
+        {
+          "mw": 9,
+          "rank": 11
+        },
+        {
+          "mw": 10,
+          "rank": 8
+        },
+        {
+          "mw": 11,
+          "rank": 7
+        },
+        {
+          "mw": 12,
+          "rank": 7
+        },
+        {
+          "mw": 13,
+          "rank": 8
+        },
+        {
+          "mw": 14,
+          "rank": 8
+        },
+        {
+          "mw": 15,
+          "rank": 6
+        }
+      ]
+    },
+    {
       "slug": "real-sociedad",
       "name": "Real Sociedad",
       "nameTh": "เรอัล โซเซียดาด",
@@ -711,7 +780,7 @@
         },
         {
           "mw": 15,
-          "rank": 6
+          "rank": 7
         }
       ]
     },
@@ -777,75 +846,6 @@
         {
           "mw": 14,
           "rank": 10
-        },
-        {
-          "mw": 15,
-          "rank": 7
-        }
-      ]
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "ranks": [
-        {
-          "mw": 1,
-          "rank": 19
-        },
-        {
-          "mw": 2,
-          "rank": 20
-        },
-        {
-          "mw": 3,
-          "rank": 12
-        },
-        {
-          "mw": 4,
-          "rank": 10
-        },
-        {
-          "mw": 5,
-          "rank": 9
-        },
-        {
-          "mw": 6,
-          "rank": 13
-        },
-        {
-          "mw": 7,
-          "rank": 10
-        },
-        {
-          "mw": 8,
-          "rank": 10
-        },
-        {
-          "mw": 9,
-          "rank": 11
-        },
-        {
-          "mw": 10,
-          "rank": 8
-        },
-        {
-          "mw": 11,
-          "rank": 7
-        },
-        {
-          "mw": 12,
-          "rank": 7
-        },
-        {
-          "mw": 13,
-          "rank": 8
-        },
-        {
-          "mw": 14,
-          "rank": 8
         },
         {
           "mw": 15,
@@ -1768,6 +1768,18 @@
       "worstPts": 12
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "currentPts": 23,
+      "historicalAvgPts": 21.67,
+      "delta": 1.33,
+      "bestPts": 28,
+      "worstPts": 14
+    },
+    {
       "slug": "real-madrid",
       "name": "Real Madrid",
       "nameTh": "เรอัล มาดริด",
@@ -1786,22 +1798,10 @@
       "logo": "/logos/rayo-vallecano.svg",
       "color": "#E53027",
       "currentPts": 18,
-      "historicalAvgPts": 17.38,
-      "delta": 0.62,
-      "bestPts": 23,
+      "historicalAvgPts": 17.62,
+      "delta": 0.38,
+      "bestPts": 24,
       "worstPts": 10
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "currentPts": 20,
-      "historicalAvgPts": 19.83,
-      "delta": 0.17,
-      "bestPts": 25,
-      "worstPts": 11
     },
     {
       "slug": "espanyol",
@@ -1991,9 +1991,9 @@
       "clubNameTh": "อาธเลติก บิลเบา",
       "clubLogo": "/logos/athletic-club.svg",
       "manager": "Ernesto Valverde (II)",
-      "mp": 165,
-      "ppg": 1.54,
-      "winPct": 42.42,
+      "mp": 166,
+      "ppg": 1.55,
+      "winPct": 42.77,
       "tenureDays": 1619,
       "from": "2022-06-30"
     },
@@ -2034,18 +2034,6 @@
       "from": "2022-12-13"
     },
     {
-      "clubSlug": "rayo-vallecano",
-      "clubName": "Rayo Vallecano",
-      "clubNameTh": "ราโย บาเยกาโน",
-      "clubLogo": "/logos/rayo-vallecano.svg",
-      "manager": "Iñigo Pérez",
-      "mp": 103,
-      "ppg": 1.29,
-      "winPct": 32.04,
-      "tenureDays": 1025,
-      "from": "2024-02-14"
-    },
-    {
       "clubSlug": "sevilla",
       "clubName": "Sevilla",
       "clubNameTh": "เซบียา",
@@ -2056,6 +2044,18 @@
       "winPct": 35.85,
       "tenureDays": 537,
       "from": "2025-06-16"
+    },
+    {
+      "clubSlug": "rayo-vallecano",
+      "clubName": "Rayo Vallecano",
+      "clubNameTh": "ราโย บาเยกาโน",
+      "clubLogo": "/logos/rayo-vallecano.svg",
+      "manager": "Iñigo Pérez",
+      "mp": 104,
+      "ppg": 1.28,
+      "winPct": 31.73,
+      "tenureDays": 1025,
+      "from": "2024-02-14"
     },
     {
       "clubSlug": "real-sociedad",
@@ -2301,6 +2301,29 @@
         ]
       },
       {
+        "slug": "athletic-club",
+        "name": "Athletic Club",
+        "nameTh": "อาธเลติก บิลเบา",
+        "color": "#EE2523",
+        "points": [
+          0,
+          0,
+          3,
+          6,
+          7,
+          9,
+          8,
+          8,
+          9,
+          12,
+          15,
+          16,
+          16,
+          19,
+          23
+        ]
+      },
+      {
         "slug": "real-sociedad",
         "name": "Real Sociedad",
         "nameTh": "เรอัล โซเซียดาด",
@@ -2344,29 +2367,6 @@
           15,
           18,
           21
-        ]
-      },
-      {
-        "slug": "athletic-club",
-        "name": "Athletic Club",
-        "nameTh": "อาธเลติก บิลเบา",
-        "color": "#EE2523",
-        "points": [
-          0,
-          0,
-          3,
-          6,
-          7,
-          9,
-          8,
-          8,
-          9,
-          12,
-          15,
-          16,
-          16,
-          19,
-          20
         ]
       },
       {
@@ -2719,14 +2719,30 @@
       "logo": "/logos/sevilla.svg",
       "color": "#D8121A",
       "gf": 28,
-      "xg": 19.33,
-      "attackLuck": 8.67,
+      "xg": 19.34,
+      "attackLuck": 8.66,
       "ga": 23,
       "xga": 18.24,
       "defenseLuck": -4.76,
       "pts": 25,
       "xpts": 22.46,
       "ptsLuck": 2.54
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "gf": 25,
+      "xg": 25.6,
+      "attackLuck": -0.6,
+      "ga": 16,
+      "xga": 17.63,
+      "defenseLuck": 1.63,
+      "pts": 23,
+      "xpts": 27.63,
+      "ptsLuck": -4.63
     },
     {
       "slug": "real-sociedad",
@@ -2759,22 +2775,6 @@
       "pts": 21,
       "xpts": 26.91,
       "ptsLuck": -5.91
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "gf": 20,
-      "xg": 23.66,
-      "attackLuck": -3.66,
-      "ga": 16,
-      "xga": 16.84,
-      "defenseLuck": 0.84,
-      "pts": 20,
-      "xpts": 26.46,
-      "ptsLuck": -6.46
     },
     {
       "slug": "alaves",
@@ -2847,14 +2847,14 @@
       "logo": "/logos/rayo-vallecano.svg",
       "color": "#E53027",
       "gf": 18,
-      "xg": 19.92,
-      "attackLuck": -1.92,
-      "ga": 23,
-      "xga": 20.96,
-      "defenseLuck": -2.04,
+      "xg": 20.71,
+      "attackLuck": -2.71,
+      "ga": 28,
+      "xga": 22.9,
+      "defenseLuck": -5.1,
       "pts": 18,
-      "xpts": 19.95,
-      "ptsLuck": -1.95
+      "xpts": 19.5,
+      "ptsLuck": -1.5
     },
     {
       "slug": "espanyol",
@@ -2962,8 +2962,8 @@
       "xg": 14.42,
       "attackLuck": -1.42,
       "ga": 34,
-      "xga": 27.83,
-      "defenseLuck": -6.17,
+      "xga": 27.84,
+      "defenseLuck": -6.16,
       "pts": 5,
       "xpts": 11.69,
       "ptsLuck": -6.69
@@ -3081,24 +3081,6 @@
       "winStreak": 2
     },
     {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "form": [
-        "W",
-        "L",
-        "L",
-        "W",
-        "W"
-      ],
-      "last5Pts": 9,
-      "last5Ppg": 1.8,
-      "currentStreak": "W2",
-      "unbeatenRun": 2,
-      "winStreak": 2
-    },
-    {
       "slug": "racing-santander",
       "name": "Racing Santander",
       "nameTh": "ราซิง ซานตันเดร์",
@@ -3176,17 +3158,17 @@
       "nameTh": "อาธเลติก บิลเบา",
       "logo": "/logos/athletic-club.svg",
       "form": [
-        "W",
         "D",
         "L",
         "W",
-        "D"
+        "D",
+        "W"
       ],
       "last5Pts": 8,
       "last5Ppg": 1.6,
-      "currentStreak": "D1",
-      "unbeatenRun": 2,
-      "winStreak": 0
+      "currentStreak": "W1",
+      "unbeatenRun": 3,
+      "winStreak": 1
     },
     {
       "slug": "deportivo-la-coruna",
@@ -3221,6 +3203,24 @@
       "last5Pts": 6,
       "last5Ppg": 1.2,
       "currentStreak": "L2",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "form": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "L"
+      ],
+      "last5Pts": 6,
+      "last5Ppg": 1.2,
+      "currentStreak": "L1",
       "unbeatenRun": 0,
       "winStreak": 0
     },
@@ -3395,6 +3395,18 @@
       "awayPts": 11
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "homePpg": 1.5,
+      "awayPpg": 1.57,
+      "diff": -0.07,
+      "homePts": 12,
+      "awayPts": 11
+    },
+    {
       "slug": "real-sociedad",
       "name": "Real Sociedad",
       "nameTh": "เรอัล โซเซียดาด",
@@ -3417,18 +3429,6 @@
       "diff": 0.05,
       "homePts": 10,
       "awayPts": 11
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "homePpg": 1.5,
-      "awayPpg": 1.33,
-      "diff": 0.17,
-      "homePts": 12,
-      "awayPts": 8
     },
     {
       "slug": "alaves",
@@ -3484,9 +3484,9 @@
       "nameTh": "ราโย บาเยกาโน",
       "logo": "/logos/rayo-vallecano.svg",
       "color": "#E53027",
-      "homePpg": 1.86,
+      "homePpg": 1.62,
       "awayPpg": 0.71,
-      "diff": 1.15,
+      "diff": 0.91,
       "homePts": 13,
       "awayPts": 5
     },
@@ -3637,6 +3637,18 @@
       "relegationPct": 0.41
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "currentPts": 23,
+      "projectedPts": 58.53,
+      "titlePct": 0.0,
+      "uclPct": 24.89,
+      "relegationPct": 1.07
+    },
+    {
       "slug": "real-sociedad",
       "name": "Real Sociedad",
       "nameTh": "เรอัล โซเซียดาด",
@@ -3659,18 +3671,6 @@
       "titlePct": 0.0,
       "uclPct": 9.96,
       "relegationPct": 3.37
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "currentPts": 20,
-      "projectedPts": 54.6,
-      "titlePct": 0.0,
-      "uclPct": 12.16,
-      "relegationPct": 2.67
     },
     {
       "slug": "alaves",
@@ -3727,10 +3727,10 @@
       "logo": "/logos/rayo-vallecano.svg",
       "color": "#E53027",
       "currentPts": 18,
-      "projectedPts": 48.75,
+      "projectedPts": 45.28,
       "titlePct": 0.0,
-      "uclPct": 3.63,
-      "relegationPct": 9.95
+      "uclPct": 1.71,
+      "relegationPct": 20.16
     },
     {
       "slug": "espanyol",

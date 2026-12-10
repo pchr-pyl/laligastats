@@ -1,0 +1,2577 @@
+{
+  "id": "uefa-2049653",
+  "season": "2026-2027",
+  "matchweek": 6,
+  "totalMatchweeks": 8,
+  "date": "2026-12-09",
+  "timeBkk": "03:00",
+  "compGroup": "europe",
+  "competition": "UEFA Champions League",
+  "venue": "Arsenal Stadium",
+  "attendance": 58226,
+  "referee": "Sven Jablonski",
+  "status": "played",
+  "provenance": {
+    "score": "uefa",
+    "schedule": "uefa",
+    "venue": "uefa",
+    "attendance": "uefa",
+    "referee": "uefa",
+    "formation": "fotmob",
+    "h2h": "fotmob",
+    "events": "fotmob",
+    "stats": "fotmob",
+    "lineups": "fotmob+uefa",
+    "players": "fotmob",
+    "xg": "fotmob",
+    "tactical": "fotmob"
+  },
+  "events": [
+    {
+      "minute": 2,
+      "extraMinute": null,
+      "team": "away",
+      "type": "goal",
+      "player": "Kylian Mbappé",
+      "assistOrSub": "Yan Diomande"
+    },
+    {
+      "minute": 4,
+      "extraMinute": null,
+      "team": "away",
+      "type": "goal",
+      "player": "Yan Diomande",
+      "assistOrSub": "Eduardo Camavinga"
+    },
+    {
+      "minute": 13,
+      "extraMinute": null,
+      "team": "home",
+      "type": "goal",
+      "player": "Martin Ødegaard",
+      "assistOrSub": "Myles Lewis-Skelly"
+    },
+    {
+      "minute": 19,
+      "extraMinute": null,
+      "team": "away",
+      "type": "goal",
+      "player": "Kylian Mbappé",
+      "assistOrSub": null
+    },
+    {
+      "minute": 25,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Myles Lewis-Skelly",
+      "assistOrSub": null
+    },
+    {
+      "minute": 38,
+      "extraMinute": null,
+      "team": "home",
+      "type": "goal",
+      "player": "Viktor Gyökeres",
+      "assistOrSub": "Declan Rice"
+    },
+    {
+      "minute": 41,
+      "extraMinute": null,
+      "team": "away",
+      "type": "yellow",
+      "player": "Aurélien Tchouaméni",
+      "assistOrSub": null
+    },
+    {
+      "minute": 45,
+      "extraMinute": 3,
+      "team": "away",
+      "type": "goal",
+      "player": "Jude Bellingham",
+      "assistOrSub": "Dean Huijsen"
+    },
+    {
+      "minute": 46,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "William Saliba",
+      "assistOrSub": "Ezri Konsa"
+    },
+    {
+      "minute": 46,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Bruno Guimarães",
+      "assistOrSub": "Myles Lewis-Skelly"
+    },
+    {
+      "minute": 60,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Bruno Guimarães",
+      "assistOrSub": null
+    },
+    {
+      "minute": 64,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Martin Ødegaard",
+      "assistOrSub": null
+    },
+    {
+      "minute": 66,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Riccardo Calafiori",
+      "assistOrSub": "Piero Hincapié"
+    },
+    {
+      "minute": 66,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Mikel Merino",
+      "assistOrSub": "Martin Ødegaard"
+    },
+    {
+      "minute": 75,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Max Dowman",
+      "assistOrSub": "Noni Madueke"
+    },
+    {
+      "minute": 86,
+      "extraMinute": null,
+      "team": "away",
+      "type": "sub",
+      "player": "Denzel Dumfries",
+      "assistOrSub": "Federico Valverde"
+    },
+    {
+      "minute": 90,
+      "extraMinute": null,
+      "team": "away",
+      "type": "sub",
+      "player": "Trent Alexander-Arnold",
+      "assistOrSub": "Arda Güler"
+    },
+    {
+      "minute": 90,
+      "extraMinute": 1,
+      "team": "away",
+      "type": "yellow",
+      "player": "Denzel Dumfries",
+      "assistOrSub": null
+    }
+  ],
+  "stats": [
+    {
+      "key": "possession",
+      "labelEn": "Possession",
+      "labelTh": "ครองบอล",
+      "home": 50,
+      "away": 50,
+      "format": "percent"
+    },
+    {
+      "key": "xg",
+      "labelEn": "Expected Goals (xG)",
+      "labelTh": "ประตูที่คาดหวัง (xG)",
+      "home": 1.32,
+      "away": 2.1,
+      "format": "decimal"
+    },
+    {
+      "key": "xgot",
+      "labelEn": "Expected Goals on Target (xGOT)",
+      "labelTh": "ประตูที่คาดหวังจากการยิงเข้ากรอบ (xGOT)",
+      "home": 1.46,
+      "away": 2.28,
+      "format": "decimal"
+    },
+    {
+      "key": "shots",
+      "labelEn": "Total Shots",
+      "labelTh": "ยิงทั้งหมด",
+      "home": 17,
+      "away": 11,
+      "format": "int"
+    },
+    {
+      "key": "shotsOnTarget",
+      "labelEn": "Shots on Target",
+      "labelTh": "ยิงเข้ากรอบ",
+      "home": 3,
+      "away": 6,
+      "format": "int"
+    },
+    {
+      "key": "shotsOffTarget",
+      "labelEn": "Shots off Target",
+      "labelTh": "ยิงออกนอกกรอบ",
+      "home": 9,
+      "away": 4,
+      "format": "int"
+    },
+    {
+      "key": "blockedShots",
+      "labelEn": "Blocked Shots",
+      "labelTh": "ลูกยิงถูกบล็อก",
+      "home": 5,
+      "away": 1,
+      "format": "int"
+    },
+    {
+      "key": "shotsInsideBox",
+      "labelEn": "Shots Inside the Box",
+      "labelTh": "ยิงในกรอบเขตโทษ",
+      "home": 9,
+      "away": 10,
+      "format": "int"
+    },
+    {
+      "key": "shotsOutsideBox",
+      "labelEn": "Shots Outside the Box",
+      "labelTh": "ยิงนอกกรอบเขตโทษ",
+      "home": 8,
+      "away": 1,
+      "format": "int"
+    },
+    {
+      "key": "bigChances",
+      "labelEn": "Big Chances",
+      "labelTh": "โอกาสสำคัญ",
+      "home": 4,
+      "away": 6,
+      "format": "int"
+    },
+    {
+      "key": "bigChancesMissed",
+      "labelEn": "Big Chances Missed",
+      "labelTh": "พลาดโอกาสสำคัญ",
+      "home": 3,
+      "away": 3,
+      "format": "int"
+    },
+    {
+      "key": "passes",
+      "labelEn": "Total Passes",
+      "labelTh": "จ่ายบอลทั้งหมด",
+      "home": 479,
+      "away": 502,
+      "format": "int"
+    },
+    {
+      "key": "passesCompleted",
+      "labelEn": "Completed Passes",
+      "labelTh": "จ่ายบอลสำเร็จ",
+      "home": 435,
+      "away": 441,
+      "format": "int"
+    },
+    {
+      "key": "crossesCompleted",
+      "labelEn": "Completed Crosses",
+      "labelTh": "เปิดบอลสำเร็จ",
+      "home": 6,
+      "away": 3,
+      "format": "int"
+    },
+    {
+      "key": "corners",
+      "labelEn": "Corners",
+      "labelTh": "เตะมุม",
+      "home": 9,
+      "away": 4,
+      "format": "int"
+    },
+    {
+      "key": "offsides",
+      "labelEn": "Offsides",
+      "labelTh": "ล้ำหน้า",
+      "home": 1,
+      "away": 2,
+      "format": "int"
+    },
+    {
+      "key": "fouls",
+      "labelEn": "Fouls",
+      "labelTh": "ทำฟาวล์",
+      "home": 14,
+      "away": 4,
+      "format": "int"
+    },
+    {
+      "key": "yellowCards",
+      "labelEn": "Yellow Cards",
+      "labelTh": "ใบเหลือง",
+      "home": 3,
+      "away": 2,
+      "format": "int"
+    },
+    {
+      "key": "redCards",
+      "labelEn": "Red Cards",
+      "labelTh": "ใบแดง",
+      "home": 0,
+      "away": 0,
+      "format": "int"
+    },
+    {
+      "key": "saves",
+      "labelEn": "Saves",
+      "labelTh": "เซฟ",
+      "home": 1,
+      "away": 1,
+      "format": "int"
+    },
+    {
+      "key": "tackles",
+      "labelEn": "Tackles",
+      "labelTh": "เข้าปะทะ",
+      "home": 12,
+      "away": 14,
+      "format": "int"
+    },
+    {
+      "key": "interceptions",
+      "labelEn": "Interceptions",
+      "labelTh": "ตัดบอล",
+      "home": 9,
+      "away": 11,
+      "format": "int"
+    },
+    {
+      "key": "clearances",
+      "labelEn": "Clearances",
+      "labelTh": "สกัดบอล",
+      "home": 7,
+      "away": 22,
+      "format": "int"
+    },
+    {
+      "key": "passPct",
+      "labelEn": "Pass Accuracy",
+      "labelTh": "ความแม่นยำการจ่ายบอล",
+      "home": 90.81,
+      "away": 87.85,
+      "format": "percent"
+    },
+    {
+      "key": "boxTouches",
+      "labelEn": "Touches in Box",
+      "labelTh": "สัมผัสบอลในกรอบเขตโทษ",
+      "home": 50,
+      "away": 23,
+      "format": "int"
+    },
+    {
+      "key": "duelsWon",
+      "labelEn": "Duels Won",
+      "labelTh": "ชนะการดวล",
+      "home": 19,
+      "away": 37,
+      "format": "int"
+    },
+    {
+      "key": "dribbles",
+      "labelEn": "Successful Dribbles",
+      "labelTh": "เลี้ยงผ่านสำเร็จ",
+      "home": 3,
+      "away": 10,
+      "format": "int"
+    }
+  ],
+  "players": [
+    {
+      "team": "home",
+      "name": "David Raya",
+      "number": 1,
+      "position": "GK",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 15,
+      "passPct": 93.33,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": null,
+      "rating": 4.69
+    },
+    {
+      "team": "home",
+      "name": "Jurriën Timber",
+      "number": 12,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 43,
+      "passPct": 95.35,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": 1,
+      "tackles": 3,
+      "interceptions": 2,
+      "xg": 0.15,
+      "xa": 0.25,
+      "keyPasses": 3,
+      "rating": 6.35
+    },
+    {
+      "team": "home",
+      "name": "Ezri Konsa",
+      "number": 15,
+      "position": "DF",
+      "minutes": 45,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 22,
+      "passPct": 95.45,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 1,
+      "xg": null,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": 4.85
+    },
+    {
+      "team": "home",
+      "name": "Gabriel",
+      "number": 6,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 64,
+      "passPct": 92.19,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 4,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": 0.05,
+      "xa": 0.07,
+      "keyPasses": 1,
+      "rating": 5.89
+    },
+    {
+      "team": "home",
+      "name": "Piero Hincapié",
+      "number": 5,
+      "position": "DF",
+      "minutes": 66,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 18,
+      "passPct": 83.33,
+      "shots": 1,
+      "sot": 1,
+      "fouls": 3,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.09,
+      "xa": 0.12,
+      "keyPasses": 1,
+      "rating": 5.01
+    },
+    {
+      "team": "home",
+      "name": "Declan Rice",
+      "number": 41,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 76,
+      "passPct": 98.68,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 3,
+      "xg": 0.03,
+      "xa": 0.28,
+      "keyPasses": 2,
+      "rating": 8.2
+    },
+    {
+      "team": "home",
+      "name": "Myles Lewis-Skelly",
+      "number": 49,
+      "position": "MF",
+      "minutes": 45,
+      "goals": 0,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 26,
+      "passPct": 88.46,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 1,
+      "xg": null,
+      "xa": 0.03,
+      "keyPasses": 1,
+      "rating": 6.94
+    },
+    {
+      "team": "home",
+      "name": "Noni Madueke",
+      "number": 20,
+      "position": "MF",
+      "minutes": 75,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 32,
+      "passPct": 84.38,
+      "shots": 2,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 0,
+      "xg": 0.08,
+      "xa": 0.12,
+      "keyPasses": 1,
+      "rating": 6.61
+    },
+    {
+      "team": "home",
+      "name": "Martin Ødegaard",
+      "number": 8,
+      "position": "MF",
+      "minutes": 66,
+      "goals": 1,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 42,
+      "passPct": 92.86,
+      "shots": 1,
+      "sot": 1,
+      "fouls": 2,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.16,
+      "xa": 0.34,
+      "keyPasses": 1,
+      "rating": 7.63
+    },
+    {
+      "team": "home",
+      "name": "Christos Tzolis",
+      "number": 17,
+      "position": "FW",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 48,
+      "passPct": 83.33,
+      "shots": 3,
+      "sot": 0,
+      "fouls": 0,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.3,
+      "xa": 0.25,
+      "keyPasses": 3,
+      "rating": 6.61
+    },
+    {
+      "team": "home",
+      "name": "Viktor Gyökeres",
+      "number": 14,
+      "position": "FW",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 9,
+      "passPct": 88.89,
+      "shots": 2,
+      "sot": 1,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 1,
+      "xg": 0.21,
+      "xa": 0.03,
+      "keyPasses": 1,
+      "rating": 7.48
+    },
+    {
+      "team": "home",
+      "name": "William Saliba",
+      "number": 2,
+      "position": "DF",
+      "minutes": 45,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 24,
+      "passPct": 87.5,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.52
+    },
+    {
+      "team": "home",
+      "name": "Bruno Guimarães",
+      "number": 39,
+      "position": "MF",
+      "minutes": 45,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 37,
+      "passPct": 89.19,
+      "shots": 3,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": 0.11,
+      "xa": 0.25,
+      "keyPasses": 0,
+      "rating": 6.45
+    },
+    {
+      "team": "home",
+      "name": "Riccardo Calafiori",
+      "number": 33,
+      "position": "DF",
+      "minutes": 24,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 8,
+      "passPct": 87.5,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 1,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.12
+    },
+    {
+      "team": "home",
+      "name": "Mikel Merino",
+      "number": 23,
+      "position": "MF",
+      "minutes": 24,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 6,
+      "passPct": 100.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.15,
+      "keyPasses": 0,
+      "rating": 5.75
+    },
+    {
+      "team": "home",
+      "name": "Max Dowman",
+      "number": 56,
+      "position": "MF",
+      "minutes": 15,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 9,
+      "passPct": 66.67,
+      "shots": 2,
+      "sot": 0,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.15,
+      "xa": 0.04,
+      "keyPasses": 1,
+      "rating": 6.46
+    },
+    {
+      "team": "away",
+      "name": "Thibaut Courtois",
+      "number": 1,
+      "position": "GK",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 25,
+      "passPct": 44.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": null,
+      "rating": 6.17
+    },
+    {
+      "team": "away",
+      "name": "Federico Valverde",
+      "number": 8,
+      "position": "MF",
+      "minutes": 86,
+      "goals": 0,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 40,
+      "passPct": 87.5,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 1,
+      "xg": null,
+      "xa": 0.32,
+      "keyPasses": 2,
+      "rating": 7.49
+    },
+    {
+      "team": "away",
+      "name": "Ibrahima Konaté",
+      "number": 16,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 40,
+      "passPct": 97.5,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": 2,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 1,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.56
+    },
+    {
+      "team": "away",
+      "name": "Dean Huijsen",
+      "number": 4,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 62,
+      "passPct": 88.71,
+      "shots": 1,
+      "sot": 1,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 1,
+      "xg": 0.32,
+      "xa": 0.01,
+      "keyPasses": 2,
+      "rating": 7.72
+    },
+    {
+      "team": "away",
+      "name": "Marc Cucurella",
+      "number": 17,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 51,
+      "passPct": 96.08,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 3,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.88
+    },
+    {
+      "team": "away",
+      "name": "Eduardo Camavinga",
+      "number": 6,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 50,
+      "passPct": 80.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": 3,
+      "offsides": 1,
+      "tackles": 4,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.24,
+      "keyPasses": 3,
+      "rating": 8.34
+    },
+    {
+      "team": "away",
+      "name": "Aurélien Tchouaméni",
+      "number": 14,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 47,
+      "passPct": 93.62,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 4,
+      "xg": 0.11,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 7.59
+    },
+    {
+      "team": "away",
+      "name": "Arda Güler",
+      "number": 15,
+      "position": "MF",
+      "minutes": 89,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 54,
+      "passPct": 90.74,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": 3,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 2,
+      "xg": null,
+      "xa": 0.14,
+      "keyPasses": 1,
+      "rating": 7.82
+    },
+    {
+      "team": "away",
+      "name": "Jude Bellingham",
+      "number": 5,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 49,
+      "passPct": 91.84,
+      "shots": 2,
+      "sot": 1,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 1,
+      "xg": 0.48,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 8.18
+    },
+    {
+      "team": "away",
+      "name": "Yan Diomande",
+      "number": 25,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 41,
+      "passPct": 85.37,
+      "shots": 2,
+      "sot": 1,
+      "fouls": 0,
+      "fouled": 2,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 1,
+      "xg": 0.23,
+      "xa": 0.05,
+      "keyPasses": 1,
+      "rating": 8.89
+    },
+    {
+      "team": "away",
+      "name": "Kylian Mbappé",
+      "number": 10,
+      "position": "FW",
+      "minutes": 90,
+      "goals": 2,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 40,
+      "passPct": 92.5,
+      "shots": 5,
+      "sot": 3,
+      "fouls": 0,
+      "fouled": 1,
+      "offsides": 1,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.97,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 9.09
+    },
+    {
+      "team": "away",
+      "name": "Denzel Dumfries",
+      "number": 24,
+      "position": "DF",
+      "minutes": 4,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 3,
+      "passPct": 66.67,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": null
+    },
+    {
+      "team": "away",
+      "name": "Trent Alexander-Arnold",
+      "number": 12,
+      "position": "DF",
+      "minutes": 1,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 0,
+      "passPct": null,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.08,
+      "keyPasses": 0,
+      "rating": null
+    }
+  ],
+  "h2h": {
+    "total": 3,
+    "homeWins": 2,
+    "draws": 1,
+    "awayWins": 0,
+    "recent": [
+      {
+        "date": "2025-04-16",
+        "season": "2024-2025",
+        "homeSlug": "real-madrid",
+        "awaySlug": "arsenal",
+        "homeGoals": 1,
+        "awayGoals": 2
+      },
+      {
+        "date": "2025-04-08",
+        "season": "2024-2025",
+        "homeSlug": "arsenal",
+        "awaySlug": "real-madrid",
+        "homeGoals": 3,
+        "awayGoals": 0
+      },
+      {
+        "date": "2019-07-23",
+        "season": "2019-2020",
+        "homeSlug": "real-madrid",
+        "awaySlug": "arsenal",
+        "homeGoals": 2,
+        "awayGoals": 2
+      }
+    ]
+  },
+  "tactical": {
+    "available": true,
+    "source": "fotmob",
+    "passNetwork": null,
+    "shots": [
+      {
+        "minute": 2,
+        "team": "away",
+        "player": "Kylian Mbappé",
+        "x": 90.63,
+        "y": 64.71,
+        "xg": 0.06,
+        "outcome": "goal",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 4,
+        "team": "away",
+        "player": "Yan Diomande",
+        "x": 90.72,
+        "y": 49.66,
+        "xg": 0.15,
+        "outcome": "goal",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 9,
+        "team": "away",
+        "player": "Kylian Mbappé",
+        "x": 98.46,
+        "y": 67.08,
+        "xg": 0.08,
+        "outcome": "missed",
+        "bodyPart": "LeftFoot",
+        "situation": "FastBreak"
+      },
+      {
+        "minute": 13,
+        "team": "home",
+        "player": "Martin Ødegaard",
+        "x": 87.81,
+        "y": 47.98,
+        "xg": 0.16,
+        "outcome": "goal",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 18,
+        "team": "home",
+        "player": "Piero Hincapié",
+        "x": 96.84,
+        "y": 60.75,
+        "xg": 0.09,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "SetPiece"
+      },
+      {
+        "minute": 18,
+        "team": "home",
+        "player": "Christos Tzolis",
+        "x": 90.26,
+        "y": 73.26,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "SetPiece"
+      },
+      {
+        "minute": 19,
+        "team": "away",
+        "player": "Kylian Mbappé",
+        "x": 91.45,
+        "y": 38.14,
+        "xg": 0.43,
+        "outcome": "goal",
+        "bodyPart": "LeftFoot",
+        "situation": "FastBreak"
+      },
+      {
+        "minute": 38,
+        "team": "home",
+        "player": "Viktor Gyökeres",
+        "x": 99.19,
+        "y": 41.47,
+        "xg": 0.11,
+        "outcome": "goal",
+        "bodyPart": "Header",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 42,
+        "team": "home",
+        "player": "Viktor Gyökeres",
+        "x": 86.57,
+        "y": 40.73,
+        "xg": 0.1,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 43,
+        "team": "home",
+        "player": "Declan Rice",
+        "x": 78.77,
+        "y": 73.26,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 45,
+        "team": "home",
+        "player": "Noni Madueke",
+        "x": 82.45,
+        "y": 55.4,
+        "xg": 0.04,
+        "outcome": "missed",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 46,
+        "team": "away",
+        "player": "Kylian Mbappé",
+        "x": 87.14,
+        "y": 71.71,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 47,
+        "team": "home",
+        "player": "Jurriën Timber",
+        "x": 96.03,
+        "y": 33.13,
+        "xg": 0.15,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 48,
+        "team": "away",
+        "player": "Aurélien Tchouaméni",
+        "x": 96.84,
+        "y": 57.41,
+        "xg": 0.11,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 48,
+        "team": "away",
+        "player": "Jude Bellingham",
+        "x": 97.38,
+        "y": 49.89,
+        "xg": 0.4,
+        "outcome": "goal",
+        "bodyPart": "LeftFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 48,
+        "team": "away",
+        "player": "Dean Huijsen",
+        "x": 97.11,
+        "y": 52.13,
+        "xg": 0.32,
+        "outcome": "saved",
+        "bodyPart": "LeftFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 50,
+        "team": "home",
+        "player": "Noni Madueke",
+        "x": 81.32,
+        "y": 39.08,
+        "xg": 0.04,
+        "outcome": "missed",
+        "bodyPart": "LeftFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 56,
+        "team": "away",
+        "player": "Yan Diomande",
+        "x": 96.57,
+        "y": 66.97,
+        "xg": 0.07,
+        "outcome": "post",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 63,
+        "team": "home",
+        "player": "Christos Tzolis",
+        "x": 90.99,
+        "y": 55.56,
+        "xg": 0.26,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 69,
+        "team": "home",
+        "player": "Bruno Guimarães",
+        "x": 80.6,
+        "y": 37.29,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 69,
+        "team": "away",
+        "player": "Jude Bellingham",
+        "x": 82.85,
+        "y": 51.23,
+        "xg": 0.08,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "FastBreak"
+      },
+      {
+        "minute": 79,
+        "team": "home",
+        "player": "Bruno Guimarães",
+        "x": 76.52,
+        "y": 56.05,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 84,
+        "team": "home",
+        "player": "Max Dowman",
+        "x": 82.96,
+        "y": 34.06,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 92,
+        "team": "home",
+        "player": "Christos Tzolis",
+        "x": 81.22,
+        "y": 67.9,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 93,
+        "team": "away",
+        "player": "Kylian Mbappé",
+        "x": 90.17,
+        "y": 48.09,
+        "xg": 0.37,
+        "outcome": "saved",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 93,
+        "team": "home",
+        "player": "Gabriel",
+        "x": 90.44,
+        "y": 49.89,
+        "xg": 0.05,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 93,
+        "team": "home",
+        "player": "Bruno Guimarães",
+        "x": 82.96,
+        "y": 45.18,
+        "xg": 0.06,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 93,
+        "team": "home",
+        "player": "Max Dowman",
+        "x": 92.65,
+        "y": 35.5,
+        "xg": 0.13,
+        "outcome": "post",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 0,
+        "homeXg": 0.0,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 2,
+        "homeXg": 0.0,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 4,
+        "homeXg": 0.0,
+        "awayXg": 0.21
+      },
+      {
+        "minute": 9,
+        "homeXg": 0.0,
+        "awayXg": 0.29
+      },
+      {
+        "minute": 13,
+        "homeXg": 0.16,
+        "awayXg": 0.29
+      },
+      {
+        "minute": 18,
+        "homeXg": 0.27,
+        "awayXg": 0.29
+      },
+      {
+        "minute": 19,
+        "homeXg": 0.27,
+        "awayXg": 0.72
+      },
+      {
+        "minute": 38,
+        "homeXg": 0.38,
+        "awayXg": 0.72
+      },
+      {
+        "minute": 42,
+        "homeXg": 0.48,
+        "awayXg": 0.72
+      },
+      {
+        "minute": 43,
+        "homeXg": 0.5,
+        "awayXg": 0.72
+      },
+      {
+        "minute": 45,
+        "homeXg": 0.55,
+        "awayXg": 0.72
+      },
+      {
+        "minute": 46,
+        "homeXg": 0.55,
+        "awayXg": 0.75
+      },
+      {
+        "minute": 47,
+        "homeXg": 0.69,
+        "awayXg": 0.75
+      },
+      {
+        "minute": 48,
+        "homeXg": 0.69,
+        "awayXg": 1.58
+      },
+      {
+        "minute": 50,
+        "homeXg": 0.73,
+        "awayXg": 1.58
+      },
+      {
+        "minute": 56,
+        "homeXg": 0.73,
+        "awayXg": 1.65
+      },
+      {
+        "minute": 63,
+        "homeXg": 0.99,
+        "awayXg": 1.65
+      },
+      {
+        "minute": 69,
+        "homeXg": 1.01,
+        "awayXg": 1.72
+      },
+      {
+        "minute": 79,
+        "homeXg": 1.04,
+        "awayXg": 1.72
+      },
+      {
+        "minute": 84,
+        "homeXg": 1.06,
+        "awayXg": 1.72
+      },
+      {
+        "minute": 92,
+        "homeXg": 1.08,
+        "awayXg": 1.72
+      },
+      {
+        "minute": 93,
+        "homeXg": 1.32,
+        "awayXg": 2.1
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 1,
+        "value": 22.0
+      },
+      {
+        "minute": 2,
+        "value": -22.0
+      },
+      {
+        "minute": 3,
+        "value": -11.0
+      },
+      {
+        "minute": 4,
+        "value": -84.0
+      },
+      {
+        "minute": 5,
+        "value": -41.0
+      },
+      {
+        "minute": 6,
+        "value": -46.0
+      },
+      {
+        "minute": 7,
+        "value": 11.0
+      },
+      {
+        "minute": 8,
+        "value": 5.0
+      },
+      {
+        "minute": 9,
+        "value": -41.0
+      },
+      {
+        "minute": 10,
+        "value": -24.0
+      },
+      {
+        "minute": 11,
+        "value": -19.0
+      },
+      {
+        "minute": 12,
+        "value": 5.0
+      },
+      {
+        "minute": 13,
+        "value": 38.0
+      },
+      {
+        "minute": 14,
+        "value": 43.0
+      },
+      {
+        "minute": 15,
+        "value": 54.0
+      },
+      {
+        "minute": 16,
+        "value": -27.0
+      },
+      {
+        "minute": 17,
+        "value": -22.0
+      },
+      {
+        "minute": 18,
+        "value": 57.0
+      },
+      {
+        "minute": 19,
+        "value": 46.0
+      },
+      {
+        "minute": 20,
+        "value": 35.0
+      },
+      {
+        "minute": 21,
+        "value": -27.0
+      },
+      {
+        "minute": 22,
+        "value": 0.0
+      },
+      {
+        "minute": 23,
+        "value": 0.0
+      },
+      {
+        "minute": 24,
+        "value": -16.0
+      },
+      {
+        "minute": 25,
+        "value": -5.0
+      },
+      {
+        "minute": 26,
+        "value": 19.0
+      },
+      {
+        "minute": 27,
+        "value": 52.0
+      },
+      {
+        "minute": 28,
+        "value": 49.0
+      },
+      {
+        "minute": 29,
+        "value": 100.0
+      },
+      {
+        "minute": 30,
+        "value": 87.0
+      },
+      {
+        "minute": 31,
+        "value": 100.0
+      },
+      {
+        "minute": 32,
+        "value": 33.0
+      },
+      {
+        "minute": 33,
+        "value": 27.0
+      },
+      {
+        "minute": 34,
+        "value": -11.0
+      },
+      {
+        "minute": 35,
+        "value": -43.0
+      },
+      {
+        "minute": 36,
+        "value": -16.0
+      },
+      {
+        "minute": 37,
+        "value": 76.0
+      },
+      {
+        "minute": 38,
+        "value": 100.0
+      },
+      {
+        "minute": 39,
+        "value": 100.0
+      },
+      {
+        "minute": 40,
+        "value": 60.0
+      },
+      {
+        "minute": 41,
+        "value": 0.0
+      },
+      {
+        "minute": 42,
+        "value": 65.0
+      },
+      {
+        "minute": 43,
+        "value": 76.0
+      },
+      {
+        "minute": 44,
+        "value": 87.0
+      },
+      {
+        "minute": 45,
+        "value": 35.0
+      },
+      {
+        "minute": 45,
+        "value": -56.0
+      },
+      {
+        "minute": 46,
+        "value": -16.0
+      },
+      {
+        "minute": 47,
+        "value": 24.0
+      },
+      {
+        "minute": 48,
+        "value": 24.0
+      },
+      {
+        "minute": 49,
+        "value": 62.0
+      },
+      {
+        "minute": 50,
+        "value": 52.0
+      },
+      {
+        "minute": 51,
+        "value": 68.0
+      },
+      {
+        "minute": 52,
+        "value": 46.0
+      },
+      {
+        "minute": 53,
+        "value": 11.0
+      },
+      {
+        "minute": 54,
+        "value": 16.0
+      },
+      {
+        "minute": 55,
+        "value": 11.0
+      },
+      {
+        "minute": 56,
+        "value": -11.0
+      },
+      {
+        "minute": 57,
+        "value": -27.0
+      },
+      {
+        "minute": 58,
+        "value": -22.0
+      },
+      {
+        "minute": 59,
+        "value": 16.0
+      },
+      {
+        "minute": 60,
+        "value": 22.0
+      },
+      {
+        "minute": 61,
+        "value": 81.0
+      },
+      {
+        "minute": 62,
+        "value": 71.0
+      },
+      {
+        "minute": 63,
+        "value": 100.0
+      },
+      {
+        "minute": 64,
+        "value": 65.0
+      },
+      {
+        "minute": 65,
+        "value": 11.0
+      },
+      {
+        "minute": 66,
+        "value": -19.0
+      },
+      {
+        "minute": 67,
+        "value": -24.0
+      },
+      {
+        "minute": 68,
+        "value": 35.0
+      },
+      {
+        "minute": 69,
+        "value": 27.0
+      },
+      {
+        "minute": 70,
+        "value": 0.0
+      },
+      {
+        "minute": 71,
+        "value": 5.0
+      },
+      {
+        "minute": 72,
+        "value": 11.0
+      },
+      {
+        "minute": 73,
+        "value": 38.0
+      },
+      {
+        "minute": 74,
+        "value": 22.0
+      },
+      {
+        "minute": 75,
+        "value": 0.0
+      },
+      {
+        "minute": 76,
+        "value": -5.0
+      },
+      {
+        "minute": 77,
+        "value": 38.0
+      },
+      {
+        "minute": 78,
+        "value": 43.0
+      },
+      {
+        "minute": 79,
+        "value": 49.0
+      },
+      {
+        "minute": 80,
+        "value": 49.0
+      },
+      {
+        "minute": 81,
+        "value": 60.0
+      },
+      {
+        "minute": 82,
+        "value": 73.0
+      },
+      {
+        "minute": 83,
+        "value": 46.0
+      },
+      {
+        "minute": 84,
+        "value": 68.0
+      },
+      {
+        "minute": 85,
+        "value": 54.0
+      },
+      {
+        "minute": 86,
+        "value": 60.0
+      },
+      {
+        "minute": 87,
+        "value": 16.0
+      },
+      {
+        "minute": 88,
+        "value": 0.0
+      },
+      {
+        "minute": 89,
+        "value": -22.0
+      },
+      {
+        "minute": 90,
+        "value": 0.0
+      },
+      {
+        "minute": 90,
+        "value": 63.0
+      }
+    ],
+    "boxTouches": {
+      "home": 50,
+      "away": 23
+    },
+    "duelsWon": {
+      "home": 19,
+      "away": 37
+    },
+    "dribbles": {
+      "home": 3,
+      "away": 10
+    }
+  },
+  "home": {
+    "slug": "arsenal",
+    "name": "Arsenal",
+    "nameTh": "อาร์เซนอล",
+    "shortName": "ARS",
+    "logo": "https://img.uefa.com/imgml/TP/teams/logos/70x70/52280.png",
+    "color": "#bd0510",
+    "goals": 2,
+    "xg": 1.32,
+    "formation": "4-2-3-1",
+    "manager": "Mikel Arteta",
+    "lineup": [
+      {
+        "name": "David Raya",
+        "number": 1,
+        "position": "GK",
+        "rating": 4.69,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 10.0,
+        "y": 50.0
+      },
+      {
+        "name": "Jurriën Timber",
+        "number": 12,
+        "position": "DF",
+        "rating": 6.35,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 12.5
+      },
+      {
+        "name": "Ezri Konsa",
+        "number": 15,
+        "position": "DF",
+        "rating": 4.85,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 46,
+        "x": 29.2,
+        "y": 37.5
+      },
+      {
+        "name": "Gabriel",
+        "number": 6,
+        "position": "DF",
+        "rating": 5.89,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 62.5
+      },
+      {
+        "name": "Piero Hincapié",
+        "number": 5,
+        "position": "DF",
+        "rating": 5.01,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 66,
+        "x": 29.2,
+        "y": 87.5
+      },
+      {
+        "name": "Declan Rice",
+        "number": 41,
+        "position": "MF",
+        "rating": 8.2,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 48.5,
+        "y": 30.0
+      },
+      {
+        "name": "Myles Lewis-Skelly",
+        "number": 49,
+        "position": "MF",
+        "rating": 6.94,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 46,
+        "x": 48.5,
+        "y": 70.0
+      },
+      {
+        "name": "Noni Madueke",
+        "number": 20,
+        "position": "MF",
+        "rating": 6.61,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 75,
+        "x": 67.8,
+        "y": 16.3
+      },
+      {
+        "name": "Martin Ødegaard",
+        "number": 8,
+        "position": "MF",
+        "rating": 7.63,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 66,
+        "x": 67.8,
+        "y": 50.0
+      },
+      {
+        "name": "Christos Tzolis",
+        "number": 17,
+        "position": "FW",
+        "rating": 6.61,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 67.8,
+        "y": 83.7
+      },
+      {
+        "name": "Viktor Gyökeres",
+        "number": 14,
+        "position": "FW",
+        "rating": 7.48,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 87.0,
+        "y": 50.0
+      }
+    ],
+    "bench": [
+      {
+        "name": "William Saliba",
+        "number": 2,
+        "position": "DF",
+        "rating": 6.52,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 46,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Bruno Guimarães",
+        "number": 39,
+        "position": "MF",
+        "rating": 6.45,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": 46,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Riccardo Calafiori",
+        "number": 33,
+        "position": "DF",
+        "rating": 6.12,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 66,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Mikel Merino",
+        "number": 23,
+        "position": "MF",
+        "rating": 5.75,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 66,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Max Dowman",
+        "number": 56,
+        "position": "MF",
+        "rating": 6.46,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 75,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Illan Meslier",
+        "number": 30,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Kepa Arrizabalaga",
+        "number": 13,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Ben White",
+        "number": 4,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Cristhian Mosquera",
+        "number": 3,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Eberechi Eze",
+        "number": 10,
+        "position": "MF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Kai Havertz",
+        "number": 29,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      }
+    ]
+  },
+  "away": {
+    "slug": "real-madrid",
+    "name": "Real Madrid",
+    "nameTh": "เรอัล มาดริด",
+    "shortName": "RMA",
+    "logo": "/logos/real-madrid.svg",
+    "color": "#D4A017",
+    "goals": 4,
+    "xg": 2.1,
+    "formation": "4-2-3-1",
+    "manager": "José Mourinho",
+    "lineup": [
+      {
+        "name": "Thibaut Courtois",
+        "number": 1,
+        "position": "GK",
+        "rating": 6.17,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 10.0,
+        "y": 50.0
+      },
+      {
+        "name": "Federico Valverde",
+        "number": 8,
+        "position": "MF",
+        "rating": 7.49,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 86,
+        "x": 29.2,
+        "y": 87.5
+      },
+      {
+        "name": "Ibrahima Konaté",
+        "number": 16,
+        "position": "DF",
+        "rating": 6.56,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 62.5
+      },
+      {
+        "name": "Dean Huijsen",
+        "number": 4,
+        "position": "DF",
+        "rating": 7.72,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 37.5
+      },
+      {
+        "name": "Marc Cucurella",
+        "number": 17,
+        "position": "DF",
+        "rating": 6.88,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 12.5
+      },
+      {
+        "name": "Eduardo Camavinga",
+        "number": 6,
+        "position": "MF",
+        "rating": 8.34,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 48.5,
+        "y": 70.0
+      },
+      {
+        "name": "Aurélien Tchouaméni",
+        "number": 14,
+        "position": "MF",
+        "rating": 7.59,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 48.5,
+        "y": 30.0
+      },
+      {
+        "name": "Arda Güler",
+        "number": 15,
+        "position": "MF",
+        "rating": 7.82,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 90,
+        "x": 67.8,
+        "y": 83.7
+      },
+      {
+        "name": "Jude Bellingham",
+        "number": 5,
+        "position": "MF",
+        "rating": 8.18,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 67.8,
+        "y": 50.0
+      },
+      {
+        "name": "Yan Diomande",
+        "number": 25,
+        "position": "MF",
+        "rating": 8.89,
+        "goals": 1,
+        "assists": 1,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 67.8,
+        "y": 16.3
+      },
+      {
+        "name": "Kylian Mbappé",
+        "number": 10,
+        "position": "FW",
+        "rating": 9.09,
+        "goals": 2,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 87.0,
+        "y": 50.0
+      }
+    ],
+    "bench": [
+      {
+        "name": "Denzel Dumfries",
+        "number": 24,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": 86,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Trent Alexander-Arnold",
+        "number": 12,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 90,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Andriy Lunin",
+        "number": 13,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Álvaro Carreras",
+        "number": 18,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Antonio Rüdiger",
+        "number": 22,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Éder Militão",
+        "number": 3,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Bernardo Silva",
+        "number": 20,
+        "position": "MF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Thiago Pitarch",
+        "number": 27,
+        "position": "MF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Brahim Díaz",
+        "number": 21,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Carlos Espí",
+        "number": 19,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Endrick",
+        "number": 9,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Vinícius Júnior",
+        "number": 7,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      }
+    ]
+  }
+}

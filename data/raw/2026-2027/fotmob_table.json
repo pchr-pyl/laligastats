@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "league": "La Liga",
   "url": "https://www.fotmob.com/leagues/87/overview/laliga",
-  "fetchedAt": "2026-12-08T02:44:46.221143+00:00",
+  "fetchedAt": "2026-12-10T12:12:01.891818+00:00",
   "available": true,
   "source": "fotmob",
   "teams": {
@@ -33,6 +33,15 @@
       "xGD": 10.41,
       "xPTS": 28.42
     },
+    "athletic-club": {
+      "slug": "athletic-club",
+      "fotmobName": "Athletic Club",
+      "played": 15,
+      "xG": 25.6,
+      "xGA": 17.63,
+      "xGD": 7.97,
+      "xPTS": 27.63
+    },
     "villarreal": {
       "slug": "villarreal",
       "fotmobName": "Villarreal",
@@ -42,22 +51,13 @@
       "xGD": 10.1,
       "xPTS": 26.91
     },
-    "athletic-club": {
-      "slug": "athletic-club",
-      "fotmobName": "Athletic Club",
-      "played": 14,
-      "xG": 23.66,
-      "xGA": 16.84,
-      "xGD": 6.82,
-      "xPTS": 26.46
-    },
     "sevilla": {
       "slug": "sevilla",
       "fotmobName": "Sevilla",
       "played": 15,
-      "xG": 19.33,
+      "xG": 19.34,
       "xGA": 18.24,
-      "xGD": 1.09,
+      "xGD": 1.1,
       "xPTS": 22.46
     },
     "alaves": {
@@ -78,15 +78,6 @@
       "xGD": -0.79,
       "xPTS": 20.18
     },
-    "rayo-vallecano": {
-      "slug": "rayo-vallecano",
-      "fotmobName": "Rayo Vallecano",
-      "played": 14,
-      "xG": 19.92,
-      "xGA": 20.96,
-      "xGD": -1.03,
-      "xPTS": 19.95
-    },
     "real-sociedad": {
       "slug": "real-sociedad",
       "fotmobName": "Real Sociedad",
@@ -95,6 +86,15 @@
       "xGA": 28.2,
       "xGD": -4.82,
       "xPTS": 19.8
+    },
+    "rayo-vallecano": {
+      "slug": "rayo-vallecano",
+      "fotmobName": "Rayo Vallecano",
+      "played": 15,
+      "xG": 20.71,
+      "xGA": 22.9,
+      "xGD": -2.18,
+      "xPTS": 19.5
     },
     "real-betis": {
       "slug": "real-betis",
@@ -173,8 +173,8 @@
       "fotmobName": "Málaga",
       "played": 15,
       "xG": 14.42,
-      "xGA": 27.83,
-      "xGD": -13.41,
+      "xGA": 27.84,
+      "xGD": -13.42,
       "xPTS": 11.69
     },
     "getafe": {
