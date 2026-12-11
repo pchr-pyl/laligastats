@@ -100,6 +100,7 @@ export const DICT = {
   "match.passingDistribution": { en: "{team} passing distribution", th: "ตารางการจ่ายบอลของ {team}" },
   "match.passingFromTo": { en: "From → To", th: "ผู้จ่าย → ผู้รับ" },
   "match.passingUefaSource": { en: "UEFA passing report (PDF)", th: "รายงานการจ่ายบอล UEFA (PDF)" },
+  "match.passingOptaSource": { en: "Opta Pass Map", th: "แผนที่การจ่ายบอล Opta" },
   "match.passingDistributionHelp": {
     en: "Completed passes for the full match. Rows show the passer and columns show the receiving player’s shirt number.",
     th: "จำนวนการจ่ายสำเร็จตลอดแมตช์ แถวคือผู้จ่ายและคอลัมน์คือหมายเลขเสื้อของผู้รับ",

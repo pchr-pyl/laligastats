@@ -471,6 +471,7 @@ export interface MatchTacticalData {
     away: { nodes: PassNetworkNode[]; edges: PassNetworkEdge[] };
   } | {
     layout: "distribution";
+    source?: "opta";
     sourceUrl: string;
     home: PassDistributionTeam;
     away: PassDistributionTeam;

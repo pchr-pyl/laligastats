@@ -1640,7 +1640,7 @@ export function MatchDetailModal({
                             target="_blank"
                             rel="noreferrer"
                           >
-                            {t(lang, "match.passingUefaSource")}
+                            {t(lang, tactical.passNetwork.source === "opta" ? "match.passingOptaSource" : "match.passingUefaSource")}
                           </a>
                         </div>
                         <p className="text-xs text-[var(--text-muted)]">

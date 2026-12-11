@@ -1,0 +1,3835 @@
+{
+  "id": "0ab8f27a",
+  "season": "2026-2027",
+  "matchweek": 1,
+  "totalMatchweeks": 6,
+  "date": "2026-10-15",
+  "timeBkk": "23:45",
+  "compGroup": "europe",
+  "competition": "UEFA Conference League",
+  "venue": "Ion Oblemenco Stadium",
+  "attendance": 26732,
+  "referee": "David Šmajc",
+  "status": "played",
+  "provenance": {
+    "score": "uefa",
+    "schedule": "uefa",
+    "venue": "uefa",
+    "attendance": "uefa",
+    "referee": "uefa",
+    "formation": "fotmob",
+    "h2h": "fotmob",
+    "events": "fotmob",
+    "stats": "fotmob",
+    "lineups": "fotmob+uefa",
+    "players": "fotmob",
+    "xg": "fotmob",
+    "tactical": "fotmob"
+  },
+  "events": [
+    {
+      "minute": 27,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Oleksandr Romanchuk",
+      "assistOrSub": null
+    },
+    {
+      "minute": 46,
+      "extraMinute": null,
+      "team": "away",
+      "type": "sub",
+      "player": "Kiko",
+      "assistOrSub": "Andrés García"
+    },
+    {
+      "minute": 51,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "João Lameira",
+      "assistOrSub": null
+    },
+    {
+      "minute": 56,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Alexandru Cicâldau",
+      "assistOrSub": null
+    },
+    {
+      "minute": 59,
+      "extraMinute": null,
+      "team": "home",
+      "type": "goal",
+      "player": "Assad Al Hamlawi",
+      "assistOrSub": "Alexandru Cicâldau"
+    },
+    {
+      "minute": 60,
+      "extraMinute": null,
+      "team": "away",
+      "type": "sub",
+      "player": "Johan Mojica",
+      "assistOrSub": "Davinchi"
+    },
+    {
+      "minute": 69,
+      "extraMinute": null,
+      "team": "away",
+      "type": "sub",
+      "player": "Alberto Risco",
+      "assistOrSub": "Mario Martín"
+    },
+    {
+      "minute": 70,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "David Matei",
+      "assistOrSub": "Ștefan Baiaram"
+    },
+    {
+      "minute": 72,
+      "extraMinute": null,
+      "team": "away",
+      "type": "yellow",
+      "player": "Johan Mojica",
+      "assistOrSub": null
+    },
+    {
+      "minute": 75,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Simon Elisor",
+      "assistOrSub": "Assad Al Hamlawi"
+    },
+    {
+      "minute": 75,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Alexandru Crețu",
+      "assistOrSub": "João Lameira"
+    },
+    {
+      "minute": 77,
+      "extraMinute": null,
+      "team": "home",
+      "type": "yellow",
+      "player": "Vladimir Screciu",
+      "assistOrSub": null
+    },
+    {
+      "minute": 81,
+      "extraMinute": null,
+      "team": "away",
+      "type": "goal",
+      "player": "Nemanja Gudelj",
+      "assistOrSub": null
+    },
+    {
+      "minute": 82,
+      "extraMinute": null,
+      "team": "away",
+      "type": "sub",
+      "player": "Sebastián Boselli",
+      "assistOrSub": "Ramón Terrats"
+    },
+    {
+      "minute": 85,
+      "extraMinute": null,
+      "team": "home",
+      "type": "sub",
+      "player": "Luca Băsceanu",
+      "assistOrSub": "Alexandru Cicâldau"
+    }
+  ],
+  "stats": [
+    {
+      "key": "possession",
+      "labelEn": "Possession",
+      "labelTh": "ครองบอล",
+      "home": 43,
+      "away": 57,
+      "format": "percent"
+    },
+    {
+      "key": "xg",
+      "labelEn": "Expected Goals (xG)",
+      "labelTh": "ประตูที่คาดหวัง (xG)",
+      "home": 0.85,
+      "away": 1.5,
+      "format": "decimal"
+    },
+    {
+      "key": "xgot",
+      "labelEn": "Expected Goals on Target (xGOT)",
+      "labelTh": "ประตูที่คาดหวังจากการยิงเข้ากรอบ (xGOT)",
+      "home": 0.63,
+      "away": 1.05,
+      "format": "decimal"
+    },
+    {
+      "key": "shots",
+      "labelEn": "Total Shots",
+      "labelTh": "ยิงทั้งหมด",
+      "home": 12,
+      "away": 13,
+      "format": "int"
+    },
+    {
+      "key": "shotsOnTarget",
+      "labelEn": "Shots on Target",
+      "labelTh": "ยิงเข้ากรอบ",
+      "home": 4,
+      "away": 3,
+      "format": "int"
+    },
+    {
+      "key": "shotsOffTarget",
+      "labelEn": "Shots off Target",
+      "labelTh": "ยิงออกนอกกรอบ",
+      "home": 6,
+      "away": 6,
+      "format": "int"
+    },
+    {
+      "key": "blockedShots",
+      "labelEn": "Blocked Shots",
+      "labelTh": "ลูกยิงถูกบล็อก",
+      "home": 2,
+      "away": 4,
+      "format": "int"
+    },
+    {
+      "key": "shotsInsideBox",
+      "labelEn": "Shots Inside the Box",
+      "labelTh": "ยิงในกรอบเขตโทษ",
+      "home": 6,
+      "away": 5,
+      "format": "int"
+    },
+    {
+      "key": "shotsOutsideBox",
+      "labelEn": "Shots Outside the Box",
+      "labelTh": "ยิงนอกกรอบเขตโทษ",
+      "home": 6,
+      "away": 8,
+      "format": "int"
+    },
+    {
+      "key": "bigChances",
+      "labelEn": "Big Chances",
+      "labelTh": "โอกาสสำคัญ",
+      "home": 2,
+      "away": 2,
+      "format": "int"
+    },
+    {
+      "key": "bigChancesMissed",
+      "labelEn": "Big Chances Missed",
+      "labelTh": "พลาดโอกาสสำคัญ",
+      "home": 2,
+      "away": 2,
+      "format": "int"
+    },
+    {
+      "key": "passes",
+      "labelEn": "Total Passes",
+      "labelTh": "จ่ายบอลทั้งหมด",
+      "home": 408,
+      "away": 553,
+      "format": "int"
+    },
+    {
+      "key": "passesCompleted",
+      "labelEn": "Completed Passes",
+      "labelTh": "จ่ายบอลสำเร็จ",
+      "home": 329,
+      "away": 476,
+      "format": "int"
+    },
+    {
+      "key": "crossesCompleted",
+      "labelEn": "Completed Crosses",
+      "labelTh": "เปิดบอลสำเร็จ",
+      "home": 6,
+      "away": 4,
+      "format": "int"
+    },
+    {
+      "key": "corners",
+      "labelEn": "Corners",
+      "labelTh": "เตะมุม",
+      "home": 4,
+      "away": 4,
+      "format": "int"
+    },
+    {
+      "key": "offsides",
+      "labelEn": "Offsides",
+      "labelTh": "ล้ำหน้า",
+      "home": 0,
+      "away": 1,
+      "format": "int"
+    },
+    {
+      "key": "fouls",
+      "labelEn": "Fouls",
+      "labelTh": "ทำฟาวล์",
+      "home": 14,
+      "away": 13,
+      "format": "int"
+    },
+    {
+      "key": "yellowCards",
+      "labelEn": "Yellow Cards",
+      "labelTh": "ใบเหลือง",
+      "home": 4,
+      "away": 1,
+      "format": "int"
+    },
+    {
+      "key": "redCards",
+      "labelEn": "Red Cards",
+      "labelTh": "ใบแดง",
+      "home": 0,
+      "away": 0,
+      "format": "int"
+    },
+    {
+      "key": "saves",
+      "labelEn": "Saves",
+      "labelTh": "เซฟ",
+      "home": 2,
+      "away": 3,
+      "format": "int"
+    },
+    {
+      "key": "tackles",
+      "labelEn": "Tackles",
+      "labelTh": "เข้าปะทะ",
+      "home": 18,
+      "away": 9,
+      "format": "int"
+    },
+    {
+      "key": "interceptions",
+      "labelEn": "Interceptions",
+      "labelTh": "ตัดบอล",
+      "home": 17,
+      "away": 3,
+      "format": "int"
+    },
+    {
+      "key": "clearances",
+      "labelEn": "Clearances",
+      "labelTh": "สกัดบอล",
+      "home": 23,
+      "away": 12,
+      "format": "int"
+    },
+    {
+      "key": "passPct",
+      "labelEn": "Pass Accuracy",
+      "labelTh": "ความแม่นยำการจ่ายบอล",
+      "home": 81.0,
+      "away": 86.0,
+      "format": "percent"
+    },
+    {
+      "key": "boxTouches",
+      "labelEn": "Touches in Box",
+      "labelTh": "สัมผัสบอลในกรอบเขตโทษ",
+      "home": 9,
+      "away": 11,
+      "format": "int"
+    },
+    {
+      "key": "duelsWon",
+      "labelEn": "Duels Won",
+      "labelTh": "ชนะการดวล",
+      "home": 34,
+      "away": 31,
+      "format": "int"
+    },
+    {
+      "key": "dribbles",
+      "labelEn": "Successful Dribbles",
+      "labelTh": "เลี้ยงผ่านสำเร็จ",
+      "home": 3,
+      "away": 9,
+      "format": "int"
+    }
+  ],
+  "players": [
+    {
+      "team": "home",
+      "name": "Laurențiu Popescu",
+      "number": 21,
+      "position": "GK",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 23,
+      "passPct": 47.83,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": null,
+      "rating": 6.54
+    },
+    {
+      "team": "home",
+      "name": "Oleksandr Romanchuk",
+      "number": 3,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 42,
+      "passPct": 88.1,
+      "shots": 2,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 3,
+      "xg": 0.07,
+      "xa": 0.05,
+      "keyPasses": 0,
+      "rating": 7.12
+    },
+    {
+      "team": "home",
+      "name": "Nikola Stevanović",
+      "number": 24,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 40,
+      "passPct": 92.5,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 3,
+      "xg": 0.19,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": 7.08
+    },
+    {
+      "team": "home",
+      "name": "Vladimir Screciu",
+      "number": 6,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 56,
+      "passPct": 87.5,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 1,
+      "xg": 0.02,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 7.04
+    },
+    {
+      "team": "home",
+      "name": "Teles",
+      "number": 23,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 29,
+      "passPct": 75.86,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 3,
+      "interceptions": 6,
+      "xg": 0.04,
+      "xa": 0.1,
+      "keyPasses": 1,
+      "rating": 7.7
+    },
+    {
+      "team": "home",
+      "name": "João Lameira",
+      "number": 16,
+      "position": "MF",
+      "minutes": 75,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 36,
+      "passPct": 86.11,
+      "shots": null,
+      "sot": null,
+      "fouls": 3,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 2,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.45
+    },
+    {
+      "team": "home",
+      "name": "Tudor Băluță",
+      "number": 8,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 40,
+      "passPct": 80.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 3,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 5,
+      "interceptions": 1,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.9
+    },
+    {
+      "team": "home",
+      "name": "Nicușor Bancu",
+      "number": 11,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 45,
+      "passPct": 80.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 3,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 6.91
+    },
+    {
+      "team": "home",
+      "name": "Alexandru Cicâldau",
+      "number": 20,
+      "position": "MF",
+      "minutes": 85,
+      "goals": 0,
+      "assists": 1,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 35,
+      "passPct": 71.43,
+      "shots": 2,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": 3,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 1,
+      "xg": 0.19,
+      "xa": 0.42,
+      "keyPasses": 3,
+      "rating": 7.92
+    },
+    {
+      "team": "home",
+      "name": "Assad Al Hamlawi",
+      "number": 9,
+      "position": "FW",
+      "minutes": 75,
+      "goals": 1,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 25,
+      "passPct": 68.0,
+      "shots": 3,
+      "sot": 2,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": 0.26,
+      "xa": 0.09,
+      "keyPasses": 1,
+      "rating": 7.76
+    },
+    {
+      "team": "home",
+      "name": "Ștefan Baiaram",
+      "number": 10,
+      "position": "FW",
+      "minutes": 70,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 22,
+      "passPct": 81.82,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.07,
+      "keyPasses": 0,
+      "rating": 6.42
+    },
+    {
+      "team": "home",
+      "name": "David Matei",
+      "number": 30,
+      "position": "MF",
+      "minutes": 20,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 3,
+      "passPct": 100.0,
+      "shots": 1,
+      "sot": 1,
+      "fouls": 0,
+      "fouled": 3,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": 0.04,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": 6.57
+    },
+    {
+      "team": "home",
+      "name": "Alexandru Crețu",
+      "number": 4,
+      "position": "MF",
+      "minutes": 15,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 4,
+      "passPct": 75.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.03,
+      "keyPasses": 1,
+      "rating": 6.26
+    },
+    {
+      "team": "home",
+      "name": "Simon Elisor",
+      "number": 22,
+      "position": "FW",
+      "minutes": 15,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 5,
+      "passPct": 100.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": 6.12
+    },
+    {
+      "team": "home",
+      "name": "Luca Băsceanu",
+      "number": 29,
+      "position": "FW",
+      "minutes": 5,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 3,
+      "passPct": 100.0,
+      "shots": 1,
+      "sot": 1,
+      "fouls": 0,
+      "fouled": 2,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.03,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": null
+    },
+    {
+      "team": "away",
+      "name": "David Soria",
+      "number": 13,
+      "position": "GK",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 22,
+      "passPct": 77.27,
+      "shots": null,
+      "sot": null,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": null,
+      "rating": 6.21
+    },
+    {
+      "team": "away",
+      "name": "Andrés García",
+      "number": 21,
+      "position": "DF",
+      "minutes": 45,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 35,
+      "passPct": 91.43,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 1,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.01,
+      "xa": 0.02,
+      "keyPasses": 1,
+      "rating": 7.25
+    },
+    {
+      "team": "away",
+      "name": "Djené",
+      "number": 2,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 83,
+      "passPct": 89.16,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 7.41
+    },
+    {
+      "team": "away",
+      "name": "Jean Ives Valou",
+      "number": 26,
+      "position": "DF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 75,
+      "passPct": 80.0,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 1,
+      "xg": 0.09,
+      "xa": 0.05,
+      "keyPasses": 1,
+      "rating": 6.22
+    },
+    {
+      "team": "away",
+      "name": "Davinchi",
+      "number": 3,
+      "position": "DF",
+      "minutes": 59,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 27,
+      "passPct": 66.67,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": 2,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 2,
+      "xg": null,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 6.53
+    },
+    {
+      "team": "away",
+      "name": "Nemanja Gudelj",
+      "number": 8,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 63,
+      "passPct": 93.65,
+      "shots": 3,
+      "sot": 1,
+      "fouls": 0,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.05,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 7.24
+    },
+    {
+      "team": "away",
+      "name": "Francho Serrano",
+      "number": 16,
+      "position": "MF",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 82,
+      "passPct": 90.24,
+      "shots": 2,
+      "sot": 1,
+      "fouls": 0,
+      "fouled": 1,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": 0.09,
+      "xa": 0.04,
+      "keyPasses": 1,
+      "rating": 7.44
+    },
+    {
+      "team": "away",
+      "name": "Ramón Terrats",
+      "number": 11,
+      "position": "MF",
+      "minutes": 82,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 35,
+      "passPct": 85.71,
+      "shots": 1,
+      "sot": 0,
+      "fouls": 0,
+      "fouled": 5,
+      "offsides": null,
+      "tackles": 1,
+      "interceptions": 0,
+      "xg": 0.02,
+      "xa": 0.23,
+      "keyPasses": 2,
+      "rating": 6.91
+    },
+    {
+      "team": "away",
+      "name": "Mario Martín",
+      "number": 6,
+      "position": "MF",
+      "minutes": 69,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 21,
+      "passPct": 76.19,
+      "shots": null,
+      "sot": null,
+      "fouls": 3,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 6.35
+    },
+    {
+      "team": "away",
+      "name": "Martín Satriano",
+      "number": 10,
+      "position": "FW",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 22,
+      "passPct": 68.18,
+      "shots": 3,
+      "sot": 1,
+      "fouls": 1,
+      "fouled": 3,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.8,
+      "xa": 0.01,
+      "keyPasses": 0,
+      "rating": 7.16
+    },
+    {
+      "team": "away",
+      "name": "Borja Mayoral",
+      "number": 9,
+      "position": "FW",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 22,
+      "passPct": 95.45,
+      "shots": 2,
+      "sot": 0,
+      "fouls": 0,
+      "fouled": 2,
+      "offsides": 1,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": 0.45,
+      "xa": 0.02,
+      "keyPasses": 1,
+      "rating": 6.99
+    },
+    {
+      "team": "away",
+      "name": "Kiko",
+      "number": 17,
+      "position": "DF",
+      "minutes": 45,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 28,
+      "passPct": 85.71,
+      "shots": null,
+      "sot": null,
+      "fouls": 3,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 2,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.19,
+      "keyPasses": 1,
+      "rating": 6.54
+    },
+    {
+      "team": "away",
+      "name": "Johan Mojica",
+      "number": 22,
+      "position": "DF",
+      "minutes": 31,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 1,
+      "redCards": 0,
+      "passes": 31,
+      "passPct": 96.77,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.02,
+      "keyPasses": 0,
+      "rating": 6.47
+    },
+    {
+      "team": "away",
+      "name": "Alberto Risco",
+      "number": 28,
+      "position": "MF",
+      "minutes": 21,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 3,
+      "passPct": 100.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": 0.43,
+      "keyPasses": 2,
+      "rating": 6.03
+    },
+    {
+      "team": "away",
+      "name": "Sebastián Boselli",
+      "number": 15,
+      "position": "DF",
+      "minutes": 8,
+      "goals": 0,
+      "assists": 0,
+      "pk": null,
+      "yellowCards": 0,
+      "redCards": 0,
+      "passes": 4,
+      "passPct": 75.0,
+      "shots": null,
+      "sot": null,
+      "fouls": 1,
+      "fouled": null,
+      "offsides": null,
+      "tackles": 0,
+      "interceptions": 0,
+      "xg": null,
+      "xa": null,
+      "keyPasses": 0,
+      "rating": null
+    }
+  ],
+  "h2h": null,
+  "tactical": {
+    "available": true,
+    "source": "fotmob",
+    "passNetwork": {
+      "layout": "distribution",
+      "source": "opta",
+      "sourceUrl": "https://theanalyst.com/opta-football-match-centre?competitionId=c7b8o53flg36wbuevfzy3lb10&seasonId=acatl9aedc5l4im3r8l890y6s&matchId=ci6szml68qywr4mi83wwrhmac",
+      "home": {
+        "nodes": [
+          {
+            "id": "21",
+            "number": 21,
+            "name": "Laurențiu Popescu",
+            "passes": 18
+          },
+          {
+            "id": "3",
+            "number": 3,
+            "name": "Oleksandr Romanchuk",
+            "passes": 37
+          },
+          {
+            "id": "24",
+            "number": 24,
+            "name": "Nikola Stevanović",
+            "passes": 37
+          },
+          {
+            "id": "6",
+            "number": 6,
+            "name": "Vladimir Screciu",
+            "passes": 49
+          },
+          {
+            "id": "23",
+            "number": 23,
+            "name": "Teles",
+            "passes": 22
+          },
+          {
+            "id": "16",
+            "number": 16,
+            "name": "João Lameira",
+            "passes": 31
+          },
+          {
+            "id": "8",
+            "number": 8,
+            "name": "Tudor Băluță",
+            "passes": 32
+          },
+          {
+            "id": "11",
+            "number": 11,
+            "name": "Nicușor Bancu",
+            "passes": 36
+          },
+          {
+            "id": "20",
+            "number": 20,
+            "name": "Alexandru Cicâldau",
+            "passes": 25
+          },
+          {
+            "id": "9",
+            "number": 9,
+            "name": "Assad Al Hamlawi",
+            "passes": 17
+          },
+          {
+            "id": "10",
+            "number": 10,
+            "name": "Ștefan Baiaram",
+            "passes": 18
+          },
+          {
+            "id": "30",
+            "number": 30,
+            "name": "David Matei",
+            "passes": 3
+          },
+          {
+            "id": "4",
+            "number": 4,
+            "name": "Alexandru Crețu",
+            "passes": 3
+          },
+          {
+            "id": "22",
+            "number": 22,
+            "name": "Simon Elisor",
+            "passes": 5
+          },
+          {
+            "id": "29",
+            "number": 29,
+            "name": "Luca Băsceanu",
+            "passes": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "3",
+            "to": "4",
+            "count": 1
+          },
+          {
+            "from": "3",
+            "to": "6",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "16",
+            "count": 5
+          },
+          {
+            "from": "3",
+            "to": "20",
+            "count": 5
+          },
+          {
+            "from": "3",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "3",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "3",
+            "to": "23",
+            "count": 9
+          },
+          {
+            "from": "3",
+            "to": "24",
+            "count": 7
+          },
+          {
+            "from": "4",
+            "to": "3",
+            "count": 1
+          },
+          {
+            "from": "4",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "4",
+            "to": "30",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "3",
+            "count": 3
+          },
+          {
+            "from": "6",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "9",
+            "count": 3
+          },
+          {
+            "from": "6",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "6",
+            "to": "11",
+            "count": 12
+          },
+          {
+            "from": "6",
+            "to": "16",
+            "count": 2
+          },
+          {
+            "from": "6",
+            "to": "20",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "21",
+            "count": 4
+          },
+          {
+            "from": "6",
+            "to": "22",
+            "count": 2
+          },
+          {
+            "from": "6",
+            "to": "23",
+            "count": 3
+          },
+          {
+            "from": "6",
+            "to": "24",
+            "count": 15
+          },
+          {
+            "from": "6",
+            "to": "29",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "8",
+            "to": "4",
+            "count": 2
+          },
+          {
+            "from": "8",
+            "to": "6",
+            "count": 5
+          },
+          {
+            "from": "8",
+            "to": "10",
+            "count": 6
+          },
+          {
+            "from": "8",
+            "to": "11",
+            "count": 8
+          },
+          {
+            "from": "8",
+            "to": "16",
+            "count": 3
+          },
+          {
+            "from": "8",
+            "to": "20",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "23",
+            "count": 2
+          },
+          {
+            "from": "8",
+            "to": "24",
+            "count": 2
+          },
+          {
+            "from": "8",
+            "to": "29",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "8",
+            "count": 4
+          },
+          {
+            "from": "9",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "20",
+            "count": 5
+          },
+          {
+            "from": "9",
+            "to": "23",
+            "count": 4
+          },
+          {
+            "from": "9",
+            "to": "24",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "6",
+            "count": 4
+          },
+          {
+            "from": "10",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "11",
+            "count": 10
+          },
+          {
+            "from": "11",
+            "to": "6",
+            "count": 9
+          },
+          {
+            "from": "11",
+            "to": "8",
+            "count": 7
+          },
+          {
+            "from": "11",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "10",
+            "count": 8
+          },
+          {
+            "from": "11",
+            "to": "16",
+            "count": 3
+          },
+          {
+            "from": "11",
+            "to": "20",
+            "count": 3
+          },
+          {
+            "from": "11",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "23",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "24",
+            "count": 1
+          },
+          {
+            "from": "16",
+            "to": "3",
+            "count": 5
+          },
+          {
+            "from": "16",
+            "to": "6",
+            "count": 3
+          },
+          {
+            "from": "16",
+            "to": "8",
+            "count": 3
+          },
+          {
+            "from": "16",
+            "to": "9",
+            "count": 3
+          },
+          {
+            "from": "16",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "16",
+            "to": "20",
+            "count": 7
+          },
+          {
+            "from": "16",
+            "to": "23",
+            "count": 4
+          },
+          {
+            "from": "16",
+            "to": "24",
+            "count": 5
+          },
+          {
+            "from": "20",
+            "to": "3",
+            "count": 3
+          },
+          {
+            "from": "20",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "20",
+            "to": "9",
+            "count": 5
+          },
+          {
+            "from": "20",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "20",
+            "to": "11",
+            "count": 5
+          },
+          {
+            "from": "20",
+            "to": "16",
+            "count": 5
+          },
+          {
+            "from": "20",
+            "to": "23",
+            "count": 2
+          },
+          {
+            "from": "20",
+            "to": "24",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "21",
+            "to": "6",
+            "count": 6
+          },
+          {
+            "from": "21",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "21",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "11",
+            "count": 4
+          },
+          {
+            "from": "21",
+            "to": "23",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "24",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "29",
+            "count": 1
+          },
+          {
+            "from": "22",
+            "to": "3",
+            "count": 1
+          },
+          {
+            "from": "22",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "22",
+            "to": "20",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "23",
+            "count": 1
+          },
+          {
+            "from": "23",
+            "to": "3",
+            "count": 4
+          },
+          {
+            "from": "23",
+            "to": "4",
+            "count": 1
+          },
+          {
+            "from": "23",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "23",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "23",
+            "to": "16",
+            "count": 4
+          },
+          {
+            "from": "23",
+            "to": "20",
+            "count": 9
+          },
+          {
+            "from": "23",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "23",
+            "to": "24",
+            "count": 1
+          },
+          {
+            "from": "24",
+            "to": "3",
+            "count": 10
+          },
+          {
+            "from": "24",
+            "to": "6",
+            "count": 12
+          },
+          {
+            "from": "24",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "24",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "24",
+            "to": "16",
+            "count": 4
+          },
+          {
+            "from": "24",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "24",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "24",
+            "to": "23",
+            "count": 3
+          },
+          {
+            "from": "24",
+            "to": "30",
+            "count": 1
+          },
+          {
+            "from": "29",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "29",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "29",
+            "to": "23",
+            "count": 1
+          },
+          {
+            "from": "30",
+            "to": "4",
+            "count": 1
+          },
+          {
+            "from": "30",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "30",
+            "to": "23",
+            "count": 1
+          }
+        ],
+        "unpairedPasses": 0
+      },
+      "away": {
+        "nodes": [
+          {
+            "id": "13",
+            "number": 13,
+            "name": "David Soria",
+            "passes": 20
+          },
+          {
+            "id": "21",
+            "number": 21,
+            "name": "Andrés García",
+            "passes": 32
+          },
+          {
+            "id": "2",
+            "number": 2,
+            "name": "Djené",
+            "passes": 74
+          },
+          {
+            "id": "26",
+            "number": 26,
+            "name": "Jean Ives Valou",
+            "passes": 60
+          },
+          {
+            "id": "3",
+            "number": 3,
+            "name": "Davinchi",
+            "passes": 18
+          },
+          {
+            "id": "8",
+            "number": 8,
+            "name": "Nemanja Gudelj",
+            "passes": 59
+          },
+          {
+            "id": "16",
+            "number": 16,
+            "name": "Francho Serrano",
+            "passes": 74
+          },
+          {
+            "id": "11",
+            "number": 11,
+            "name": "Ramón Terrats",
+            "passes": 30
+          },
+          {
+            "id": "6",
+            "number": 6,
+            "name": "Mario Martín",
+            "passes": 16
+          },
+          {
+            "id": "10",
+            "number": 10,
+            "name": "Martín Satriano",
+            "passes": 15
+          },
+          {
+            "id": "9",
+            "number": 9,
+            "name": "Borja Mayoral",
+            "passes": 21
+          },
+          {
+            "id": "17",
+            "number": 17,
+            "name": "Kiko",
+            "passes": 24
+          },
+          {
+            "id": "22",
+            "number": 22,
+            "name": "Johan Mojica",
+            "passes": 30
+          },
+          {
+            "id": "28",
+            "number": 28,
+            "name": "Alberto Risco",
+            "passes": 3
+          },
+          {
+            "id": "15",
+            "number": 15,
+            "name": "Sebastián Boselli",
+            "passes": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "2",
+            "to": "6",
+            "count": 3
+          },
+          {
+            "from": "2",
+            "to": "8",
+            "count": 5
+          },
+          {
+            "from": "2",
+            "to": "9",
+            "count": 3
+          },
+          {
+            "from": "2",
+            "to": "10",
+            "count": 3
+          },
+          {
+            "from": "2",
+            "to": "11",
+            "count": 12
+          },
+          {
+            "from": "2",
+            "to": "13",
+            "count": 2
+          },
+          {
+            "from": "2",
+            "to": "15",
+            "count": 2
+          },
+          {
+            "from": "2",
+            "to": "16",
+            "count": 13
+          },
+          {
+            "from": "2",
+            "to": "17",
+            "count": 8
+          },
+          {
+            "from": "2",
+            "to": "21",
+            "count": 9
+          },
+          {
+            "from": "2",
+            "to": "26",
+            "count": 14
+          },
+          {
+            "from": "3",
+            "to": "6",
+            "count": 3
+          },
+          {
+            "from": "3",
+            "to": "8",
+            "count": 3
+          },
+          {
+            "from": "3",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "3",
+            "to": "16",
+            "count": 4
+          },
+          {
+            "from": "3",
+            "to": "26",
+            "count": 5
+          },
+          {
+            "from": "6",
+            "to": "2",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "3",
+            "count": 4
+          },
+          {
+            "from": "6",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "6",
+            "to": "10",
+            "count": 3
+          },
+          {
+            "from": "6",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "13",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "16",
+            "count": 2
+          },
+          {
+            "from": "6",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "26",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "2",
+            "count": 6
+          },
+          {
+            "from": "8",
+            "to": "3",
+            "count": 5
+          },
+          {
+            "from": "8",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "9",
+            "count": 5
+          },
+          {
+            "from": "8",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "11",
+            "count": 3
+          },
+          {
+            "from": "8",
+            "to": "13",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "16",
+            "count": 8
+          },
+          {
+            "from": "8",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "8",
+            "to": "22",
+            "count": 10
+          },
+          {
+            "from": "8",
+            "to": "26",
+            "count": 15
+          },
+          {
+            "from": "8",
+            "to": "28",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "9",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "9",
+            "to": "11",
+            "count": 6
+          },
+          {
+            "from": "9",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "16",
+            "count": 3
+          },
+          {
+            "from": "9",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "28",
+            "count": 3
+          },
+          {
+            "from": "10",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "11",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "16",
+            "count": 5
+          },
+          {
+            "from": "10",
+            "to": "21",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "26",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "2",
+            "count": 3
+          },
+          {
+            "from": "11",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "10",
+            "count": 5
+          },
+          {
+            "from": "11",
+            "to": "16",
+            "count": 6
+          },
+          {
+            "from": "11",
+            "to": "17",
+            "count": 4
+          },
+          {
+            "from": "11",
+            "to": "21",
+            "count": 5
+          },
+          {
+            "from": "11",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "2",
+            "count": 4
+          },
+          {
+            "from": "13",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "13",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "13",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "16",
+            "count": 2
+          },
+          {
+            "from": "13",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "21",
+            "count": 2
+          },
+          {
+            "from": "13",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "26",
+            "count": 5
+          },
+          {
+            "from": "15",
+            "to": "2",
+            "count": 1
+          },
+          {
+            "from": "15",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "15",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "16",
+            "to": "2",
+            "count": 11
+          },
+          {
+            "from": "16",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "16",
+            "to": "6",
+            "count": 3
+          },
+          {
+            "from": "16",
+            "to": "8",
+            "count": 12
+          },
+          {
+            "from": "16",
+            "to": "9",
+            "count": 3
+          },
+          {
+            "from": "16",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "16",
+            "to": "11",
+            "count": 5
+          },
+          {
+            "from": "16",
+            "to": "13",
+            "count": 2
+          },
+          {
+            "from": "16",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "16",
+            "to": "17",
+            "count": 6
+          },
+          {
+            "from": "16",
+            "to": "21",
+            "count": 9
+          },
+          {
+            "from": "16",
+            "to": "22",
+            "count": 12
+          },
+          {
+            "from": "16",
+            "to": "26",
+            "count": 6
+          },
+          {
+            "from": "17",
+            "to": "2",
+            "count": 9
+          },
+          {
+            "from": "17",
+            "to": "8",
+            "count": 4
+          },
+          {
+            "from": "17",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "17",
+            "to": "11",
+            "count": 3
+          },
+          {
+            "from": "17",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "17",
+            "to": "16",
+            "count": 2
+          },
+          {
+            "from": "17",
+            "to": "26",
+            "count": 3
+          },
+          {
+            "from": "17",
+            "to": "28",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "2",
+            "count": 12
+          },
+          {
+            "from": "21",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "21",
+            "to": "11",
+            "count": 5
+          },
+          {
+            "from": "21",
+            "to": "13",
+            "count": 2
+          },
+          {
+            "from": "21",
+            "to": "16",
+            "count": 8
+          },
+          {
+            "from": "21",
+            "to": "26",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "2",
+            "count": 1
+          },
+          {
+            "from": "22",
+            "to": "6",
+            "count": 4
+          },
+          {
+            "from": "22",
+            "to": "8",
+            "count": 10
+          },
+          {
+            "from": "22",
+            "to": "9",
+            "count": 3
+          },
+          {
+            "from": "22",
+            "to": "16",
+            "count": 5
+          },
+          {
+            "from": "22",
+            "to": "17",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "26",
+            "count": 3
+          },
+          {
+            "from": "22",
+            "to": "28",
+            "count": 2
+          },
+          {
+            "from": "26",
+            "to": "2",
+            "count": 18
+          },
+          {
+            "from": "26",
+            "to": "3",
+            "count": 9
+          },
+          {
+            "from": "26",
+            "to": "8",
+            "count": 7
+          },
+          {
+            "from": "26",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "26",
+            "to": "11",
+            "count": 5
+          },
+          {
+            "from": "26",
+            "to": "13",
+            "count": 4
+          },
+          {
+            "from": "26",
+            "to": "16",
+            "count": 7
+          },
+          {
+            "from": "26",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "26",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "26",
+            "to": "22",
+            "count": 5
+          },
+          {
+            "from": "28",
+            "to": "2",
+            "count": 1
+          },
+          {
+            "from": "28",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "28",
+            "to": "16",
+            "count": 1
+          }
+        ],
+        "unpairedPasses": 0
+      }
+    },
+    "shots": [
+      {
+        "minute": 5,
+        "team": "home",
+        "player": "Nikola Stevanović",
+        "x": 94.49,
+        "y": 44.58,
+        "xg": 0.19,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 9,
+        "team": "away",
+        "player": "Francho Serrano",
+        "x": 77.91,
+        "y": 56.55,
+        "xg": 0.06,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 12,
+        "team": "away",
+        "player": "Borja Mayoral",
+        "x": 98.19,
+        "y": 57.29,
+        "xg": 0.38,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 15,
+        "team": "away",
+        "player": "Nemanja Gudelj",
+        "x": 68.58,
+        "y": 51.01,
+        "xg": 0.02,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 16,
+        "team": "away",
+        "player": "Francho Serrano",
+        "x": 79.31,
+        "y": 37.38,
+        "xg": 0.02,
+        "outcome": "saved",
+        "bodyPart": "RightFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 19,
+        "team": "away",
+        "player": "Andrés García",
+        "x": 76.41,
+        "y": 29.42,
+        "xg": 0.01,
+        "outcome": "missed",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 28,
+        "team": "away",
+        "player": "Ramón Terrats",
+        "x": 90.63,
+        "y": 29.32,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 30,
+        "team": "home",
+        "player": "Assad Al Hamlawi",
+        "x": 88.29,
+        "y": 46.86,
+        "xg": 0.18,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 32,
+        "team": "away",
+        "player": "Martín Satriano",
+        "x": 74.8,
+        "y": 63.68,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 46,
+        "team": "home",
+        "player": "Alexandru Cicâldau",
+        "x": 80.7,
+        "y": 34.78,
+        "xg": 0.05,
+        "outcome": "missed",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 47,
+        "team": "home",
+        "player": "Alexandru Cicâldau",
+        "x": 86.19,
+        "y": 47.42,
+        "xg": 0.14,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 47,
+        "team": "home",
+        "player": "Oleksandr Romanchuk",
+        "x": 74.37,
+        "y": 37.38,
+        "xg": 0.03,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 53,
+        "team": "home",
+        "player": "Assad Al Hamlawi",
+        "x": 81.83,
+        "y": 29.21,
+        "xg": 0.02,
+        "outcome": "saved",
+        "bodyPart": "RightFoot",
+        "situation": "FastBreak"
+      },
+      {
+        "minute": 59,
+        "team": "home",
+        "player": "Assad Al Hamlawi",
+        "x": 78.88,
+        "y": 51.79,
+        "xg": 0.05,
+        "outcome": "goal",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 66,
+        "team": "away",
+        "player": "Borja Mayoral",
+        "x": 95.67,
+        "y": 61.52,
+        "xg": 0.07,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 68,
+        "team": "away",
+        "player": "Martín Satriano",
+        "x": 84.29,
+        "y": 65.33,
+        "xg": 0.06,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 70,
+        "team": "away",
+        "player": "Jean Ives Valou",
+        "x": 93.2,
+        "y": 54.49,
+        "xg": 0.09,
+        "outcome": "missed",
+        "bodyPart": "Header",
+        "situation": "SetPiece"
+      },
+      {
+        "minute": 77,
+        "team": "away",
+        "player": "Martín Satriano",
+        "x": 96.66,
+        "y": 50.22,
+        "xg": 0.71,
+        "outcome": "saved",
+        "bodyPart": "LeftFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 78,
+        "team": "away",
+        "player": "Nemanja Gudelj",
+        "x": 75.34,
+        "y": 68.52,
+        "xg": 0.01,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 79,
+        "team": "home",
+        "player": "Teles",
+        "x": 98.65,
+        "y": 35.91,
+        "xg": 0.04,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 81,
+        "team": "away",
+        "player": "Nemanja Gudelj",
+        "x": 70.62,
+        "y": 55.16,
+        "xg": 0.02,
+        "outcome": "goal",
+        "bodyPart": "RightFoot",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 83,
+        "team": "home",
+        "player": "David Matei",
+        "x": 88.95,
+        "y": 41.85,
+        "xg": 0.04,
+        "outcome": "saved",
+        "bodyPart": "Header",
+        "situation": "RegularPlay"
+      },
+      {
+        "minute": 86,
+        "team": "home",
+        "player": "Oleksandr Romanchuk",
+        "x": 87.71,
+        "y": 39.25,
+        "xg": 0.04,
+        "outcome": "blocked",
+        "bodyPart": "RightFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 87,
+        "team": "home",
+        "player": "Vladimir Screciu",
+        "x": 78.77,
+        "y": 59.76,
+        "xg": 0.02,
+        "outcome": "missed",
+        "bodyPart": "RightFoot",
+        "situation": "FromCorner"
+      },
+      {
+        "minute": 92,
+        "team": "home",
+        "player": "Luca Băsceanu",
+        "x": 68.37,
+        "y": 95.37,
+        "xg": 0.03,
+        "outcome": "saved",
+        "bodyPart": "RightFoot",
+        "situation": "FreeKick"
+      }
+    ],
+    "xgFlow": [
+      {
+        "minute": 0,
+        "homeXg": 0.0,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 5,
+        "homeXg": 0.19,
+        "awayXg": 0.0
+      },
+      {
+        "minute": 9,
+        "homeXg": 0.19,
+        "awayXg": 0.06
+      },
+      {
+        "minute": 12,
+        "homeXg": 0.19,
+        "awayXg": 0.44
+      },
+      {
+        "minute": 15,
+        "homeXg": 0.19,
+        "awayXg": 0.46
+      },
+      {
+        "minute": 16,
+        "homeXg": 0.19,
+        "awayXg": 0.48
+      },
+      {
+        "minute": 19,
+        "homeXg": 0.19,
+        "awayXg": 0.49
+      },
+      {
+        "minute": 28,
+        "homeXg": 0.19,
+        "awayXg": 0.51
+      },
+      {
+        "minute": 30,
+        "homeXg": 0.37,
+        "awayXg": 0.51
+      },
+      {
+        "minute": 32,
+        "homeXg": 0.37,
+        "awayXg": 0.54
+      },
+      {
+        "minute": 46,
+        "homeXg": 0.42,
+        "awayXg": 0.54
+      },
+      {
+        "minute": 47,
+        "homeXg": 0.6,
+        "awayXg": 0.54
+      },
+      {
+        "minute": 53,
+        "homeXg": 0.62,
+        "awayXg": 0.54
+      },
+      {
+        "minute": 59,
+        "homeXg": 0.67,
+        "awayXg": 0.54
+      },
+      {
+        "minute": 66,
+        "homeXg": 0.67,
+        "awayXg": 0.61
+      },
+      {
+        "minute": 68,
+        "homeXg": 0.67,
+        "awayXg": 0.67
+      },
+      {
+        "minute": 70,
+        "homeXg": 0.67,
+        "awayXg": 0.76
+      },
+      {
+        "minute": 77,
+        "homeXg": 0.67,
+        "awayXg": 1.48
+      },
+      {
+        "minute": 78,
+        "homeXg": 0.67,
+        "awayXg": 1.49
+      },
+      {
+        "minute": 79,
+        "homeXg": 0.71,
+        "awayXg": 1.49
+      },
+      {
+        "minute": 81,
+        "homeXg": 0.71,
+        "awayXg": 1.5
+      },
+      {
+        "minute": 83,
+        "homeXg": 0.76,
+        "awayXg": 1.5
+      },
+      {
+        "minute": 86,
+        "homeXg": 0.8,
+        "awayXg": 1.5
+      },
+      {
+        "minute": 87,
+        "homeXg": 0.82,
+        "awayXg": 1.5
+      },
+      {
+        "minute": 92,
+        "homeXg": 0.85,
+        "awayXg": 1.5
+      }
+    ],
+    "momentum": [
+      {
+        "minute": 1,
+        "value": 11.0
+      },
+      {
+        "minute": 2,
+        "value": 16.0
+      },
+      {
+        "minute": 3,
+        "value": 38.0
+      },
+      {
+        "minute": 4,
+        "value": 33.0
+      },
+      {
+        "minute": 5,
+        "value": 81.0
+      },
+      {
+        "minute": 6,
+        "value": 60.0
+      },
+      {
+        "minute": 7,
+        "value": -5.0
+      },
+      {
+        "minute": 8,
+        "value": -65.0
+      },
+      {
+        "minute": 9,
+        "value": -81.0
+      },
+      {
+        "minute": 10,
+        "value": -54.0
+      },
+      {
+        "minute": 11,
+        "value": -49.0
+      },
+      {
+        "minute": 12,
+        "value": -38.0
+      },
+      {
+        "minute": 13,
+        "value": -5.0
+      },
+      {
+        "minute": 14,
+        "value": -11.0
+      },
+      {
+        "minute": 15,
+        "value": -33.0
+      },
+      {
+        "minute": 16,
+        "value": -43.0
+      },
+      {
+        "minute": 17,
+        "value": -49.0
+      },
+      {
+        "minute": 18,
+        "value": -33.0
+      },
+      {
+        "minute": 19,
+        "value": -38.0
+      },
+      {
+        "minute": 20,
+        "value": -5.0
+      },
+      {
+        "minute": 21,
+        "value": 16.0
+      },
+      {
+        "minute": 22,
+        "value": 33.0
+      },
+      {
+        "minute": 23,
+        "value": 8.0
+      },
+      {
+        "minute": 24,
+        "value": 3.0
+      },
+      {
+        "minute": 25,
+        "value": -3.0
+      },
+      {
+        "minute": 26,
+        "value": 0.0
+      },
+      {
+        "minute": 27,
+        "value": -5.0
+      },
+      {
+        "minute": 28,
+        "value": -11.0
+      },
+      {
+        "minute": 29,
+        "value": -11.0
+      },
+      {
+        "minute": 30,
+        "value": 24.0
+      },
+      {
+        "minute": 31,
+        "value": 14.0
+      },
+      {
+        "minute": 32,
+        "value": 14.0
+      },
+      {
+        "minute": 33,
+        "value": -16.0
+      },
+      {
+        "minute": 34,
+        "value": 16.0
+      },
+      {
+        "minute": 35,
+        "value": 30.0
+      },
+      {
+        "minute": 36,
+        "value": 30.0
+      },
+      {
+        "minute": 37,
+        "value": -3.0
+      },
+      {
+        "minute": 38,
+        "value": -16.0
+      },
+      {
+        "minute": 39,
+        "value": -27.0
+      },
+      {
+        "minute": 40,
+        "value": 5.0
+      },
+      {
+        "minute": 41,
+        "value": 5.0
+      },
+      {
+        "minute": 42,
+        "value": 5.0
+      },
+      {
+        "minute": 43,
+        "value": -11.0
+      },
+      {
+        "minute": 44,
+        "value": -14.0
+      },
+      {
+        "minute": 45,
+        "value": -14.0
+      },
+      {
+        "minute": 45,
+        "value": 6.0
+      },
+      {
+        "minute": 46,
+        "value": 16.0
+      },
+      {
+        "minute": 47,
+        "value": 87.0
+      },
+      {
+        "minute": 48,
+        "value": 81.0
+      },
+      {
+        "minute": 49,
+        "value": 49.0
+      },
+      {
+        "minute": 50,
+        "value": -5.0
+      },
+      {
+        "minute": 51,
+        "value": 30.0
+      },
+      {
+        "minute": 52,
+        "value": 16.0
+      },
+      {
+        "minute": 53,
+        "value": 0.0
+      },
+      {
+        "minute": 54,
+        "value": -14.0
+      },
+      {
+        "minute": 55,
+        "value": 11.0
+      },
+      {
+        "minute": 56,
+        "value": 16.0
+      },
+      {
+        "minute": 57,
+        "value": 5.0
+      },
+      {
+        "minute": 58,
+        "value": 11.0
+      },
+      {
+        "minute": 59,
+        "value": 16.0
+      },
+      {
+        "minute": 60,
+        "value": 11.0
+      },
+      {
+        "minute": 61,
+        "value": 11.0
+      },
+      {
+        "minute": 62,
+        "value": 5.0
+      },
+      {
+        "minute": 63,
+        "value": -27.0
+      },
+      {
+        "minute": 64,
+        "value": -27.0
+      },
+      {
+        "minute": 65,
+        "value": -22.0
+      },
+      {
+        "minute": 66,
+        "value": -3.0
+      },
+      {
+        "minute": 67,
+        "value": -14.0
+      },
+      {
+        "minute": 68,
+        "value": -30.0
+      },
+      {
+        "minute": 69,
+        "value": -16.0
+      },
+      {
+        "minute": 70,
+        "value": -68.0
+      },
+      {
+        "minute": 71,
+        "value": -73.0
+      },
+      {
+        "minute": 72,
+        "value": -73.0
+      },
+      {
+        "minute": 73,
+        "value": -41.0
+      },
+      {
+        "minute": 74,
+        "value": -41.0
+      },
+      {
+        "minute": 75,
+        "value": -41.0
+      },
+      {
+        "minute": 76,
+        "value": -22.0
+      },
+      {
+        "minute": 77,
+        "value": -73.0
+      },
+      {
+        "minute": 78,
+        "value": -90.0
+      },
+      {
+        "minute": 79,
+        "value": -79.0
+      },
+      {
+        "minute": 80,
+        "value": -19.0
+      },
+      {
+        "minute": 81,
+        "value": -19.0
+      },
+      {
+        "minute": 82,
+        "value": -19.0
+      },
+      {
+        "minute": 83,
+        "value": 11.0
+      },
+      {
+        "minute": 84,
+        "value": 11.0
+      },
+      {
+        "minute": 85,
+        "value": -5.0
+      },
+      {
+        "minute": 86,
+        "value": 22.0
+      },
+      {
+        "minute": 87,
+        "value": 38.0
+      },
+      {
+        "minute": 88,
+        "value": 54.0
+      },
+      {
+        "minute": 89,
+        "value": 5.0
+      },
+      {
+        "minute": 90,
+        "value": 0.0
+      },
+      {
+        "minute": 90,
+        "value": -14.0
+      }
+    ],
+    "passAcc": {
+      "home": 81.0,
+      "away": 86.0
+    },
+    "boxTouches": {
+      "home": 9,
+      "away": 11
+    },
+    "duelsWon": {
+      "home": 34,
+      "away": 31
+    },
+    "dribbles": {
+      "home": 3,
+      "away": 9
+    }
+  },
+  "home": {
+    "slug": "universitatea-craiova",
+    "name": "Universitatea Craiova",
+    "nameTh": "อูนิเวอร์ซิตาเตีย ไครโอวา",
+    "shortName": "UCR",
+    "logo": "https://img.uefa.com/imgml/TP/teams/logos/70x70/2606501.png",
+    "color": "#1080C8",
+    "goals": 1,
+    "xg": 0.85,
+    "formation": "3-4-3",
+    "manager": "Filipe Coelho",
+    "lineup": [
+      {
+        "name": "Laurențiu Popescu",
+        "number": 21,
+        "position": "GK",
+        "rating": 6.54,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 10.0,
+        "y": 50.0
+      },
+      {
+        "name": "Oleksandr Romanchuk",
+        "number": 3,
+        "position": "DF",
+        "rating": 7.12,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 35.7,
+        "y": 21.0
+      },
+      {
+        "name": "Nikola Stevanović",
+        "number": 24,
+        "position": "DF",
+        "rating": 7.08,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 35.7,
+        "y": 50.0
+      },
+      {
+        "name": "Vladimir Screciu",
+        "number": 6,
+        "position": "DF",
+        "rating": 7.04,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 35.7,
+        "y": 79.0
+      },
+      {
+        "name": "Teles",
+        "number": 23,
+        "position": "MF",
+        "rating": 7.7,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 61.3,
+        "y": 12.5
+      },
+      {
+        "name": "João Lameira",
+        "number": 16,
+        "position": "MF",
+        "rating": 6.45,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 75,
+        "x": 61.3,
+        "y": 37.5
+      },
+      {
+        "name": "Tudor Băluță",
+        "number": 8,
+        "position": "MF",
+        "rating": 6.9,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 61.3,
+        "y": 62.5
+      },
+      {
+        "name": "Nicușor Bancu",
+        "number": 11,
+        "position": "MF",
+        "rating": 6.91,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 61.3,
+        "y": 87.5
+      },
+      {
+        "name": "Alexandru Cicâldau",
+        "number": 20,
+        "position": "MF",
+        "rating": 7.92,
+        "goals": 0,
+        "assists": 1,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 85,
+        "x": 87.0,
+        "y": 21.0
+      },
+      {
+        "name": "Assad Al Hamlawi",
+        "number": 9,
+        "position": "FW",
+        "rating": 7.76,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 75,
+        "x": 87.0,
+        "y": 50.0
+      },
+      {
+        "name": "Ștefan Baiaram",
+        "number": 10,
+        "position": "FW",
+        "rating": 6.42,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 70,
+        "x": 87.0,
+        "y": 79.0
+      }
+    ],
+    "bench": [
+      {
+        "name": "David Matei",
+        "number": 30,
+        "position": "MF",
+        "rating": 6.57,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 70,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Alexandru Crețu",
+        "number": 4,
+        "position": "MF",
+        "rating": 6.26,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 75,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Simon Elisor",
+        "number": 22,
+        "position": "FW",
+        "rating": 6.12,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 75,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Luca Băsceanu",
+        "number": 29,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 85,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Alexandru Maxim",
+        "number": 1,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Răzvan Sava",
+        "number": 90,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Baptiste Roux",
+        "number": 5,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Ronaldo Webster",
+        "number": 31,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Heri Tavares",
+        "number": 19,
+        "position": "MF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Steven Nsimba",
+        "number": 7,
+        "position": "FW",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      }
+    ]
+  },
+  "away": {
+    "slug": "getafe",
+    "name": "Getafe",
+    "nameTh": "เคตาเฟ",
+    "shortName": "GET",
+    "logo": "/logos/getafe.svg",
+    "color": "#005999",
+    "goals": 1,
+    "xg": 1.5,
+    "formation": "4-2-3-1",
+    "manager": "José Bordalás",
+    "lineup": [
+      {
+        "name": "David Soria",
+        "number": 13,
+        "position": "GK",
+        "rating": 6.21,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 10.0,
+        "y": 50.0
+      },
+      {
+        "name": "Andrés García",
+        "number": 21,
+        "position": "DF",
+        "rating": 7.25,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 46,
+        "x": 29.2,
+        "y": 87.5
+      },
+      {
+        "name": "Djené",
+        "number": 2,
+        "position": "DF",
+        "rating": 7.41,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 62.5
+      },
+      {
+        "name": "Jean Ives Valou",
+        "number": 26,
+        "position": "DF",
+        "rating": 6.22,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 29.2,
+        "y": 37.5
+      },
+      {
+        "name": "Davinchi",
+        "number": 3,
+        "position": "DF",
+        "rating": 6.53,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 60,
+        "x": 29.2,
+        "y": 12.5
+      },
+      {
+        "name": "Nemanja Gudelj",
+        "number": 8,
+        "position": "MF",
+        "rating": 7.24,
+        "goals": 1,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 48.5,
+        "y": 70.0
+      },
+      {
+        "name": "Francho Serrano",
+        "number": 16,
+        "position": "MF",
+        "rating": 7.44,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 48.5,
+        "y": 30.0
+      },
+      {
+        "name": "Ramón Terrats",
+        "number": 11,
+        "position": "MF",
+        "rating": 6.91,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 82,
+        "x": 67.8,
+        "y": 83.7
+      },
+      {
+        "name": "Mario Martín",
+        "number": 6,
+        "position": "MF",
+        "rating": 6.35,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": 69,
+        "x": 67.8,
+        "y": 50.0
+      },
+      {
+        "name": "Martín Satriano",
+        "number": 10,
+        "position": "FW",
+        "rating": 7.16,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 67.8,
+        "y": 16.3
+      },
+      {
+        "name": "Borja Mayoral",
+        "number": 9,
+        "position": "FW",
+        "rating": 6.99,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null,
+        "x": 87.0,
+        "y": 50.0
+      }
+    ],
+    "bench": [
+      {
+        "name": "Kiko",
+        "number": 17,
+        "position": "DF",
+        "rating": 6.54,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 46,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Johan Mojica",
+        "number": 22,
+        "position": "DF",
+        "rating": 6.47,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": true,
+        "redCard": false,
+        "subbedInMin": 60,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Alberto Risco",
+        "number": 28,
+        "position": "MF",
+        "rating": 6.03,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 69,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Sebastián Boselli",
+        "number": 15,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": 82,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Diego Ferrer",
+        "number": 35,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Jirí Letácek",
+        "number": 1,
+        "position": "GK",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Abdelkabir Abqar",
+        "number": 5,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      },
+      {
+        "name": "Saba Sazonov",
+        "number": 4,
+        "position": "DF",
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "yellowCard": false,
+        "redCard": false,
+        "subbedInMin": null,
+        "subbedOutMin": null
+      }
+    ]
+  },
+  "sources": {
+    "uefaMatchCentre": "https://www.uefa.com/uefaconferenceleague/match/2050321/",
+    "fotmob": "https://www.fotmob.com/en-GB/matches/getafe-vs-universitatea-craiova/1iu0cxwp#6112505"
+  }
+}
