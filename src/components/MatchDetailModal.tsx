@@ -43,6 +43,46 @@ export interface MatchDetailModalProps {
   onClose: () => void;
 }
 
+function MatchTeamHeading({
+  team,
+  name,
+  side,
+  onClose,
+}: {
+  team: MatchDetailData["home"];
+  name: string;
+  side: "home" | "away";
+  onClose: () => void;
+}) {
+  const className = side === "home"
+    ? "group flex flex-col items-end gap-1.5 text-right sm:flex-row sm:items-center sm:justify-end sm:gap-3"
+    : "group flex flex-col items-start gap-1.5 text-left sm:flex-row-reverse sm:items-center sm:justify-end sm:gap-3";
+
+  const content = (
+    <>
+      <div>
+        <div className="font-display text-base font-bold text-white group-hover:text-[#ff9c97] sm:text-xl">
+          {name}
+        </div>
+        {team.formation && <div className="text-[11px] text-white/60">{team.formation}</div>}
+      </div>
+      {team.logo && (
+        <img
+          src={team.logo}
+          alt={name}
+          width={44}
+          height={44}
+          className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
+        />
+      )}
+    </>
+  );
+
+  return team.external
+    ? <div className={className}>{content}</div>
+    : <Link href={`/${team.slug}/`} onClick={onClose} className={className}>{content}</Link>;
+}
+
 type ModalTab =
   | "facts"
   | "lineups"
@@ -681,7 +721,17 @@ export function MatchDetailModal({
     "away"
   );
 
-  const fbrefUrl = `https://fbref.com/en/comps/12/schedule/La-Liga-Scores-and-Fixtures`;
+  const sourceLinks = data?.sources
+    ? [
+        { url: data.sources.uefaMatchCentre, label: lang === "th" ? "รายงานแมตช์ UEFA" : "UEFA match report" },
+        { url: data.sources.fotmob, label: lang === "th" ? "สถิติ FotMob" : "FotMob statistics" },
+      ]
+    : [
+        {
+          url: "https://fbref.com/en/comps/12/schedule/La-Liga-Scores-and-Fixtures",
+          label: lang === "th" ? "โปรแกรมแข่ง FBref" : "FBref fixture list",
+        },
+      ];
 
   return (
     <div
@@ -784,30 +834,7 @@ export function MatchDetailModal({
           ) : (
             <>
               <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
-                {/* Home */}
-                <Link
-                  href={`/${data.home.slug}/`}
-                  onClick={onClose}
-                  className="group flex flex-col items-end gap-1.5 text-right sm:flex-row sm:items-center sm:justify-end sm:gap-3"
-                >
-                  <div>
-                    <div className="font-display text-base font-bold text-white group-hover:text-[#ff9c97] sm:text-xl">
-                      {homeName}
-                    </div>
-                    {data.home.formation && (
-                      <div className="text-[11px] text-white/60">{data.home.formation}</div>
-                    )}
-                  </div>
-                  {data.home.logo && (
-                    <img
-                      src={data.home.logo}
-                      alt={homeName}
-                      width={44}
-                      height={44}
-                      className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
-                    />
-                  )}
-                </Link>
+                <MatchTeamHeading team={data.home} name={homeName} side="home" onClose={onClose} />
 
                 {/* Score / Kickoff */}
                 <div className="flex flex-col items-center text-center">
@@ -840,30 +867,7 @@ export function MatchDetailModal({
                   ) : null}
                 </div>
 
-                {/* Away */}
-                <Link
-                  href={`/${data.away.slug}/`}
-                  onClick={onClose}
-                  className="group flex flex-col-reverse items-start gap-1.5 text-left sm:flex-row sm:items-center sm:gap-3"
-                >
-                  {data.away.logo && (
-                    <img
-                      src={data.away.logo}
-                      alt={awayName}
-                      width={44}
-                      height={44}
-                      className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
-                    />
-                  )}
-                  <div>
-                    <div className="font-display text-base font-bold text-white group-hover:text-[#ff9c97] sm:text-xl">
-                      {awayName}
-                    </div>
-                    {data.away.formation && (
-                      <div className="text-[11px] text-white/60">{data.away.formation}</div>
-                    )}
-                  </div>
-                </Link>
+                <MatchTeamHeading team={data.away} name={awayName} side="away" onClose={onClose} />
               </div>
 
               {/* Venue / Attendance / Referee strip */}
@@ -2379,7 +2383,7 @@ export function MatchDetailModal({
           )}
         </div>
 
-        {/* Footer with FBref link */}
+        {/* Match sources */}
         <div
           className="flex items-center justify-between border-t px-4 py-3 text-xs sm:px-6"
           style={{
@@ -2387,15 +2391,20 @@ export function MatchDetailModal({
             borderColor: "var(--border)",
           }}
         >
-          <a
-            href={fbrefUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-[var(--brand)] hover:underline"
-          >
-            <span>Match report on fbref</span>
-            <ExternalLink size={13} />
-          </a>
+          <div className="flex flex-wrap gap-x-3 gap-y-1">
+            {sourceLinks.map(({ url, label }) => url && (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-[var(--brand)] hover:underline"
+              >
+                <span>{label}</span>
+                <ExternalLink size={13} />
+              </a>
+            ))}
+          </div>
           <button
             type="button"
             onClick={onClose}

@@ -43,7 +43,7 @@ from la_liga_config import (
     write_json,
 )
 
-FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/scrape"
 UA = "LaLigaStatsPipeline/1.0 (+https://laligastats.pages.dev)"
 
 

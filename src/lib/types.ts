@@ -404,7 +404,7 @@ export interface MatchShotEvent {
   player: string;
   x: number;
   y: number;
-  xg: number;
+  xg: number | null;
   outcome: "goal" | "saved" | "missed" | "blocked" | "post";
   ownGoal?: boolean;
   bodyPart?: string;
@@ -497,6 +497,7 @@ export interface MatchDetailData {
   venue?: string | null;
   attendance?: number | null;
   referee?: string | null;
+  sources?: { uefaMatchCentre?: string; fotmob?: string };
   status: "played" | "scheduled" | "postponed" | "live";
   home: {
     slug: string;
@@ -507,6 +508,7 @@ export interface MatchDetailData {
     color?: string;
     goals: number | null;
     xg?: number | null;
+    external?: boolean;
     formation?: string | null;
     manager?: string | null;
     lineup?: MatchLineupPlayer[];
@@ -521,6 +523,7 @@ export interface MatchDetailData {
     color?: string;
     goals: number | null;
     xg?: number | null;
+    external?: boolean;
     formation?: string | null;
     manager?: string | null;
     lineup?: MatchLineupPlayer[];

@@ -1060,7 +1060,11 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         )
                     extra_comp_matches_2627.append(em_row)
 
-                    if comp_grp == "europe" and played and gf is not None and ga is not None:
+                    if (
+                        comp_grp == "europe"
+                        and str(sm.get("round") or "").casefold() == "league phase"
+                        and played and gf is not None and ga is not None
+                    ):
                         short_comp = (
                             "UCL" if "Champions" in comp_label
                             else ("UEL" if "Europa" in comp_label else ("UECL" if "Conference" in comp_label else "Super Cup"))

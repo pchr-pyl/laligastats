@@ -31,7 +31,7 @@ from la_liga_config import (
     norm_name,
 )
 
-FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/scrape"
 UA = "LaLigaStatsPipeline/1.0 (+https://laligastats.pages.dev)"
 MARQUEE_SLUGS = {"barcelona", "real-madrid", "atletico-madrid", "athletic-club", "real-betis", "sevilla", "villarreal", "real-sociedad"}
 

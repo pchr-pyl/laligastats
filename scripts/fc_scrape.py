@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from la_liga_config import env_flag, load_dotenv_local
 
-FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/scrape"
 UA = "LaLigaStatsPipeline/1.0 (+https://laligastats.pages.dev)"
 
 

@@ -52,7 +52,7 @@ FOTMOB_LA_LIGA_LEAGUE_ID = 87
 FOTMOB_LEAGUE_URL = "https://www.fotmob.com/api/leagues?id=87"
 FOTMOB_MATCH_URL_TMPL = "https://www.fotmob.com/api/matchDetails?matchId={match_id}"
 
-FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/scrape"
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -316,7 +316,11 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(content, dict):
         return None
 
-    home_id = (general or {}).get("homeTeam", {}).get("id")
+    teams = {
+        str(team_id): side
+        for side in ("home", "away")
+        if (team_id := (general or {}).get(f"{side}Team", {}).get("id")) is not None
+    }
 
     shots_out: list[dict[str, Any]] = []
     shotmap = content.get("shotmap") or {}
@@ -325,13 +329,19 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
         for sh in raw_shots:
             if not isinstance(sh, dict):
                 continue
-            tid = sh.get("teamId")
-            side = "home" if (home_id is not None and tid == home_id) else "away"
+            side = teams.get(str(sh.get("teamId")))
             xg_val = sh.get("expectedGoals")
-            if sh.get("x") is None or sh.get("y") is None or xg_val in (None, ""):
+            own_goal = sh.get("isOwnGoal") is True
+            if side is None or sh.get("x") is None or sh.get("y") is None:
                 continue
-            raw_x = float(sh["x"])
-            raw_y = float(sh["y"])
+            if own_goal:
+                # FotMob's shot belongs to the defending player, but the goal
+                # counts for the opponent and is located at the opposite end.
+                side = "away" if side == "home" else "home"
+            elif xg_val in (None, ""):
+                continue
+            raw_x = 105.0 - float(sh["x"]) if own_goal else float(sh["x"])
+            raw_y = 68.0 - float(sh["y"]) if own_goal else float(sh["y"])
             nx = round2(_clamp((raw_x / 105.0) * 100.0, 0.0, 100.0))
             ny = round2(_clamp((raw_y / 68.0) * 100.0, 0.0, 100.0))
             ev_type = str(sh.get("eventType") or "").lower()
@@ -352,17 +362,20 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
                     "player": str(sh.get("playerName") or "Unknown"),
                     "x": nx,
                     "y": ny,
-                    "xg": float(xg_val),
-                    **({"ownGoal": True} if sh.get("isOwnGoal") else {}),
+                    "xg": float(xg_val) if xg_val not in (None, "") else None,
+                    **({"ownGoal": True} if own_goal else {}),
                     "outcome": outcome,
                     "bodyPart": str(sh.get("shotType") or ""),
                     "situation": str(sh.get("situation") or ""),
                 }
             )
     shots_out.sort(key=lambda s: s["minute"])
+    xg_shots = [shot for shot in shots_out if not shot.get("ownGoal")]
+    raw_xg_shots = sum(
+        isinstance(shot, dict) and shot.get("isOwnGoal") is not True for shot in raw_shots or []
+    )
     xg_flow = (
-        _build_xg_flow_from_shots(shots_out)
-        if shots_out and len(shots_out) == len(raw_shots) else None
+        _build_xg_flow_from_shots(xg_shots) if xg_shots and len(xg_shots) == raw_xg_shots else None
     )
 
     momentum_out: list[dict[str, Any]] = []
@@ -396,9 +409,13 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
                 hv, av = _parse_stat_pair(vals[0], vals[1])
                 if hv is None or av is None:
                     continue
-                if "accurate_passes" in key or "pass_accuracy" in key:
-                    if hv <= 100 and av <= 100:
-                        extracted_stats["passAcc"] = {"home": round2(float(hv)), "away": round2(float(av))}
+                if "accurate_passes" in key:
+                    percentages = [re.search(r"(\d+(?:\.\d+)?)%", str(value)) for value in vals[:2]]
+                    home_pct, away_pct = [float(pct[1]) if pct else None for pct in percentages]
+                    if home_pct is not None and away_pct is not None:
+                        extracted_stats["passAcc"] = {"home": round2(home_pct), "away": round2(away_pct)}
+                elif "pass_accuracy" in key and hv <= 100 and av <= 100:
+                    extracted_stats["passAcc"] = {"home": round2(hv), "away": round2(av)}
                 elif "touches_opp_box" in key:
                     extracted_stats["boxTouches"] = {"home": int(round(hv)), "away": int(round(av))}
                 elif "duel_won" in key or "duels_won" in key:
