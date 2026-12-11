@@ -3,17 +3,17 @@
   "league": "La Liga",
   "whoscoredTournamentId": 4,
   "fotmobLeagueId": 87,
-  "fetchedAt": "2026-12-08T02:44:52.153464+00:00",
+  "fetchedAt": "2026-12-11T22:44:05.306519+00:00",
   "sourceMode": "auto",
-  "playedMatches": 151,
-  "mappedMatches": 151,
+  "playedMatches": 152,
+  "mappedMatches": 152,
   "whoscoredAvailable": false,
   "whoscoredReason": "no_whoscored_fixture_overlap(links=0)",
   "fotmobAvailable": false,
   "fotmobReason": "http_404",
   "sourceBreakdown": {
     "whoscored+fotmob": 0,
-    "fotmob": 0,
+    "fotmob": 1,
     "whoscored": 0,
     "none": 151
   },
@@ -1829,6 +1829,17 @@
       "source": null,
       "sofascoreId": 16462511,
       "sourceMode": "sofascore"
+    },
+    "20262027-mw16-elc-sev-153": {
+      "matchId": "20262027-mw16-elc-sev-153",
+      "matchKey": "2026-12-11|elche|sevilla",
+      "date": "2026-12-11",
+      "homeSlug": "elche",
+      "awaySlug": "sevilla",
+      "whoscoredId": null,
+      "fotmobId": "5868164",
+      "source": "fotmob",
+      "sourceMode": "fotmob"
     }
   }
 }

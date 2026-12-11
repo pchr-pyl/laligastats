@@ -123,6 +123,22 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
             apply_positions(parsed[side]["lineup"], side)
             apply_positions(parsed[side]["bench"], side)
 
+        result_url = pp.get("officialResultSource")
+        confirmed_result = (
+            result_url
+            and match_obj.get("status") == "FullTime"
+            and str(match_obj.get("date", ""))[:10] == match_data.get("date")
+            and all(match_obj.get(f"{side}_score") == match_data[side]["goals"] for side in ("home", "away"))
+        )
+        supplement = (pp.get("fotmobSupplement") or {}) if confirmed_result else {}
+        fotmob_players = supplement.get("players") or {}
+        for side in ("home", "away"):
+            roster = fotmob_players.get(side, {})
+            for person in parsed[side]["lineup"] + parsed[side]["bench"]:
+                position = roster.get(str(person.get("number")), {}).get("position")
+                if position:
+                    person["position"] = position
+
         # Build players[] rows for players who actually appeared
         players: list[dict[str, Any]] = []
         for side in ("home", "away"):
@@ -175,6 +191,9 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
                         "rating": None,
                     }
                 )
+                player_stats = fotmob_players.get(side, {}).get(str(p.get("number")), {}).get("stats")
+                if player_stats:
+                    players[-1].update(player_stats)
 
         for side in ("home", "away"):
             m_side = match_data.get(side) or {}
@@ -187,6 +206,9 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
                 m_side["lineup"] = p_side["lineup"]
             if p_side.get("bench"):
                 m_side["bench"] = p_side["bench"]
+            expected_goals = (supplement.get("expectedGoals") or {}).get(side)
+            if expected_goals is not None:
+                m_side["xg"] = expected_goals
             match_data[side] = m_side
 
         if parsed.get("venue"):
@@ -209,9 +231,16 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
         if parsed["home"].get("lineup") or parsed["away"].get("lineup"):
             prov["lineups"] = SOURCE_TAG
         if players:
-            prov["players"] = SOURCE_TAG
+            prov["players"] = "laliga+fotmob" if fotmob_players else SOURCE_TAG
         if parsed["home"].get("formation") or parsed["away"].get("formation"):
             prov["formation"] = SOURCE_TAG
+        if confirmed_result:
+            prov["score"] = SOURCE_TAG
+            match_data.setdefault("sources", {})["laliga"] = result_url
+        if supplement.get("url"):
+            match_data.setdefault("sources", {})["fotmob"] = supplement["url"]
+        if supplement.get("expectedGoals"):
+            prov["xg"] = "fotmob"
         match_data["provenance"] = prov
 
         # Preserve existing real tactical payload
