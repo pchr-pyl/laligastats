@@ -411,19 +411,28 @@ export interface MatchShotEvent {
   situation?: string;
 }
 
-export interface PassNetworkNode {
+interface PassNetworkPlayer {
   id: string;
   name: string;
   number?: number;
+  passes: number;
+}
+
+export interface PassNetworkNode extends PassNetworkPlayer {
   x: number;
   y: number;
-  passes: number;
 }
 
 export interface PassNetworkEdge {
   from: string;
   to: string;
   count: number;
+}
+
+export interface PassDistributionTeam {
+  nodes: Array<PassNetworkPlayer & { number: number }>;
+  edges: PassNetworkEdge[];
+  unpairedPasses: number;
 }
 
 export interface TacticalDefensiveTeam {
@@ -457,8 +466,14 @@ export interface MatchTacticalData {
   available?: boolean;
   source?: "whoscored" | "fotmob" | "whoscored+fotmob" | "model" | string | null;
   passNetwork?: {
+    layout?: "pitch";
     home: { nodes: PassNetworkNode[]; edges: PassNetworkEdge[] };
     away: { nodes: PassNetworkNode[]; edges: PassNetworkEdge[] };
+  } | {
+    layout: "distribution";
+    sourceUrl: string;
+    home: PassDistributionTeam;
+    away: PassDistributionTeam;
   } | null;
   shots?: MatchShotEvent[] | null;
   xgFlow?: Array<{
@@ -497,7 +512,8 @@ export interface MatchDetailData {
   venue?: string | null;
   attendance?: number | null;
   referee?: string | null;
-  sources?: { uefaMatchCentre?: string; fotmob?: string };
+  behindClosedDoors?: boolean;
+  sources?: { uefaMatchCentre?: string; fotmob?: string; attendanceContext?: string };
   status: "played" | "scheduled" | "postponed" | "live";
   home: {
     slug: string;
@@ -533,7 +549,7 @@ export interface MatchDetailData {
     minute: number;
     extraMinute?: number | null;
     team: "home" | "away";
-    type: "goal" | "own_goal" | "penalty" | "yellow" | "red" | "sub";
+    type: "goal" | "own_goal" | "penalty" | "penalty_saved" | "yellow" | "red" | "sub";
     player: string;
     assistOrSub?: string | null;
   }>;

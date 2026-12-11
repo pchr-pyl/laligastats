@@ -19,6 +19,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { fetchMatchDetail } from "@/lib/data";
+import { t } from "@/lib/i18n";
 import {
   formatBkkTime,
   formatDateShort,
@@ -33,6 +34,7 @@ import type {
   MatchShotEvent,
   MatchStatComparison,
   PassNetworkNode,
+  PassDistributionTeam,
   PassNetworkEdge,
 } from "@/lib/types";
 
@@ -351,6 +353,71 @@ function TacticalSourcePill({
       {lang === "th" ? "แหล่งข้อมูล: " : "Source: "}
       {label}
     </span>
+  );
+}
+
+function PassDistributionTable({
+  name,
+  team,
+  lang,
+}: {
+  name: string;
+  team: PassDistributionTeam;
+  lang: "en" | "th";
+}) {
+  const counts = new Map(team.edges.map(({ from, to, count }) => [`${from}:${to}`, count]));
+  const maxCount = Math.max(1, ...team.edges.map(({ count }) => count));
+  const scrollLabel = t(lang, "match.passingDistribution", { team: name });
+
+  return (
+    <section className="min-w-0 overflow-hidden rounded-xl border border-[var(--border)]">
+      <h4 className="px-3 py-2 font-semibold text-[var(--text)]">{name}</h4>
+      <div className="overflow-x-auto" role="region" tabIndex={0} aria-label={scrollLabel}>
+        <table className="w-full border-collapse whitespace-nowrap text-xs tabular-nums">
+          <thead className="bg-[var(--bg-secondary)] text-[var(--text)]">
+            <tr>
+              <th scope="col" className="sticky left-0 z-10 bg-[var(--bg-secondary)] px-3 py-1.5 text-left">
+                {t(lang, "match.passingFromTo")}
+              </th>
+              {team.nodes.map(({ id, number, name: player }) => (
+                <th key={id} scope="col" title={player} className="min-w-8 px-1.5 py-1.5 text-center">
+                  <span className="sr-only">{player} </span>{formatInt(number)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {team.nodes.map((from) => (
+              <tr key={from.id} className="border-t border-[var(--border-light)]">
+                <th scope="row" className="sticky left-0 z-10 bg-[var(--surface)] px-3 py-1 text-left font-medium">
+                  {formatInt(from.number)} {from.name}
+                </th>
+                {team.nodes.map((to) => {
+                  const count = counts.get(`${from.id}:${to.id}`) ?? 0;
+                  return (
+                    <td
+                      key={to.id}
+                      className="px-1.5 py-1 text-center"
+                      style={{
+                        backgroundColor: count ? `color-mix(in srgb, var(--info) ${(count / maxCount) * 28 + 5}%, transparent)` : undefined,
+                        color: count ? "var(--text)" : "var(--text-muted)",
+                      }}
+                    >
+                      {from.id === to.id ? "—" : formatInt(count)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {team.unpairedPasses > 0 && (
+        <p className="border-t border-[var(--border-light)] px-3 py-2 text-xs text-[var(--text-muted)]">
+          {t(lang, "match.passingUnpaired", { count: formatInt(team.unpairedPasses) })}
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -724,6 +791,7 @@ export function MatchDetailModal({
   const sourceLinks = data?.sources
     ? [
         { url: data.sources.uefaMatchCentre, label: lang === "th" ? "รายงานแมตช์ UEFA" : "UEFA match report" },
+        { url: data.sources.attendanceContext, label: t(lang, "match.rcCeltaReport") },
         { url: data.sources.fotmob, label: lang === "th" ? "สถิติ FotMob" : "FotMob statistics" },
       ]
     : [
@@ -882,6 +950,11 @@ export function MatchDetailModal({
                     <Users size={12} /> {formatInt(data.attendance)}
                   </span>
                 )}
+                {data.behindClosedDoors && (
+                  <span className="inline-flex items-center gap-1">
+                    <Users size={12} /> {t(lang, "match.behindClosedDoors")}
+                  </span>
+                )}
                 {data.referee && (
                   <span className="inline-flex items-center gap-1">
                     <Shield size={12} /> {data.referee}
@@ -985,11 +1058,13 @@ export function MatchDetailModal({
                                 ? "⚽ (P)"
                                 : ev.type === "own_goal"
                                   ? "⚽ (OG)"
-                                  : ev.type === "yellow"
-                                    ? "🟨"
-                                    : ev.type === "red"
-                                      ? "🟥"
-                                      : "⇄";
+                                  : ev.type === "penalty_saved"
+                                    ? t(lang, "match.penaltySaved")
+                                    : ev.type === "yellow"
+                                      ? "🟨"
+                                      : ev.type === "red"
+                                        ? "🟥"
+                                        : "⇄";
                           const minStr = ev.extraMinute
                             ? `${ev.minute}+${ev.extraMinute}'`
                             : `${ev.minute}'`;
@@ -1553,7 +1628,28 @@ export function MatchDetailModal({
 
                 return (
                   <div className="space-y-5">
-                    {hasPassNetwork && tactical.passNetwork ? (
+                    {tactical.passNetwork?.layout === "distribution" ? (
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="font-display font-bold text-[var(--text)]">
+                            {t(lang, "match.passNetwork")}
+                          </h3>
+                          <a
+                            className="text-xs font-semibold text-[var(--info)] underline underline-offset-2"
+                            href={tactical.passNetwork.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {t(lang, "match.passingUefaSource")}
+                          </a>
+                        </div>
+                        <p className="text-xs text-[var(--text-muted)]">
+                          {t(lang, "match.passingDistributionHelp")}
+                        </p>
+                        <PassDistributionTable name={homeName} team={tactical.passNetwork.home} lang={lang} />
+                        <PassDistributionTable name={awayName} team={tactical.passNetwork.away} lang={lang} />
+                      </div>
+                    ) : hasPassNetwork && tactical.passNetwork ? (
                       <>
                         {/* Overlay Mode Switcher — shown ONLY when pass network data exists */}
                         <div className="flex flex-wrap items-center justify-between gap-2">

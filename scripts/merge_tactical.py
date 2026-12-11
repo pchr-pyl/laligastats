@@ -6,8 +6,8 @@ Data-integrity rules:
 - Rejects any raw file whose source is `model`, `phase1_featured_model`, `estimated`,
   or `sofascore+model_passmap`.
 - Skips empty envelopes (no real non-empty tactical fields) and leaves `tactical: null`.
-- If a real tactical payload lacks `passNetwork`, keeps `passNetwork: null` (never preserves
-  stale model passmaps or labels `sofascore+model_passmap`).
+- If a real tactical payload lacks a pitch network, uses the official UEFA passing distribution
+  when cached. Otherwise `passNetwork` remains null.
 - Idempotently enriches `match.stats` with bilingual EN/TH tactical comparison bars when
   real values are present, preserving strict 2-decimal precision (`round2`) and exact integers.
 
@@ -200,6 +200,10 @@ def _extract_tactical_payload(raw_tact: dict[str, Any]) -> tuple[dict[str, Any] 
         for k in TACTICAL_FIELDS + ("shotMap",):
             if _is_non_empty(fm.get(k)):
                 merged[k] = fm[k]
+
+    uefa_network = raw_tact.get("uefaPassNetwork")
+    if not merged.get("passNetwork") and isinstance(uefa_network, dict):
+        merged["passNetwork"] = uefa_network
 
     if not merged:
         return None, None

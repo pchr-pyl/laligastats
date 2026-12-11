@@ -5,7 +5,8 @@
     "uefaMatch": "https://match.uefa.com/v5/matches/2050153",
     "uefaMatchCentre": "https://www.uefa.com/uefaeuropaleague/match/2050153/",
     "uefaLineups": "https://match.uefa.com/v5/matches/2050153/lineups",
-    "fotmob": "https://www.fotmob.com/en-GB/matches/marseille-vs-celta-vigo/2tx08b#6112276"
+    "fotmob": "https://www.fotmob.com/en-GB/matches/marseille-vs-celta-vigo/2tx08b#6112276",
+    "attendanceContext": "https://rccelta.es/en/equipo/actualidad/a-point-to-keep-believing-in-europe-olympique-de-marseille-1-1-celta/"
   },
   "report": {
     "id": "uefa-2050153",
@@ -36,6 +37,14 @@
       "tactical": null
     },
     "events": [
+      {
+        "minute": 29,
+        "extraMinute": null,
+        "team": "away",
+        "type": "penalty_saved",
+        "player": "Borja Iglesias",
+        "assistOrSub": null
+      },
       {
         "minute": 46,
         "extraMinute": null,
@@ -1745,7 +1754,9 @@
     },
     "sources": {
       "uefaMatchCentre": "https://www.uefa.com/uefaeuropaleague/match/2050153/",
-      "fotmob": "https://www.fotmob.com/en-GB/matches/marseille-vs-celta-vigo/2tx08b#6112276"
-    }
+      "fotmob": "https://www.fotmob.com/en-GB/matches/marseille-vs-celta-vigo/2tx08b#6112276",
+      "attendanceContext": "https://rccelta.es/en/equipo/actualidad/a-point-to-keep-believing-in-europe-olympique-de-marseille-1-1-celta/"
+    },
+    "behindClosedDoors": true
   }
 }

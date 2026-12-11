@@ -1154,7 +1154,1395 @@
   "tactical": {
     "available": true,
     "source": "fotmob",
-    "passNetwork": null,
+    "passNetwork": {
+      "layout": "distribution",
+      "sourceUrl": "https://www.uefa.com/newsfiles/UCL/2027/2049596_TPD.pdf",
+      "home": {
+        "nodes": [
+          {
+            "id": "41",
+            "name": "Dennis Seimen",
+            "number": 41,
+            "passes": 22
+          },
+          {
+            "id": "3",
+            "name": "Ramon Hendriks",
+            "number": 3,
+            "passes": 54
+          },
+          {
+            "id": "4",
+            "name": "Josha Vagnoman",
+            "number": 4,
+            "passes": 24
+          },
+          {
+            "id": "6",
+            "name": "Angelo Stiller",
+            "number": 6,
+            "passes": 68
+          },
+          {
+            "id": "7",
+            "name": "Maximilian Mittelstädt",
+            "number": 7,
+            "passes": 60
+          },
+          {
+            "id": "10",
+            "name": "Chris Führich",
+            "number": 10,
+            "passes": 38
+          },
+          {
+            "id": "11",
+            "name": "Bilal El Khannouss",
+            "number": 11,
+            "passes": 53
+          },
+          {
+            "id": "18",
+            "name": "Jamie Leweling",
+            "number": 18,
+            "passes": 19
+          },
+          {
+            "id": "21",
+            "name": "Grischa Prömel",
+            "number": 21,
+            "passes": 36
+          },
+          {
+            "id": "24",
+            "name": "Jeff Chabot",
+            "number": 24,
+            "passes": 56
+          },
+          {
+            "id": "26",
+            "name": "Deniz Undav",
+            "number": 26,
+            "passes": 19
+          },
+          {
+            "id": "9",
+            "name": "Ermedin Demirović",
+            "number": 9,
+            "passes": 4
+          },
+          {
+            "id": "17",
+            "name": "Dženan Pejčinović",
+            "number": 17,
+            "passes": 1
+          },
+          {
+            "id": "22",
+            "name": "Lorenz Assignon",
+            "number": 22,
+            "passes": 21
+          },
+          {
+            "id": "44",
+            "name": "Leo Sauer",
+            "number": 44,
+            "passes": 2
+          }
+        ],
+        "edges": [
+          {
+            "from": "41",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "41",
+            "to": "4",
+            "count": 1
+          },
+          {
+            "from": "41",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "41",
+            "to": "7",
+            "count": 1
+          },
+          {
+            "from": "41",
+            "to": "11",
+            "count": 3
+          },
+          {
+            "from": "41",
+            "to": "18",
+            "count": 1
+          },
+          {
+            "from": "41",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "41",
+            "to": "24",
+            "count": 10
+          },
+          {
+            "from": "41",
+            "to": "26",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "41",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "count": 10
+          },
+          {
+            "from": "3",
+            "to": "6",
+            "count": 5
+          },
+          {
+            "from": "3",
+            "to": "7",
+            "count": 5
+          },
+          {
+            "from": "3",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "11",
+            "count": 3
+          },
+          {
+            "from": "3",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "3",
+            "to": "21",
+            "count": 6
+          },
+          {
+            "from": "3",
+            "to": "24",
+            "count": 12
+          },
+          {
+            "from": "3",
+            "to": "26",
+            "count": 2
+          },
+          {
+            "from": "3",
+            "to": "22",
+            "count": 4
+          },
+          {
+            "from": "4",
+            "to": "41",
+            "count": 3
+          },
+          {
+            "from": "4",
+            "to": "3",
+            "count": 4
+          },
+          {
+            "from": "4",
+            "to": "11",
+            "count": 3
+          },
+          {
+            "from": "4",
+            "to": "18",
+            "count": 8
+          },
+          {
+            "from": "4",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "4",
+            "to": "24",
+            "count": 3
+          },
+          {
+            "from": "6",
+            "to": "41",
+            "count": 1
+          },
+          {
+            "from": "6",
+            "to": "3",
+            "count": 7
+          },
+          {
+            "from": "6",
+            "to": "4",
+            "count": 4
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "count": 14
+          },
+          {
+            "from": "6",
+            "to": "10",
+            "count": 11
+          },
+          {
+            "from": "6",
+            "to": "11",
+            "count": 8
+          },
+          {
+            "from": "6",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "6",
+            "to": "21",
+            "count": 8
+          },
+          {
+            "from": "6",
+            "to": "24",
+            "count": 5
+          },
+          {
+            "from": "6",
+            "to": "26",
+            "count": 4
+          },
+          {
+            "from": "6",
+            "to": "22",
+            "count": 2
+          },
+          {
+            "from": "6",
+            "to": "44",
+            "count": 1
+          },
+          {
+            "from": "7",
+            "to": "41",
+            "count": 2
+          },
+          {
+            "from": "7",
+            "to": "3",
+            "count": 6
+          },
+          {
+            "from": "7",
+            "to": "6",
+            "count": 16
+          },
+          {
+            "from": "7",
+            "to": "10",
+            "count": 9
+          },
+          {
+            "from": "7",
+            "to": "11",
+            "count": 6
+          },
+          {
+            "from": "7",
+            "to": "18",
+            "count": 1
+          },
+          {
+            "from": "7",
+            "to": "21",
+            "count": 5
+          },
+          {
+            "from": "7",
+            "to": "24",
+            "count": 10
+          },
+          {
+            "from": "7",
+            "to": "26",
+            "count": 1
+          },
+          {
+            "from": "7",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "7",
+            "to": "22",
+            "count": 2
+          },
+          {
+            "from": "7",
+            "to": "44",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "3",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "4",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "6",
+            "count": 10
+          },
+          {
+            "from": "10",
+            "to": "7",
+            "count": 7
+          },
+          {
+            "from": "10",
+            "to": "11",
+            "count": 11
+          },
+          {
+            "from": "10",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "10",
+            "to": "24",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "26",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "3",
+            "count": 4
+          },
+          {
+            "from": "11",
+            "to": "4",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "6",
+            "count": 8
+          },
+          {
+            "from": "11",
+            "to": "7",
+            "count": 10
+          },
+          {
+            "from": "11",
+            "to": "10",
+            "count": 7
+          },
+          {
+            "from": "11",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "11",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "11",
+            "to": "24",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "26",
+            "count": 4
+          },
+          {
+            "from": "11",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "22",
+            "count": 8
+          },
+          {
+            "from": "18",
+            "to": "3",
+            "count": 2
+          },
+          {
+            "from": "18",
+            "to": "4",
+            "count": 3
+          },
+          {
+            "from": "18",
+            "to": "6",
+            "count": 3
+          },
+          {
+            "from": "18",
+            "to": "7",
+            "count": 1
+          },
+          {
+            "from": "18",
+            "to": "10",
+            "count": 4
+          },
+          {
+            "from": "18",
+            "to": "11",
+            "count": 3
+          },
+          {
+            "from": "18",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "18",
+            "to": "22",
+            "count": 2
+          },
+          {
+            "from": "21",
+            "to": "41",
+            "count": 3
+          },
+          {
+            "from": "21",
+            "to": "3",
+            "count": 5
+          },
+          {
+            "from": "21",
+            "to": "4",
+            "count": 4
+          },
+          {
+            "from": "21",
+            "to": "6",
+            "count": 6
+          },
+          {
+            "from": "21",
+            "to": "7",
+            "count": 4
+          },
+          {
+            "from": "21",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "21",
+            "to": "11",
+            "count": 6
+          },
+          {
+            "from": "21",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "21",
+            "to": "24",
+            "count": 3
+          },
+          {
+            "from": "21",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "24",
+            "to": "41",
+            "count": 6
+          },
+          {
+            "from": "24",
+            "to": "3",
+            "count": 14
+          },
+          {
+            "from": "24",
+            "to": "6",
+            "count": 8
+          },
+          {
+            "from": "24",
+            "to": "7",
+            "count": 12
+          },
+          {
+            "from": "24",
+            "to": "10",
+            "count": 3
+          },
+          {
+            "from": "24",
+            "to": "11",
+            "count": 6
+          },
+          {
+            "from": "24",
+            "to": "21",
+            "count": 4
+          },
+          {
+            "from": "24",
+            "to": "26",
+            "count": 2
+          },
+          {
+            "from": "24",
+            "to": "44",
+            "count": 1
+          },
+          {
+            "from": "26",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "26",
+            "to": "10",
+            "count": 4
+          },
+          {
+            "from": "26",
+            "to": "11",
+            "count": 6
+          },
+          {
+            "from": "26",
+            "to": "18",
+            "count": 2
+          },
+          {
+            "from": "26",
+            "to": "21",
+            "count": 3
+          },
+          {
+            "from": "26",
+            "to": "24",
+            "count": 2
+          },
+          {
+            "from": "26",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "21",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "26",
+            "count": 2
+          },
+          {
+            "from": "9",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "17",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "22",
+            "to": "3",
+            "count": 4
+          },
+          {
+            "from": "22",
+            "to": "6",
+            "count": 1
+          },
+          {
+            "from": "22",
+            "to": "7",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "11",
+            "count": 8
+          },
+          {
+            "from": "22",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "22",
+            "to": "21",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "44",
+            "to": "7",
+            "count": 1
+          },
+          {
+            "from": "44",
+            "to": "24",
+            "count": 1
+          }
+        ],
+        "unpairedPasses": 0
+      },
+      "away": {
+        "nodes": [
+          {
+            "id": "13",
+            "name": "Jan Oblak",
+            "number": 13,
+            "passes": 29
+          },
+          {
+            "id": "8",
+            "name": "Pablo Barrios",
+            "number": 8,
+            "passes": 56
+          },
+          {
+            "id": "10",
+            "name": "Álex Baena",
+            "number": 10,
+            "passes": 27
+          },
+          {
+            "id": "14",
+            "name": "Marcos Llorente",
+            "number": 14,
+            "passes": 45
+          },
+          {
+            "id": "15",
+            "name": "Jonathan David",
+            "number": 15,
+            "passes": 9
+          },
+          {
+            "id": "17",
+            "name": "Dávid Hancko",
+            "number": 17,
+            "passes": 40
+          },
+          {
+            "id": "18",
+            "name": "Marc Pubill",
+            "number": 18,
+            "passes": 38
+          },
+          {
+            "id": "19",
+            "name": "Julián Álvarez",
+            "number": 19,
+            "passes": 26
+          },
+          {
+            "id": "20",
+            "name": "Giuliano Simeone",
+            "number": 20,
+            "passes": 39
+          },
+          {
+            "id": "22",
+            "name": "Alejandro Grimaldo",
+            "number": 22,
+            "passes": 38
+          },
+          {
+            "id": "23",
+            "name": "Morten Hjulmand",
+            "number": 23,
+            "passes": 32
+          },
+          {
+            "id": "3",
+            "name": "Obed Vargas",
+            "number": 3,
+            "passes": 2
+          },
+          {
+            "id": "5",
+            "name": "Johnny Cardoso",
+            "number": 5,
+            "passes": 7
+          },
+          {
+            "id": "9",
+            "name": "Alexander Sørloth",
+            "number": 9,
+            "passes": 2
+          },
+          {
+            "id": "11",
+            "name": "Ademola Lookman",
+            "number": 11,
+            "passes": 6
+          },
+          {
+            "id": "24",
+            "name": "Robin Le Normand",
+            "number": 24,
+            "passes": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "13",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "13",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "13",
+            "to": "14",
+            "count": 4
+          },
+          {
+            "from": "13",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "17",
+            "count": 3
+          },
+          {
+            "from": "13",
+            "to": "18",
+            "count": 5
+          },
+          {
+            "from": "13",
+            "to": "20",
+            "count": 7
+          },
+          {
+            "from": "13",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "23",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "3",
+            "count": 1
+          },
+          {
+            "from": "13",
+            "to": "9",
+            "count": 2
+          },
+          {
+            "from": "8",
+            "to": "13",
+            "count": 2
+          },
+          {
+            "from": "8",
+            "to": "10",
+            "count": 3
+          },
+          {
+            "from": "8",
+            "to": "14",
+            "count": 7
+          },
+          {
+            "from": "8",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "17",
+            "count": 5
+          },
+          {
+            "from": "8",
+            "to": "18",
+            "count": 6
+          },
+          {
+            "from": "8",
+            "to": "19",
+            "count": 8
+          },
+          {
+            "from": "8",
+            "to": "20",
+            "count": 12
+          },
+          {
+            "from": "8",
+            "to": "22",
+            "count": 4
+          },
+          {
+            "from": "8",
+            "to": "23",
+            "count": 5
+          },
+          {
+            "from": "8",
+            "to": "5",
+            "count": 1
+          },
+          {
+            "from": "8",
+            "to": "11",
+            "count": 2
+          },
+          {
+            "from": "10",
+            "to": "13",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "8",
+            "count": 8
+          },
+          {
+            "from": "10",
+            "to": "14",
+            "count": 1
+          },
+          {
+            "from": "10",
+            "to": "17",
+            "count": 3
+          },
+          {
+            "from": "10",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "10",
+            "to": "19",
+            "count": 3
+          },
+          {
+            "from": "10",
+            "to": "22",
+            "count": 5
+          },
+          {
+            "from": "10",
+            "to": "23",
+            "count": 3
+          },
+          {
+            "from": "14",
+            "to": "8",
+            "count": 8
+          },
+          {
+            "from": "14",
+            "to": "10",
+            "count": 1
+          },
+          {
+            "from": "14",
+            "to": "15",
+            "count": 2
+          },
+          {
+            "from": "14",
+            "to": "17",
+            "count": 2
+          },
+          {
+            "from": "14",
+            "to": "18",
+            "count": 9
+          },
+          {
+            "from": "14",
+            "to": "19",
+            "count": 3
+          },
+          {
+            "from": "14",
+            "to": "20",
+            "count": 11
+          },
+          {
+            "from": "14",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "14",
+            "to": "23",
+            "count": 5
+          },
+          {
+            "from": "14",
+            "to": "3",
+            "count": 1
+          },
+          {
+            "from": "14",
+            "to": "5",
+            "count": 2
+          },
+          {
+            "from": "15",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "15",
+            "to": "19",
+            "count": 2
+          },
+          {
+            "from": "15",
+            "to": "20",
+            "count": 3
+          },
+          {
+            "from": "15",
+            "to": "23",
+            "count": 2
+          },
+          {
+            "from": "17",
+            "to": "13",
+            "count": 8
+          },
+          {
+            "from": "17",
+            "to": "8",
+            "count": 1
+          },
+          {
+            "from": "17",
+            "to": "10",
+            "count": 3
+          },
+          {
+            "from": "17",
+            "to": "14",
+            "count": 3
+          },
+          {
+            "from": "17",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "17",
+            "to": "18",
+            "count": 6
+          },
+          {
+            "from": "17",
+            "to": "20",
+            "count": 2
+          },
+          {
+            "from": "17",
+            "to": "22",
+            "count": 8
+          },
+          {
+            "from": "17",
+            "to": "23",
+            "count": 5
+          },
+          {
+            "from": "17",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "17",
+            "to": "11",
+            "count": 2
+          },
+          {
+            "from": "18",
+            "to": "13",
+            "count": 7
+          },
+          {
+            "from": "18",
+            "to": "8",
+            "count": 3
+          },
+          {
+            "from": "18",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "18",
+            "to": "14",
+            "count": 11
+          },
+          {
+            "from": "18",
+            "to": "15",
+            "count": 2
+          },
+          {
+            "from": "18",
+            "to": "17",
+            "count": 7
+          },
+          {
+            "from": "18",
+            "to": "19",
+            "count": 1
+          },
+          {
+            "from": "18",
+            "to": "20",
+            "count": 2
+          },
+          {
+            "from": "18",
+            "to": "23",
+            "count": 2
+          },
+          {
+            "from": "18",
+            "to": "9",
+            "count": 1
+          },
+          {
+            "from": "19",
+            "to": "8",
+            "count": 6
+          },
+          {
+            "from": "19",
+            "to": "10",
+            "count": 3
+          },
+          {
+            "from": "19",
+            "to": "14",
+            "count": 4
+          },
+          {
+            "from": "19",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "19",
+            "to": "17",
+            "count": 2
+          },
+          {
+            "from": "19",
+            "to": "20",
+            "count": 4
+          },
+          {
+            "from": "19",
+            "to": "22",
+            "count": 2
+          },
+          {
+            "from": "19",
+            "to": "23",
+            "count": 2
+          },
+          {
+            "from": "19",
+            "to": "11",
+            "count": 2
+          },
+          {
+            "from": "20",
+            "to": "8",
+            "count": 15
+          },
+          {
+            "from": "20",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "20",
+            "to": "14",
+            "count": 9
+          },
+          {
+            "from": "20",
+            "to": "15",
+            "count": 3
+          },
+          {
+            "from": "20",
+            "to": "18",
+            "count": 2
+          },
+          {
+            "from": "20",
+            "to": "19",
+            "count": 3
+          },
+          {
+            "from": "20",
+            "to": "22",
+            "count": 3
+          },
+          {
+            "from": "20",
+            "to": "5",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "13",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "8",
+            "count": 4
+          },
+          {
+            "from": "22",
+            "to": "10",
+            "count": 5
+          },
+          {
+            "from": "22",
+            "to": "14",
+            "count": 4
+          },
+          {
+            "from": "22",
+            "to": "17",
+            "count": 9
+          },
+          {
+            "from": "22",
+            "to": "18",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "19",
+            "count": 3
+          },
+          {
+            "from": "22",
+            "to": "20",
+            "count": 2
+          },
+          {
+            "from": "22",
+            "to": "23",
+            "count": 3
+          },
+          {
+            "from": "22",
+            "to": "11",
+            "count": 4
+          },
+          {
+            "from": "23",
+            "to": "8",
+            "count": 5
+          },
+          {
+            "from": "23",
+            "to": "10",
+            "count": 2
+          },
+          {
+            "from": "23",
+            "to": "14",
+            "count": 5
+          },
+          {
+            "from": "23",
+            "to": "15",
+            "count": 1
+          },
+          {
+            "from": "23",
+            "to": "17",
+            "count": 4
+          },
+          {
+            "from": "23",
+            "to": "18",
+            "count": 3
+          },
+          {
+            "from": "23",
+            "to": "19",
+            "count": 4
+          },
+          {
+            "from": "23",
+            "to": "20",
+            "count": 4
+          },
+          {
+            "from": "23",
+            "to": "22",
+            "count": 3
+          },
+          {
+            "from": "23",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "3",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "3",
+            "to": "24",
+            "count": 1
+          },
+          {
+            "from": "5",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "5",
+            "to": "14",
+            "count": 1
+          },
+          {
+            "from": "5",
+            "to": "17",
+            "count": 1
+          },
+          {
+            "from": "5",
+            "to": "18",
+            "count": 1
+          },
+          {
+            "from": "5",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "5",
+            "to": "3",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "5",
+            "count": 1
+          },
+          {
+            "from": "9",
+            "to": "11",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "8",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "19",
+            "count": 2
+          },
+          {
+            "from": "11",
+            "to": "22",
+            "count": 1
+          },
+          {
+            "from": "11",
+            "to": "23",
+            "count": 1
+          },
+          {
+            "from": "24",
+            "to": "13",
+            "count": 1
+          }
+        ],
+        "unpairedPasses": 0
+      }
+    },
     "shots": [
       {
         "minute": 1,
