@@ -132,6 +132,10 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
         )
         supplement = (pp.get("fotmobSupplement") or {}) if confirmed_result else {}
         fotmob_players = supplement.get("players") or {}
+        fbref_supplement = (pp.get("fbrefPlayerSupplement") or {}) if confirmed_result else {}
+        fbref_url = fbref_supplement.get("url")
+        fbref_players = (fbref_supplement.get("players") or {}) if fbref_url else {}
+        used_fbref = False
         for side in ("home", "away"):
             roster = fotmob_players.get(side, {})
             for person in parsed[side]["lineup"] + parsed[side]["bench"]:
@@ -194,6 +198,13 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
                 player_stats = fotmob_players.get(side, {}).get(str(p.get("number")), {}).get("stats")
                 if player_stats:
                     players[-1].update(player_stats)
+                backfill = fbref_players.get(side, {}).get(str(p.get("number")), {})
+                for key in ("pk", "pkAtt", "shots", "sot", "fouled", "offsides", "crosses",
+                            "tacklesWon", "ownGoals", "pkWon", "pkCon"):
+                    value = backfill.get(key)
+                    if players[-1][key] is None and type(value) is int and value >= 0:
+                        players[-1][key] = value
+                        used_fbref = True
 
         for side in ("home", "away"):
             m_side = match_data.get(side) or {}
@@ -232,6 +243,9 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
             prov["lineups"] = SOURCE_TAG
         if players:
             prov["players"] = "laliga+fotmob" if fotmob_players else SOURCE_TAG
+            if used_fbref:
+                prov["players"] += "+fbref"
+                match_data.setdefault("sources", {})["fbref"] = fbref_url
         if parsed["home"].get("formation") or parsed["away"].get("formation"):
             prov["formation"] = SOURCE_TAG
         if confirmed_result:

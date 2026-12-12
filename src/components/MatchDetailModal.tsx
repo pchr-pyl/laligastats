@@ -793,6 +793,7 @@ export function MatchDetailModal({
         { url: data.sources.uefaMatchCentre, label: lang === "th" ? "รายงานแมตช์ UEFA" : "UEFA match report" },
         { url: data.sources.attendanceContext, label: t(lang, "match.rcCeltaReport") },
         { url: data.sources.fotmob, label: lang === "th" ? "สถิติ FotMob" : "FotMob statistics" },
+        { url: data.sources.fbref, label: lang === "th" ? "รายงานแมตช์ FBref" : "FBref match report" },
       ]
     : [
         {

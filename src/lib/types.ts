@@ -514,7 +514,7 @@ export interface MatchDetailData {
   attendance?: number | null;
   referee?: string | null;
   behindClosedDoors?: boolean;
-  sources?: { uefaMatchCentre?: string; fotmob?: string; attendanceContext?: string };
+  sources?: { uefaMatchCentre?: string; fotmob?: string; fbref?: string; attendanceContext?: string };
   status: "played" | "scheduled" | "postponed" | "live";
   home: {
     slug: string;
