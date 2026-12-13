@@ -1,0 +1,3938 @@
+{
+  "props": {
+    "pageProps": {
+      "match": {
+        "id": 102400,
+        "name": "Temporada 2026/2027 - LALIGA EA SPORTS - Real Betis - R. Racing Club - 16",
+        "slug": "temporada-2026-2027-laliga-ea-sports-real-betis-r-racing-club-16",
+        "date": "2026-12-12T20:00:00+00:00",
+        "time": "2026-12-12T20:00:00+00:00",
+        "match_time": 94,
+        "hashtag": "RealBetisRacing",
+        "competition": {
+          "id": 1,
+          "name": "LALIGA EA SPORTS",
+          "slug": "primera-division",
+          "opta_id": "23"
+        },
+        "home_score": 1,
+        "away_score": 1,
+        "status": "FullTime",
+        "attempt": 50946,
+        "attempt_official": false,
+        "home_team": {
+          "id": 5,
+          "slug": "real-betis",
+          "name": "Real Betis Balompié SAD",
+          "nickname": "Real Betis",
+          "boundname": "Real Betis",
+          "shortname": "BET",
+          "color": "#038316",
+          "color_secondary": "#ffffff",
+          "sprite_status": "created",
+          "shield": {
+            "id": 627565,
+            "url": "https://assets.laliga.com/assets/2022/09/15/medium/e4a09419d3bd115b8f3dab73d480e146.png"
+          },
+          "competitions": [],
+          "opta_id": "t185"
+        },
+        "away_team": {
+          "id": 49,
+          "slug": "r-racing-club",
+          "name": "Real Racing Club SAD",
+          "nickname": "R. Racing Club",
+          "boundname": "R. Racing Club",
+          "shortname": "RAC",
+          "color": "#48bf5f",
+          "color_secondary": "#000000",
+          "sprite_status": "created",
+          "shield": {
+            "id": 215,
+            "url": "https://assets.laliga.com/assets/2019/06/07/medium/racing.png"
+          },
+          "competitions": [],
+          "opta_id": "t189"
+        },
+        "home_formation": "4231",
+        "away_formation": "4231",
+        "gameweek": {
+          "week": 16,
+          "name": "Matchday 16",
+          "shortname": "M16"
+        },
+        "venue": {
+          "name": "Estadio La Cartuja"
+        },
+        "persons_role": [
+          {
+            "person": {
+              "name": "Miguel Ángel Ortiz Arias",
+              "nickname": "Miguel Ángel Ortiz Arias",
+              "firstname": "Miguel Ángel",
+              "lastname": "Ortiz Arias"
+            },
+            "role": {
+              "id": 5
+            }
+          },
+          {
+            "person": {
+              "name": "Fernando Román Román",
+              "nickname": "Fernando Román Román",
+              "firstname": "Fernando",
+              "lastname": "Román Román"
+            },
+            "role": {
+              "id": 8
+            }
+          },
+          {
+            "person": {
+              "name": "Carlos del Cerro Grande",
+              "nickname": "Carlos del Cerro Grande",
+              "firstname": "Carlos",
+              "lastname": "del Cerro Grande"
+            },
+            "role": {
+              "id": 9
+            }
+          },
+          {
+            "person": {
+              "name": "Juan Luis Pulido Santana",
+              "nickname": "Juan Luis Pulido Santana",
+              "firstname": "Juan Luis",
+              "lastname": "Pulido Santana"
+            },
+            "role": {
+              "id": 10
+            }
+          },
+          {
+            "person": {
+              "name": "José Antonio Garrido Romero",
+              "nickname": "José Antonio Garrido Romero",
+              "firstname": "José Antonio",
+              "lastname": "Garrido Romero"
+            },
+            "role": {
+              "id": 6
+            }
+          },
+          {
+            "person": {
+              "name": "Alejandro Estévez Iglesias",
+              "nickname": "Estévez Iglesias",
+              "firstname": "Alejandro",
+              "lastname": "Estévez Iglesias"
+            },
+            "role": {
+              "id": 7
+            }
+          }
+        ],
+        "season": {
+          "id": 102,
+          "name": "Season 2026/2027",
+          "opta_id": "2026"
+        },
+        "subscription": {
+          "id": 395,
+          "slug": "laliga-easports-2026",
+          "teams": [],
+          "rounds": []
+        },
+        "is_brand_day": false,
+        "period_started": {
+          "FirstHalf": {
+            "stop": "2026-12-12T20:49:58+00:00",
+            "start": "2026-12-12T20:03:53+00:00"
+          },
+          "SecondHalf": {
+            "stop": "2026-12-12T21:55:17+00:00",
+            "start": "2026-12-12T21:06:34+00:00"
+          }
+        },
+        "opta_id": "g2650913"
+      },
+      "data": {
+        "lineups": {
+          "home": {
+            "manager": [
+              {
+                "id": 1332877,
+                "position": 0,
+                "captain": false,
+                "person": {
+                  "name": "Manuel Pellegrini",
+                  "nickname": "Manuel Pellegrini",
+                  "firstname": "Manuel",
+                  "lastname": "Pellegrini"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/man257/64x64/man257_t185_2026_1_003_000.png"
+                  }
+                }
+              }
+            ],
+            "starts": [
+              {
+                "id": 1332856,
+                "shirt_number": 1,
+                "status": "start",
+                "position": 1,
+                "captain": false,
+                "person": {
+                  "name": "Álvaro Valles",
+                  "nickname": "Á.valles",
+                  "firstname": "Álvaro",
+                  "lastname": "Valles"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p472194/64x64/p472194_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332857,
+                "shirt_number": 5,
+                "status": "start",
+                "position": 2,
+                "captain": false,
+                "person": {
+                  "name": "Marc Bartra",
+                  "nickname": "Bartra",
+                  "firstname": "Marc",
+                  "lastname": "Bartra"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p81138/64x64/p81138_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332858,
+                "shirt_number": 3,
+                "status": "start",
+                "position": 3,
+                "captain": false,
+                "person": {
+                  "name": "Diego Llorente",
+                  "nickname": "Llorente R.",
+                  "firstname": "Diego",
+                  "lastname": "Llorente"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p149915/64x64/p149915_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332859,
+                "shirt_number": 11,
+                "status": "start",
+                "position": 4,
+                "captain": false,
+                "person": {
+                  "name": "Fran García",
+                  "nickname": "Fran García",
+                  "firstname": "Fran",
+                  "lastname": "García"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p227166/64x64/p227166_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332860,
+                "shirt_number": 12,
+                "status": "start",
+                "position": 5,
+                "captain": false,
+                "person": {
+                  "name": "Ángel Ortiz",
+                  "nickname": "Á. Ortiz",
+                  "firstname": "Ángel",
+                  "lastname": "Ortiz"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p588143/64x64/p588143_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332861,
+                "shirt_number": 22,
+                "status": "start",
+                "position": 6,
+                "captain": true,
+                "person": {
+                  "name": "Francisco Román Alarcón Suárez",
+                  "nickname": "Isco",
+                  "firstname": "Francisco Román",
+                  "lastname": "Alarcón Suárez"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p80209/64x64/p80209_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332862,
+                "shirt_number": 21,
+                "status": "start",
+                "position": 7,
+                "captain": false,
+                "person": {
+                  "name": "Marc Roca",
+                  "nickname": "Marc Roca",
+                  "firstname": "Marc",
+                  "lastname": "Roca"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p234370/64x64/p234370_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332863,
+                "shirt_number": 17,
+                "status": "start",
+                "position": 8,
+                "captain": false,
+                "person": {
+                  "name": "Rodrigo Riquelme",
+                  "nickname": "Riquelme",
+                  "firstname": "Rodrigo",
+                  "lastname": "Riquelme"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p437834/64x64/p437834_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332864,
+                "shirt_number": 18,
+                "status": "start",
+                "position": 9,
+                "captain": false,
+                "person": {
+                  "name": "Nelson Deossa",
+                  "nickname": "N. Deossa",
+                  "firstname": "Nelson",
+                  "lastname": "Deossa"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p544538/64x64/p544538_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332865,
+                "shirt_number": 10,
+                "status": "start",
+                "position": 10,
+                "captain": false,
+                "person": {
+                  "name": "Abde Ezzalzouli",
+                  "nickname": "Ez Abde",
+                  "firstname": "Abde",
+                  "lastname": "Ezzalzouli"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p500745/64x64/p500745_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332866,
+                "shirt_number": 9,
+                "status": "start",
+                "position": 11,
+                "captain": false,
+                "person": {
+                  "name": "Cucho Hernández",
+                  "nickname": "C. Hernández",
+                  "firstname": "Cucho",
+                  "lastname": "Hernández"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p244716/64x64/p244716_t185_2026_1_003_000.png"
+                  }
+                }
+              }
+            ],
+            "subs": [
+              {
+                "id": 1332867,
+                "shirt_number": 27,
+                "status": "sub",
+                "position": 12,
+                "captain": false,
+                "person": {
+                  "name": "José Antonio Morante",
+                  "nickname": "Morante",
+                  "firstname": "José Antonio",
+                  "lastname": "Morante"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p680523/64x64/p680523_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332868,
+                "shirt_number": 31,
+                "status": "sub",
+                "position": 13,
+                "captain": false,
+                "person": {
+                  "name": "Manu González",
+                  "nickname": "Manu G.",
+                  "firstname": "Manu",
+                  "lastname": "González"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p648428/64x64/p648428_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332869,
+                "shirt_number": 6,
+                "status": "sub",
+                "position": 14,
+                "captain": false,
+                "person": {
+                  "name": "Facundo Bernal",
+                  "nickname": "F. Bernal",
+                  "firstname": "Facundo",
+                  "lastname": "Bernal"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p614242/64x64/p614242_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332870,
+                "shirt_number": 14,
+                "status": "sub",
+                "position": 15,
+                "captain": false,
+                "person": {
+                  "name": "Iker Losada",
+                  "nickname": "Iker",
+                  "firstname": "Iker",
+                  "lastname": "Losada"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p490726/64x64/p490726_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332871,
+                "shirt_number": 19,
+                "status": "sub",
+                "position": 16,
+                "captain": false,
+                "person": {
+                  "name": "Troy Parrott",
+                  "nickname": "Parrott",
+                  "firstname": "Troy",
+                  "lastname": "Parrott"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p447235/64x64/p447235_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332872,
+                "shirt_number": 23,
+                "status": "sub",
+                "position": 17,
+                "captain": false,
+                "person": {
+                  "name": "Junior Firpo",
+                  "nickname": "J. Firpo",
+                  "firstname": "Junior",
+                  "lastname": "Firpo"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p443967/64x64/p443967_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332873,
+                "shirt_number": 24,
+                "status": "sub",
+                "position": 18,
+                "captain": false,
+                "person": {
+                  "name": "Aitor Ruibal",
+                  "nickname": "Aitor Ruibal",
+                  "firstname": "Aitor",
+                  "lastname": "Ruibal"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p441303/64x64/p441303_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332874,
+                "shirt_number": 13,
+                "status": "sub",
+                "position": 19,
+                "captain": false,
+                "person": {
+                  "name": "Diego Conde",
+                  "nickname": "Diego Conde",
+                  "firstname": "Diego",
+                  "lastname": "Conde"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p439597/64x64/p439597_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332875,
+                "shirt_number": 15,
+                "status": "sub",
+                "position": 20,
+                "captain": false,
+                "person": {
+                  "name": "Álvaro Fidalgo",
+                  "nickname": "Fidalgo",
+                  "firstname": "Álvaro",
+                  "lastname": "Fidalgo"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p223761/64x64/p223761_t185_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332876,
+                "shirt_number": 2,
+                "status": "sub",
+                "position": 21,
+                "captain": false,
+                "person": {
+                  "name": "Héctor Bellerín",
+                  "nickname": "Bellerín",
+                  "firstname": "Héctor",
+                  "lastname": "Bellerín"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t185/p98745/64x64/p98745_t185_2026_1_003_000.png"
+                  }
+                }
+              }
+            ]
+          },
+          "away": {
+            "manager": [
+              {
+                "id": 1332899,
+                "position": 0,
+                "captain": false,
+                "person": {
+                  "name": "José Alberto López Menéndez",
+                  "nickname": "J. A. Lopez",
+                  "firstname": "José Alberto",
+                  "lastname": "López Menéndez"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/man51347/64x64/man51347_t189_2026_1_003_000.png"
+                  }
+                }
+              }
+            ],
+            "starts": [
+              {
+                "id": 1332878,
+                "shirt_number": 13,
+                "status": "start",
+                "position": 1,
+                "captain": false,
+                "person": {
+                  "name": "Julen Agirrezabala",
+                  "nickname": "Agirrezabala",
+                  "firstname": "Julen",
+                  "lastname": "Agirrezabala"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p470508/64x64/p470508_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332879,
+                "shirt_number": 17,
+                "status": "start",
+                "position": 2,
+                "captain": false,
+                "person": {
+                  "name": "Jorge Salinas",
+                  "nickname": "Salinas",
+                  "firstname": "Jorge",
+                  "lastname": "Salinas"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p658061/64x64/p658061_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332880,
+                "shirt_number": 3,
+                "status": "start",
+                "position": 3,
+                "captain": false,
+                "person": {
+                  "name": "Aarón Martín",
+                  "nickname": "Aaron",
+                  "firstname": "Aarón",
+                  "lastname": "Martín"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p234369/64x64/p234369_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332881,
+                "shirt_number": 16,
+                "status": "start",
+                "position": 4,
+                "captain": false,
+                "person": {
+                  "name": "Facu González",
+                  "nickname": "Facu",
+                  "firstname": "Facu",
+                  "lastname": "González"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p564895/64x64/p564895_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332882,
+                "shirt_number": 22,
+                "status": "start",
+                "position": 5,
+                "captain": false,
+                "person": {
+                  "name": "Pedro Felipe de Jesus Gomes",
+                  "nickname": "Pedro",
+                  "firstname": "Pedro Felipe",
+                  "lastname": "de Jesus Gomes"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p617105/64x64/p617105_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332883,
+                "shirt_number": 10,
+                "status": "start",
+                "position": 6,
+                "captain": true,
+                "person": {
+                  "name": "Iñigo Vicente",
+                  "nickname": "Vicente",
+                  "firstname": "Iñigo",
+                  "lastname": "Vicente"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p242833/64x64/p242833_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332884,
+                "shirt_number": 8,
+                "status": "start",
+                "position": 7,
+                "captain": false,
+                "person": {
+                  "name": "Domingos André Ribeiro Almeida",
+                  "nickname": "Almeida",
+                  "firstname": "Domingos André",
+                  "lastname": "Ribeiro Almeida"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p247636/64x64/p247636_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332885,
+                "shirt_number": 19,
+                "status": "start",
+                "position": 8,
+                "captain": false,
+                "person": {
+                  "name": "Iker Luque",
+                  "nickname": "Iker Luque",
+                  "firstname": "Iker",
+                  "lastname": "Luque"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p621933/64x64/p621933_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332886,
+                "shirt_number": 20,
+                "status": "start",
+                "position": 9,
+                "captain": false,
+                "person": {
+                  "name": "Sergio Canales",
+                  "nickname": "Canales",
+                  "firstname": "Sergio",
+                  "lastname": "Canales"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p56448/64x64/p56448_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332887,
+                "shirt_number": 18,
+                "status": "start",
+                "position": 10,
+                "captain": false,
+                "person": {
+                  "name": "Matteo Prati",
+                  "nickname": "Prati",
+                  "firstname": "Matteo",
+                  "lastname": "Prati"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p588222/64x64/p588222_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332888,
+                "shirt_number": 21,
+                "status": "start",
+                "position": 11,
+                "captain": false,
+                "person": {
+                  "name": "Yassir Zabiri",
+                  "nickname": "Zabiri",
+                  "firstname": "Yassir",
+                  "lastname": "Zabiri"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p652987/64x64/p652987_t189_2026_1_003_000.png"
+                  }
+                }
+              }
+            ],
+            "subs": [
+              {
+                "id": 1332889,
+                "shirt_number": 9,
+                "status": "sub",
+                "position": 12,
+                "captain": false,
+                "person": {
+                  "name": "Juan Carlos Arana",
+                  "nickname": "Arana",
+                  "firstname": "Juan Carlos",
+                  "lastname": "Arana"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p553751/64x64/p553751_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332890,
+                "shirt_number": 38,
+                "status": "sub",
+                "position": 13,
+                "captain": false,
+                "person": {
+                  "name": "Hugo Pérez",
+                  "nickname": "Hugo",
+                  "firstname": "Hugo",
+                  "lastname": "Pérez"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p730982/64x64/p730982_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332891,
+                "shirt_number": 1,
+                "status": "sub",
+                "position": 14,
+                "captain": false,
+                "person": {
+                  "name": "Simon Eriksson",
+                  "nickname": "Eriksson",
+                  "firstname": "Simon",
+                  "lastname": "Eriksson"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p687671/64x64/p687671_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332892,
+                "shirt_number": 33,
+                "status": "sub",
+                "position": 15,
+                "captain": false,
+                "person": {
+                  "name": "Jorge Castellanos",
+                  "nickname": "Castellanos",
+                  "firstname": "Jorge",
+                  "lastname": "Castellanos"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p621929/64x64/p621929_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332893,
+                "shirt_number": 24,
+                "status": "sub",
+                "position": 16,
+                "captain": false,
+                "person": {
+                  "name": "Jeanuël Belocian",
+                  "nickname": "Belocian",
+                  "firstname": "Jeanuël",
+                  "lastname": "Belocian"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/default/64x64/default_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332894,
+                "shirt_number": 7,
+                "status": "sub",
+                "position": 17,
+                "captain": false,
+                "person": {
+                  "name": "Giorgi Guliashvili",
+                  "nickname": "Guliashvili",
+                  "firstname": "Giorgi",
+                  "lastname": "Guliashvili"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p486783/64x64/p486783_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332895,
+                "shirt_number": 6,
+                "status": "sub",
+                "position": 18,
+                "captain": false,
+                "person": {
+                  "name": "Íñigo Sainz-Maza",
+                  "nickname": "Iñigo",
+                  "firstname": "Íñigo",
+                  "lastname": "Sainz-Maza"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p464168/64x64/p464168_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332896,
+                "shirt_number": 23,
+                "status": "sub",
+                "position": 19,
+                "captain": false,
+                "person": {
+                  "name": "Iván Martín",
+                  "nickname": "Iván Martín",
+                  "firstname": "Iván",
+                  "lastname": "Martín"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p224467/64x64/p224467_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332897,
+                "shirt_number": 12,
+                "status": "sub",
+                "position": 20,
+                "captain": false,
+                "person": {
+                  "name": "Asier Villalibre",
+                  "nickname": "Villalibre",
+                  "firstname": "Asier",
+                  "lastname": "Villalibre"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p212770/64x64/p212770_t189_2026_1_003_000.png"
+                  }
+                }
+              },
+              {
+                "id": 1332898,
+                "shirt_number": 4,
+                "status": "sub",
+                "position": 21,
+                "captain": false,
+                "person": {
+                  "name": "José Manuel Hernando Riol",
+                  "nickname": "Manu H.",
+                  "firstname": "José Manuel",
+                  "lastname": "Hernando Riol"
+                },
+                "photos": {
+                  "003": {
+                    "64x64": "https://assets.laliga.com/squad/2026/t189/p179372/64x64/p179372_t189_2026_1_003_000.png"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "images": [
+          {
+            "name": "_LCN8863.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/6cb4e6270299a9478e4da621b553af21.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/6cb4e6270299a9478e4da621b553af21.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8874.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/a6292b22ee0524188232c6b518482648.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/a6292b22ee0524188232c6b518482648.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8853.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/1a0bc50415cf792d137b7cdad1e355c6.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/1a0bc50415cf792d137b7cdad1e355c6.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8861.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/f622d7106879381404c19f8ebeb86d06.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/f622d7106879381404c19f8ebeb86d06.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8843.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/aa54aa4ef0a1ea8c0813943c9640b240.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/aa54aa4ef0a1ea8c0813943c9640b240.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8846.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/fdd96f609801b5795becad61543d6d50.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/fdd96f609801b5795becad61543d6d50.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8829.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/d5c3603aa012d55c22a4f0ea878bb7da.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/d5c3603aa012d55c22a4f0ea878bb7da.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8796.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/b23681b8b0db0ab56dc9fd4bb16596d4.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/b23681b8b0db0ab56dc9fd4bb16596d4.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8808.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/5eea9d6a02c52a7c4a7b8f98fc364eb5.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/5eea9d6a02c52a7c4a7b8f98fc364eb5.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8817.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/5a3f9176acc8e876bc7c585656e27e16.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/5a3f9176acc8e876bc7c585656e27e16.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8788.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/74bb01fcb3b7aa43560df076bedf8493.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/74bb01fcb3b7aa43560df076bedf8493.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8791.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/cc4e7363755318219b6114d757b6f6cc.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/cc4e7363755318219b6114d757b6f6cc.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8760.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/647dd28e4014bdf574497158f54fcaf0.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/647dd28e4014bdf574497158f54fcaf0.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8783.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/7e621c10243db4ab1cb745b57e7d53d0.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/7e621c10243db4ab1cb745b57e7d53d0.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8913.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/aa18f2e524800fc80327a0445112797f.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/aa18f2e524800fc80327a0445112797f.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8757.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/57d7a973c3fbf734574f81918a680cad.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/57d7a973c3fbf734574f81918a680cad.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8932.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/aec10285b5cb5dead60f0563519b867a.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/aec10285b5cb5dead60f0563519b867a.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8920.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/3255ea92ddf43386ce63c267fd54176a.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/3255ea92ddf43386ce63c267fd54176a.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8929.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/1435f91618b9d872e4bbcebc317f396d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/1435f91618b9d872e4bbcebc317f396d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8935.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/1ce8c19ec1f444f7823d0c4d38cafd3f.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/1ce8c19ec1f444f7823d0c4d38cafd3f.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8732.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/c1142330a975f9f35e8bde35f27f217e.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/c1142330a975f9f35e8bde35f27f217e.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8737.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/2be346754c8eb26c718735e894be5655.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/2be346754c8eb26c718735e894be5655.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8712.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/a8c5d621301a2483aac3c41f2225e93d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/a8c5d621301a2483aac3c41f2225e93d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8722.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/61b941c7a02b60771ded2b930f2299b3.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/61b941c7a02b60771ded2b930f2299b3.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8729.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/dfc4b749409ad6259642725277eabb18.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/dfc4b749409ad6259642725277eabb18.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8704.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/8525ca9a5e4eaf7409f03fed17de4a68.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/8525ca9a5e4eaf7409f03fed17de4a68.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8707.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/b8326e068aefe3df004f09de8d83ee3b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/b8326e068aefe3df004f09de8d83ee3b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8680.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/6a36b2111a4e9354e5ece28f61888f8b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/6a36b2111a4e9354e5ece28f61888f8b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8686.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/5bc4c7717b11d623561aae396b95483b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/5bc4c7717b11d623561aae396b95483b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8742.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/d1a46306642efc4586d9b419bfabc38b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/d1a46306642efc4586d9b419bfabc38b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8678.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/263d107d46b1605914f2356a1607921f.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/263d107d46b1605914f2356a1607921f.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7678.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/530aa1df8e0075cee6a4fab4f1045eab.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/530aa1df8e0075cee6a4fab4f1045eab.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7661.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/32a2aefc2df6bfc1afb2e4e6494d2703.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/32a2aefc2df6bfc1afb2e4e6494d2703.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7666.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/ec05144760087e2746db8cbdf0222f3a.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/ec05144760087e2746db8cbdf0222f3a.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7597.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/392ea375657ddca4d52529f2a3b06528.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/392ea375657ddca4d52529f2a3b06528.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7601.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/0510f6481fcf3c5b96d1142e0f0856cd.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/0510f6481fcf3c5b96d1142e0f0856cd.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7573.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/9d4863085fc79a7c97260e97772099e7.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/9d4863085fc79a7c97260e97772099e7.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7587.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/d1c0850f2c09bc534f191922df3f18cc.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/d1c0850f2c09bc534f191922df3f18cc.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7686.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/20485e56c44fe6dd901c5073ad939691.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/20485e56c44fe6dd901c5073ad939691.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7725.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/54299545ee21307802c952f5c7dbd31a.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/54299545ee21307802c952f5c7dbd31a.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7779.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/b09e69a612711b489a66bc9f9f63d997.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/b09e69a612711b489a66bc9f9f63d997.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7698.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/103f6163c30640d77f5849255791b16d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/103f6163c30640d77f5849255791b16d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7702.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/b236f201409ed842645604db8a2d744c.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/b236f201409ed842645604db8a2d744c.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7690.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/1f58bcaa39d85cbc280a4fe6eacb43d3.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/1f58bcaa39d85cbc280a4fe6eacb43d3.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7785.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/ef44c7e5a83a792912f9bc85afc8bede.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/ef44c7e5a83a792912f9bc85afc8bede.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8656.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/cb04f54d3731f42a8eef2e2de0871ed8.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/cb04f54d3731f42a8eef2e2de0871ed8.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8664.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/6b6fed33d34e7b27354d6297194752e9.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/6b6fed33d34e7b27354d6297194752e9.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8650.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/3c88c3e2feff43a68b9e7d3fabc0a2cf.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/3c88c3e2feff43a68b9e7d3fabc0a2cf.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8653.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/25b63e65c6ee8c44b9542cb0dd02f4b4.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/25b63e65c6ee8c44b9542cb0dd02f4b4.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8642.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/7368f3b7a9f4de071cdb748a9ac59f38.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/7368f3b7a9f4de071cdb748a9ac59f38.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8647.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/89862dc221423735b33f304f19e1d607.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/89862dc221423735b33f304f19e1d607.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8633.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/8380f1c31a26974efc1ea4bb29f94e9b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/8380f1c31a26974efc1ea4bb29f94e9b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8638.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/a5e9049c950a39577c3ab645e7978b77.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/a5e9049c950a39577c3ab645e7978b77.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8668.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/5d25bbbd8962e6ec190e2f6717ca7be0.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/5d25bbbd8962e6ec190e2f6717ca7be0.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8627.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/0c63b558bf836641febe0b7e1972ac42.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/0c63b558bf836641febe0b7e1972ac42.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8608.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/39f6e0e896e864708800139603ddd9a5.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/39f6e0e896e864708800139603ddd9a5.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8597.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/56214680878953b23759c4f17c733935.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/56214680878953b23759c4f17c733935.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8603.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/21d29a11c39a8ab2032ea2f0c7c263eb.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/21d29a11c39a8ab2032ea2f0c7c263eb.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8605.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/5c849acd3514b21d6b1eae34373ab61d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/5c849acd3514b21d6b1eae34373ab61d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8561.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/1f3447f246fdc4679dfe6b039bda8cdc.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/1f3447f246fdc4679dfe6b039bda8cdc.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8574.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/8d75eb386e971a9245d9db9cd7699b57.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/8d75eb386e971a9245d9db9cd7699b57.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8579.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/fedba3fabd7d718fb62e7e9d4a10ba8d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/fedba3fabd7d718fb62e7e9d4a10ba8d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8581.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/a065138ce683da525dd5a01fd0ebcc07.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/a065138ce683da525dd5a01fd0ebcc07.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8619.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/4d7dcf3a139a949ae09c9bf42b993d4a.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/4d7dcf3a139a949ae09c9bf42b993d4a.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8551.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/3721651c790539a5d6dcd91f0f294acf.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/3721651c790539a5d6dcd91f0f294acf.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LCN8558.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/99f81376ef4d970daf997b65bcca6b56.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/99f81376ef4d970daf997b65bcca6b56.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7526.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/1703aa4763142173258adc3ec029f33d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/1703aa4763142173258adc3ec029f33d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7505.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/cad3a00d024c1572ba5420c28e794c6d.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/cad3a00d024c1572ba5420c28e794c6d.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7515.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/37ac054d33bee3f9792f33d8d1119f8b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/37ac054d33bee3f9792f33d8d1119f8b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7523.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/48d6bd254e9b154cfce75831926924a6.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/48d6bd254e9b154cfce75831926924a6.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7473.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/a3929a21608665cb61c8183b2da1bdb3.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/a3929a21608665cb61c8183b2da1bdb3.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7484.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/92bac999aceba356b01679926a038ed0.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/92bac999aceba356b01679926a038ed0.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7491.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/f9adf24f45f92cadea7cb59df0fc240f.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/f9adf24f45f92cadea7cb59df0fc240f.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7434.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/f9ba5c508f3289c148123a99cbe78b1b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/f9ba5c508f3289c148123a99cbe78b1b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7450.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/e08014dd8e8ca8372e71ae7ae3fbdc65.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/e08014dd8e8ca8372e71ae7ae3fbdc65.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7459.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/ea58488588efac8dc5db60a5d451f97b.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/ea58488588efac8dc5db60a5d451f97b.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7466.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/4603239bb8e9bba08b8f272caa27609a.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/4603239bb8e9bba08b8f272caa27609a.jpeg"
+            },
+            "resize_source": "default"
+          },
+          {
+            "name": "_LC_7542.jpg",
+            "resizes": {
+              "xsmall": "https://assets.laliga.com/assets/2026/12/12/xsmall/9b91501b0e8d9a3a062b0db7b517d514.jpeg",
+              "xlarge": "https://assets.laliga.com/assets/2026/12/12/xlarge/9b91501b0e8d9a3a062b0db7b517d514.jpeg"
+            },
+            "resize_source": "default"
+          }
+        ],
+        "comments": [
+          {
+            "content": "Match ends, Real Betis 1, Racing de Santander 1.",
+            "time": 0,
+            "period": "FullTime",
+            "match_comment_kind": {
+              "id": 5
+            }
+          },
+          {
+            "content": "Second Half ends, Real Betis 1, Racing de Santander 1.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 5
+            }
+          },
+          {
+            "content": "Offside, Racing de Santander. Iván Martín is caught offside.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 11
+            }
+          },
+          {
+            "content": "Foul by Álvaro Fidalgo (Real Betis).",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Íñigo Sainz-Maza (Racing de Santander) wins a free kick in the attacking half.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Substitution, Racing de Santander. Íñigo Sainz-Maza replaces Iñigo Vicente.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Substitution, Racing de Santander. Asier Villalibre replaces Yassir Zabiri.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Attempt blocked. Isco (Real Betis) right footed shot from outside the box is blocked. Assisted by Fran García.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Isco (Real Betis) wins a free kick in the attacking half.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Foul by André Almeida (Racing de Santander).",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Fourth official has announced 3 minutes of added time.",
+            "time": 90,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 31
+            }
+          },
+          {
+            "content": "Attempt missed. Isco (Real Betis) left footed shot from the centre of the box is just a bit too high. Assisted by Fran García with a cross.",
+            "time": 89,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Substitution, Racing de Santander. Jeanuël Belocian replaces Facu González.",
+            "time": 87,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Substitution, Racing de Santander. Hugo Pérez replaces Iker Luque.",
+            "time": 87,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Attempt saved. Abde Ezzalzouli (Real Betis) header from the centre of the box is saved in the centre of the goal by Julen Agirrezabala (Racing de Santander). Assisted by Marc Bartra.",
+            "time": 85,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Iker Luque.",
+            "time": 84,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Offside, Racing de Santander. Aarón Martín is caught offside.",
+            "time": 83,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 11
+            }
+          },
+          {
+            "content": "Corner, Racing de Santander. Conceded by Aitor Ruibal.",
+            "time": 83,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Substitution, Real Betis. Troy Parrott replaces Cucho Hernández.",
+            "time": 79,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Substitution, Real Betis. Álvaro Fidalgo replaces Nelson Deossa.",
+            "time": 79,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Attempt missed. Aitor Ruibal (Real Betis) right footed shot from the centre of the box is high and wide to the left following a fast break.",
+            "time": 79,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Substitution, Racing de Santander. Iván Martín replaces Sergio Canales.",
+            "time": 78,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Foul by Cucho Hernández (Real Betis).",
+            "time": 78,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "André Almeida (Racing de Santander) wins a free kick on the right wing.",
+            "time": 78,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Foul by Marc Roca (Real Betis).",
+            "time": 74,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "André Almeida (Racing de Santander) wins a free kick in the defensive half.",
+            "time": 74,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Attempt missed. Cucho Hernández (Real Betis) header from very close range is just a bit too high.",
+            "time": 72,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Handball by Yassir Zabiri (Racing de Santander).",
+            "time": 69,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Foul by Marc Roca (Real Betis).",
+            "time": 67,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Sergio Canales (Racing de Santander) wins a free kick in the defensive half.",
+            "time": 67,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Goal! Real Betis 1, Racing de Santander 1. Isco (Real Betis) right footed shot from the centre of the box to the centre of the goal. Assisted by Aitor Ruibal.",
+            "time": 66,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 8
+            }
+          },
+          {
+            "content": "Attempt saved. Abde Ezzalzouli (Real Betis) header from the centre of the box is saved in the centre of the goal by Julen Agirrezabala (Racing de Santander). Assisted by Isco with a cross.",
+            "time": 64,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Aarón Martín.",
+            "time": 63,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Attempt missed. Cucho Hernández (Real Betis) left footed shot from the left side of the box is close, but misses the top left corner. Assisted by Fran García.",
+            "time": 62,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Attempt blocked. Fran García (Real Betis) left footed shot from the left side of the six yard box is blocked.",
+            "time": 62,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Marc Roca (Real Betis) hits the left post with a right footed shot from the centre of the box. Assisted by Aitor Ruibal.",
+            "time": 62,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 18
+            }
+          },
+          {
+            "content": "Substitution, Real Betis. Héctor Bellerín replaces Ángel Ortiz.",
+            "time": 60,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Substitution, Real Betis. Aitor Ruibal replaces Rodrigo Riquelme.",
+            "time": 60,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 26
+            }
+          },
+          {
+            "content": "Foul by Marc Bartra (Real Betis).",
+            "time": 60,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Yassir Zabiri (Racing de Santander) wins a free kick in the defensive half.",
+            "time": 60,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Attempt missed. Yassir Zabiri (Racing de Santander) left footed shot from the right side of the box misses to the left following a corner.",
+            "time": 58,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Corner, Racing de Santander. Conceded by Rodrigo Riquelme.",
+            "time": 58,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Attempt blocked. Iñigo Vicente (Racing de Santander) right footed shot from the left side of the box is blocked. Assisted by Aarón Martín.",
+            "time": 57,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Attempt blocked. Nelson Deossa (Real Betis) left footed shot from outside the box is blocked. Assisted by Cucho Hernández.",
+            "time": 57,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Jorge Salinas.",
+            "time": 56,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Ángel Ortiz (Real Betis) wins a free kick in the defensive half.",
+            "time": 55,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Foul by André Almeida (Racing de Santander).",
+            "time": 55,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Attempt saved. Cucho Hernández (Real Betis) right footed shot from the centre of the box is saved in the centre of the goal by Julen Agirrezabala (Racing de Santander).",
+            "time": 53,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Attempt missed. Nelson Deossa (Real Betis) left footed shot from outside the box is close, but misses to the right. Assisted by Fran García following a corner.",
+            "time": 52,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Pedro Felipe.",
+            "time": 52,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Attempt blocked. Rodrigo Riquelme (Real Betis) right footed shot from outside the box is blocked. Assisted by Abde Ezzalzouli.",
+            "time": 48,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Attempt saved. Yassir Zabiri (Racing de Santander) left footed shot from the centre of the box is saved in the centre of the goal by Álvaro Valles (Real Betis). Assisted by Iker Luque.",
+            "time": 47,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Second Half begins Real Betis 0, Racing de Santander 1.",
+            "time": 0,
+            "period": "SecondHalf",
+            "match_comment_kind": {
+              "id": 23
+            }
+          },
+          {
+            "content": "First Half ends, Real Betis 0, Racing de Santander 1.",
+            "time": 45,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 5
+            }
+          },
+          {
+            "content": "Attempt saved. Cucho Hernández (Real Betis) header from the right side of the six yard box is saved in the centre of the goal by Julen Agirrezabala (Racing de Santander). Assisted by Isco.",
+            "time": 45,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Fourth official has announced 1 minutes of added time.",
+            "time": 45,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 31
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Facu González.",
+            "time": 43,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Attempt blocked. Rodrigo Riquelme (Real Betis) right footed shot from the right side of the box is blocked. Assisted by Cucho Hernández.",
+            "time": 43,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Attempt missed. Fran García (Real Betis) left footed shot from a difficult angle on the left misses to the right. Assisted by Ángel Ortiz.",
+            "time": 41,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Attempt missed. Ángel Ortiz (Real Betis) left footed shot from the centre of the box misses to the left. Assisted by Isco.",
+            "time": 40,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Offside, Real Betis. Abde Ezzalzouli is caught offside.",
+            "time": 35,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 11
+            }
+          },
+          {
+            "content": "Attempt blocked. Cucho Hernández (Real Betis) right footed shot from the right side of the box is blocked. Assisted by Rodrigo Riquelme.",
+            "time": 35,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Isco (Real Betis) wins a free kick in the defensive half.",
+            "time": 34,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Foul by Pedro Felipe (Racing de Santander).",
+            "time": 34,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Attempt saved. Yassir Zabiri (Racing de Santander) left footed shot from the left side of the box is saved in the bottom left corner by Álvaro Valles (Real Betis). Assisted by Iñigo Vicente.",
+            "time": 34,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Goal! Real Betis 0, Racing de Santander 1. Yassir Zabiri (Racing de Santander) right footed shot from the right side of the box to the bottom right corner. Assisted by Iñigo Vicente.",
+            "time": 30,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 8
+            }
+          },
+          {
+            "content": "Attempt missed. Cucho Hernández (Real Betis) header from the centre of the box is close, but misses to the right. Assisted by Rodrigo Riquelme with a cross following a corner.",
+            "time": 24,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Iñigo Vicente.",
+            "time": 23,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "Attempt missed. Aarón Martín (Racing de Santander) left footed shot from outside the box is too high. Assisted by Matteo Prati.",
+            "time": 21,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Facu González (Racing de Santander) is shown the yellow card for a bad foul.",
+            "time": 18,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 20
+            }
+          },
+          {
+            "content": "Foul by Facu González (Racing de Santander).",
+            "time": 18,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Cucho Hernández (Real Betis) wins a free kick in the attacking half.",
+            "time": 18,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Attempt missed. Cucho Hernández (Real Betis) right footed shot from the right side of the box misses to the left. Assisted by Rodrigo Riquelme.",
+            "time": 17,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Foul by Isco (Real Betis).",
+            "time": 15,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 6
+            }
+          },
+          {
+            "content": "Iñigo Vicente (Racing de Santander) wins a free kick in the defensive half.",
+            "time": 15,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 7
+            }
+          },
+          {
+            "content": "Offside, Real Betis. Rodrigo Riquelme is caught offside.",
+            "time": 9,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 11
+            }
+          },
+          {
+            "content": "Attempt saved. Isco (Real Betis) right footed shot from the right side of the box is saved in the top centre of the goal by Julen Agirrezabala (Racing de Santander). Assisted by Rodrigo Riquelme.",
+            "time": 9,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Attempt saved. Yassir Zabiri (Racing de Santander) right footed shot from a difficult angle on the right is saved in the top centre of the goal by Álvaro Valles (Real Betis). Assisted by Iñigo Vicente with a through ball.",
+            "time": 7,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 2
+            }
+          },
+          {
+            "content": "Attempt blocked. Sergio Canales (Racing de Santander) left footed shot from outside the box is blocked. Assisted by André Almeida.",
+            "time": 4,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 1
+            }
+          },
+          {
+            "content": "Attempt missed. Abde Ezzalzouli (Real Betis) header from the centre of the box is just a bit too high. Assisted by Isco with a cross following a corner.",
+            "time": 2,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 10
+            }
+          },
+          {
+            "content": "Corner, Real Betis. Conceded by Facu González.",
+            "time": 2,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 3
+            }
+          },
+          {
+            "content": "First Half begins.",
+            "time": 0,
+            "period": "FirstHalf",
+            "match_comment_kind": {
+              "id": 23
+            }
+          },
+          {
+            "content": "Lineups are announced and players are warming up.",
+            "period": "PreMatch",
+            "match_comment_kind": {
+              "id": 9
+            }
+          }
+        ],
+        "stats": {
+          "home": {
+            "accurate_back_zone_pass": 172,
+            "accurate_chipped_pass": 37,
+            "accurate_corners_intobox": 1,
+            "accurate_cross": 11,
+            "accurate_cross_nocorner": 10,
+            "accurate_flick_on": 1,
+            "accurate_fwd_zone_pass": 428,
+            "accurate_goal_kicks": 2,
+            "accurate_keeper_sweeper": 1,
+            "accurate_keeper_throws": 7,
+            "accurate_launches": 4,
+            "accurate_layoffs": 9,
+            "accurate_long_balls": 42,
+            "accurate_pass": 589,
+            "accurate_pull_back": 1,
+            "accurate_throws": 23,
+            "aerial_lost": 5,
+            "aerial_won": 6,
+            "att_assist_openplay": 17,
+            "att_assist_setplay": 1,
+            "att_bx_centre": 10,
+            "att_bx_left": 1,
+            "att_bx_right": 4,
+            "att_cmiss_high": 3,
+            "att_cmiss_high_left": 1,
+            "att_cmiss_right": 2,
+            "att_corner": 5,
+            "att_fastbreak": 1,
+            "att_goal_low_centre": 1,
+            "att_hd_miss": 3,
+            "att_hd_target": 3,
+            "att_hd_total": 6,
+            "att_ibox_blocked": 3,
+            "att_ibox_goal": 1,
+            "att_ibox_miss": 9,
+            "att_ibox_post": 1,
+            "att_ibox_target": 5,
+            "att_lf_total": 7,
+            "att_miss_high": 3,
+            "att_miss_high_left": 2,
+            "att_miss_left": 2,
+            "att_miss_right": 3,
+            "att_obox_blocked": 3,
+            "att_obox_miss": 1,
+            "att_obx_centre": 4,
+            "att_openplay": 17,
+            "att_post_left": 1,
+            "att_rf_goal": 1,
+            "att_rf_target": 2,
+            "att_rf_total": 10,
+            "att_setpiece": 1,
+            "att_sv_low_centre": 5,
+            "attempted_tackle_foul": 6,
+            "attempts_conceded_ibox": 6,
+            "attempts_conceded_obox": 2,
+            "attempts_ibox": 19,
+            "attempts_obox": 4,
+            "backward_pass": 82,
+            "ball_recovery": 64,
+            "big_chance_created": 7,
+            "big_chance_missed": 8,
+            "big_chance_saves": 2,
+            "big_chance_scored": 1,
+            "blocked_cross": 1,
+            "blocked_pass": 13,
+            "blocked_scoring_att": 6,
+            "carries": 206,
+            "challenge_lost": 18,
+            "contentious_decision": 1,
+            "corner_taken": 7,
+            "crosses_18yard": 20,
+            "crosses_18yardplus": 8,
+            "defensive_actions": 45,
+            "dispossessed": 8,
+            "diving_save": 1,
+            "duel_lost": 49,
+            "duel_won": 46,
+            "effective_blocked_cross": 1,
+            "effective_clearance": 18,
+            "effective_head_clearance": 8,
+            "error_lead_to_goal": 1,
+            "final_third_entries": 76,
+            "final_third_entries_open_play": 76,
+            "fk_foul_lost": 6,
+            "fk_foul_won": 4,
+            "fouled_final_third": 1,
+            "fwd_pass": 168,
+            "goal_assist": 1,
+            "goal_assist_intentional": 1,
+            "goal_assist_openplay": 1,
+            "goal_kicks": 2,
+            "goals": 1,
+            "goals_conceded": 1,
+            "goals_conceded_ibox": 1,
+            "goals_ibox": 1,
+            "goals_openplay": 1,
+            "head_clearance": 8,
+            "hit_woodwork": 1,
+            "interception": 12,
+            "interception_won": 12,
+            "interceptions_in_box": 1,
+            "keeper_throws": 7,
+            "last_man_tackle": 1,
+            "leftside_pass": 198,
+            "long_pass_own_to_opp": 54,
+            "long_pass_own_to_opp_success": 36,
+            "lost_corners": 2,
+            "midfielder_goals": 1,
+            "offtarget_att_assist": 9,
+            "ontarget_att_assist": 10,
+            "ontarget_scoring_att": 6,
+            "open_play_pass": 648,
+            "ppda": 8.6,
+            "opposition_passes": 385,
+            "outfielder_block": 2,
+            "overrun": 1,
+            "passes_left": 145,
+            "passes_right": 98,
+            "pen_area_entries": 48,
+            "pen_area_entries_open_play": 42,
+            "poss_lost_all": 137,
+            "poss_lost_ctrl": 137,
+            "poss_won_att_3rd": 9,
+            "poss_won_def_3rd": 15,
+            "poss_won_mid_3rd": 33,
+            "possession_percentage": 59.6,
+            "post_scoring_att": 1,
+            "progressive_carries": 106,
+            "pts_gained_losing_pos": 1,
+            "put_through": 22,
+            "rightside_pass": 211,
+            "saved_ibox": 3,
+            "saves": 3,
+            "shield_ball_oop": 2,
+            "shot_created": 19,
+            "shot_fastbreak": 1,
+            "shot_off_target": 11,
+            "six_yard_block": 1,
+            "subs_made": 4,
+            "successful_final_third_entries": 68,
+            "successful_final_third_entries_open_play": 68,
+            "successful_final_third_passes": 255,
+            "successful_open_play_pass": 578,
+            "successful_pen_area_entries": 22,
+            "successful_pen_area_entries_open_play": 21,
+            "successful_put_through": 13,
+            "total_att_assist": 19,
+            "total_back_zone_pass": 181,
+            "total_chipped_pass": 54,
+            "total_clearance": 18,
+            "total_contest": 22,
+            "total_corners_intobox": 6,
+            "total_cross": 34,
+            "total_cross_nocorner": 28,
+            "total_fastbreak": 1,
+            "total_final_third_passes": 299,
+            "total_flick_on": 2,
+            "total_fwd_zone_pass": 512,
+            "total_keeper_sweeper": 1,
+            "total_launches": 11,
+            "total_layoffs": 10,
+            "total_long_balls": 60,
+            "total_offside": 2,
+            "total_pass": 659,
+            "total_pull_back": 5,
+            "total_scoring_att": 23,
+            "total_tackle": 26,
+            "total_through_ball": 5,
+            "total_throws": 23,
+            "touches": 899,
+            "touches_in_final_third": 385,
+            "touches_in_opp_box": 53,
+            "unsuccessful_touch": 21,
+            "won_contest": 10,
+            "won_corners": 7,
+            "won_tackle": 12,
+            "formation_used": 4231
+          },
+          "away": {
+            "accurate_back_zone_pass": 240,
+            "accurate_chipped_pass": 11,
+            "accurate_fwd_zone_pass": 143,
+            "accurate_goal_kicks": 9,
+            "accurate_keeper_throws": 2,
+            "accurate_layoffs": 10,
+            "accurate_long_balls": 11,
+            "accurate_pass": 383,
+            "accurate_pull_back": 1,
+            "accurate_through_ball": 3,
+            "accurate_throws": 17,
+            "aerial_lost": 6,
+            "aerial_won": 5,
+            "att_assist_openplay": 6,
+            "att_bx_centre": 1,
+            "att_bx_left": 2,
+            "att_bx_right": 3,
+            "att_corner": 1,
+            "att_fastbreak": 1,
+            "att_goal_low_right": 1,
+            "att_ibox_blocked": 1,
+            "att_ibox_goal": 1,
+            "att_ibox_miss": 1,
+            "att_ibox_target": 3,
+            "att_lf_target": 2,
+            "att_lf_total": 5,
+            "att_miss_high": 1,
+            "att_miss_left": 1,
+            "att_obox_blocked": 1,
+            "att_obox_miss": 1,
+            "att_obx_centre": 2,
+            "att_one_on_one": 1,
+            "att_openplay": 7,
+            "att_rf_goal": 1,
+            "att_rf_target": 1,
+            "att_rf_total": 3,
+            "att_sv_high_centre": 1,
+            "att_sv_low_centre": 1,
+            "att_sv_low_left": 1,
+            "attempted_tackle_foul": 2,
+            "attempts_conceded_ibox": 19,
+            "attempts_conceded_obox": 4,
+            "attempts_ibox": 6,
+            "attempts_obox": 2,
+            "backward_pass": 70,
+            "ball_recovery": 57,
+            "big_chance_created": 3,
+            "big_chance_missed": 2,
+            "big_chance_saves": 5,
+            "big_chance_scored": 1,
+            "blocked_cross": 3,
+            "blocked_pass": 6,
+            "blocked_scoring_att": 2,
+            "carries": 107,
+            "challenge_lost": 10,
+            "corner_taken": 2,
+            "crosses_18yard": 1,
+            "defensive_actions": 10,
+            "dispossessed": 11,
+            "diving_save": 3,
+            "duel_lost": 46,
+            "duel_won": 49,
+            "effective_blocked_cross": 3,
+            "effective_clearance": 34,
+            "effective_head_clearance": 17,
+            "error_lead_to_shot": 2,
+            "final_third_entries": 43,
+            "final_third_entries_open_play": 41,
+            "first_half_goals": 1,
+            "fk_foul_lost": 5,
+            "fk_foul_won": 6,
+            "forward_goals": 1,
+            "foul_throw_in": 1,
+            "fouled_final_third": 1,
+            "freekick_cross": 1,
+            "fwd_pass": 168,
+            "goal_assist": 1,
+            "goal_assist_intentional": 1,
+            "goal_assist_openplay": 1,
+            "goal_kicks": 14,
+            "goals": 1,
+            "goals_conceded": 1,
+            "goals_conceded_ibox": 1,
+            "goals_ibox": 1,
+            "goals_openplay": 1,
+            "good_high_claim": 1,
+            "hand_ball": 1,
+            "head_clearance": 17,
+            "interception": 8,
+            "interception_won": 8,
+            "interceptions_in_box": 3,
+            "keeper_throws": 2,
+            "last_man_tackle": 1,
+            "leftside_pass": 115,
+            "long_pass_own_to_opp": 55,
+            "long_pass_own_to_opp_success": 26,
+            "lost_corners": 7,
+            "offtarget_att_assist": 1,
+            "ontarget_att_assist": 6,
+            "ontarget_scoring_att": 4,
+            "open_play_pass": 440,
+            "ppda": 32.5,
+            "opposition_passes": 325,
+            "outfielder_block": 6,
+            "overrun": 2,
+            "passes_left": 43,
+            "passes_right": 54,
+            "pen_area_entries": 8,
+            "pen_area_entries_open_play": 4,
+            "poss_lost_all": 146,
+            "poss_lost_ctrl": 146,
+            "poss_won_att_3rd": 3,
+            "poss_won_def_3rd": 32,
+            "poss_won_mid_3rd": 14,
+            "possession_percentage": 40.4,
+            "progressive_carries": 64,
+            "pts_dropped_winning_pos": 2,
+            "put_through": 19,
+            "rightside_pass": 116,
+            "saved_ibox": 5,
+            "saves": 5,
+            "shield_ball_oop": 1,
+            "shot_created": 7,
+            "shot_fastbreak": 1,
+            "shot_off_target": 2,
+            "subs_made": 5,
+            "successful_final_third_entries": 22,
+            "successful_final_third_entries_open_play": 21,
+            "successful_final_third_passes": 50,
+            "successful_open_play_pass": 364,
+            "successful_pen_area_entries": 4,
+            "successful_pen_area_entries_open_play": 3,
+            "successful_put_through": 6,
+            "total_att_assist": 7,
+            "total_back_zone_pass": 275,
+            "total_chipped_pass": 22,
+            "total_clearance": 34,
+            "total_contest": 33,
+            "total_corners_intobox": 2,
+            "total_cross": 4,
+            "total_cross_nocorner": 2,
+            "total_fastbreak": 1,
+            "total_final_third_passes": 81,
+            "total_fwd_zone_pass": 198,
+            "total_high_claim": 1,
+            "total_launches": 18,
+            "total_layoffs": 11,
+            "total_long_balls": 47,
+            "total_offside": 2,
+            "total_pass": 469,
+            "total_pull_back": 1,
+            "total_scoring_att": 8,
+            "total_tackle": 20,
+            "total_through_ball": 5,
+            "total_throws": 22,
+            "total_yel_card": 1,
+            "touches": 693,
+            "touches_in_final_third": 102,
+            "touches_in_opp_box": 14,
+            "unsuccessful_touch": 20,
+            "won_contest": 18,
+            "won_corners": 2,
+            "won_tackle": 15,
+            "formation_used": 4231
+          }
+        }
+      },
+      "events": [
+        {
+          "id": 498320,
+          "match_event_kind": {
+            "id": 10,
+            "name": "Yellow",
+            "collection": "booking"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Facu González",
+              "nickname": "Facu",
+              "firstname": "Facu",
+              "lastname": "González"
+            }
+          },
+          "time": 18,
+          "minute": 17,
+          "second": 48,
+          "clock": "18",
+          "period": "FirstHalf",
+          "date_source": "2026-12-12T20:21:42+00:00"
+        },
+        {
+          "id": 498325,
+          "match_event_kind": {
+            "id": 1,
+            "name": "Goal",
+            "collection": "goal"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Yassir Zabiri",
+              "nickname": "Zabiri",
+              "firstname": "Yassir",
+              "lastname": "Zabiri"
+            }
+          },
+          "assist": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Iñigo Vicente",
+              "nickname": "Vicente",
+              "firstname": "Iñigo",
+              "lastname": "Vicente"
+            }
+          },
+          "time": 30,
+          "minute": 29,
+          "second": 12,
+          "clock": "30",
+          "period": "FirstHalf",
+          "date_source": "2026-12-12T20:33:07+00:00"
+        },
+        {
+          "id": 498394,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Aitor Ruibal",
+              "nickname": "Aitor Ruibal",
+              "firstname": "Aitor",
+              "lastname": "Ruibal"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Rodrigo Riquelme",
+              "nickname": "Riquelme",
+              "firstname": "Rodrigo",
+              "lastname": "Riquelme"
+            }
+          },
+          "time": 60,
+          "minute": 59,
+          "second": 54,
+          "clock": "60",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:21:28+00:00"
+        },
+        {
+          "id": 498398,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Héctor Bellerín",
+              "nickname": "Bellerín",
+              "firstname": "Héctor",
+              "lastname": "Bellerín"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Ángel Ortiz",
+              "nickname": "Á. Ortiz",
+              "firstname": "Ángel",
+              "lastname": "Ortiz"
+            }
+          },
+          "time": 60,
+          "minute": 59,
+          "second": 58,
+          "clock": "60",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:21:32+00:00"
+        },
+        {
+          "id": 498404,
+          "match_event_kind": {
+            "id": 1,
+            "name": "Goal",
+            "collection": "goal"
+          },
+          "lineup": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Francisco Román Alarcón Suárez",
+              "nickname": "Isco",
+              "firstname": "Francisco Román",
+              "lastname": "Alarcón Suárez"
+            }
+          },
+          "assist": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Aitor Ruibal",
+              "nickname": "Aitor Ruibal",
+              "firstname": "Aitor",
+              "lastname": "Ruibal"
+            }
+          },
+          "time": 66,
+          "minute": 65,
+          "second": 22,
+          "clock": "66",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:26:57+00:00"
+        },
+        {
+          "id": 498430,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Iván Martín",
+              "nickname": "Iván Martín",
+              "firstname": "Iván",
+              "lastname": "Martín"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Sergio Canales",
+              "nickname": "Canales",
+              "firstname": "Sergio",
+              "lastname": "Canales"
+            }
+          },
+          "time": 78,
+          "minute": 77,
+          "second": 29,
+          "clock": "78",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:39:04+00:00"
+        },
+        {
+          "id": 498434,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Álvaro Fidalgo",
+              "nickname": "Fidalgo",
+              "firstname": "Álvaro",
+              "lastname": "Fidalgo"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Nelson Deossa",
+              "nickname": "N. Deossa",
+              "firstname": "Nelson",
+              "lastname": "Deossa"
+            }
+          },
+          "time": 79,
+          "minute": 78,
+          "second": 54,
+          "clock": "79",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:40:28+00:00"
+        },
+        {
+          "id": 498433,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Troy Parrott",
+              "nickname": "Parrott",
+              "firstname": "Troy",
+              "lastname": "Parrott"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 5,
+              "competitions": []
+            },
+            "person": {
+              "name": "Cucho Hernández",
+              "nickname": "C. Hernández",
+              "firstname": "Cucho",
+              "lastname": "Hernández"
+            }
+          },
+          "time": 79,
+          "minute": 78,
+          "second": 58,
+          "clock": "79",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:40:33+00:00"
+        },
+        {
+          "id": 498445,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Hugo Pérez",
+              "nickname": "Hugo",
+              "firstname": "Hugo",
+              "lastname": "Pérez"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Iker Luque",
+              "nickname": "Iker Luque",
+              "firstname": "Iker",
+              "lastname": "Luque"
+            }
+          },
+          "time": 87,
+          "minute": 86,
+          "second": 54,
+          "clock": "87",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:48:29+00:00"
+        },
+        {
+          "id": 498446,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Jeanuël Belocian",
+              "nickname": "Belocian",
+              "firstname": "Jeanuël",
+              "lastname": "Belocian"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Facu González",
+              "nickname": "Facu",
+              "firstname": "Facu",
+              "lastname": "González"
+            }
+          },
+          "time": 87,
+          "minute": 86,
+          "second": 59,
+          "clock": "87",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:48:33+00:00"
+        },
+        {
+          "id": 498448,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Asier Villalibre",
+              "nickname": "Villalibre",
+              "firstname": "Asier",
+              "lastname": "Villalibre"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Yassir Zabiri",
+              "nickname": "Zabiri",
+              "firstname": "Yassir",
+              "lastname": "Zabiri"
+            }
+          },
+          "time": 92,
+          "minute": 91,
+          "second": 11,
+          "clock": "90+2",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:52:46+00:00"
+        },
+        {
+          "id": 498450,
+          "match_event_kind": {
+            "id": 14,
+            "name": "Tactical",
+            "collection": "substitution"
+          },
+          "lineup": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Íñigo Sainz-Maza",
+              "nickname": "Iñigo",
+              "firstname": "Íñigo",
+              "lastname": "Sainz-Maza"
+            }
+          },
+          "lineup_off": {
+            "team": {
+              "id": 49,
+              "competitions": []
+            },
+            "person": {
+              "name": "Iñigo Vicente",
+              "nickname": "Vicente",
+              "firstname": "Iñigo",
+              "lastname": "Vicente"
+            }
+          },
+          "time": 92,
+          "minute": 91,
+          "second": 15,
+          "clock": "90+2",
+          "period": "SecondHalf",
+          "date_source": "2026-12-12T21:52:50+00:00"
+        }
+      ],
+      "fotmobSupplement": {
+        "id": "5868162",
+        "url": "https://www.fotmob.com/matches/real-betis-vs-racing-santander/2h3euu#5868162",
+        "expectedGoals": {
+          "home": 2.87,
+          "away": 1.43
+        },
+        "players": {
+          "home": {
+            "1": {
+              "position": "GK",
+              "stats": {
+                "minutes": 90,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 0,
+                "rating": 7.33,
+                "passes": 23,
+                "passPct": 73.91
+              }
+            },
+            "12": {
+              "position": "DF",
+              "stats": {
+                "minutes": 60,
+                "goals": 0,
+                "assists": 0,
+                "shots": 1,
+                "sot": 0,
+                "fouls": 0,
+                "fouled": 1,
+                "tackles": 1,
+                "interceptions": 1,
+                "xg": 0.22,
+                "xa": 0.07,
+                "keyPasses": 1,
+                "rating": 6.98,
+                "passes": 45,
+                "passPct": 95.56
+              }
+            },
+            "5": {
+              "position": "DF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 1,
+                "tackles": 2,
+                "interceptions": 2,
+                "xa": 0.17,
+                "keyPasses": 1,
+                "rating": 7.66,
+                "passes": 71,
+                "passPct": 90.14
+              }
+            },
+            "3": {
+              "position": "DF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 2,
+                "interceptions": 2,
+                "xa": 0.02,
+                "keyPasses": 0,
+                "rating": 7.53,
+                "passes": 60,
+                "passPct": 91.67
+              }
+            },
+            "11": {
+              "position": "DF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "shots": 2,
+                "sot": 0,
+                "fouls": 0,
+                "tackles": 2,
+                "interceptions": 2,
+                "xg": 0.09,
+                "xa": 0.38,
+                "keyPasses": 4,
+                "rating": 8.22,
+                "passes": 78,
+                "passPct": 94.87
+              }
+            },
+            "18": {
+              "position": "MF",
+              "stats": {
+                "minutes": 79,
+                "goals": 0,
+                "assists": 0,
+                "shots": 2,
+                "sot": 0,
+                "fouls": 0,
+                "tackles": 4,
+                "interceptions": 2,
+                "xg": 0.03,
+                "xa": 0.06,
+                "keyPasses": 0,
+                "rating": 7.65,
+                "passes": 72,
+                "passPct": 86.11
+              }
+            },
+            "21": {
+              "position": "MF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "shots": 1,
+                "sot": 0,
+                "fouls": 2,
+                "tackles": 4,
+                "interceptions": 1,
+                "xg": 0.17,
+                "xa": 0.08,
+                "keyPasses": 0,
+                "rating": 6.65,
+                "passes": 79,
+                "passPct": 94.94
+              }
+            },
+            "17": {
+              "position": "FW",
+              "stats": {
+                "minutes": 60,
+                "goals": 0,
+                "assists": 0,
+                "shots": 2,
+                "sot": 0,
+                "fouls": 0,
+                "offsides": 1,
+                "tackles": 0,
+                "interceptions": 0,
+                "xg": 0.08,
+                "xa": 0.36,
+                "keyPasses": 4,
+                "rating": 7.47,
+                "passes": 35,
+                "passPct": 88.57
+              }
+            },
+            "22": {
+              "position": "MF",
+              "stats": {
+                "minutes": 90,
+                "goals": 1,
+                "assists": 0,
+                "shots": 4,
+                "sot": 2,
+                "fouls": 1,
+                "fouled": 2,
+                "tackles": 0,
+                "interceptions": 0,
+                "xg": 0.78,
+                "xa": 0.77,
+                "keyPasses": 4,
+                "rating": 8.6,
+                "passes": 77,
+                "passPct": 83.12
+              }
+            },
+            "10": {
+              "position": "FW",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "shots": 3,
+                "sot": 2,
+                "fouls": 0,
+                "offsides": 1,
+                "tackles": 2,
+                "interceptions": 0,
+                "xg": 0.18,
+                "xa": 0.07,
+                "keyPasses": 1,
+                "rating": 7.29,
+                "passes": 56,
+                "passPct": 87.5
+              }
+            },
+            "9": {
+              "position": "FW",
+              "stats": {
+                "minutes": 79,
+                "goals": 0,
+                "assists": 0,
+                "shots": 7,
+                "sot": 2,
+                "fouls": 1,
+                "fouled": 1,
+                "tackles": 1,
+                "interceptions": 0,
+                "xg": 1.2,
+                "xa": 0.08,
+                "keyPasses": 2,
+                "rating": 6.85,
+                "passes": 14,
+                "passPct": 71.43
+              }
+            },
+            "24": {
+              "position": "DF",
+              "stats": {
+                "minutes": 30,
+                "goals": 0,
+                "assists": 1,
+                "shots": 1,
+                "sot": 0,
+                "fouls": 0,
+                "tackles": 4,
+                "interceptions": 0,
+                "xg": 0.14,
+                "xa": 0.63,
+                "keyPasses": 2,
+                "rating": 7.53,
+                "passes": 12,
+                "passPct": 100.0
+              }
+            },
+            "2": {
+              "position": "DF",
+              "stats": {
+                "minutes": 30,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 3,
+                "interceptions": 1,
+                "xa": 0.02,
+                "keyPasses": 0,
+                "rating": 6.42,
+                "passes": 19,
+                "passPct": 78.95
+              }
+            },
+            "15": {
+              "position": "MF",
+              "stats": {
+                "minutes": 11,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 1,
+                "tackles": 1,
+                "interceptions": 0,
+                "xa": 0.01,
+                "keyPasses": 0,
+                "rating": 6.23,
+                "passes": 16,
+                "passPct": 100.0
+              }
+            },
+            "19": {
+              "position": "FW",
+              "stats": {
+                "minutes": 11,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 1,
+                "keyPasses": 0,
+                "rating": 6.27,
+                "passes": 2,
+                "passPct": 50.0
+              }
+            },
+            "13": {
+              "position": "GK"
+            },
+            "31": {
+              "position": "GK"
+            },
+            "23": {
+              "position": "DF"
+            },
+            "6": {
+              "position": "MF"
+            },
+            "14": {
+              "position": "MF"
+            },
+            "27": {
+              "position": "FW"
+            }
+          },
+          "away": {
+            "13": {
+              "position": "GK",
+              "stats": {
+                "minutes": 90,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 0,
+                "rating": 7.5,
+                "passes": 32,
+                "passPct": 65.62
+              }
+            },
+            "17": {
+              "position": "DF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 4,
+                "interceptions": 0,
+                "keyPasses": 0,
+                "rating": 6.95,
+                "passes": 33,
+                "passPct": 72.73
+              }
+            },
+            "22": {
+              "position": "DF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 1,
+                "tackles": 2,
+                "interceptions": 0,
+                "keyPasses": 0,
+                "rating": 7.61,
+                "passes": 39,
+                "passPct": 74.36
+              }
+            },
+            "16": {
+              "position": "DF",
+              "stats": {
+                "minutes": 87,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 1,
+                "tackles": 1,
+                "interceptions": 0,
+                "keyPasses": 0,
+                "rating": 6.43,
+                "passes": 30,
+                "passPct": 86.67
+              }
+            },
+            "3": {
+              "position": "MF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "shots": 1,
+                "sot": 0,
+                "fouls": 0,
+                "offsides": 1,
+                "tackles": 1,
+                "interceptions": 2,
+                "xg": 0.02,
+                "xa": 0.01,
+                "keyPasses": 1,
+                "rating": 7.1,
+                "passes": 31,
+                "passPct": 80.65
+              }
+            },
+            "18": {
+              "position": "MF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 0,
+                "xa": 0.01,
+                "keyPasses": 1,
+                "rating": 6.27,
+                "passes": 49,
+                "passPct": 89.8
+              }
+            },
+            "8": {
+              "position": "MF",
+              "stats": {
+                "minutes": 90,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 2,
+                "fouled": 2,
+                "tackles": 5,
+                "interceptions": 0,
+                "xa": 0.01,
+                "keyPasses": 1,
+                "rating": 7.39,
+                "passes": 56,
+                "passPct": 85.71
+              }
+            },
+            "19": {
+              "position": "FW",
+              "stats": {
+                "minutes": 87,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 4,
+                "interceptions": 1,
+                "xa": 0.31,
+                "keyPasses": 1,
+                "rating": 7.73,
+                "passes": 33,
+                "passPct": 81.82
+              }
+            },
+            "20": {
+              "position": "MF",
+              "stats": {
+                "minutes": 78,
+                "goals": 0,
+                "assists": 0,
+                "shots": 1,
+                "sot": 0,
+                "fouls": 0,
+                "fouled": 1,
+                "tackles": 0,
+                "interceptions": 1,
+                "xg": 0.02,
+                "xa": 0.02,
+                "keyPasses": 0,
+                "rating": 6.8,
+                "passes": 69,
+                "passPct": 89.86
+              }
+            },
+            "10": {
+              "position": "FW",
+              "stats": {
+                "minutes": 89,
+                "goals": 0,
+                "assists": 1,
+                "shots": 1,
+                "sot": 0,
+                "fouls": 0,
+                "fouled": 1,
+                "tackles": 3,
+                "interceptions": 2,
+                "xg": 0.03,
+                "xa": 0.25,
+                "keyPasses": 3,
+                "rating": 8.52,
+                "passes": 61,
+                "passPct": 70.49
+              }
+            },
+            "21": {
+              "position": "FW",
+              "stats": {
+                "minutes": 89,
+                "goals": 1,
+                "assists": 0,
+                "shots": 5,
+                "sot": 4,
+                "fouls": 1,
+                "fouled": 1,
+                "tackles": 1,
+                "interceptions": 0,
+                "xg": 1.37,
+                "keyPasses": 0,
+                "rating": 8.22,
+                "passes": 23,
+                "passPct": 95.65
+              }
+            },
+            "23": {
+              "position": "MF",
+              "stats": {
+                "minutes": 12,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "offsides": 1,
+                "tackles": 0,
+                "interceptions": 1,
+                "keyPasses": 0,
+                "rating": 6.1,
+                "passes": 8,
+                "passPct": 100.0
+              }
+            },
+            "24": {
+              "position": "DF",
+              "stats": {
+                "minutes": 3,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 0,
+                "keyPasses": 0,
+                "passes": 1,
+                "passPct": 100.0
+              }
+            },
+            "38": {
+              "position": "FW",
+              "stats": {
+                "minutes": 3,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 1,
+                "keyPasses": 0,
+                "passes": 1,
+                "passPct": 100.0
+              }
+            },
+            "6": {
+              "position": "MF",
+              "stats": {
+                "minutes": 1,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "fouled": 1,
+                "tackles": 0,
+                "interceptions": 0,
+                "keyPasses": 0,
+                "passes": 3,
+                "passPct": 100.0
+              }
+            },
+            "12": {
+              "position": "FW",
+              "stats": {
+                "minutes": 1,
+                "goals": 0,
+                "assists": 0,
+                "fouls": 0,
+                "tackles": 0,
+                "interceptions": 0,
+                "keyPasses": 0,
+                "passes": 1,
+                "passPct": 0.0
+              }
+            },
+            "1": {
+              "position": "GK"
+            },
+            "4": {
+              "position": "DF"
+            },
+            "33": {
+              "position": "MF"
+            },
+            "7": {
+              "position": "FW"
+            },
+            "9": {
+              "position": "FW"
+            }
+          }
+        }
+      },
+      "officialResultSource": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-real-betis-r-racing-club-16",
+      "fbrefPlayerSupplement": {
+        "url": "https://fbref.com/en/matches/455c5301/Real-Betis-Racing-Santander-December-12-2026-La-Liga",
+        "players": {
+          "home": {
+            "1": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "5": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 1,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "3": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "11": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 11,
+              "tacklesWon": 2,
+              "ownGoals": 0
+            },
+            "12": {
+              "pk": 0,
+              "pkAtt": 0,
+              "offsides": 0,
+              "crosses": 3,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "22": {
+              "pk": 0,
+              "pkAtt": 0,
+              "offsides": 0,
+              "crosses": 9,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "21": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 1,
+              "tacklesWon": 3,
+              "ownGoals": 0
+            },
+            "17": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "crosses": 2,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "18": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "10": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "crosses": 3,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "9": {
+              "pk": 0,
+              "pkAtt": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "19": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "24": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 1,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "15": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 1,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "2": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 2,
+              "tacklesWon": 2,
+              "ownGoals": 0
+            }
+          },
+          "away": {
+            "13": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "17": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 3,
+              "ownGoals": 0
+            },
+            "3": {
+              "pk": 0,
+              "pkAtt": 0,
+              "fouled": 0,
+              "crosses": 2,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "16": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "22": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 2,
+              "ownGoals": 0
+            },
+            "10": {
+              "pk": 0,
+              "pkAtt": 0,
+              "offsides": 0,
+              "crosses": 1,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "8": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "offsides": 0,
+              "crosses": 1,
+              "tacklesWon": 3,
+              "ownGoals": 0
+            },
+            "19": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 4,
+              "ownGoals": 0
+            },
+            "20": {
+              "pk": 0,
+              "pkAtt": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "18": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "21": {
+              "pk": 0,
+              "pkAtt": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 1,
+              "ownGoals": 0
+            },
+            "38": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "24": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "6": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "23": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            },
+            "12": {
+              "pk": 0,
+              "pkAtt": 0,
+              "shots": 0,
+              "sot": 0,
+              "fouled": 0,
+              "offsides": 0,
+              "crosses": 0,
+              "tacklesWon": 0,
+              "ownGoals": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

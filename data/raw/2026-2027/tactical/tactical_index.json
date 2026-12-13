@@ -3,17 +3,17 @@
   "league": "La Liga",
   "whoscoredTournamentId": 4,
   "fotmobLeagueId": 87,
-  "fetchedAt": "2026-12-11T22:44:05.306519+00:00",
+  "fetchedAt": "2026-12-13T02:09:57.596991+00:00",
   "sourceMode": "auto",
-  "playedMatches": 152,
-  "mappedMatches": 152,
+  "playedMatches": 157,
+  "mappedMatches": 157,
   "whoscoredAvailable": false,
-  "whoscoredReason": "no_whoscored_fixture_overlap(links=0)",
+  "whoscoredReason": "http_403",
   "fotmobAvailable": false,
   "fotmobReason": "http_404",
   "sourceBreakdown": {
     "whoscored+fotmob": 0,
-    "fotmob": 1,
+    "fotmob": 6,
     "whoscored": 0,
     "none": 151
   },
@@ -1830,6 +1830,16 @@
       "sofascoreId": 16462511,
       "sourceMode": "sofascore"
     },
+    "9092ee96": {
+      "matchId": "9092ee96",
+      "matchKey": "2026-12-09|rayo-vallecano|athletic-club",
+      "date": "2026-12-09",
+      "homeSlug": "rayo-vallecano",
+      "awaySlug": "athletic-club",
+      "whoscoredId": null,
+      "fotmobId": "5868088",
+      "source": "fotmob"
+    },
     "20262027-mw16-elc-sev-153": {
       "matchId": "20262027-mw16-elc-sev-153",
       "matchKey": "2026-12-11|elche|sevilla",
@@ -1838,8 +1848,47 @@
       "awaySlug": "sevilla",
       "whoscoredId": null,
       "fotmobId": "5868164",
+      "source": "fotmob"
+    },
+    "20262027-mw16-bet-rac-157": {
+      "matchId": "20262027-mw16-bet-rac-157",
+      "date": "2026-12-12",
+      "homeSlug": "real-betis",
+      "awaySlug": "racing-santander",
+      "matchKey": "2026-12-12|real-betis|racing-santander",
+      "whoscoredId": null,
       "source": "fotmob",
-      "sourceMode": "fotmob"
+      "fotmobId": "5868162"
+    },
+    "20262027-mw16-lev-ala-154": {
+      "matchId": "20262027-mw16-lev-ala-154",
+      "date": "2026-12-12",
+      "homeSlug": "levante",
+      "awaySlug": "alaves",
+      "matchKey": "2026-12-12|levante|alaves",
+      "whoscoredId": null,
+      "source": "fotmob",
+      "fotmobId": "5868166"
+    },
+    "20262027-mw16-mal-bar-156": {
+      "matchId": "20262027-mw16-mal-bar-156",
+      "date": "2026-12-12",
+      "homeSlug": "malaga",
+      "awaySlug": "barcelona",
+      "matchKey": "2026-12-12|malaga|barcelona",
+      "whoscoredId": null,
+      "source": "fotmob",
+      "fotmobId": "5868167"
+    },
+    "20262027-mw16-vil-ray-155": {
+      "matchId": "20262027-mw16-vil-ray-155",
+      "date": "2026-12-12",
+      "homeSlug": "villarreal",
+      "awaySlug": "rayo-vallecano",
+      "matchKey": "2026-12-12|villarreal|rayo-vallecano",
+      "whoscoredId": null,
+      "source": "fotmob",
+      "fotmobId": "5868170"
     }
   }
 }
