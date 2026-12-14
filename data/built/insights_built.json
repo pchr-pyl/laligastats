@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 16,
-  "updatedAt": "2026-12-13T22:43:19Z",
+  "updatedAt": "2026-12-14T22:40:48Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.82 PPG pace atop La Liga through MW16",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.82 แต้ม/เกม หลังผ่านนัดที่ 16",
@@ -212,6 +212,17 @@
       "pts": 19
     },
     {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "attack": 1.06,
+      "defense": 1.06,
+      "ppg": 1.12,
+      "pts": 18
+    },
+    {
       "slug": "rayo-vallecano",
       "name": "Rayo Vallecano",
       "nameTh": "ราโย บาเยกาโน",
@@ -221,17 +232,6 @@
       "defense": 1.88,
       "ppg": 1.12,
       "pts": 18
-    },
-    {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "color": "#007FC8",
-      "attack": 1.07,
-      "defense": 1.07,
-      "ppg": 1.13,
-      "pts": 17
     },
     {
       "slug": "valencia",
@@ -250,10 +250,10 @@
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
-      "attack": 0.87,
-      "defense": 1.2,
-      "ppg": 0.87,
-      "pts": 13
+      "attack": 0.88,
+      "defense": 1.19,
+      "ppg": 0.88,
+      "pts": 14
     },
     {
       "slug": "levante",
@@ -1178,79 +1178,6 @@
       ]
     },
     {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "ranks": [
-        {
-          "mw": 1,
-          "rank": 13
-        },
-        {
-          "mw": 2,
-          "rank": 15
-        },
-        {
-          "mw": 3,
-          "rank": 18
-        },
-        {
-          "mw": 4,
-          "rank": 14
-        },
-        {
-          "mw": 5,
-          "rank": 16
-        },
-        {
-          "mw": 6,
-          "rank": 14
-        },
-        {
-          "mw": 7,
-          "rank": 12
-        },
-        {
-          "mw": 8,
-          "rank": 13
-        },
-        {
-          "mw": 9,
-          "rank": 13
-        },
-        {
-          "mw": 10,
-          "rank": 16
-        },
-        {
-          "mw": 11,
-          "rank": 12
-        },
-        {
-          "mw": 12,
-          "rank": 14
-        },
-        {
-          "mw": 13,
-          "rank": 16
-        },
-        {
-          "mw": 14,
-          "rank": 14
-        },
-        {
-          "mw": 15,
-          "rank": 13
-        },
-        {
-          "mw": 16,
-          "rank": 13
-        }
-      ]
-    },
-    {
       "slug": "espanyol",
       "name": "Espanyol",
       "nameTh": "เอสปันญอล",
@@ -1316,6 +1243,79 @@
         {
           "mw": 15,
           "rank": 14
+        },
+        {
+          "mw": 16,
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 13
+        },
+        {
+          "mw": 2,
+          "rank": 15
+        },
+        {
+          "mw": 3,
+          "rank": 18
+        },
+        {
+          "mw": 4,
+          "rank": 14
+        },
+        {
+          "mw": 5,
+          "rank": 16
+        },
+        {
+          "mw": 6,
+          "rank": 14
+        },
+        {
+          "mw": 7,
+          "rank": 12
+        },
+        {
+          "mw": 8,
+          "rank": 13
+        },
+        {
+          "mw": 9,
+          "rank": 13
+        },
+        {
+          "mw": 10,
+          "rank": 16
+        },
+        {
+          "mw": 11,
+          "rank": 12
+        },
+        {
+          "mw": 12,
+          "rank": 14
+        },
+        {
+          "mw": 13,
+          "rank": 16
+        },
+        {
+          "mw": 14,
+          "rank": 14
+        },
+        {
+          "mw": 15,
+          "rank": 13
         },
         {
           "mw": 16,
@@ -1884,18 +1884,6 @@
       "worstPts": 16
     },
     {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "color": "#007FC8",
-      "currentPts": 17,
-      "historicalAvgPts": 17.6,
-      "delta": -0.6,
-      "bestPts": 27,
-      "worstPts": 9
-    },
-    {
       "slug": "rayo-vallecano",
       "name": "Rayo Vallecano",
       "nameTh": "ราโย บาเยกาโน",
@@ -1906,6 +1894,18 @@
       "delta": -0.62,
       "bestPts": 27,
       "worstPts": 10
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "currentPts": 18,
+      "historicalAvgPts": 18.7,
+      "delta": -0.7,
+      "bestPts": 30,
+      "worstPts": 9
     },
     {
       "slug": "elche",
@@ -1961,11 +1961,11 @@
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
-      "currentPts": 13,
-      "historicalAvgPts": 17.92,
-      "delta": -4.92,
-      "bestPts": 28,
-      "worstPts": 9
+      "currentPts": 14,
+      "historicalAvgPts": 19.33,
+      "delta": -5.33,
+      "bestPts": 31,
+      "worstPts": 10
     },
     {
       "slug": "getafe",
@@ -2083,9 +2083,9 @@
       "clubNameTh": "เซลตา บีโก",
       "clubLogo": "/logos/celta-vigo.svg",
       "manager": "Claudio Giráldez",
-      "mp": 100,
+      "mp": 101,
       "ppg": 1.36,
-      "winPct": 36.0,
+      "winPct": 35.64,
       "tenureDays": 998,
       "from": "2024-03-12"
     },
@@ -2203,9 +2203,9 @@
       "clubNameTh": "เอสปันญอล",
       "clubLogo": "/logos/espanyol.svg",
       "manager": "Manolo González",
-      "mp": 90,
+      "mp": 91,
       "ppg": 1.13,
-      "winPct": 28.89,
+      "winPct": 28.57,
       "tenureDays": 998,
       "from": "2024-03-12"
     },
@@ -2555,6 +2555,30 @@
         ]
       },
       {
+        "slug": "espanyol",
+        "name": "Espanyol",
+        "nameTh": "เอสปันญอล",
+        "color": "#007FC8",
+        "points": [
+          3,
+          3,
+          3,
+          4,
+          7,
+          8,
+          7,
+          8,
+          8,
+          8,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
         "slug": "rayo-vallecano",
         "name": "Rayo Vallecano",
         "nameTh": "ราโย บาเยกาโน",
@@ -2576,30 +2600,6 @@
           15,
           18,
           18
-        ]
-      },
-      {
-        "slug": "espanyol",
-        "name": "Espanyol",
-        "nameTh": "เอสปันญอล",
-        "color": "#007FC8",
-        "points": [
-          3,
-          3,
-          3,
-          4,
-          7,
-          8,
-          7,
-          8,
-          8,
-          8,
-          11,
-          12,
-          15,
-          16,
-          17,
-          17
         ]
       },
       {
@@ -2647,7 +2647,7 @@
           13,
           13,
           13,
-          13
+          14
         ]
       },
       {
@@ -2772,14 +2772,14 @@
       "logo": "/logos/real-madrid.svg",
       "color": "#D4A017",
       "gf": 44,
-      "xg": 41.92,
-      "attackLuck": 2.08,
+      "xg": 41.88,
+      "attackLuck": 2.12,
       "ga": 14,
-      "xga": 16.28,
-      "defenseLuck": 2.28,
+      "xga": 16.34,
+      "defenseLuck": 2.34,
       "pts": 40,
-      "xpts": 39.16,
-      "ptsLuck": 0.84
+      "xpts": 39.14,
+      "ptsLuck": 0.86
     },
     {
       "slug": "atletico-madrid",
@@ -2788,14 +2788,14 @@
       "logo": "/logos/atletico-madrid.svg",
       "color": "#CB3524",
       "gf": 37,
-      "xg": 30.27,
-      "attackLuck": 6.73,
+      "xg": 30.34,
+      "attackLuck": 6.66,
       "ga": 22,
-      "xga": 20.37,
-      "defenseLuck": -1.63,
+      "xga": 20.42,
+      "defenseLuck": -1.58,
       "pts": 35,
-      "xpts": 29.29,
-      "ptsLuck": 5.71
+      "xpts": 29.32,
+      "ptsLuck": 5.68
     },
     {
       "slug": "real-betis",
@@ -2852,11 +2852,11 @@
       "logo": "/logos/athletic-club.svg",
       "color": "#EE2523",
       "gf": 26,
-      "xg": 26.88,
-      "attackLuck": -0.88,
+      "xg": 26.91,
+      "attackLuck": -0.91,
       "ga": 17,
-      "xga": 18.26,
-      "defenseLuck": 1.26,
+      "xga": 18.28,
+      "defenseLuck": 1.28,
       "pts": 24,
       "xpts": 29.58,
       "ptsLuck": -5.58
@@ -2916,11 +2916,11 @@
       "logo": "/logos/deportivo-la-coruna.svg",
       "color": "#0057B8",
       "gf": 20,
-      "xg": 17.76,
-      "attackLuck": 2.24,
+      "xg": 17.78,
+      "attackLuck": 2.22,
       "ga": 24,
-      "xga": 22.97,
-      "defenseLuck": -1.03,
+      "xga": 23.0,
+      "defenseLuck": -1.0,
       "pts": 19,
       "xpts": 18.4,
       "ptsLuck": 0.6
@@ -2932,14 +2932,30 @@
       "logo": "/logos/osasuna.svg",
       "color": "#D91E36",
       "gf": 16,
-      "xg": 21.3,
-      "attackLuck": -5.3,
+      "xg": 21.36,
+      "attackLuck": -5.36,
       "ga": 29,
-      "xga": 25.22,
-      "defenseLuck": -3.78,
+      "xga": 25.18,
+      "defenseLuck": -3.82,
       "pts": 19,
-      "xpts": 20.24,
-      "ptsLuck": -1.24
+      "xpts": 20.25,
+      "ptsLuck": -1.25
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "gf": 17,
+      "xg": 16.87,
+      "attackLuck": 0.13,
+      "ga": 17,
+      "xga": 20.86,
+      "defenseLuck": 3.86,
+      "pts": 18,
+      "xpts": 19.59,
+      "ptsLuck": -1.59
     },
     {
       "slug": "rayo-vallecano",
@@ -2958,36 +2974,20 @@
       "ptsLuck": -2.69
     },
     {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "color": "#007FC8",
-      "gf": 16,
-      "xg": 15.14,
-      "attackLuck": 0.86,
-      "ga": 16,
-      "xga": 19.72,
-      "defenseLuck": 3.72,
-      "pts": 17,
-      "xpts": 17.76,
-      "ptsLuck": -0.76
-    },
-    {
       "slug": "valencia",
       "name": "Valencia",
       "nameTh": "บาเลนเซีย",
       "logo": "/logos/valencia.svg",
       "color": "#EE5D1A",
       "gf": 15,
-      "xg": 16.09,
-      "attackLuck": -1.09,
+      "xg": 16.14,
+      "attackLuck": -1.14,
       "ga": 23,
-      "xga": 22.02,
-      "defenseLuck": -0.98,
+      "xga": 22.09,
+      "defenseLuck": -0.91,
       "pts": 17,
-      "xpts": 18.66,
-      "ptsLuck": -1.66
+      "xpts": 18.64,
+      "ptsLuck": -1.64
     },
     {
       "slug": "celta-vigo",
@@ -2995,15 +2995,15 @@
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
-      "gf": 13,
-      "xg": 17.36,
-      "attackLuck": -4.36,
-      "ga": 18,
-      "xga": 21.82,
-      "defenseLuck": 3.82,
-      "pts": 13,
-      "xpts": 18.18,
-      "ptsLuck": -5.18
+      "gf": 14,
+      "xg": 18.5,
+      "attackLuck": -4.5,
+      "ga": 19,
+      "xga": 23.55,
+      "defenseLuck": 4.55,
+      "pts": 14,
+      "xpts": 19.1,
+      "ptsLuck": -5.1
     },
     {
       "slug": "levante",
@@ -3182,24 +3182,6 @@
       "winStreak": 0
     },
     {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "form": [
-        "W",
-        "D",
-        "W",
-        "D",
-        "D"
-      ],
-      "last5Pts": 9,
-      "last5Ppg": 1.8,
-      "currentStreak": "D2",
-      "unbeatenRun": 5,
-      "winStreak": 0
-    },
-    {
       "slug": "athletic-club",
       "name": "Athletic Club",
       "nameTh": "อาธเลติก บิลเบา",
@@ -3269,6 +3251,24 @@
       "last5Ppg": 1.6,
       "currentStreak": "L1",
       "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "form": [
+        "D",
+        "W",
+        "D",
+        "D",
+        "D"
+      ],
+      "last5Pts": 7,
+      "last5Ppg": 1.4,
+      "currentStreak": "D3",
+      "unbeatenRun": 6,
       "winStreak": 0
     },
     {
@@ -3362,6 +3362,24 @@
       "winStreak": 0
     },
     {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "D"
+      ],
+      "last5Pts": 2,
+      "last5Ppg": 0.4,
+      "currentStreak": "D1",
+      "unbeatenRun": 1,
+      "winStreak": 0
+    },
+    {
       "slug": "elche",
       "name": "Elche",
       "nameTh": "เอลเช",
@@ -3377,24 +3395,6 @@
       "last5Ppg": 0.4,
       "currentStreak": "D1",
       "unbeatenRun": 1,
-      "winStreak": 0
-    },
-    {
-      "slug": "celta-vigo",
-      "name": "Celta Vigo",
-      "nameTh": "เซลตา บีโก",
-      "logo": "/logos/celta-vigo.svg",
-      "form": [
-        "L",
-        "D",
-        "L",
-        "L",
-        "L"
-      ],
-      "last5Pts": 1,
-      "last5Ppg": 0.2,
-      "currentStreak": "L3",
-      "unbeatenRun": 0,
       "winStreak": 0
     },
     {
@@ -3580,6 +3580,18 @@
       "awayPts": 4
     },
     {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "homePpg": 0.88,
+      "awayPpg": 1.38,
+      "diff": -0.5,
+      "homePts": 7,
+      "awayPts": 11
+    },
+    {
       "slug": "rayo-vallecano",
       "name": "Rayo Vallecano",
       "nameTh": "ราโย บาเยกาโน",
@@ -3590,18 +3602,6 @@
       "diff": 1.0,
       "homePts": 13,
       "awayPts": 5
-    },
-    {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "color": "#007FC8",
-      "homePpg": 0.86,
-      "awayPpg": 1.38,
-      "diff": -0.52,
-      "homePts": 6,
-      "awayPts": 11
     },
     {
       "slug": "valencia",
@@ -3622,10 +3622,10 @@
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
       "homePpg": 1.12,
-      "awayPpg": 0.57,
-      "diff": 0.55,
+      "awayPpg": 0.62,
+      "diff": 0.5,
       "homePts": 9,
-      "awayPts": 4
+      "awayPts": 5
     },
     {
       "slug": "levante",
@@ -3822,6 +3822,18 @@
       "relegationPct": 22.6
     },
     {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "currentPts": 18,
+      "projectedPts": 43.9,
+      "titlePct": 0.0,
+      "uclPct": 1.27,
+      "relegationPct": 25.97
+    },
+    {
       "slug": "rayo-vallecano",
       "name": "Rayo Vallecano",
       "nameTh": "ราโย บาเยกาโน",
@@ -3832,18 +3844,6 @@
       "titlePct": 0.0,
       "uclPct": 0.95,
       "relegationPct": 32.45
-    },
-    {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "color": "#007FC8",
-      "currentPts": 17,
-      "projectedPts": 44.26,
-      "titlePct": 0.0,
-      "uclPct": 1.37,
-      "relegationPct": 24.35
     },
     {
       "slug": "valencia",
@@ -3863,11 +3863,11 @@
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
-      "currentPts": 13,
-      "projectedPts": 34.98,
+      "currentPts": 14,
+      "projectedPts": 35.23,
       "titlePct": 0.0,
-      "uclPct": 0.18,
-      "relegationPct": 74.58
+      "uclPct": 0.19,
+      "relegationPct": 73.43
     },
     {
       "slug": "levante",
