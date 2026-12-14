@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site";
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Thai_Looped, Sarabun, Trirong } from "next/font/google";
 import "./globals.css";
@@ -28,7 +29,7 @@ const sarabun = Sarabun({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://laligastats.pages.dev"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "La Liga Stats — Spanish La Liga Club Analytics",
     template: "%s | La Liga Stats",
@@ -37,7 +38,8 @@ export const metadata: Metadata = {
     "Editorial bilingual (EN/TH) analytics platform for Spanish La Liga clubs: 13-season matchweek time-travel standings, expected goals (xG), tactical match reports, club dossiers, European campaigns, player & club comparisons, and tactical board studio.",
   applicationName: "La Liga Stats",
   alternates: {
-    canonical: "/",
+    // Next resolves ./ against each exported route, including its trailing slash.
+    canonical: "./",
   },
   manifest: "/manifest.webmanifest",
   icons: {
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
     "Tactical Board",
   ],
   openGraph: {
-    url: "https://laligastats.pages.dev",
+    url: "./",
     title: "La Liga Stats — Spanish La Liga Club Analytics",
     description:
       "13-season matchweek time-travel standings, xG analytics, tactical match reports, club dossiers, player comparisons, and interactive tactical studio for Spanish La Liga.",
