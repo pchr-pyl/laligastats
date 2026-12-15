@@ -106,6 +106,7 @@ export interface StandingsRow {
 }
 
 export interface RoundMatchSummary {
+  fotmobXg?: { home: number; away: number };
   id: string;
   matchweek: number;
   date: string;
@@ -199,6 +200,7 @@ export interface ClubSeasonRow {
 }
 
 export interface ClubMatchRow {
+  fotmobXg?: { home: number; away: number };
   id: string;
   season: string;
   matchweek?: number | null;
@@ -514,7 +516,7 @@ export interface MatchDetailData {
   attendance?: number | null;
   referee?: string | null;
   behindClosedDoors?: boolean;
-  sources?: { uefaMatchCentre?: string; fotmob?: string; fbref?: string; attendanceContext?: string };
+  sources?: { opta?: string; uefaMatchCentre?: string; fotmob?: string; fbref?: string; attendanceContext?: string };
   status: "played" | "scheduled" | "postponed" | "live";
   home: {
     slug: string;

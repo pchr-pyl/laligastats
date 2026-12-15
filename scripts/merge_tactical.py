@@ -211,6 +211,16 @@ def _extract_tactical_payload(raw_tact: dict[str, Any]) -> tuple[dict[str, Any] 
     return merged, source
 
 
+def sync_fotmob_xg(row, pair):
+    """Display-only team totals. Never feed these into season aggregates."""
+    if pair is None:
+        return row.pop("fotmobXg", None) is not None
+    if row.get("fotmobXg") == pair:
+        return False
+    row["fotmobXg"] = pair
+    return True
+
+
 def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
     tactical_dir = RAW_DIR / season / "tactical"
     match_dir = PUBLIC_DATA_DIR / "match"
@@ -330,18 +340,43 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
     league_path = PUBLIC_DATA_DIR / "league-mw" / f"{season}.json"
     if league_path.exists():
         league = json.loads(league_path.read_text(encoding="utf-8"))
-        tactical_ids = {
-            f["id"] for f in league.get("fixtures", [])
-            if f.get("hasDetail") and (report := match_dir / f"{f['id']}.json").exists()
-            and _is_real_source(
-                (json.loads(report.read_text(encoding="utf-8")).get("tactical") or {}).get("source")
-            )
-        }
+        tactical_ids = set()
+        totals = {}
+        clubs = set()
+        for f in league.get("fixtures", []):
+            mid = f["id"]
+            report = match_dir / f"{mid}.json"
+            clubs.update((f["homeSlug"], f["awaySlug"]))
+            if not f.get("hasDetail") or not report.exists():
+                continue
+            data = json.loads(report.read_text(encoding="utf-8"))
+            if _is_real_source((data.get("tactical") or {}).get("source")):
+                tactical_ids.add(mid)
+            if (f.get("status") == "played"
+                    and (data.get("provenance") or {}).get("xg") == "fotmob"
+                    and (data.get("sources") or {}).get("fotmob")):
+                pair = {side: data[side].get("xg") for side in ("home", "away")}
+                if all(type(v) in (float, int) and v >= 0 for v in pair.values()):
+                    totals[mid] = pair
+
+        for slug in clubs:
+            path = PUBLIC_DATA_DIR / "club" / f"{slug}.json"
+            if not path.exists():
+                continue
+            dossier = json.loads(path.read_text(encoding="utf-8"))
+            changed = False
+            for row in dossier["matches"]:
+                if row.get("season") == season and row.get("compGroup") == "laliga":
+                    changed |= sync_fotmob_xg(row, totals.get(row["id"]))
+            if changed:
+                write_json(path, dossier)
+
         fixture_views = [league.get("fixtures", [])]
         fixture_views.extend(week.get("matches", []) for week in league.get("matchweeks", {}).values())
         changed = False
         for fixtures in fixture_views:
             for fixture in fixtures:
+                changed |= sync_fotmob_xg(fixture, totals.get(fixture["id"]))
                 available = fixture.get("id") in tactical_ids
                 if fixture.get("hasTactical") != available:
                     fixture["hasTactical"] = available

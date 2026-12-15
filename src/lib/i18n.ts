@@ -17,6 +17,8 @@ export const DICT = {
   "nav.switchClub": { en: "Jump to club...", th: "เลือกสโมสร..." },
   "nav.toggleTheme": { en: "Toggle dark/light mode", th: "สลับโหมดมืด/สว่าง" },
 
+  "match.optaCrosses": { en: "Crosses from Opta", th: "สถิติการเปิดบอลจาก Opta" },
+  "match.fotmobXg": { en: "FotMob xG", th: "xG จาก FotMob" },
   // Common UI
   "common.loading": { en: "Loading data...", th: "กำลังโหลดข้อมูล..." },
   "common.error": { en: "Unable to load data", th: "ไม่สามารถโหลดข้อมูลได้" },

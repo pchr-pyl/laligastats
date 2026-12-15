@@ -131,6 +131,8 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
             and all(match_obj.get(f"{side}_score") == match_data[side]["goals"] for side in ("home", "away"))
         )
         supplement = (pp.get("fotmobSupplement") or {}) if confirmed_result else {}
+        opta_crosses = (pp.get("optaCrosses") or {}) if confirmed_result else {}
+        used_opta = False
         fotmob_players = supplement.get("players") or {}
         fbref_supplement = (pp.get("fbrefPlayerSupplement") or {}) if confirmed_result else {}
         fbref_url = fbref_supplement.get("url")
@@ -198,6 +200,11 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
                 player_stats = fotmob_players.get(side, {}).get(str(p.get("number")), {}).get("stats")
                 if player_stats:
                     players[-1].update(player_stats)
+                crosses = opta_crosses.get(side, {}).get(str(p.get("number")))
+                if (opta_crosses.get("url") and players[-1]["crosses"] is None
+                        and type(crosses) is int and crosses >= 0):
+                    players[-1]["crosses"] = crosses
+                    used_opta = True
                 backfill = fbref_players.get(side, {}).get(str(p.get("number")), {})
                 for key in ("pk", "pkAtt", "shots", "sot", "fouled", "offsides", "crosses",
                             "tacklesWon", "ownGoals", "pkWon", "pkCon"):
@@ -243,6 +250,9 @@ def merge_laliga_matches(season: str = LATEST_SEASON) -> dict[str, Any]:
             prov["lineups"] = SOURCE_TAG
         if players:
             prov["players"] = "laliga+fotmob" if fotmob_players else SOURCE_TAG
+            if used_opta:
+                prov["players"] += "+opta"
+                match_data.setdefault("sources", {})["opta"] = opta_crosses["url"]
             if used_fbref:
                 prov["players"] += "+fbref"
                 match_data.setdefault("sources", {})["fbref"] = fbref_url
