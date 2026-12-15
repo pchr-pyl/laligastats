@@ -16,6 +16,12 @@ export const DICT = {
   "nav.admin": { en: "Admin", th: "ผู้ดูแลระบบ" },
   "nav.switchClub": { en: "Jump to club...", th: "เลือกสโมสร..." },
   "nav.toggleTheme": { en: "Toggle dark/light mode", th: "สลับโหมดมืด/สว่าง" },
+  "nav.eplLabel": { en: "Premier League", th: "พรีเมียร์ลีก" },
+  "nav.eplShort": { en: "EPL", th: "พรีเมียร์ลีก" },
+  "nav.switchToEpl": {
+    en: "Switch to Premier League Stats",
+    th: "สลับไปดูสถิติพรีเมียร์ลีก",
+  },
 
   "match.optaCrosses": { en: "Crosses from Opta", th: "สถิติการเปิดบอลจาก Opta" },
   "match.fotmobXg": { en: "FotMob xG", th: "xG จาก FotMob" },

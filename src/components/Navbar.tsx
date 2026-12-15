@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, Moon, Sun, X, ChevronDown } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { t } from "@/lib/i18n";
 import { fetchClubs } from "@/lib/data";
+import { EPL_SITE_ORIGIN } from "@/lib/site";
 import type { ClubInfo } from "@/lib/types";
 
 export interface NavbarProps {
@@ -197,6 +198,18 @@ export function Navbar({ clubSwitcher }: NavbarProps) {
             </div>
           ) : null}
 
+          {/* Sister Site: Premier League Switch */}
+          <a
+            href={EPL_SITE_ORIGIN}
+            aria-label={t(lang, "nav.switchToEpl")}
+            title={t(lang, "nav.switchToEpl")}
+            className="hidden sm:inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-secondary)] px-3 text-xs font-semibold whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--surface)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-1"
+          >
+            <ArrowLeftRight size={13} className="shrink-0" aria-hidden="true" />
+            <span className="min-[1360px]:hidden">{t(lang, "nav.eplShort")}</span>
+            <span className="hidden min-[1360px]:inline">{t(lang, "nav.eplLabel")}</span>
+          </a>
+
           {/* ไทย / EN Segmented Pill Toggle */}
           <div
             role="group"
@@ -329,8 +342,44 @@ export function Navbar({ clubSwitcher }: NavbarProps) {
               </select>
             </div>
           )}
+          <div
+            className="mt-3 border-t pt-3 sm:hidden"
+            style={{ borderColor: "var(--border-light)" }}
+          >
+            <a
+              href={EPL_SITE_ORIGIN}
+              aria-label={t(lang, "nav.switchToEpl")}
+              title={t(lang, "nav.switchToEpl")}
+              className="flex w-full items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-1"
+            >
+              <span className="inline-flex items-center gap-2">
+                <ArrowLeftRight size={14} className="shrink-0 text-[var(--brand)]" aria-hidden="true" />
+                <span>{t(lang, "nav.eplLabel")}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)]">
+                <span>eplstats.pages.dev</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </span>
+            </a>
+          </div>
         </div>
       )}
     </header>
+  );
+}
+
+export function SisterLeagueFooterLink() {
+  const lang = useAppStore((s) => s.lang);
+
+  return (
+    <a
+      href={EPL_SITE_ORIGIN}
+      aria-label={t(lang, "nav.switchToEpl")}
+      title={t(lang, "nav.switchToEpl")}
+      className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+    >
+      <ArrowLeftRight size={12} className="shrink-0" aria-hidden="true" />
+      <span>{t(lang, "nav.eplLabel")}</span>
+    </a>
   );
 }

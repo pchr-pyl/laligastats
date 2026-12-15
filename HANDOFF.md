@@ -1,6 +1,19 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-08, Devin (production UI + data audit)
+## Latest verified state — 2026-12-15, Orca worker task_1e828f4895e1 (Premier League sister-site cross-link)
+- Added accessible, bilingual (EN/TH) same-tab cross-site navigation linking to `https://eplstats.pages.dev` (`EPL_SITE_ORIGIN` in `src/lib/site.ts`, i18n keys in `src/lib/i18n.ts`):
+  - Top `Navbar` (`src/components/Navbar.tsx`): pill button (`hidden sm:inline-flex`) in right controls with `ArrowLeftRight` icon, showing `EPL` (`sm`–`1359px`) / `Premier League` (`>= 1360px`) in EN and `พรีเมียร์ลีก` in TH, with full `aria-label` / `title` (`Switch to Premier League Stats` / `สลับไปดูสถิติพรีเมียร์ลีก`).
+  - Mobile nav drawer (`src/components/Navbar.tsx`, `sm:hidden`): full-width link card below a hairline divider showing `Premier League` / `พรีเมียร์ลีก` and `eplstats.pages.dev` so `<640px` mobile headers stay uncrowded.
+  - Shared `<footer>` (`src/app/layout.tsx` via `SisterLeagueFooterLink`): subtle bilingual link (`Premier League` / `พรีเมียร์ลีก`).
+- Verified:
+  - `npm run typecheck` (`tsc --noEmit`): passed, 0 errors.
+  - `python -X utf8 scripts/refresh.py --validate-only`: passed 100% (275 JSON files, 13 seasons, 33 dossiers, 162 match details, 34 logos, 0 errors).
+  - `npm run build`: passed (309/309 static pages exported to `out/`, Next.js lint & type validity clean).
+  - Playwright rendered verification on served `out/` across 15 viewport/language checks (`1440`, `1360`, `1280`, `1024`, `768`, `640`, `375` closed & open drawer, EN & TH, light & dark): 0 page errors, 0 horizontal overflow, 0 overlaps, crisp single-row header and mobile drawer verified via screenshots.
+- Published (2026-12-15, Orca worker task_da2d62f35278): Owner approved publishing to `origin/main` for Cloudflare Pages production deployment (`https://laligastats.pages.dev`). No data files touched.
+- Next command: Verify live deployment at `https://laligastats.pages.dev`.
+
+## Previous verified state — 2026-12-08, Devin (production UI + data audit)
 - Browser-verified production `laligastats.pages.dev` (Playwright, 1440x900): Results·Matchweek 15 renders all 10 matches with correct scores; opened Match Detail modal for each — all 10 show correct FT score, xG, venue, attendance, referee, events timeline, and tab bar (Facts/Lineups/Passing map/Stats/Shot map/Players/H2H). Sevilla–Málaga (`10a8e8bc`) additionally verified Stats (17 rows), Lineups pitch, Shot map (`Source: Sofascore`, 17 vs 10 shots, xG flow 2.33/0.38). 0 console errors.
 - Data audit: fetched all 151 played `public/data/match/*.json` from production and diffed vs validated local — 0 diffs on score/status/date; `league-mw/2026-2027.json` 380 fixtures identical, 151 played all scored. Minor observation: Sevilla–Málaga shot map shows Málaga 10 shots vs Stats tab Total Shots 9 (different counting scope, not a score error).
 - No code/data changes this session; working tree unchanged apart from pre-existing uncommitted icon/scratch files.
