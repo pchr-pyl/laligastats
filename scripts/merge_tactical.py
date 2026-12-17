@@ -318,7 +318,7 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
         write_json(target, match_data)
         merged_count += 1
         source_counts[source] = source_counts.get(source, 0) + 1
-        if match_data.get("compGroup") == "europe":
+        if match_data.get("compGroup") in ("europe", "copa_del_rey"):
             for side in ("home", "away"):
                 slug = match_data[side]["slug"]
                 europe_tactical_by_club.setdefault(slug, set()).add(mid)

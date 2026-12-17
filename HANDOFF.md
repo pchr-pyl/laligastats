@@ -1,6 +1,24 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-15, Orca worker task_1e828f4895e1 (Premier League sister-site cross-link)
+## Latest verified state — 2026-12-17, Orca worker task_01c2edf051fb (Copa del Rey R32 Dec 15–16 + FotMob xG refresh)
+- Verified all tracked competitions as of 2026-12-17 09:10 ICT (02:10 UTC):
+  - **La Liga (`2026-2027`)**: 162/380 played through MW16 (unchanged; MW17 kicks off Dec 19). All 162 played matches remain 100% complete (events, stats, lineups, players, tactical, xG).
+  - **FotMob La Liga xG table**: refreshed `data/raw/2026-2027/fotmob_table.json` (Espanyol xG 17.74→17.73 / xGA 21.01→20.95 / xPTS 20.04→20.07; Celta Vigo xG 18.65→18.59 / xGA 24.42→24.41 / xPTS 18.73→18.70).
+  - **UEFA (`europe.json`)**: unchanged (UCL MD6 & UEL MD6 complete at MP=6; UECL MD6 Ajax vs Getafe kicks off 2026-12-17 20:00 UTC).
+  - **Copa del Rey Round of 32 (Dec 15–16)**: added `scripts/fetch_copa_matches.py` and wired `copa-matches/` into `scripts/build_all.py` + `scripts/merge_tactical.py` for all **11 newly completed matches** involving La Liga clubs (double-confirmed via FotMob + BeSoccer/RFEF/Sport/Goal/Flashscore), each with full match report (lineups, bench, events, 24 team stats, 31–34 players, venue/attendance/referee) and FotMob tactical overlay (in-play shots, xG flow, momentum, boxTouches, passAcc, duelsWon, dribbles; penalty shootout kicks excluded from in-play xG/shots):
+    - Dec 15: CE Europa 1–0 Málaga (`fotmob-1000025107`), Zamora 0–3 Real Betis (`fotmob-1000025108`), Antequera 1–1 Villarreal [Pen 4–2] (`fotmob-1000025097`), Cartagena 1–1 Sevilla [Pen 0–2] (`fotmob-1000025099`), Real Zaragoza 0–3 Barcelona (`fotmob-1000025101`).
+    - Dec 16: Girona 0–3 Deportivo Alavés (`fotmob-1000025110`), Reus 1–2 Real Sociedad (`fotmob-1000025100`), Arosa SC 0–5 Atlético Madrid (`fotmob-1000025096`), CD Mirandés 1–2 Deportivo La Coruña (`fotmob-1000025103`), Rayo Majadahonda 2–1 Osasuna (`fotmob-1000025104`), Sant Andreu 1–2 Valencia (`fotmob-1000025102`).
+    - Remaining tonight (2026-12-17 20:00 UTC): Granada vs Athletic Club, Real Ávila vs Real Madrid.
+  - **Bug fix (`scripts/build_all.py`)**: stripped parenthetical penalty shootout notation in `_parse_int` (e.g., `"4 (3)"` → `4`), fixing Rayo Vallecano's Dec 1 Copa del Rey score vs Europa (`43–44` → `4–4`, Copa del Rey GF/GA `46–46` → `7–6`).
+- Verified:
+  - `python -X utf8 scripts/refresh.py --validate-only`: passed 100% (`286` JSON files, `13` seasons, `33` dossiers, `162` La Liga match details, `34` logos, `0` errors).
+  - `merge_tactical.py`: `222` merged (`151` Sofascore + `71` FotMob = `162` La Liga + `49` Europe + `11` Copa del Rey), `0` skipped, `0` cleared.
+  - `npm run typecheck`: passed, 0 errors.
+  - `npm run build`: passed (`309/309` static pages exported to `out/`).
+- Source limitations: `FIRECRAWL_API_KEY` not present in worktree `.env.local` (FBref club squad `players.json` & `players-compare/2026-2027.json` remain at prior Dec 8 dump); Understat remains unavailable (FotMob xG table active); FotMob pass-network endpoint remains unavailable (401).
+- Pending / next: commit, push to `origin/main`, deploy `out/` via Wrangler to Cloudflare Pages (`laligastats`), verify live site. After 2026-12-17 night matches finish, refresh UECL MD6 (Ajax vs Getafe) + remaining 2 Copa del Rey R32 matches (Athletic Club, Real Madrid), then MW17 (Dec 19–21).
+
+## Previous verified state — 2026-12-15, Orca worker task_1e828f4895e1 (Premier League sister-site cross-link)
 - Added accessible, bilingual (EN/TH) same-tab cross-site navigation linking to `https://eplstats.pages.dev` (`EPL_SITE_ORIGIN` in `src/lib/site.ts`, i18n keys in `src/lib/i18n.ts`):
   - Top `Navbar` (`src/components/Navbar.tsx`): pill button (`hidden sm:inline-flex`) in right controls with `ArrowLeftRight` icon, showing `EPL` (`sm`–`1359px`) / `Premier League` (`>= 1360px`) in EN and `พรีเมียร์ลีก` in TH, with full `aria-label` / `title` (`Switch to Premier League Stats` / `สลับไปดูสถิติพรีเมียร์ลีก`).
   - Mobile nav drawer (`src/components/Navbar.tsx`, `sm:hidden`): full-width link card below a hairline divider showing `Premier League` / `พรีเมียร์ลีก` and `eplstats.pages.dev` so `<640px` mobile headers stay uncrowded.
