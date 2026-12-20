@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 17,
-  "updatedAt": "2026-12-19T22:42:39Z",
+  "updatedAt": "2026-12-20T16:45:27Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.83 PPG pace atop La Liga through MW17",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.83 แต้ม/เกม หลังผ่านนัดที่ 17",
@@ -190,6 +190,17 @@
       "pts": 21
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "attack": 1.24,
+      "defense": 1.88,
+      "ppg": 1.24,
+      "pts": 21
+    },
+    {
       "slug": "racing-santander",
       "name": "Racing Santander",
       "nameTh": "ราซิง ซานตันเดร์",
@@ -221,17 +232,6 @@
       "defense": 1.88,
       "ppg": 1.12,
       "pts": 19
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "attack": 1.12,
-      "defense": 1.88,
-      "ppg": 1.12,
-      "pts": 18
     },
     {
       "slug": "valencia",
@@ -294,9 +294,9 @@
       "nameTh": "มาลากา",
       "logo": "/logos/malaga.svg",
       "color": "#009ADE",
-      "attack": 0.81,
-      "defense": 2.5,
-      "ppg": 0.31,
+      "attack": 0.88,
+      "defense": 2.53,
+      "ppg": 0.29,
       "pts": 5
     }
   ],
@@ -1072,6 +1072,83 @@
       ]
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 13
+        },
+        {
+          "mw": 2,
+          "rank": 15
+        },
+        {
+          "mw": 3,
+          "rank": 18
+        },
+        {
+          "mw": 4,
+          "rank": 14
+        },
+        {
+          "mw": 5,
+          "rank": 16
+        },
+        {
+          "mw": 6,
+          "rank": 14
+        },
+        {
+          "mw": 7,
+          "rank": 12
+        },
+        {
+          "mw": 8,
+          "rank": 13
+        },
+        {
+          "mw": 9,
+          "rank": 13
+        },
+        {
+          "mw": 10,
+          "rank": 16
+        },
+        {
+          "mw": 11,
+          "rank": 12
+        },
+        {
+          "mw": 12,
+          "rank": 14
+        },
+        {
+          "mw": 13,
+          "rank": 16
+        },
+        {
+          "mw": 14,
+          "rank": 14
+        },
+        {
+          "mw": 15,
+          "rank": 13
+        },
+        {
+          "mw": 16,
+          "rank": 14
+        },
+        {
+          "mw": 17,
+          "rank": 11
+        }
+      ]
+    },
+    {
       "slug": "racing-santander",
       "name": "Racing Santander",
       "nameTh": "ราซิง ซานตันเดร์",
@@ -1144,7 +1221,7 @@
         },
         {
           "mw": 17,
-          "rank": 11
+          "rank": 12
         }
       ]
     },
@@ -1221,7 +1298,7 @@
         },
         {
           "mw": 17,
-          "rank": 12
+          "rank": 13
         }
       ]
     },
@@ -1295,83 +1372,6 @@
         {
           "mw": 16,
           "rank": 12
-        },
-        {
-          "mw": 17,
-          "rank": 13
-        }
-      ]
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "ranks": [
-        {
-          "mw": 1,
-          "rank": 13
-        },
-        {
-          "mw": 2,
-          "rank": 15
-        },
-        {
-          "mw": 3,
-          "rank": 18
-        },
-        {
-          "mw": 4,
-          "rank": 14
-        },
-        {
-          "mw": 5,
-          "rank": 16
-        },
-        {
-          "mw": 6,
-          "rank": 14
-        },
-        {
-          "mw": 7,
-          "rank": 12
-        },
-        {
-          "mw": 8,
-          "rank": 13
-        },
-        {
-          "mw": 9,
-          "rank": 13
-        },
-        {
-          "mw": 10,
-          "rank": 16
-        },
-        {
-          "mw": 11,
-          "rank": 12
-        },
-        {
-          "mw": 12,
-          "rank": 14
-        },
-        {
-          "mw": 13,
-          "rank": 16
-        },
-        {
-          "mw": 14,
-          "rank": 14
-        },
-        {
-          "mw": 15,
-          "rank": 13
-        },
-        {
-          "mw": 16,
-          "rank": 14
         },
         {
           "mw": 17,
@@ -1928,6 +1928,18 @@
       "worstPts": 15
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "currentPts": 21,
+      "historicalAvgPts": 19.88,
+      "delta": 1.12,
+      "bestPts": 27,
+      "worstPts": 13
+    },
+    {
       "slug": "espanyol",
       "name": "Espanyol",
       "nameTh": "เอสปันญอล",
@@ -1974,18 +1986,6 @@
       "delta": -0.5,
       "bestPts": 27,
       "worstPts": 8
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "currentPts": 18,
-      "historicalAvgPts": 18.62,
-      "delta": -0.62,
-      "bestPts": 27,
-      "worstPts": 10
     },
     {
       "slug": "elche",
@@ -2066,8 +2066,8 @@
       "logo": "/logos/malaga.svg",
       "color": "#009ADE",
       "currentPts": 5,
-      "historicalAvgPts": 19.75,
-      "delta": -14.75,
+      "historicalAvgPts": 20.5,
+      "delta": -15.5,
       "bestPts": 30,
       "worstPts": 11
     },
@@ -2194,6 +2194,18 @@
       "from": "2025-06-16"
     },
     {
+      "clubSlug": "rayo-vallecano",
+      "clubName": "Rayo Vallecano",
+      "clubNameTh": "ราโย บาเยกาโน",
+      "clubLogo": "/logos/rayo-vallecano.svg",
+      "manager": "Iñigo Pérez",
+      "mp": 106,
+      "ppg": 1.28,
+      "winPct": 32.08,
+      "tenureDays": 1025,
+      "from": "2024-02-14"
+    },
+    {
       "clubSlug": "real-sociedad",
       "clubName": "Real Sociedad",
       "clubNameTh": "เรอัล โซเซียดาด",
@@ -2204,18 +2216,6 @@
       "winPct": 33.93,
       "tenureDays": 522,
       "from": "2025-07-01"
-    },
-    {
-      "clubSlug": "rayo-vallecano",
-      "clubName": "Rayo Vallecano",
-      "clubNameTh": "ราโย บาเยกาโน",
-      "clubLogo": "/logos/rayo-vallecano.svg",
-      "manager": "Iñigo Pérez",
-      "mp": 105,
-      "ppg": 1.27,
-      "winPct": 31.43,
-      "tenureDays": 1025,
-      "from": "2024-02-14"
     },
     {
       "clubSlug": "racing-santander",
@@ -2319,8 +2319,8 @@
       "clubNameTh": "มาลากา",
       "clubLogo": "/logos/malaga.svg",
       "manager": "Sergio Pellicer",
-      "mp": 16,
-      "ppg": 0.31,
+      "mp": 17,
+      "ppg": 0.29,
       "winPct": 0.0,
       "tenureDays": 1417,
       "from": "2023-01-18"
@@ -2598,6 +2598,31 @@
         ]
       },
       {
+        "slug": "rayo-vallecano",
+        "name": "Rayo Vallecano",
+        "nameTh": "ราโย บาเยกาโน",
+        "color": "#E53027",
+        "points": [
+          1,
+          1,
+          1,
+          4,
+          4,
+          9,
+          8,
+          8,
+          9,
+          9,
+          12,
+          12,
+          12,
+          15,
+          18,
+          18,
+          21
+        ]
+      },
+      {
         "slug": "racing-santander",
         "name": "Racing Santander",
         "nameTh": "ราซิง ซานตันเดร์",
@@ -2670,31 +2695,6 @@
           19,
           19,
           19
-        ]
-      },
-      {
-        "slug": "rayo-vallecano",
-        "name": "Rayo Vallecano",
-        "nameTh": "ราโย บาเยกาโน",
-        "color": "#E53027",
-        "points": [
-          1,
-          1,
-          1,
-          4,
-          4,
-          9,
-          8,
-          8,
-          9,
-          9,
-          12,
-          12,
-          12,
-          15,
-          18,
-          18,
-          18
         ]
       },
       {
@@ -2857,14 +2857,14 @@
       "logo": "/logos/barcelona.svg",
       "color": "#A50044",
       "gf": 71,
-      "xg": 59.12,
-      "attackLuck": 11.88,
+      "xg": 59.32,
+      "attackLuck": 11.68,
       "ga": 18,
-      "xga": 18.67,
-      "defenseLuck": 0.67,
+      "xga": 18.7,
+      "defenseLuck": 0.7,
       "pts": 51,
-      "xpts": 45.49,
-      "ptsLuck": 5.51
+      "xpts": 45.54,
+      "ptsLuck": 5.46
     },
     {
       "slug": "real-madrid",
@@ -2937,14 +2937,14 @@
       "logo": "/logos/villarreal.svg",
       "color": "#E5B800",
       "gf": 29,
-      "xg": 32.02,
-      "attackLuck": -3.02,
+      "xg": 32.03,
+      "attackLuck": -3.03,
       "ga": 21,
-      "xga": 21.32,
-      "defenseLuck": 0.32,
+      "xga": 21.36,
+      "defenseLuck": 0.36,
       "pts": 27,
-      "xpts": 30.11,
-      "ptsLuck": -3.11
+      "xpts": 30.08,
+      "ptsLuck": -3.08
     },
     {
       "slug": "real-sociedad",
@@ -2953,14 +2953,14 @@
       "logo": "/logos/real-sociedad.svg",
       "color": "#0067B1",
       "gf": 28,
-      "xg": 26.3,
-      "attackLuck": 1.7,
+      "xg": 26.33,
+      "attackLuck": 1.67,
       "ga": 37,
-      "xga": 32.1,
-      "defenseLuck": -4.9,
+      "xga": 32.3,
+      "defenseLuck": -4.7,
       "pts": 25,
-      "xpts": 22.17,
-      "ptsLuck": 2.83
+      "xpts": 22.13,
+      "ptsLuck": 2.87
     },
     {
       "slug": "athletic-club",
@@ -3011,6 +3011,22 @@
       "ptsLuck": -1.81
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "gf": 21,
+      "xg": 23.7,
+      "attackLuck": -2.7,
+      "ga": 32,
+      "xga": 26.81,
+      "defenseLuck": -5.19,
+      "pts": 21,
+      "xpts": 21.56,
+      "ptsLuck": -0.56
+    },
+    {
       "slug": "racing-santander",
       "name": "Racing Santander",
       "nameTh": "ราซิง ซานตันเดร์",
@@ -3049,30 +3065,14 @@
       "logo": "/logos/osasuna.svg",
       "color": "#D91E36",
       "gf": 17,
-      "xg": 23.42,
-      "attackLuck": -6.42,
+      "xg": 23.46,
+      "attackLuck": -6.46,
       "ga": 32,
-      "xga": 27.45,
-      "defenseLuck": -4.55,
+      "xga": 27.46,
+      "defenseLuck": -4.54,
       "pts": 19,
-      "xpts": 21.49,
-      "ptsLuck": -2.49
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "gf": 18,
-      "xg": 22.28,
-      "attackLuck": -4.28,
-      "ga": 30,
-      "xga": 24.66,
-      "defenseLuck": -5.34,
-      "pts": 18,
-      "xpts": 20.69,
-      "ptsLuck": -2.69
+      "xpts": 21.51,
+      "ptsLuck": -2.51
     },
     {
       "slug": "valencia",
@@ -3160,15 +3160,15 @@
       "nameTh": "มาลากา",
       "logo": "/logos/malaga.svg",
       "color": "#009ADE",
-      "gf": 13,
-      "xg": 15.53,
-      "attackLuck": -2.53,
-      "ga": 40,
-      "xga": 31.98,
-      "defenseLuck": -8.02,
+      "gf": 15,
+      "xg": 17.68,
+      "attackLuck": -2.68,
+      "ga": 43,
+      "xga": 33.4,
+      "defenseLuck": -9.6,
       "pts": 5,
-      "xpts": 11.76,
-      "ptsLuck": -6.76
+      "xpts": 13.67,
+      "ptsLuck": -8.67
     }
   ],
   "goalTiming": [],
@@ -3283,6 +3283,24 @@
       "winStreak": 0
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "last5Pts": 9,
+      "last5Ppg": 1.8,
+      "currentStreak": "W1",
+      "unbeatenRun": 1,
+      "winStreak": 1
+    },
+    {
       "slug": "athletic-club",
       "name": "Athletic Club",
       "nameTh": "อาธเลติก บิลเบา",
@@ -3386,24 +3404,6 @@
       ],
       "last5Pts": 7,
       "last5Ppg": 1.4,
-      "currentStreak": "L2",
-      "unbeatenRun": 0,
-      "winStreak": 0
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "form": [
-        "L",
-        "W",
-        "W",
-        "L",
-        "L"
-      ],
-      "last5Pts": 6,
-      "last5Ppg": 1.2,
       "currentStreak": "L2",
       "unbeatenRun": 0,
       "winStreak": 0
@@ -3530,7 +3530,7 @@
       ],
       "last5Pts": 0,
       "last5Ppg": 0.0,
-      "currentStreak": "L6",
+      "currentStreak": "L7",
       "unbeatenRun": 0,
       "winStreak": 0
     }
@@ -3657,6 +3657,18 @@
       "awayPts": 7
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "homePpg": 1.78,
+      "awayPpg": 0.62,
+      "diff": 1.16,
+      "homePts": 16,
+      "awayPts": 5
+    },
+    {
       "slug": "racing-santander",
       "name": "Racing Santander",
       "nameTh": "ราซิง ซานตันเดร์",
@@ -3691,18 +3703,6 @@
       "diff": 1.17,
       "homePts": 15,
       "awayPts": 4
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "homePpg": 1.62,
-      "awayPpg": 0.62,
-      "diff": 1.0,
-      "homePts": 13,
-      "awayPts": 5
     },
     {
       "slug": "valencia",
@@ -3771,8 +3771,8 @@
       "logo": "/logos/malaga.svg",
       "color": "#009ADE",
       "homePpg": 0.38,
-      "awayPpg": 0.25,
-      "diff": 0.13,
+      "awayPpg": 0.22,
+      "diff": 0.16,
       "homePts": 3,
       "awayPts": 2
     }
@@ -3899,6 +3899,18 @@
       "relegationPct": 7.15
     },
     {
+      "slug": "rayo-vallecano",
+      "name": "Rayo Vallecano",
+      "nameTh": "ราโย บาเยกาโน",
+      "logo": "/logos/rayo-vallecano.svg",
+      "color": "#E53027",
+      "currentPts": 21,
+      "projectedPts": 46.6,
+      "titlePct": 0.0,
+      "uclPct": 2.29,
+      "relegationPct": 15.57
+    },
+    {
       "slug": "racing-santander",
       "name": "Racing Santander",
       "nameTh": "ราซิง ซานตันเดร์",
@@ -3933,18 +3945,6 @@
       "titlePct": 0.0,
       "uclPct": 0.88,
       "relegationPct": 34.25
-    },
-    {
-      "slug": "rayo-vallecano",
-      "name": "Rayo Vallecano",
-      "nameTh": "ราโย บาเยกาโน",
-      "logo": "/logos/rayo-vallecano.svg",
-      "color": "#E53027",
-      "currentPts": 18,
-      "projectedPts": 42.58,
-      "titlePct": 0.0,
-      "uclPct": 0.95,
-      "relegationPct": 32.45
     },
     {
       "slug": "valencia",
@@ -4013,10 +4013,10 @@
       "logo": "/logos/malaga.svg",
       "color": "#009ADE",
       "currentPts": 5,
-      "projectedPts": 14.9,
+      "projectedPts": 14.45,
       "titlePct": 0.0,
       "uclPct": 0.0,
-      "relegationPct": 99.71
+      "relegationPct": 99.74
     }
   ],
   "playerLeaders": {

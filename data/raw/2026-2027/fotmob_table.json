@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "league": "La Liga",
   "url": "https://www.fotmob.com/leagues/87/overview/laliga",
-  "fetchedAt": "2026-12-19T22:38:12.993220+00:00",
+  "fetchedAt": "2026-12-20T16:45:15.052022+00:00",
   "available": true,
   "source": "fotmob",
   "teams": {
@@ -10,10 +10,10 @@
       "slug": "barcelona",
       "fotmobName": "Barcelona",
       "played": 18,
-      "xG": 59.12,
-      "xGA": 18.67,
-      "xGD": 40.45,
-      "xPTS": 45.49
+      "xG": 59.32,
+      "xGA": 18.7,
+      "xGD": 40.62,
+      "xPTS": 45.54
     },
     "real-madrid": {
       "slug": "real-madrid",
@@ -24,14 +24,23 @@
       "xGD": 25.54,
       "xPTS": 39.14
     },
+    "atletico-madrid": {
+      "slug": "atletico-madrid",
+      "fotmobName": "Atlético Madrid",
+      "played": 17,
+      "xG": 30.34,
+      "xGA": 20.42,
+      "xGD": 9.91,
+      "xPTS": 29.32
+    },
     "villarreal": {
       "slug": "villarreal",
       "fotmobName": "Villarreal",
       "played": 17,
-      "xG": 32.02,
-      "xGA": 21.32,
-      "xGD": 10.7,
-      "xPTS": 30.11
+      "xG": 32.03,
+      "xGA": 21.36,
+      "xGD": 10.67,
+      "xPTS": 30.08
     },
     "athletic-club": {
       "slug": "athletic-club",
@@ -41,15 +50,6 @@
       "xGA": 18.28,
       "xGD": 8.63,
       "xPTS": 29.58
-    },
-    "atletico-madrid": {
-      "slug": "atletico-madrid",
-      "fotmobName": "Atlético Madrid",
-      "played": 17,
-      "xG": 30.34,
-      "xGA": 20.42,
-      "xGD": 9.91,
-      "xPTS": 29.32
     },
     "sevilla": {
       "slug": "sevilla",
@@ -73,19 +73,28 @@
       "slug": "real-sociedad",
       "fotmobName": "Real Sociedad",
       "played": 18,
-      "xG": 26.3,
-      "xGA": 32.1,
-      "xGD": -5.8,
-      "xPTS": 22.17
+      "xG": 26.33,
+      "xGA": 32.3,
+      "xGD": -5.97,
+      "xPTS": 22.13
+    },
+    "rayo-vallecano": {
+      "slug": "rayo-vallecano",
+      "fotmobName": "Rayo Vallecano",
+      "played": 17,
+      "xG": 23.7,
+      "xGA": 26.81,
+      "xGD": -3.12,
+      "xPTS": 21.56
     },
     "osasuna": {
       "slug": "osasuna",
       "fotmobName": "Osasuna",
       "played": 17,
-      "xG": 23.42,
-      "xGA": 27.45,
-      "xGD": -4.03,
-      "xPTS": 21.49
+      "xG": 23.46,
+      "xGA": 27.46,
+      "xGD": -4.0,
+      "xPTS": 21.51
     },
     "espanyol": {
       "slug": "espanyol",
@@ -105,15 +114,6 @@
       "xGD": -2.74,
       "xPTS": 21.03
     },
-    "rayo-vallecano": {
-      "slug": "rayo-vallecano",
-      "fotmobName": "Rayo Vallecano",
-      "played": 16,
-      "xG": 22.28,
-      "xGA": 24.66,
-      "xGD": -2.38,
-      "xPTS": 20.69
-    },
     "valencia": {
       "slug": "valencia",
       "fotmobName": "Valencia",
@@ -123,15 +123,6 @@
       "xGD": -5.97,
       "xPTS": 19.96
     },
-    "elche": {
-      "slug": "elche",
-      "fotmobName": "Elche",
-      "played": 16,
-      "xG": 17.74,
-      "xGA": 25.41,
-      "xGD": -7.67,
-      "xPTS": 18.76
-    },
     "celta-vigo": {
       "slug": "celta-vigo",
       "fotmobName": "Celta Vigo",
@@ -140,6 +131,15 @@
       "xGA": 24.41,
       "xGD": -5.82,
       "xPTS": 18.7
+    },
+    "elche": {
+      "slug": "elche",
+      "fotmobName": "Elche",
+      "played": 16,
+      "xG": 17.74,
+      "xGA": 25.41,
+      "xGD": -7.67,
+      "xPTS": 18.76
     },
     "deportivo-la-coruna": {
       "slug": "deportivo-la-coruna",
@@ -168,6 +168,15 @@
       "xGD": -11.5,
       "xPTS": 16.24
     },
+    "malaga": {
+      "slug": "malaga",
+      "fotmobName": "Málaga",
+      "played": 17,
+      "xG": 17.68,
+      "xGA": 33.4,
+      "xGD": -15.72,
+      "xPTS": 13.67
+    },
     "getafe": {
       "slug": "getafe",
       "fotmobName": "Getafe",
@@ -176,15 +185,6 @@
       "xGA": 26.92,
       "xGD": -15.32,
       "xPTS": 12.25
-    },
-    "malaga": {
-      "slug": "malaga",
-      "fotmobName": "Málaga",
-      "played": 16,
-      "xG": 15.53,
-      "xGA": 31.98,
-      "xGD": -16.45,
-      "xPTS": 11.76
     }
   }
 }
