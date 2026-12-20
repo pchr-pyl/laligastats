@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 17,
-  "updatedAt": "2026-12-20T17:58:56Z",
+  "updatedAt": "2026-12-20T22:03:00Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.83 PPG pace atop La Liga through MW17",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.83 แต้ม/เกม หลังผ่านนัดที่ 17",
@@ -168,6 +168,17 @@
       "pts": 24
     },
     {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "attack": 1.59,
+      "defense": 1.41,
+      "ppg": 1.41,
+      "pts": 24
+    },
+    {
       "slug": "espanyol",
       "name": "Espanyol",
       "nameTh": "เอสปันญอล",
@@ -176,17 +187,6 @@
       "attack": 1.12,
       "defense": 1.0,
       "ppg": 1.24,
-      "pts": 21
-    },
-    {
-      "slug": "alaves",
-      "name": "Deportivo Alavés",
-      "nameTh": "เดปอร์ติโบ อาลาเบส",
-      "logo": "/logos/alaves.svg",
-      "color": "#005CA9",
-      "attack": 1.56,
-      "defense": 1.5,
-      "ppg": 1.31,
       "pts": 21
     },
     {
@@ -245,6 +245,17 @@
       "pts": 17
     },
     {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "attack": 0.53,
+      "defense": 1.53,
+      "ppg": 0.94,
+      "pts": 16
+    },
+    {
       "slug": "celta-vigo",
       "name": "Celta Vigo",
       "nameTh": "เซลตา บีโก",
@@ -261,20 +272,9 @@
       "nameTh": "เลบันเต",
       "logo": "/logos/levante.svg",
       "color": "#004B8D",
-      "attack": 1.38,
-      "defense": 1.88,
-      "ppg": 0.81,
-      "pts": 13
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "color": "#005999",
-      "attack": 0.5,
-      "defense": 1.62,
-      "ppg": 0.81,
+      "attack": 1.29,
+      "defense": 1.82,
+      "ppg": 0.76,
       "pts": 13
     },
     {
@@ -283,9 +283,9 @@
       "nameTh": "เอลเช",
       "logo": "/logos/elche.svg",
       "color": "#009444",
-      "attack": 1.06,
-      "defense": 1.62,
-      "ppg": 0.75,
+      "attack": 1.0,
+      "defense": 1.65,
+      "ppg": 0.71,
       "pts": 12
     },
     {
@@ -918,83 +918,6 @@
       ]
     },
     {
-      "slug": "espanyol",
-      "name": "Espanyol",
-      "nameTh": "เอสปันญอล",
-      "logo": "/logos/espanyol.svg",
-      "color": "#007FC8",
-      "ranks": [
-        {
-          "mw": 1,
-          "rank": 8
-        },
-        {
-          "mw": 2,
-          "rank": 5
-        },
-        {
-          "mw": 3,
-          "rank": 11
-        },
-        {
-          "mw": 4,
-          "rank": 12
-        },
-        {
-          "mw": 5,
-          "rank": 8
-        },
-        {
-          "mw": 6,
-          "rank": 16
-        },
-        {
-          "mw": 7,
-          "rank": 15
-        },
-        {
-          "mw": 8,
-          "rank": 12
-        },
-        {
-          "mw": 9,
-          "rank": 15
-        },
-        {
-          "mw": 10,
-          "rank": 18
-        },
-        {
-          "mw": 11,
-          "rank": 14
-        },
-        {
-          "mw": 12,
-          "rank": 13
-        },
-        {
-          "mw": 13,
-          "rank": 11
-        },
-        {
-          "mw": 14,
-          "rank": 11
-        },
-        {
-          "mw": 15,
-          "rank": 14
-        },
-        {
-          "mw": 16,
-          "rank": 13
-        },
-        {
-          "mw": 17,
-          "rank": 9
-        }
-      ]
-    },
-    {
       "slug": "alaves",
       "name": "Deportivo Alavés",
       "nameTh": "เดปอร์ติโบ อาลาเบส",
@@ -1064,6 +987,83 @@
         {
           "mw": 16,
           "rank": 9
+        },
+        {
+          "mw": 17,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "slug": "espanyol",
+      "name": "Espanyol",
+      "nameTh": "เอสปันญอล",
+      "logo": "/logos/espanyol.svg",
+      "color": "#007FC8",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 8
+        },
+        {
+          "mw": 2,
+          "rank": 5
+        },
+        {
+          "mw": 3,
+          "rank": 11
+        },
+        {
+          "mw": 4,
+          "rank": 12
+        },
+        {
+          "mw": 5,
+          "rank": 8
+        },
+        {
+          "mw": 6,
+          "rank": 16
+        },
+        {
+          "mw": 7,
+          "rank": 15
+        },
+        {
+          "mw": 8,
+          "rank": 12
+        },
+        {
+          "mw": 9,
+          "rank": 15
+        },
+        {
+          "mw": 10,
+          "rank": 18
+        },
+        {
+          "mw": 11,
+          "rank": 14
+        },
+        {
+          "mw": 12,
+          "rank": 13
+        },
+        {
+          "mw": 13,
+          "rank": 11
+        },
+        {
+          "mw": 14,
+          "rank": 11
+        },
+        {
+          "mw": 15,
+          "rank": 14
+        },
+        {
+          "mw": 16,
+          "rank": 13
         },
         {
           "mw": 17,
@@ -1457,6 +1457,83 @@
       ]
     },
     {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 9
+        },
+        {
+          "mw": 2,
+          "rank": 8
+        },
+        {
+          "mw": 3,
+          "rank": 14
+        },
+        {
+          "mw": 4,
+          "rank": 15
+        },
+        {
+          "mw": 5,
+          "rank": 14
+        },
+        {
+          "mw": 6,
+          "rank": 15
+        },
+        {
+          "mw": 7,
+          "rank": 11
+        },
+        {
+          "mw": 8,
+          "rank": 14
+        },
+        {
+          "mw": 9,
+          "rank": 14
+        },
+        {
+          "mw": 10,
+          "rank": 17
+        },
+        {
+          "mw": 11,
+          "rank": 13
+        },
+        {
+          "mw": 12,
+          "rank": 15
+        },
+        {
+          "mw": 13,
+          "rank": 18
+        },
+        {
+          "mw": 14,
+          "rank": 17
+        },
+        {
+          "mw": 15,
+          "rank": 17
+        },
+        {
+          "mw": 16,
+          "rank": 18
+        },
+        {
+          "mw": 17,
+          "rank": 16
+        }
+      ]
+    },
+    {
       "slug": "celta-vigo",
       "name": "Celta Vigo",
       "nameTh": "เซลตา บีโก",
@@ -1529,7 +1606,7 @@
         },
         {
           "mw": 17,
-          "rank": 16
+          "rank": 17
         }
       ]
     },
@@ -1603,83 +1680,6 @@
         {
           "mw": 16,
           "rank": 17
-        },
-        {
-          "mw": 17,
-          "rank": 17
-        }
-      ]
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "color": "#005999",
-      "ranks": [
-        {
-          "mw": 1,
-          "rank": 9
-        },
-        {
-          "mw": 2,
-          "rank": 8
-        },
-        {
-          "mw": 3,
-          "rank": 14
-        },
-        {
-          "mw": 4,
-          "rank": 15
-        },
-        {
-          "mw": 5,
-          "rank": 14
-        },
-        {
-          "mw": 6,
-          "rank": 15
-        },
-        {
-          "mw": 7,
-          "rank": 11
-        },
-        {
-          "mw": 8,
-          "rank": 14
-        },
-        {
-          "mw": 9,
-          "rank": 14
-        },
-        {
-          "mw": 10,
-          "rank": 17
-        },
-        {
-          "mw": 11,
-          "rank": 13
-        },
-        {
-          "mw": 12,
-          "rank": 15
-        },
-        {
-          "mw": 13,
-          "rank": 18
-        },
-        {
-          "mw": 14,
-          "rank": 17
-        },
-        {
-          "mw": 15,
-          "rank": 17
-        },
-        {
-          "mw": 16,
-          "rank": 18
         },
         {
           "mw": 17,
@@ -1873,11 +1873,11 @@
       "nameTh": "เดปอร์ติโบ อาลาเบส",
       "logo": "/logos/alaves.svg",
       "color": "#005CA9",
-      "currentPts": 21,
-      "historicalAvgPts": 17.44,
-      "delta": 3.56,
-      "bestPts": 25,
-      "worstPts": 12
+      "currentPts": 24,
+      "historicalAvgPts": 18.56,
+      "delta": 5.44,
+      "bestPts": 28,
+      "worstPts": 15
     },
     {
       "slug": "sevilla",
@@ -1988,18 +1988,6 @@
       "worstPts": 8
     },
     {
-      "slug": "elche",
-      "name": "Elche",
-      "nameTh": "เอลเช",
-      "logo": "/logos/elche.svg",
-      "color": "#009444",
-      "currentPts": 12,
-      "historicalAvgPts": 12.8,
-      "delta": -0.8,
-      "bestPts": 19,
-      "worstPts": 4
-    },
-    {
       "slug": "real-sociedad",
       "name": "Real Sociedad",
       "nameTh": "เรอัล โซเซียดาด",
@@ -2012,16 +2000,40 @@
       "worstPts": 17
     },
     {
+      "slug": "elche",
+      "name": "Elche",
+      "nameTh": "เอลเช",
+      "logo": "/logos/elche.svg",
+      "color": "#009444",
+      "currentPts": 12,
+      "historicalAvgPts": 13.8,
+      "delta": -1.8,
+      "bestPts": 22,
+      "worstPts": 5
+    },
+    {
       "slug": "levante",
       "name": "Levante",
       "nameTh": "เลบันเต",
       "logo": "/logos/levante.svg",
       "color": "#004B8D",
       "currentPts": 13,
-      "historicalAvgPts": 15.12,
-      "delta": -2.12,
-      "bestPts": 22,
+      "historicalAvgPts": 15.75,
+      "delta": -2.75,
+      "bestPts": 23,
       "worstPts": 8
+    },
+    {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "currentPts": 16,
+      "historicalAvgPts": 19.91,
+      "delta": -3.91,
+      "bestPts": 30,
+      "worstPts": 12
     },
     {
       "slug": "valencia",
@@ -2033,18 +2045,6 @@
       "historicalAvgPts": 21.83,
       "delta": -4.83,
       "bestPts": 34,
-      "worstPts": 11
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "color": "#005999",
-      "currentPts": 13,
-      "historicalAvgPts": 18.82,
-      "delta": -5.82,
-      "bestPts": 27,
       "worstPts": 11
     },
     {
@@ -2235,9 +2235,9 @@
       "clubNameTh": "เดปอร์ติโบ อาลาเบส",
       "clubLogo": "/logos/alaves.svg",
       "manager": "Eduardo Coudet",
-      "mp": 76,
-      "ppg": 1.2,
-      "winPct": 28.95,
+      "mp": 77,
+      "ppg": 1.22,
+      "winPct": 29.87,
       "tenureDays": 733,
       "from": "2024-12-02"
     },
@@ -2259,9 +2259,9 @@
       "clubNameTh": "เคตาเฟ",
       "clubLogo": "/logos/getafe.svg",
       "manager": "José Bordalás (II)",
-      "mp": 136,
-      "ppg": 1.18,
-      "winPct": 30.88,
+      "mp": 137,
+      "ppg": 1.19,
+      "winPct": 31.39,
       "tenureDays": 1316,
       "from": "2023-04-29"
     },
@@ -2295,9 +2295,9 @@
       "clubNameTh": "เลบันเต",
       "clubLogo": "/logos/levante.svg",
       "manager": "Julián Calero",
-      "mp": 54,
-      "ppg": 1.02,
-      "winPct": 24.07,
+      "mp": 55,
+      "ppg": 1.0,
+      "winPct": 23.64,
       "tenureDays": 910,
       "from": "2024-06-08"
     },
@@ -2307,9 +2307,9 @@
       "clubNameTh": "เอลเช",
       "clubLogo": "/logos/elche.svg",
       "manager": "Eder Sarabia",
-      "mp": 54,
-      "ppg": 1.02,
-      "winPct": 22.22,
+      "mp": 55,
+      "ppg": 1.0,
+      "winPct": 21.82,
       "tenureDays": 894,
       "from": "2024-06-24"
     },
@@ -2548,31 +2548,6 @@
         ]
       },
       {
-        "slug": "espanyol",
-        "name": "Espanyol",
-        "nameTh": "เอสปันญอล",
-        "color": "#007FC8",
-        "points": [
-          3,
-          3,
-          3,
-          4,
-          7,
-          8,
-          7,
-          8,
-          8,
-          8,
-          11,
-          12,
-          15,
-          16,
-          17,
-          18,
-          21
-        ]
-      },
-      {
         "slug": "alaves",
         "name": "Deportivo Alavés",
         "nameTh": "เดปอร์ติโบ อาลาเบส",
@@ -2594,6 +2569,31 @@
           19,
           20,
           21,
+          24
+        ]
+      },
+      {
+        "slug": "espanyol",
+        "name": "Espanyol",
+        "nameTh": "เอสปันญอล",
+        "color": "#007FC8",
+        "points": [
+          3,
+          3,
+          3,
+          4,
+          7,
+          8,
+          7,
+          8,
+          8,
+          8,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
           21
         ]
       },
@@ -2723,6 +2723,31 @@
         ]
       },
       {
+        "slug": "getafe",
+        "name": "Getafe",
+        "nameTh": "เคตาเฟ",
+        "color": "#005999",
+        "points": [
+          3,
+          3,
+          3,
+          4,
+          5,
+          9,
+          8,
+          8,
+          9,
+          9,
+          12,
+          12,
+          12,
+          13,
+          13,
+          13,
+          16
+        ]
+      },
+      {
         "slug": "celta-vigo",
         "name": "Celta Vigo",
         "nameTh": "เซลตา บีโก",
@@ -2768,31 +2793,6 @@
           12,
           12,
           12,
-          13,
-          13
-        ]
-      },
-      {
-        "slug": "getafe",
-        "name": "Getafe",
-        "nameTh": "เคตาเฟ",
-        "color": "#005999",
-        "points": [
-          3,
-          3,
-          3,
-          4,
-          5,
-          9,
-          8,
-          8,
-          9,
-          9,
-          12,
-          12,
-          12,
-          13,
-          13,
           13,
           13
         ]
@@ -2889,14 +2889,14 @@
       "logo": "/logos/atletico-madrid.svg",
       "color": "#CB3524",
       "gf": 39,
-      "xg": 31.31,
-      "attackLuck": 7.69,
+      "xg": 31.29,
+      "attackLuck": 7.71,
       "ga": 22,
-      "xga": 20.97,
-      "defenseLuck": -1.03,
+      "xga": 21.0,
+      "defenseLuck": -1.0,
       "pts": 38,
-      "xpts": 31.05,
-      "ptsLuck": 6.95
+      "xpts": 31.0,
+      "ptsLuck": 7.0
     },
     {
       "slug": "real-betis",
@@ -2979,6 +2979,22 @@
       "ptsLuck": -5.58
     },
     {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "gf": 27,
+      "xg": 26.88,
+      "attackLuck": 0.12,
+      "ga": 24,
+      "xga": 22.83,
+      "defenseLuck": -1.17,
+      "pts": 24,
+      "xpts": 25.72,
+      "ptsLuck": -1.72
+    },
+    {
       "slug": "espanyol",
       "name": "Espanyol",
       "nameTh": "เอสปันญอล",
@@ -2993,22 +3009,6 @@
       "pts": 21,
       "xpts": 21.42,
       "ptsLuck": -0.42
-    },
-    {
-      "slug": "alaves",
-      "name": "Deportivo Alavés",
-      "nameTh": "เดปอร์ติโบ อาลาเบส",
-      "logo": "/logos/alaves.svg",
-      "color": "#005CA9",
-      "gf": 25,
-      "xg": 23.79,
-      "attackLuck": 1.21,
-      "ga": 24,
-      "xga": 22.52,
-      "defenseLuck": -1.48,
-      "pts": 21,
-      "xpts": 22.81,
-      "ptsLuck": -1.81
     },
     {
       "slug": "rayo-vallecano",
@@ -3091,20 +3091,36 @@
       "ptsLuck": -2.96
     },
     {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "gf": 9,
+      "xg": 13.05,
+      "attackLuck": -4.05,
+      "ga": 26,
+      "xga": 27.12,
+      "defenseLuck": 1.12,
+      "pts": 16,
+      "xpts": 14.69,
+      "ptsLuck": 1.31
+    },
+    {
       "slug": "celta-vigo",
       "name": "Celta Vigo",
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
       "gf": 14,
-      "xg": 19.14,
-      "attackLuck": -5.14,
+      "xg": 19.17,
+      "attackLuck": -5.17,
       "ga": 21,
-      "xga": 25.38,
-      "defenseLuck": 4.38,
+      "xga": 25.36,
+      "defenseLuck": 4.36,
       "pts": 14,
-      "xpts": 19.62,
-      "ptsLuck": -5.62
+      "xpts": 19.67,
+      "ptsLuck": -5.67
     },
     {
       "slug": "levante",
@@ -3113,30 +3129,14 @@
       "logo": "/logos/levante.svg",
       "color": "#004B8D",
       "gf": 22,
-      "xg": 20.09,
-      "attackLuck": 1.91,
-      "ga": 30,
-      "xga": 31.58,
-      "defenseLuck": 1.58,
+      "xg": 20.29,
+      "attackLuck": 1.71,
+      "ga": 31,
+      "xga": 33.03,
+      "defenseLuck": 2.03,
       "pts": 13,
-      "xpts": 16.24,
-      "ptsLuck": -3.24
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "color": "#005999",
-      "gf": 8,
-      "xg": 11.61,
-      "attackLuck": -3.61,
-      "ga": 26,
-      "xga": 26.92,
-      "defenseLuck": 0.92,
-      "pts": 13,
-      "xpts": 12.25,
-      "ptsLuck": 0.75
+      "xpts": 16.58,
+      "ptsLuck": -3.58
     },
     {
       "slug": "elche",
@@ -3145,14 +3145,14 @@
       "logo": "/logos/elche.svg",
       "color": "#009444",
       "gf": 17,
-      "xg": 17.74,
-      "attackLuck": -0.74,
-      "ga": 26,
-      "xga": 25.41,
-      "defenseLuck": -0.59,
+      "xg": 18.05,
+      "attackLuck": -1.05,
+      "ga": 28,
+      "xga": 28.5,
+      "defenseLuck": 0.5,
       "pts": 12,
-      "xpts": 18.76,
-      "ptsLuck": -6.76
+      "xpts": 18.82,
+      "ptsLuck": -6.82
     },
     {
       "slug": "malaga",
@@ -3229,6 +3229,24 @@
       "winStreak": 1
     },
     {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "W"
+      ],
+      "last5Pts": 11,
+      "last5Ppg": 2.2,
+      "currentStreak": "W1",
+      "unbeatenRun": 6,
+      "winStreak": 1
+    },
+    {
       "slug": "real-madrid",
       "name": "Real Madrid",
       "nameTh": "เรอัล มาดริด",
@@ -3263,24 +3281,6 @@
       "currentStreak": "W1",
       "unbeatenRun": 7,
       "winStreak": 1
-    },
-    {
-      "slug": "alaves",
-      "name": "Deportivo Alavés",
-      "nameTh": "เดปอร์ติโบ อาลาเบส",
-      "logo": "/logos/alaves.svg",
-      "form": [
-        "D",
-        "W",
-        "W",
-        "D",
-        "D"
-      ],
-      "last5Pts": 9,
-      "last5Ppg": 1.8,
-      "currentStreak": "D2",
-      "unbeatenRun": 5,
-      "winStreak": 0
     },
     {
       "slug": "rayo-vallecano",
@@ -3427,22 +3427,22 @@
       "winStreak": 0
     },
     {
-      "slug": "levante",
-      "name": "Levante",
-      "nameTh": "เลบันเต",
-      "logo": "/logos/levante.svg",
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
       "form": [
-        "D",
+        "L",
         "D",
         "L",
         "L",
-        "D"
+        "W"
       ],
-      "last5Pts": 3,
-      "last5Ppg": 0.6,
-      "currentStreak": "D1",
+      "last5Pts": 4,
+      "last5Ppg": 0.8,
+      "currentStreak": "W1",
       "unbeatenRun": 1,
-      "winStreak": 0
+      "winStreak": 1
     },
     {
       "slug": "real-sociedad",
@@ -3463,21 +3463,39 @@
       "winStreak": 0
     },
     {
+      "slug": "levante",
+      "name": "Levante",
+      "nameTh": "เลบันเต",
+      "logo": "/logos/levante.svg",
+      "form": [
+        "D",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "last5Pts": 2,
+      "last5Ppg": 0.4,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
       "slug": "elche",
       "name": "Elche",
       "nameTh": "เอลเช",
       "logo": "/logos/elche.svg",
       "form": [
-        "L",
         "D",
         "L",
         "L",
-        "D"
+        "D",
+        "L"
       ],
       "last5Pts": 2,
       "last5Ppg": 0.4,
-      "currentStreak": "D1",
-      "unbeatenRun": 1,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
       "winStreak": 0
     },
     {
@@ -3495,24 +3513,6 @@
       "last5Pts": 1,
       "last5Ppg": 0.2,
       "currentStreak": "L1",
-      "unbeatenRun": 0,
-      "winStreak": 0
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "form": [
-        "L",
-        "L",
-        "D",
-        "L",
-        "L"
-      ],
-      "last5Pts": 1,
-      "last5Ppg": 0.2,
-      "currentStreak": "L2",
       "unbeatenRun": 0,
       "winStreak": 0
     },
@@ -3633,6 +3633,18 @@
       "awayPts": 12
     },
     {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "homePpg": 1.89,
+      "awayPpg": 0.88,
+      "diff": 1.01,
+      "homePts": 17,
+      "awayPts": 7
+    },
+    {
       "slug": "espanyol",
       "name": "Espanyol",
       "nameTh": "เอสปันญอล",
@@ -3643,18 +3655,6 @@
       "diff": -0.68,
       "homePts": 7,
       "awayPts": 14
-    },
-    {
-      "slug": "alaves",
-      "name": "Deportivo Alavés",
-      "nameTh": "เดปอร์ติโบ อาลาเบส",
-      "logo": "/logos/alaves.svg",
-      "color": "#005CA9",
-      "homePpg": 1.75,
-      "awayPpg": 0.88,
-      "diff": 0.87,
-      "homePts": 14,
-      "awayPts": 7
     },
     {
       "slug": "rayo-vallecano",
@@ -3717,6 +3717,18 @@
       "awayPts": 14
     },
     {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "homePpg": 1.67,
+      "awayPpg": 0.12,
+      "diff": 1.55,
+      "homePts": 15,
+      "awayPts": 1
+    },
+    {
       "slug": "celta-vigo",
       "name": "Celta Vigo",
       "nameTh": "เซลตา บีโก",
@@ -3735,22 +3747,10 @@
       "logo": "/logos/levante.svg",
       "color": "#004B8D",
       "homePpg": 1.12,
-      "awayPpg": 0.5,
-      "diff": 0.62,
+      "awayPpg": 0.44,
+      "diff": 0.68,
       "homePts": 9,
       "awayPts": 4
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "color": "#005999",
-      "homePpg": 1.5,
-      "awayPpg": 0.12,
-      "diff": 1.38,
-      "homePts": 12,
-      "awayPts": 1
     },
     {
       "slug": "elche",
@@ -3759,8 +3759,8 @@
       "logo": "/logos/elche.svg",
       "color": "#009444",
       "homePpg": 0.25,
-      "awayPpg": 1.25,
-      "diff": -1.0,
+      "awayPpg": 1.11,
+      "diff": -0.86,
       "homePts": 2,
       "awayPts": 10
     },
@@ -3875,6 +3875,18 @@
       "relegationPct": 1.39
     },
     {
+      "slug": "alaves",
+      "name": "Deportivo Alavés",
+      "nameTh": "เดปอร์ติโบ อาลาเบส",
+      "logo": "/logos/alaves.svg",
+      "color": "#005CA9",
+      "currentPts": 24,
+      "projectedPts": 53.77,
+      "titlePct": 0.0,
+      "uclPct": 10.32,
+      "relegationPct": 3.24
+    },
+    {
       "slug": "espanyol",
       "name": "Espanyol",
       "nameTh": "เอสปันญอล",
@@ -3885,18 +3897,6 @@
       "titlePct": 0.0,
       "uclPct": 3.01,
       "relegationPct": 11.97
-    },
-    {
-      "slug": "alaves",
-      "name": "Deportivo Alavés",
-      "nameTh": "เดปอร์ติโบ อาลาเบส",
-      "logo": "/logos/alaves.svg",
-      "color": "#005CA9",
-      "currentPts": 21,
-      "projectedPts": 50.27,
-      "titlePct": 0.0,
-      "uclPct": 5.02,
-      "relegationPct": 7.15
     },
     {
       "slug": "rayo-vallecano",
@@ -3959,6 +3959,18 @@
       "relegationPct": 54.33
     },
     {
+      "slug": "getafe",
+      "name": "Getafe",
+      "nameTh": "เคตาเฟ",
+      "logo": "/logos/getafe.svg",
+      "color": "#005999",
+      "currentPts": 16,
+      "projectedPts": 36.09,
+      "titlePct": 0.0,
+      "uclPct": 0.23,
+      "relegationPct": 69.25
+    },
+    {
       "slug": "celta-vigo",
       "name": "Celta Vigo",
       "nameTh": "เซลตา บีโก",
@@ -3977,22 +3989,10 @@
       "logo": "/logos/levante.svg",
       "color": "#004B8D",
       "currentPts": 13,
-      "projectedPts": 32.7,
+      "projectedPts": 30.93,
       "titlePct": 0.0,
-      "uclPct": 0.11,
-      "relegationPct": 83.47
-    },
-    {
-      "slug": "getafe",
-      "name": "Getafe",
-      "nameTh": "เคตาเฟ",
-      "logo": "/logos/getafe.svg",
-      "color": "#005999",
-      "currentPts": 13,
-      "projectedPts": 31.6,
-      "titlePct": 0.0,
-      "uclPct": 0.08,
-      "relegationPct": 86.77
+      "uclPct": 0.07,
+      "relegationPct": 88.5
     },
     {
       "slug": "elche",
@@ -4001,10 +4001,10 @@
       "logo": "/logos/elche.svg",
       "color": "#009444",
       "currentPts": 12,
-      "projectedPts": 30.56,
+      "projectedPts": 28.92,
       "titlePct": 0.0,
-      "uclPct": 0.07,
-      "relegationPct": 89.36
+      "uclPct": 0.05,
+      "relegationPct": 92.55
     },
     {
       "slug": "malaga",

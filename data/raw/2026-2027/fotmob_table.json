@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "league": "La Liga",
   "url": "https://www.fotmob.com/leagues/87/overview/laliga",
-  "fetchedAt": "2026-12-20T17:58:52.217414+00:00",
+  "fetchedAt": "2026-12-20T22:02:54.364175+00:00",
   "available": true,
   "source": "fotmob",
   "teams": {
@@ -28,10 +28,10 @@
       "slug": "atletico-madrid",
       "fotmobName": "Atlético Madrid",
       "played": 18,
-      "xG": 31.31,
-      "xGA": 20.97,
-      "xGD": 10.34,
-      "xPTS": 31.05
+      "xG": 31.29,
+      "xGA": 21.0,
+      "xGD": 10.29,
+      "xPTS": 31.0
     },
     "villarreal": {
       "slug": "villarreal",
@@ -63,11 +63,11 @@
     "alaves": {
       "slug": "alaves",
       "fotmobName": "Deportivo Alavés",
-      "played": 16,
-      "xG": 23.79,
-      "xGA": 22.52,
-      "xGD": 1.27,
-      "xPTS": 22.81
+      "played": 17,
+      "xG": 26.88,
+      "xGA": 22.83,
+      "xGD": 4.05,
+      "xPTS": 25.72
     },
     "real-sociedad": {
       "slug": "real-sociedad",
@@ -127,19 +127,19 @@
       "slug": "celta-vigo",
       "fotmobName": "Celta Vigo",
       "played": 17,
-      "xG": 19.14,
-      "xGA": 25.38,
-      "xGD": -6.24,
-      "xPTS": 19.62
+      "xG": 19.17,
+      "xGA": 25.36,
+      "xGD": -6.19,
+      "xPTS": 19.67
     },
     "elche": {
       "slug": "elche",
       "fotmobName": "Elche",
-      "played": 16,
-      "xG": 17.74,
-      "xGA": 25.41,
-      "xGD": -7.67,
-      "xPTS": 18.76
+      "played": 17,
+      "xG": 18.05,
+      "xGA": 28.5,
+      "xGD": -10.45,
+      "xPTS": 18.82
     },
     "deportivo-la-coruna": {
       "slug": "deportivo-la-coruna",
@@ -162,11 +162,20 @@
     "levante": {
       "slug": "levante",
       "fotmobName": "Levante",
-      "played": 16,
-      "xG": 20.09,
-      "xGA": 31.58,
-      "xGD": -11.5,
-      "xPTS": 16.24
+      "played": 17,
+      "xG": 20.29,
+      "xGA": 33.03,
+      "xGD": -12.75,
+      "xPTS": 16.58
+    },
+    "getafe": {
+      "slug": "getafe",
+      "fotmobName": "Getafe",
+      "played": 17,
+      "xG": 13.05,
+      "xGA": 27.12,
+      "xGD": -14.07,
+      "xPTS": 14.69
     },
     "malaga": {
       "slug": "malaga",
@@ -176,15 +185,6 @@
       "xGA": 33.4,
       "xGD": -15.72,
       "xPTS": 13.67
-    },
-    "getafe": {
-      "slug": "getafe",
-      "fotmobName": "Getafe",
-      "played": 16,
-      "xG": 11.61,
-      "xGA": 26.92,
-      "xGD": -15.32,
-      "xPTS": 12.25
     }
   }
 }
