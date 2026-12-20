@@ -2,20 +2,20 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 17,
-  "updatedAt": "2026-12-20T22:03:00Z",
+  "updatedAt": "2026-12-20T23:05:59Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.83 PPG pace atop La Liga through MW17",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.83 แต้ม/เกม หลังผ่านนัดที่ 17",
     "matchweek": 17,
     "bulletsEn": [
-      "Barcelona (51 pts, GD +53) hold a 11-point lead over Real Madrid (40 pts) and Atlético Madrid (38 pts).",
-      "Barcelona have blasted 71 goals in 18 games (3.94 GF/G), while Real Madrid boast the league's best defense (0.82 GA/G).",
+      "Barcelona (51 pts, GD +53) hold a 8-point lead over Real Madrid (43 pts) and Atlético Madrid (38 pts).",
+      "Barcelona have blasted 71 goals in 18 games (3.94 GF/G), while Real Madrid boast the league's best defense (0.78 GA/G).",
       "Hottest 5-match form: Barcelona (15/15 pts, streak W8).",
       "Biggest surge vs 2014-2015 real historical pace: Barcelona (+11.33 pts above club average)."
     ],
     "bulletsTh": [
-      "บาร์เซโลนา (51 แต้ม, ผลต่าง +53) นำหน้า เรอัล มาดริด (40 แต้ม) อยู่ 11 คะแนน โดยมี อัตเลติโก มาดริด ตามมาติดๆ (38 แต้ม)",
-      "บาร์เซโลนา ยิงไปแล้ว 71 ประตูจาก 18 นัด (3.94 ประตู/เกม) ส่วนเกมรับเหนียวสุดคือ เรอัล มาดริด (0.82 เสีย/เกม)",
+      "บาร์เซโลนา (51 แต้ม, ผลต่าง +53) นำหน้า เรอัล มาดริด (43 แต้ม) อยู่ 8 คะแนน โดยมี อัตเลติโก มาดริด ตามมาติดๆ (38 แต้ม)",
+      "บาร์เซโลนา ยิงไปแล้ว 71 ประตูจาก 18 นัด (3.94 ประตู/เกม) ส่วนเกมรับเหนียวสุดคือ เรอัล มาดริด (0.78 เสีย/เกม)",
       "ทีมฟอร์มร้อนแรงสุดใน 5 นัดหลัง: บาร์เซโลนา (15/15 แต้ม | สถิติ W8)",
       "ออกสตาร์ทเกินค่าเฉลี่ยจริงตั้งแต่ฤดูกาล 2014-2015 มากที่สุด: บาร์เซโลนา (+11.33 แต้มเหนือค่าเฉลี่ยเดิม)"
     ],
@@ -54,13 +54,13 @@
         "labelTh": "เกมรับเหนียวสุด",
         "titleEn": "Real Madrid",
         "titleTh": "เรอัล มาดริด",
-        "value": 0.82,
+        "value": 0.78,
         "valueType": "decimal",
         "clubSlug": "real-madrid",
         "clubLogo": "/logos/real-madrid.svg",
         "accentColor": "#2563EB",
-        "subtitleEn": "14 conceded · 6 CS",
-        "subtitleTh": "เสีย 14 ประตู · 6 คลีนชีต"
+        "subtitleEn": "14 conceded · 7 CS",
+        "subtitleTh": "เสีย 14 ประตู · 7 คลีนชีต"
       },
       {
         "id": "best-gd",
@@ -96,10 +96,10 @@
       "nameTh": "เรอัล มาดริด",
       "logo": "/logos/real-madrid.svg",
       "color": "#D4A017",
-      "attack": 2.59,
-      "defense": 0.82,
-      "ppg": 2.35,
-      "pts": 40
+      "attack": 2.61,
+      "defense": 0.78,
+      "ppg": 2.39,
+      "pts": 43
     },
     {
       "slug": "atletico-madrid",
@@ -217,9 +217,9 @@
       "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
       "logo": "/logos/deportivo-la-coruna.svg",
       "color": "#0057B8",
-      "attack": 1.25,
-      "defense": 1.5,
-      "ppg": 1.19,
+      "attack": 1.18,
+      "defense": 1.59,
+      "ppg": 1.12,
       "pts": 19
     },
     {
@@ -1880,6 +1880,18 @@
       "worstPts": 15
     },
     {
+      "slug": "real-madrid",
+      "name": "Real Madrid",
+      "nameTh": "เรอัล มาดริด",
+      "logo": "/logos/real-madrid.svg",
+      "color": "#D4A017",
+      "currentPts": 43,
+      "historicalAvgPts": 39.83,
+      "delta": 3.17,
+      "bestPts": 45,
+      "worstPts": 30
+    },
+    {
       "slug": "sevilla",
       "name": "Sevilla",
       "nameTh": "เซบียา",
@@ -1889,30 +1901,6 @@
       "historicalAvgPts": 26.83,
       "delta": 2.17,
       "bestPts": 36,
-      "worstPts": 13
-    },
-    {
-      "slug": "real-madrid",
-      "name": "Real Madrid",
-      "nameTh": "เรอัล มาดริด",
-      "logo": "/logos/real-madrid.svg",
-      "color": "#D4A017",
-      "currentPts": 40,
-      "historicalAvgPts": 38.17,
-      "delta": 1.83,
-      "bestPts": 42,
-      "worstPts": 30
-    },
-    {
-      "slug": "deportivo-la-coruna",
-      "name": "Deportivo La Coruña",
-      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
-      "logo": "/logos/deportivo-la-coruna.svg",
-      "color": "#0057B8",
-      "currentPts": 19,
-      "historicalAvgPts": 17.5,
-      "delta": 1.5,
-      "bestPts": 26,
       "worstPts": 13
     },
     {
@@ -1974,6 +1962,18 @@
       "delta": 0.42,
       "bestPts": 38,
       "worstPts": 16
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "color": "#0057B8",
+      "currentPts": 19,
+      "historicalAvgPts": 18.75,
+      "delta": 0.25,
+      "bestPts": 27,
+      "worstPts": 15
     },
     {
       "slug": "osasuna",
@@ -2103,9 +2103,9 @@
       "clubNameTh": "เรอัล มาดริด",
       "clubLogo": "/logos/real-madrid.svg",
       "manager": "Xabi Alonso",
-      "mp": 55,
-      "ppg": 2.29,
-      "winPct": 72.73,
+      "mp": 56,
+      "ppg": 2.3,
+      "winPct": 73.21,
       "tenureDays": 552,
       "from": "2025-06-01"
     },
@@ -2242,18 +2242,6 @@
       "from": "2024-12-02"
     },
     {
-      "clubSlug": "deportivo-la-coruna",
-      "clubName": "Deportivo La Coruña",
-      "clubNameTh": "เดปอร์ติโบ ลา กอรุนญา",
-      "clubLogo": "/logos/deportivo-la-coruna.svg",
-      "manager": "Antonio Hidalgo",
-      "mp": 16,
-      "ppg": 1.19,
-      "winPct": 25.0,
-      "tenureDays": 543,
-      "from": "2025-06-10"
-    },
-    {
       "clubSlug": "getafe",
       "clubName": "Getafe",
       "clubNameTh": "เคตาเฟ",
@@ -2276,6 +2264,18 @@
       "winPct": 29.35,
       "tenureDays": 998,
       "from": "2024-03-12"
+    },
+    {
+      "clubSlug": "deportivo-la-coruna",
+      "clubName": "Deportivo La Coruña",
+      "clubNameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "clubLogo": "/logos/deportivo-la-coruna.svg",
+      "manager": "Antonio Hidalgo",
+      "mp": 17,
+      "ppg": 1.12,
+      "winPct": 23.53,
+      "tenureDays": 543,
+      "from": "2025-06-10"
     },
     {
       "clubSlug": "osasuna",
@@ -2394,7 +2394,7 @@
           33,
           37,
           40,
-          40
+          43
         ]
       },
       {
@@ -2872,15 +2872,15 @@
       "nameTh": "เรอัล มาดริด",
       "logo": "/logos/real-madrid.svg",
       "color": "#D4A017",
-      "gf": 44,
-      "xg": 41.88,
-      "attackLuck": 2.12,
+      "gf": 47,
+      "xg": 45.0,
+      "attackLuck": 2.0,
       "ga": 14,
-      "xga": 16.34,
-      "defenseLuck": 2.34,
-      "pts": 40,
-      "xpts": 39.14,
-      "ptsLuck": 0.86
+      "xga": 17.56,
+      "defenseLuck": 3.56,
+      "pts": 43,
+      "xpts": 41.71,
+      "ptsLuck": 1.29
     },
     {
       "slug": "atletico-madrid",
@@ -3049,14 +3049,14 @@
       "logo": "/logos/deportivo-la-coruna.svg",
       "color": "#0057B8",
       "gf": 20,
-      "xg": 17.78,
-      "attackLuck": 2.22,
-      "ga": 24,
-      "xga": 23.0,
-      "defenseLuck": -1.0,
+      "xg": 19.0,
+      "attackLuck": 1.0,
+      "ga": 27,
+      "xga": 26.12,
+      "defenseLuck": -0.88,
       "pts": 19,
-      "xpts": 18.4,
-      "ptsLuck": 0.6
+      "xpts": 18.71,
+      "ptsLuck": 0.29
     },
     {
       "slug": "osasuna",
@@ -3252,17 +3252,17 @@
       "nameTh": "เรอัล มาดริด",
       "logo": "/logos/real-madrid.svg",
       "form": [
-        "W",
         "L",
         "W",
         "D",
+        "W",
         "W"
       ],
       "last5Pts": 10,
       "last5Ppg": 2.0,
-      "currentStreak": "W1",
-      "unbeatenRun": 3,
-      "winStreak": 1
+      "currentStreak": "W2",
+      "unbeatenRun": 4,
+      "winStreak": 2
     },
     {
       "slug": "espanyol",
@@ -3409,24 +3409,6 @@
       "winStreak": 0
     },
     {
-      "slug": "deportivo-la-coruna",
-      "name": "Deportivo La Coruña",
-      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
-      "logo": "/logos/deportivo-la-coruna.svg",
-      "form": [
-        "D",
-        "L",
-        "L",
-        "W",
-        "D"
-      ],
-      "last5Pts": 5,
-      "last5Ppg": 1.0,
-      "currentStreak": "D1",
-      "unbeatenRun": 2,
-      "winStreak": 0
-    },
-    {
       "slug": "getafe",
       "name": "Getafe",
       "nameTh": "เคตาเฟ",
@@ -3443,6 +3425,24 @@
       "currentStreak": "W1",
       "unbeatenRun": 1,
       "winStreak": 1
+    },
+    {
+      "slug": "deportivo-la-coruna",
+      "name": "Deportivo La Coruña",
+      "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
+      "logo": "/logos/deportivo-la-coruna.svg",
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "L"
+      ],
+      "last5Pts": 4,
+      "last5Ppg": 0.8,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
+      "winStreak": 0
     },
     {
       "slug": "real-sociedad",
@@ -3555,10 +3555,10 @@
       "logo": "/logos/real-madrid.svg",
       "color": "#D4A017",
       "homePpg": 2.62,
-      "awayPpg": 2.11,
-      "diff": 0.51,
+      "awayPpg": 2.2,
+      "diff": 0.42,
       "homePts": 21,
-      "awayPts": 19
+      "awayPts": 22
     },
     {
       "slug": "atletico-madrid",
@@ -3686,9 +3686,9 @@
       "nameTh": "เดปอร์ติโบ ลา กอรุนญา",
       "logo": "/logos/deportivo-la-coruna.svg",
       "color": "#0057B8",
-      "homePpg": 1.25,
+      "homePpg": 1.11,
       "awayPpg": 1.12,
-      "diff": 0.13,
+      "diff": -0.01,
       "homePts": 10,
       "awayPts": 9
     },
@@ -3786,7 +3786,7 @@
       "color": "#A50044",
       "currentPts": 51,
       "projectedPts": 105.4,
-      "titlePct": 98.3,
+      "titlePct": 97.69,
       "uclPct": 99.99,
       "relegationPct": 0.0
     },
@@ -3796,10 +3796,10 @@
       "nameTh": "เรอัล มาดริด",
       "logo": "/logos/real-madrid.svg",
       "color": "#D4A017",
-      "currentPts": 40,
-      "projectedPts": 87.83,
-      "titlePct": 1.5,
-      "uclPct": 99.55,
+      "currentPts": 43,
+      "projectedPts": 89.29,
+      "titlePct": 2.11,
+      "uclPct": 99.68,
       "relegationPct": 0.0
     },
     {
@@ -3929,10 +3929,10 @@
       "logo": "/logos/deportivo-la-coruna.svg",
       "color": "#0057B8",
       "currentPts": 19,
-      "projectedPts": 45.66,
+      "projectedPts": 43.03,
       "titlePct": 0.0,
-      "uclPct": 1.86,
-      "relegationPct": 18.74
+      "uclPct": 1.05,
+      "relegationPct": 30.14
     },
     {
       "slug": "osasuna",
@@ -4330,17 +4330,17 @@
     {
       "id": "title-race-pulse",
       "category": "Title Race",
-      "titleEn": "Barcelona lead La Liga by 11 pts after MW17",
-      "titleTh": "บาร์เซโลนา นำจ่าฝูงลาลีกาห่าง 11 แต้ม หลังผ่านนัดที่ 17",
-      "summaryEn": "Barcelona sit top on 51 pts (2.83 PPG, GD +53), holding a 11-point cushion over Real Madrid (40 pts).",
-      "summaryTh": "บาร์เซโลนา เก็บไปแล้ว 51 คะแนน (2.83 แต้มต่อเกม, ผลต่าง +53) นำหน้า เรอัล มาดริด อยู่ 11 คะแนน",
-      "captionTh": "🏆 เช็กจ่าฝูงลาลีกา 2026-2027 หลังจบ MW17\n\n1. บาร์เซโลนา — 51 แต้ม (17 ชนะ 0 เสมอ 1 แพ้ | ยิง 71 เสีย 18 | PPG 2.83)\n2. เรอัล มาดริด — 40 แต้ม (ตามหลัง 11 คะแนน | PPG 2.35)\n\n📊 ดูตารางย้อนหลังรายนัดและสถิติสะสมตั้งแต่ฤดูกาล 2014-2015 ได้ที่ La Liga Stats\n#LaLiga #ลาลีกา #BAR #RMA",
+      "titleEn": "Barcelona lead La Liga by 8 pts after MW17",
+      "titleTh": "บาร์เซโลนา นำจ่าฝูงลาลีกาห่าง 8 แต้ม หลังผ่านนัดที่ 17",
+      "summaryEn": "Barcelona sit top on 51 pts (2.83 PPG, GD +53), holding a 8-point cushion over Real Madrid (43 pts).",
+      "summaryTh": "บาร์เซโลนา เก็บไปแล้ว 51 คะแนน (2.83 แต้มต่อเกม, ผลต่าง +53) นำหน้า เรอัล มาดริด อยู่ 8 คะแนน",
+      "captionTh": "🏆 เช็กจ่าฝูงลาลีกา 2026-2027 หลังจบ MW17\n\n1. บาร์เซโลนา — 51 แต้ม (17 ชนะ 0 เสมอ 1 แพ้ | ยิง 71 เสีย 18 | PPG 2.83)\n2. เรอัล มาดริด — 43 แต้ม (ตามหลัง 8 คะแนน | PPG 2.39)\n\n📊 ดูตารางย้อนหลังรายนัดและสถิติสะสมตั้งแต่ฤดูกาล 2014-2015 ได้ที่ La Liga Stats\n#LaLiga #ลาลีกา #BAR #RMA",
       "clubSlugs": [
         "barcelona",
         "real-madrid"
       ],
       "metricLabel": "Title Gap",
-      "metricValue": "+11 pts"
+      "metricValue": "+8 pts"
     },
     {
       "id": "attacking-juggernaut",
@@ -4359,16 +4359,16 @@
     {
       "id": "defensive-wall",
       "category": "Defense",
-      "titleEn": "Real Madrid boast La Liga's stingiest defense (0.82 GA/G)",
-      "titleTh": "เรอัล มาดริด เกมรับเหนียวสุดในลีก เสียแค่ 0.82 ประตูต่อเกม",
-      "summaryEn": "Real Madrid have conceded just 14 goals across 17 games with 6 clean sheets.",
-      "summaryTh": "เรอัล มาดริด เสียเพียง 14 ประตูจาก 17 นัด เก็บได้ 6 คลีนชีต",
-      "captionTh": "🧱 กำแพงเหล็กแห่งลาลีกา 2026-2027\n\nเรอัล มาดริด เสียแค่ 14 ประตูจาก 17 นัด (เฉลี่ย 0.82 ประตู/เกม | 6 คลีนชีต)\nอัปเดตสถิติเกมรับย้อนหลังตั้งแต่ 2014-2015 ครบทุกสโมสร\n\n#LaLiga #ลาลีกา #คลีนชีต",
+      "titleEn": "Real Madrid boast La Liga's stingiest defense (0.78 GA/G)",
+      "titleTh": "เรอัล มาดริด เกมรับเหนียวสุดในลีก เสียแค่ 0.78 ประตูต่อเกม",
+      "summaryEn": "Real Madrid have conceded just 14 goals across 18 games with 7 clean sheets.",
+      "summaryTh": "เรอัล มาดริด เสียเพียง 14 ประตูจาก 18 นัด เก็บได้ 7 คลีนชีต",
+      "captionTh": "🧱 กำแพงเหล็กแห่งลาลีกา 2026-2027\n\nเรอัล มาดริด เสียแค่ 14 ประตูจาก 18 นัด (เฉลี่ย 0.78 ประตู/เกม | 7 คลีนชีต)\nอัปเดตสถิติเกมรับย้อนหลังตั้งแต่ 2014-2015 ครบทุกสโมสร\n\n#LaLiga #ลาลีกา #คลีนชีต",
       "clubSlugs": [
         "real-madrid"
       ],
       "metricLabel": "GA / Game",
-      "metricValue": "0.82"
+      "metricValue": "0.78"
     },
     {
       "id": "historical-overachiever",
@@ -4415,16 +4415,16 @@
     {
       "id": "title-projection",
       "category": "Projection",
-      "titleEn": "Model projects Barcelona at 105.40 pts (98.30% title odds)",
-      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 105.40 แต้ม โอกาสแชมป์ 98.30%",
-      "summaryEn": "Based on current PPG and goal difference through MW17, Barcelona project to 105.40 pts with a 98.30% chance of lifting the La Liga trophy.",
-      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW17 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 105.40 แต้ม และโอกาสคว้าแชมป์ 98.30%",
-      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW17)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 105.40 แต้ม | โอกาสแชมป์ 98.30% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
+      "titleEn": "Model projects Barcelona at 105.40 pts (97.69% title odds)",
+      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 105.40 แต้ม โอกาสแชมป์ 97.69%",
+      "summaryEn": "Based on current PPG and goal difference through MW17, Barcelona project to 105.40 pts with a 97.69% chance of lifting the La Liga trophy.",
+      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW17 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 105.40 แต้ม และโอกาสคว้าแชมป์ 97.69%",
+      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW17)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 105.40 แต้ม | โอกาสแชมป์ 97.69% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
       "clubSlugs": [
         "barcelona"
       ],
       "metricLabel": "Title Odds",
-      "metricValue": "98.30%"
+      "metricValue": "97.69%"
     }
   ]
 }
