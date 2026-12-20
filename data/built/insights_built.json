@@ -2,19 +2,19 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 17,
-  "updatedAt": "2026-12-20T16:45:27Z",
+  "updatedAt": "2026-12-20T17:58:56Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.83 PPG pace atop La Liga through MW17",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.83 แต้ม/เกม หลังผ่านนัดที่ 17",
     "matchweek": 17,
     "bulletsEn": [
-      "Barcelona (51 pts, GD +53) hold a 11-point lead over Real Madrid (40 pts) and Atlético Madrid (35 pts).",
+      "Barcelona (51 pts, GD +53) hold a 11-point lead over Real Madrid (40 pts) and Atlético Madrid (38 pts).",
       "Barcelona have blasted 71 goals in 18 games (3.94 GF/G), while Real Madrid boast the league's best defense (0.82 GA/G).",
       "Hottest 5-match form: Barcelona (15/15 pts, streak W8).",
       "Biggest surge vs 2014-2015 real historical pace: Barcelona (+11.33 pts above club average)."
     ],
     "bulletsTh": [
-      "บาร์เซโลนา (51 แต้ม, ผลต่าง +53) นำหน้า เรอัล มาดริด (40 แต้ม) อยู่ 11 คะแนน โดยมี อัตเลติโก มาดริด ตามมาติดๆ (35 แต้ม)",
+      "บาร์เซโลนา (51 แต้ม, ผลต่าง +53) นำหน้า เรอัล มาดริด (40 แต้ม) อยู่ 11 คะแนน โดยมี อัตเลติโก มาดริด ตามมาติดๆ (38 แต้ม)",
       "บาร์เซโลนา ยิงไปแล้ว 71 ประตูจาก 18 นัด (3.94 ประตู/เกม) ส่วนเกมรับเหนียวสุดคือ เรอัล มาดริด (0.82 เสีย/เกม)",
       "ทีมฟอร์มร้อนแรงสุดใน 5 นัดหลัง: บาร์เซโลนา (15/15 แต้ม | สถิติ W8)",
       "ออกสตาร์ทเกินค่าเฉลี่ยจริงตั้งแต่ฤดูกาล 2014-2015 มากที่สุด: บาร์เซโลนา (+11.33 แต้มเหนือค่าเฉลี่ยเดิม)"
@@ -107,10 +107,10 @@
       "nameTh": "อัตเลติโก มาดริด",
       "logo": "/logos/atletico-madrid.svg",
       "color": "#CB3524",
-      "attack": 2.18,
-      "defense": 1.29,
-      "ppg": 2.06,
-      "pts": 35
+      "attack": 2.17,
+      "defense": 1.22,
+      "ppg": 2.11,
+      "pts": 38
     },
     {
       "slug": "real-betis",
@@ -250,9 +250,9 @@
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
-      "attack": 0.88,
-      "defense": 1.19,
-      "ppg": 0.88,
+      "attack": 0.82,
+      "defense": 1.24,
+      "ppg": 0.82,
       "pts": 14
     },
     {
@@ -1916,6 +1916,18 @@
       "worstPts": 13
     },
     {
+      "slug": "atletico-madrid",
+      "name": "Atlético Madrid",
+      "nameTh": "อัตเลติโก มาดริด",
+      "logo": "/logos/atletico-madrid.svg",
+      "color": "#CB3524",
+      "currentPts": 38,
+      "historicalAvgPts": 36.75,
+      "delta": 1.25,
+      "bestPts": 45,
+      "worstPts": 29
+    },
+    {
       "slug": "athletic-club",
       "name": "Athletic Club",
       "nameTh": "อาธเลติก บิลเบา",
@@ -1962,18 +1974,6 @@
       "delta": 0.42,
       "bestPts": 38,
       "worstPts": 16
-    },
-    {
-      "slug": "atletico-madrid",
-      "name": "Atlético Madrid",
-      "nameTh": "อัตเลติโก มาดริด",
-      "logo": "/logos/atletico-madrid.svg",
-      "color": "#CB3524",
-      "currentPts": 35,
-      "historicalAvgPts": 34.75,
-      "delta": 0.25,
-      "bestPts": 42,
-      "worstPts": 28
     },
     {
       "slug": "osasuna",
@@ -2036,18 +2036,6 @@
       "worstPts": 11
     },
     {
-      "slug": "celta-vigo",
-      "name": "Celta Vigo",
-      "nameTh": "เซลตา บีโก",
-      "logo": "/logos/celta-vigo.svg",
-      "color": "#5CA8DB",
-      "currentPts": 14,
-      "historicalAvgPts": 19.33,
-      "delta": -5.33,
-      "bestPts": 31,
-      "worstPts": 10
-    },
-    {
       "slug": "getafe",
       "name": "Getafe",
       "nameTh": "เคตาเฟ",
@@ -2058,6 +2046,18 @@
       "delta": -5.82,
       "bestPts": 27,
       "worstPts": 11
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "color": "#5CA8DB",
+      "currentPts": 14,
+      "historicalAvgPts": 20.42,
+      "delta": -6.42,
+      "bestPts": 31,
+      "worstPts": 13
     },
     {
       "slug": "malaga",
@@ -2115,9 +2115,9 @@
       "clubNameTh": "อัตเลติโก มาดริด",
       "clubLogo": "/logos/atletico-madrid.svg",
       "manager": "Diego Simeone",
-      "mp": 472,
+      "mp": 473,
       "ppg": 2.03,
-      "winPct": 60.17,
+      "winPct": 60.25,
       "tenureDays": 5461,
       "from": "2011-12-23"
     },
@@ -2163,9 +2163,9 @@
       "clubNameTh": "เซลตา บีโก",
       "clubLogo": "/logos/celta-vigo.svg",
       "manager": "Claudio Giráldez",
-      "mp": 101,
-      "ppg": 1.36,
-      "winPct": 35.64,
+      "mp": 102,
+      "ppg": 1.34,
+      "winPct": 35.29,
       "tenureDays": 998,
       "from": "2024-03-12"
     },
@@ -2419,7 +2419,7 @@
           34,
           34,
           35,
-          35
+          38
         ]
       },
       {
@@ -2888,15 +2888,15 @@
       "nameTh": "อัตเลติโก มาดริด",
       "logo": "/logos/atletico-madrid.svg",
       "color": "#CB3524",
-      "gf": 37,
-      "xg": 30.34,
-      "attackLuck": 6.66,
+      "gf": 39,
+      "xg": 31.31,
+      "attackLuck": 7.69,
       "ga": 22,
-      "xga": 20.42,
-      "defenseLuck": -1.58,
-      "pts": 35,
-      "xpts": 29.32,
-      "ptsLuck": 5.68
+      "xga": 20.97,
+      "defenseLuck": -1.03,
+      "pts": 38,
+      "xpts": 31.05,
+      "ptsLuck": 6.95
     },
     {
       "slug": "real-betis",
@@ -3097,14 +3097,14 @@
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
       "gf": 14,
-      "xg": 18.59,
-      "attackLuck": -4.59,
-      "ga": 19,
-      "xga": 24.41,
-      "defenseLuck": 5.41,
+      "xg": 19.14,
+      "attackLuck": -5.14,
+      "ga": 21,
+      "xga": 25.38,
+      "defenseLuck": 4.38,
       "pts": 14,
-      "xpts": 18.7,
-      "ptsLuck": -4.7
+      "xpts": 19.62,
+      "ptsLuck": -5.62
     },
     {
       "slug": "levante",
@@ -3361,16 +3361,16 @@
       "logo": "/logos/atletico-madrid.svg",
       "form": [
         "W",
-        "W",
         "L",
         "L",
-        "D"
+        "D",
+        "W"
       ],
       "last5Pts": 7,
       "last5Ppg": 1.4,
-      "currentStreak": "D1",
-      "unbeatenRun": 1,
-      "winStreak": 0
+      "currentStreak": "W1",
+      "unbeatenRun": 2,
+      "winStreak": 1
     },
     {
       "slug": "racing-santander",
@@ -3463,24 +3463,6 @@
       "winStreak": 0
     },
     {
-      "slug": "celta-vigo",
-      "name": "Celta Vigo",
-      "nameTh": "เซลตา บีโก",
-      "logo": "/logos/celta-vigo.svg",
-      "form": [
-        "D",
-        "L",
-        "L",
-        "L",
-        "D"
-      ],
-      "last5Pts": 2,
-      "last5Ppg": 0.4,
-      "currentStreak": "D1",
-      "unbeatenRun": 1,
-      "winStreak": 0
-    },
-    {
       "slug": "elche",
       "name": "Elche",
       "nameTh": "เอลเช",
@@ -3496,6 +3478,24 @@
       "last5Ppg": 0.4,
       "currentStreak": "D1",
       "unbeatenRun": 1,
+      "winStreak": 0
+    },
+    {
+      "slug": "celta-vigo",
+      "name": "Celta Vigo",
+      "nameTh": "เซลตา บีโก",
+      "logo": "/logos/celta-vigo.svg",
+      "form": [
+        "L",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "last5Pts": 1,
+      "last5Ppg": 0.2,
+      "currentStreak": "L1",
+      "unbeatenRun": 0,
       "winStreak": 0
     },
     {
@@ -3567,10 +3567,10 @@
       "logo": "/logos/atletico-madrid.svg",
       "color": "#CB3524",
       "homePpg": 1.75,
-      "awayPpg": 2.33,
-      "diff": -0.58,
+      "awayPpg": 2.4,
+      "diff": -0.65,
       "homePts": 14,
-      "awayPts": 21
+      "awayPts": 24
     },
     {
       "slug": "real-betis",
@@ -3722,9 +3722,9 @@
       "nameTh": "เซลตา บีโก",
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
-      "homePpg": 1.12,
+      "homePpg": 1.0,
       "awayPpg": 0.62,
-      "diff": 0.5,
+      "diff": 0.38,
       "homePts": 9,
       "awayPts": 5
     },
@@ -3786,7 +3786,7 @@
       "color": "#A50044",
       "currentPts": 51,
       "projectedPts": 105.4,
-      "titlePct": 98.36,
+      "titlePct": 98.3,
       "uclPct": 99.99,
       "relegationPct": 0.0
     },
@@ -3808,10 +3808,10 @@
       "nameTh": "อัตเลติโก มาดริด",
       "logo": "/logos/atletico-madrid.svg",
       "color": "#CB3524",
-      "currentPts": 35,
-      "projectedPts": 76.6,
-      "titlePct": 0.1,
-      "uclPct": 94.84,
+      "currentPts": 38,
+      "projectedPts": 78.5,
+      "titlePct": 0.16,
+      "uclPct": 96.56,
       "relegationPct": 0.01
     },
     {
@@ -3965,10 +3965,10 @@
       "logo": "/logos/celta-vigo.svg",
       "color": "#5CA8DB",
       "currentPts": 14,
-      "projectedPts": 35.23,
+      "projectedPts": 33.12,
       "titlePct": 0.0,
-      "uclPct": 0.19,
-      "relegationPct": 73.43
+      "uclPct": 0.12,
+      "relegationPct": 82.04
     },
     {
       "slug": "levante",
@@ -4415,16 +4415,16 @@
     {
       "id": "title-projection",
       "category": "Projection",
-      "titleEn": "Model projects Barcelona at 105.40 pts (98.36% title odds)",
-      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 105.40 แต้ม โอกาสแชมป์ 98.36%",
-      "summaryEn": "Based on current PPG and goal difference through MW17, Barcelona project to 105.40 pts with a 98.36% chance of lifting the La Liga trophy.",
-      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW17 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 105.40 แต้ม และโอกาสคว้าแชมป์ 98.36%",
-      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW17)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 105.40 แต้ม | โอกาสแชมป์ 98.36% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
+      "titleEn": "Model projects Barcelona at 105.40 pts (98.30% title odds)",
+      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 105.40 แต้ม โอกาสแชมป์ 98.30%",
+      "summaryEn": "Based on current PPG and goal difference through MW17, Barcelona project to 105.40 pts with a 98.30% chance of lifting the La Liga trophy.",
+      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW17 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 105.40 แต้ม และโอกาสคว้าแชมป์ 98.30%",
+      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW17)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 105.40 แต้ม | โอกาสแชมป์ 98.30% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
       "clubSlugs": [
         "barcelona"
       ],
       "metricLabel": "Title Odds",
-      "metricValue": "98.36%"
+      "metricValue": "98.30%"
     }
   ]
 }
