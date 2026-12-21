@@ -409,7 +409,9 @@ def _parse_fotmob_match_detail(raw: dict[str, Any]) -> dict[str, Any] | None:
                 hv, av = _parse_stat_pair(vals[0], vals[1])
                 if hv is None or av is None:
                     continue
-                if "accurate_passes" in key:
+                if key == "expected_goals":
+                    extracted_stats["xg"] = {"home": round2(hv), "away": round2(av)}
+                elif "accurate_passes" in key:
                     percentages = [re.search(r"(\d+(?:\.\d+)?)%", str(value)) for value in vals[:2]]
                     home_pct, away_pct = [float(pct[1]) if pct else None for pct in percentages]
                     if home_pct is not None and away_pct is not None:

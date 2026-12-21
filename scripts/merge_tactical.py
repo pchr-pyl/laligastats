@@ -36,6 +36,7 @@ from la_liga_config import (
 TACTICAL_FIELDS = (
     "passNetwork",
     "shots",
+    "xg",
     "xgFlow",
     "momentum",
     "defensiveActions",
@@ -285,6 +286,11 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
 
         if isinstance(match_data.get("provenance"), dict):
             match_data["provenance"]["tactical"] = source
+            if source == "fotmob" and isinstance(tactical.get("xg"), dict):
+                match_data["provenance"]["xg"] = "fotmob"
+                source_url = raw_tact.get("sourceUrl")
+                if source_url:
+                    match_data.setdefault("sources", {})["fotmob"] = source_url
 
         # Enrich match.stats with real bilingual tactical split bars when present
         stats = match_data.get("stats") if isinstance(match_data.get("stats"), list) else []
@@ -306,7 +312,15 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
                 _upsert_stat(stats, "ppda", h_def.get("ppda"), a_def.get("ppda"))
         match_data["stats"] = sanitize_numbers(stats)
 
-        # Populate top-level headline xG from real fetched xG flow if currently null
+        # Use the provider's aggregate xG for headlines; rounded shot xG can sum
+        # to a different hundredth than FotMob's own full-precision aggregate.
+        xg_total = tactical.get("xg")
+        if isinstance(xg_total, dict):
+            for side in ("home", "away"):
+                if xg_total.get(side) is not None:
+                    match_data[side]["xg"] = round2(float(xg_total[side]))
+
+        # Fall back to the last real xG-flow point when no provider aggregate exists.
         xg_flow = tactical.get("xgFlow")
         if isinstance(xg_flow, list) and xg_flow:
             last_pt = xg_flow[-1]
