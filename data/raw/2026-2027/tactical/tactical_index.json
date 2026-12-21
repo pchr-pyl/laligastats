@@ -3,7 +3,7 @@
   "league": "La Liga",
   "whoscoredTournamentId": 4,
   "fotmobLeagueId": 87,
-  "fetchedAt": "2026-12-19T22:38:15.384210+00:00",
+  "fetchedAt": "2026-12-21T22:39:29.761184+00:00",
   "sourceMode": "auto",
   "playedMatches": 171,
   "mappedMatches": 171,
@@ -13,9 +13,9 @@
   "fotmobReason": "http_404",
   "sourceBreakdown": {
     "whoscored+fotmob": 0,
-    "fotmob": 20,
+    "fotmob": 0,
     "whoscored": 0,
-    "none": 151
+    "none": 171
   },
   "matches": {
     "6fa3d51e": {
@@ -1837,8 +1837,8 @@
       "homeSlug": "rayo-vallecano",
       "awaySlug": "athletic-club",
       "whoscoredId": null,
-      "fotmobId": "5868088",
-      "source": "fotmob"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-elc-sev-153": {
       "matchId": "20262027-mw16-elc-sev-153",
@@ -1847,8 +1847,8 @@
       "homeSlug": "elche",
       "awaySlug": "sevilla",
       "whoscoredId": null,
-      "fotmobId": "5868164",
-      "source": "fotmob"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-lev-ala-154": {
       "matchId": "20262027-mw16-lev-ala-154",
@@ -1857,8 +1857,8 @@
       "homeSlug": "levante",
       "awaySlug": "alaves",
       "whoscoredId": null,
-      "fotmobId": "5868166",
-      "source": "fotmob"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-vil-ray-155": {
       "matchId": "20262027-mw16-vil-ray-155",
@@ -1867,8 +1867,8 @@
       "homeSlug": "villarreal",
       "awaySlug": "rayo-vallecano",
       "whoscoredId": null,
-      "fotmobId": "5868170",
-      "source": "fotmob"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-mal-bar-156": {
       "matchId": "20262027-mw16-mal-bar-156",
@@ -1877,8 +1877,8 @@
       "homeSlug": "malaga",
       "awaySlug": "barcelona",
       "whoscoredId": null,
-      "fotmobId": "5868167",
-      "source": "fotmob"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-bet-rac-157": {
       "matchId": "20262027-mw16-bet-rac-157",
@@ -1887,148 +1887,148 @@
       "homeSlug": "real-betis",
       "awaySlug": "racing-santander",
       "whoscoredId": null,
-      "fotmobId": "5868162",
-      "source": "fotmob"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-atm-val-158": {
       "matchId": "20262027-mw16-atm-val-158",
+      "matchKey": "2026-12-13|atletico-madrid|valencia",
       "date": "2026-12-13",
       "homeSlug": "atletico-madrid",
       "awaySlug": "valencia",
-      "matchKey": "2026-12-13|atletico-madrid|valencia",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868161"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-dep-ath-159": {
       "matchId": "20262027-mw16-dep-ath-159",
+      "matchKey": "2026-12-13|deportivo-la-coruna|athletic-club",
       "date": "2026-12-13",
       "homeSlug": "deportivo-la-coruna",
       "awaySlug": "athletic-club",
-      "matchKey": "2026-12-13|deportivo-la-coruna|athletic-club",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868163"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-rso-get-160": {
       "matchId": "20262027-mw16-rso-get-160",
+      "matchKey": "2026-12-13|real-sociedad|getafe",
       "date": "2026-12-13",
       "homeSlug": "real-sociedad",
       "awaySlug": "getafe",
-      "matchKey": "2026-12-13|real-sociedad|getafe",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868169"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-rma-osa-161": {
       "matchId": "20262027-mw16-rma-osa-161",
+      "matchKey": "2026-12-13|real-madrid|osasuna",
       "date": "2026-12-13",
       "homeSlug": "real-madrid",
       "awaySlug": "osasuna",
-      "matchKey": "2026-12-13|real-madrid|osasuna",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868168"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw16-esp-cel-162": {
       "matchId": "20262027-mw16-esp-cel-162",
+      "matchKey": "2026-12-14|espanyol|celta-vigo",
       "date": "2026-12-14",
       "homeSlug": "espanyol",
       "awaySlug": "celta-vigo",
-      "matchKey": "2026-12-14|espanyol|celta-vigo",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868165"
-    },
-    "20262027-mw17-bar-rso-166": {
-      "matchId": "20262027-mw17-bar-rso-166",
-      "date": "2026-12-19",
-      "homeSlug": "barcelona",
-      "awaySlug": "real-sociedad",
-      "matchKey": "2026-12-19|barcelona|real-sociedad",
-      "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868175"
-    },
-    "20262027-mw17-osa-vil-165": {
-      "matchId": "20262027-mw17-osa-vil-165",
-      "date": "2026-12-19",
-      "homeSlug": "osasuna",
-      "awaySlug": "villarreal",
-      "matchKey": "2026-12-19|osasuna|villarreal",
-      "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868177"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw17-sev-rac-163": {
       "matchId": "20262027-mw17-sev-rac-163",
+      "matchKey": "2026-12-19|sevilla|racing-santander",
       "date": "2026-12-19",
       "homeSlug": "sevilla",
       "awaySlug": "racing-santander",
-      "matchKey": "2026-12-19|sevilla|racing-santander",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868179"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw17-val-esp-164": {
       "matchId": "20262027-mw17-val-esp-164",
+      "matchKey": "2026-12-19|valencia|espanyol",
       "date": "2026-12-19",
       "homeSlug": "valencia",
       "awaySlug": "espanyol",
-      "matchKey": "2026-12-19|valencia|espanyol",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868180"
+      "fotmobId": null,
+      "source": null
+    },
+    "20262027-mw17-osa-vil-165": {
+      "matchId": "20262027-mw17-osa-vil-165",
+      "matchKey": "2026-12-19|osasuna|villarreal",
+      "date": "2026-12-19",
+      "homeSlug": "osasuna",
+      "awaySlug": "villarreal",
+      "whoscoredId": null,
+      "fotmobId": null,
+      "source": null
+    },
+    "20262027-mw17-bar-rso-166": {
+      "matchId": "20262027-mw17-bar-rso-166",
+      "matchKey": "2026-12-19|barcelona|real-sociedad",
+      "date": "2026-12-19",
+      "homeSlug": "barcelona",
+      "awaySlug": "real-sociedad",
+      "whoscoredId": null,
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw17-ray-mal-167": {
       "matchId": "20262027-mw17-ray-mal-167",
+      "matchKey": "2026-12-20|rayo-vallecano|malaga",
       "date": "2026-12-20",
       "homeSlug": "rayo-vallecano",
       "awaySlug": "malaga",
-      "matchKey": "2026-12-20|rayo-vallecano|malaga",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868178"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw17-cel-atm-168": {
       "matchId": "20262027-mw17-cel-atm-168",
+      "matchKey": "2026-12-20|celta-vigo|atletico-madrid",
       "date": "2026-12-20",
       "homeSlug": "celta-vigo",
       "awaySlug": "atletico-madrid",
-      "matchKey": "2026-12-20|celta-vigo|atletico-madrid",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868173"
-    },
-    "20262027-mw17-ala-elc-170": {
-      "matchId": "20262027-mw17-ala-elc-170",
-      "date": "2026-12-20",
-      "homeSlug": "alaves",
-      "awaySlug": "elche",
-      "matchKey": "2026-12-20|alaves|elche",
-      "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868171"
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw17-get-lev-169": {
       "matchId": "20262027-mw17-get-lev-169",
+      "matchKey": "2026-12-20|getafe|levante",
       "date": "2026-12-20",
       "homeSlug": "getafe",
       "awaySlug": "levante",
-      "matchKey": "2026-12-20|getafe|levante",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868176"
+      "fotmobId": null,
+      "source": null
+    },
+    "20262027-mw17-ala-elc-170": {
+      "matchId": "20262027-mw17-ala-elc-170",
+      "matchKey": "2026-12-20|alaves|elche",
+      "date": "2026-12-20",
+      "homeSlug": "alaves",
+      "awaySlug": "elche",
+      "whoscoredId": null,
+      "fotmobId": null,
+      "source": null
     },
     "20262027-mw17-dep-rma-171": {
       "matchId": "20262027-mw17-dep-rma-171",
+      "matchKey": "2026-12-20|deportivo-la-coruna|real-madrid",
       "date": "2026-12-20",
       "homeSlug": "deportivo-la-coruna",
       "awaySlug": "real-madrid",
-      "matchKey": "2026-12-20|deportivo-la-coruna|real-madrid",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868174"
+      "fotmobId": null,
+      "source": null
     }
   }
 }

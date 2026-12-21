@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "coverageFrom": "2014-2015",
   "latestMatchweek": 17,
-  "updatedAt": "2026-12-20T23:05:59Z",
+  "updatedAt": "2026-12-21T22:44:29Z",
   "weeklyBriefing": {
     "headlineEn": "Barcelona set a blistering 2.83 PPG pace atop La Liga through MW17",
     "headlineTh": "บาร์เซโลนา ครองจ่าฝูงลาลีกาด้วยฟอร์ม 2.83 แต้ม/เกม หลังผ่านนัดที่ 17",
@@ -118,9 +118,9 @@
       "nameTh": "เรอัล เบติส",
       "logo": "/logos/real-betis.svg",
       "color": "#00954C",
-      "attack": 1.75,
-      "defense": 1.44,
-      "ppg": 1.94,
+      "attack": 1.71,
+      "defense": 1.47,
+      "ppg": 1.82,
       "pts": 31
     },
     {
@@ -133,6 +133,17 @@
       "defense": 1.35,
       "ppg": 1.71,
       "pts": 29
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "attack": 1.65,
+      "defense": 1.06,
+      "ppg": 1.59,
+      "pts": 27
     },
     {
       "slug": "villarreal",
@@ -155,17 +166,6 @@
       "defense": 2.06,
       "ppg": 1.39,
       "pts": 25
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "attack": 1.62,
-      "defense": 1.06,
-      "ppg": 1.5,
-      "pts": 24
     },
     {
       "slug": "alaves",
@@ -687,6 +687,83 @@
       ]
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "ranks": [
+        {
+          "mw": 1,
+          "rank": 19
+        },
+        {
+          "mw": 2,
+          "rank": 20
+        },
+        {
+          "mw": 3,
+          "rank": 12
+        },
+        {
+          "mw": 4,
+          "rank": 10
+        },
+        {
+          "mw": 5,
+          "rank": 9
+        },
+        {
+          "mw": 6,
+          "rank": 13
+        },
+        {
+          "mw": 7,
+          "rank": 10
+        },
+        {
+          "mw": 8,
+          "rank": 10
+        },
+        {
+          "mw": 9,
+          "rank": 11
+        },
+        {
+          "mw": 10,
+          "rank": 8
+        },
+        {
+          "mw": 11,
+          "rank": 7
+        },
+        {
+          "mw": 12,
+          "rank": 7
+        },
+        {
+          "mw": 13,
+          "rank": 8
+        },
+        {
+          "mw": 14,
+          "rank": 8
+        },
+        {
+          "mw": 15,
+          "rank": 8
+        },
+        {
+          "mw": 16,
+          "rank": 7
+        },
+        {
+          "mw": 17,
+          "rank": 6
+        }
+      ]
+    },
+    {
       "slug": "villarreal",
       "name": "Villarreal",
       "nameTh": "บียาร์เรอัล",
@@ -759,7 +836,7 @@
         },
         {
           "mw": 17,
-          "rank": 6
+          "rank": 7
         }
       ]
     },
@@ -833,83 +910,6 @@
         {
           "mw": 16,
           "rank": 6
-        },
-        {
-          "mw": 17,
-          "rank": 7
-        }
-      ]
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "ranks": [
-        {
-          "mw": 1,
-          "rank": 19
-        },
-        {
-          "mw": 2,
-          "rank": 20
-        },
-        {
-          "mw": 3,
-          "rank": 12
-        },
-        {
-          "mw": 4,
-          "rank": 10
-        },
-        {
-          "mw": 5,
-          "rank": 9
-        },
-        {
-          "mw": 6,
-          "rank": 13
-        },
-        {
-          "mw": 7,
-          "rank": 10
-        },
-        {
-          "mw": 8,
-          "rank": 10
-        },
-        {
-          "mw": 9,
-          "rank": 11
-        },
-        {
-          "mw": 10,
-          "rank": 8
-        },
-        {
-          "mw": 11,
-          "rank": 7
-        },
-        {
-          "mw": 12,
-          "rank": 7
-        },
-        {
-          "mw": 13,
-          "rank": 8
-        },
-        {
-          "mw": 14,
-          "rank": 8
-        },
-        {
-          "mw": 15,
-          "rank": 8
-        },
-        {
-          "mw": 16,
-          "rank": 7
         },
         {
           "mw": 17,
@@ -1862,10 +1862,10 @@
       "logo": "/logos/real-betis.svg",
       "color": "#00954C",
       "currentPts": 31,
-      "historicalAvgPts": 23.18,
-      "delta": 7.82,
-      "bestPts": 30,
-      "worstPts": 18
+      "historicalAvgPts": 24.64,
+      "delta": 6.36,
+      "bestPts": 33,
+      "worstPts": 20
     },
     {
       "slug": "alaves",
@@ -1892,6 +1892,18 @@
       "worstPts": 30
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "currentPts": 27,
+      "historicalAvgPts": 24.17,
+      "delta": 2.83,
+      "bestPts": 32,
+      "worstPts": 16
+    },
+    {
       "slug": "sevilla",
       "name": "Sevilla",
       "nameTh": "เซบียา",
@@ -1914,18 +1926,6 @@
       "delta": 1.25,
       "bestPts": 45,
       "worstPts": 29
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "currentPts": 24,
-      "historicalAvgPts": 22.83,
-      "delta": 1.17,
-      "bestPts": 29,
-      "worstPts": 15
     },
     {
       "slug": "rayo-vallecano",
@@ -2139,9 +2139,9 @@
       "clubNameTh": "เรอัล เบติส",
       "clubLogo": "/logos/real-betis.svg",
       "manager": "Manuel Pellegrini",
-      "mp": 246,
-      "ppg": 1.6,
-      "winPct": 43.5,
+      "mp": 247,
+      "ppg": 1.59,
+      "winPct": 43.32,
       "tenureDays": 2340,
       "from": "2020-07-09"
     },
@@ -2151,9 +2151,9 @@
       "clubNameTh": "อาธเลติก บิลเบา",
       "clubLogo": "/logos/athletic-club.svg",
       "manager": "Ernesto Valverde (II)",
-      "mp": 167,
-      "ppg": 1.54,
-      "winPct": 42.51,
+      "mp": 168,
+      "ppg": 1.55,
+      "winPct": 42.86,
       "tenureDays": 1619,
       "from": "2022-06-30"
     },
@@ -2473,6 +2473,31 @@
         ]
       },
       {
+        "slug": "athletic-club",
+        "name": "Athletic Club",
+        "nameTh": "อาธเลติก บิลเบา",
+        "color": "#EE2523",
+        "points": [
+          0,
+          0,
+          3,
+          6,
+          7,
+          9,
+          8,
+          8,
+          9,
+          12,
+          15,
+          16,
+          16,
+          19,
+          20,
+          24,
+          27
+        ]
+      },
+      {
         "slug": "villarreal",
         "name": "Villarreal",
         "nameTh": "บียาร์เรอัล",
@@ -2520,31 +2545,6 @@
           22,
           25,
           25
-        ]
-      },
-      {
-        "slug": "athletic-club",
-        "name": "Athletic Club",
-        "nameTh": "อาธเลติก บิลเบา",
-        "color": "#EE2523",
-        "points": [
-          0,
-          0,
-          3,
-          6,
-          7,
-          9,
-          8,
-          8,
-          9,
-          12,
-          15,
-          16,
-          16,
-          19,
-          20,
-          24,
-          24
         ]
       },
       {
@@ -2873,14 +2873,14 @@
       "logo": "/logos/real-madrid.svg",
       "color": "#D4A017",
       "gf": 47,
-      "xg": 45.0,
-      "attackLuck": 2.0,
+      "xg": 45.18,
+      "attackLuck": 1.82,
       "ga": 14,
-      "xga": 17.56,
-      "defenseLuck": 3.56,
+      "xga": 17.13,
+      "defenseLuck": 3.13,
       "pts": 43,
-      "xpts": 41.71,
-      "ptsLuck": 1.29
+      "xpts": 41.94,
+      "ptsLuck": 1.06
     },
     {
       "slug": "atletico-madrid",
@@ -2904,15 +2904,15 @@
       "nameTh": "เรอัล เบติส",
       "logo": "/logos/real-betis.svg",
       "color": "#00954C",
-      "gf": 28,
-      "xg": 26.21,
-      "attackLuck": 1.79,
-      "ga": 23,
-      "xga": 28.94,
-      "defenseLuck": 5.94,
+      "gf": 29,
+      "xg": 28.03,
+      "attackLuck": 0.97,
+      "ga": 25,
+      "xga": 31.17,
+      "defenseLuck": 6.17,
       "pts": 31,
-      "xpts": 21.03,
-      "ptsLuck": 9.97
+      "xpts": 22.13,
+      "ptsLuck": 8.87
     },
     {
       "slug": "sevilla",
@@ -2929,6 +2929,22 @@
       "pts": 29,
       "xpts": 26.25,
       "ptsLuck": 2.75
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "gf": 28,
+      "xg": 29.14,
+      "attackLuck": -1.14,
+      "ga": 18,
+      "xga": 20.11,
+      "defenseLuck": 2.11,
+      "pts": 27,
+      "xpts": 31.24,
+      "ptsLuck": -4.24
     },
     {
       "slug": "villarreal",
@@ -2963,36 +2979,20 @@
       "ptsLuck": 2.87
     },
     {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "gf": 26,
-      "xg": 26.91,
-      "attackLuck": -0.91,
-      "ga": 17,
-      "xga": 18.28,
-      "defenseLuck": 1.28,
-      "pts": 24,
-      "xpts": 29.58,
-      "ptsLuck": -5.58
-    },
-    {
       "slug": "alaves",
       "name": "Deportivo Alavés",
       "nameTh": "เดปอร์ติโบ อาลาเบส",
       "logo": "/logos/alaves.svg",
       "color": "#005CA9",
       "gf": 27,
-      "xg": 26.88,
-      "attackLuck": 0.12,
+      "xg": 26.65,
+      "attackLuck": 0.35,
       "ga": 24,
-      "xga": 22.83,
-      "defenseLuck": -1.17,
+      "xga": 22.86,
+      "defenseLuck": -1.14,
       "pts": 24,
-      "xpts": 25.72,
-      "ptsLuck": -1.72
+      "xpts": 25.67,
+      "ptsLuck": -1.67
     },
     {
       "slug": "espanyol",
@@ -3017,14 +3017,14 @@
       "logo": "/logos/rayo-vallecano.svg",
       "color": "#E53027",
       "gf": 21,
-      "xg": 23.7,
-      "attackLuck": -2.7,
+      "xg": 23.8,
+      "attackLuck": -2.8,
       "ga": 32,
-      "xga": 26.81,
-      "defenseLuck": -5.19,
+      "xga": 26.82,
+      "defenseLuck": -5.18,
       "pts": 21,
-      "xpts": 21.56,
-      "ptsLuck": -0.56
+      "xpts": 21.63,
+      "ptsLuck": -0.63
     },
     {
       "slug": "racing-santander",
@@ -3049,14 +3049,14 @@
       "logo": "/logos/deportivo-la-coruna.svg",
       "color": "#0057B8",
       "gf": 20,
-      "xg": 19.0,
-      "attackLuck": 1.0,
+      "xg": 18.57,
+      "attackLuck": 1.43,
       "ga": 27,
-      "xga": 26.12,
-      "defenseLuck": -0.88,
+      "xga": 26.31,
+      "defenseLuck": -0.69,
       "pts": 19,
-      "xpts": 18.71,
-      "ptsLuck": 0.29
+      "xpts": 18.53,
+      "ptsLuck": 0.47
     },
     {
       "slug": "osasuna",
@@ -3100,8 +3100,8 @@
       "xg": 13.05,
       "attackLuck": -4.05,
       "ga": 26,
-      "xga": 27.12,
-      "defenseLuck": 1.12,
+      "xga": 27.11,
+      "defenseLuck": 1.11,
       "pts": 16,
       "xpts": 14.69,
       "ptsLuck": 1.31
@@ -3129,8 +3129,8 @@
       "logo": "/logos/levante.svg",
       "color": "#004B8D",
       "gf": 22,
-      "xg": 20.29,
-      "attackLuck": 1.71,
+      "xg": 20.28,
+      "attackLuck": 1.72,
       "ga": 31,
       "xga": 33.03,
       "defenseLuck": 2.03,
@@ -3145,14 +3145,14 @@
       "logo": "/logos/elche.svg",
       "color": "#009444",
       "gf": 17,
-      "xg": 18.05,
-      "attackLuck": -1.05,
+      "xg": 18.09,
+      "attackLuck": -1.09,
       "ga": 28,
-      "xga": 28.5,
-      "defenseLuck": 0.5,
+      "xga": 28.27,
+      "defenseLuck": 0.27,
       "pts": 12,
-      "xpts": 18.82,
-      "ptsLuck": -6.82
+      "xpts": 18.85,
+      "ptsLuck": -6.85
     },
     {
       "slug": "malaga",
@@ -3161,14 +3161,14 @@
       "logo": "/logos/malaga.svg",
       "color": "#009ADE",
       "gf": 15,
-      "xg": 17.68,
-      "attackLuck": -2.68,
+      "xg": 17.69,
+      "attackLuck": -2.69,
       "ga": 43,
-      "xga": 33.4,
-      "defenseLuck": -9.6,
+      "xga": 33.5,
+      "defenseLuck": -9.5,
       "pts": 5,
-      "xpts": 13.67,
-      "ptsLuck": -8.67
+      "xpts": 13.6,
+      "ptsLuck": -8.6
     }
   ],
   "goalTiming": [],
@@ -3247,6 +3247,24 @@
       "winStreak": 1
     },
     {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "D",
+        "W"
+      ],
+      "last5Pts": 11,
+      "last5Ppg": 2.2,
+      "currentStreak": "W1",
+      "unbeatenRun": 5,
+      "winStreak": 1
+    },
+    {
       "slug": "real-madrid",
       "name": "Real Madrid",
       "nameTh": "เรอัล มาดริด",
@@ -3299,42 +3317,6 @@
       "currentStreak": "W1",
       "unbeatenRun": 1,
       "winStreak": 1
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "form": [
-        "L",
-        "W",
-        "D",
-        "W",
-        "D"
-      ],
-      "last5Pts": 8,
-      "last5Ppg": 1.6,
-      "currentStreak": "D1",
-      "unbeatenRun": 4,
-      "winStreak": 0
-    },
-    {
-      "slug": "real-betis",
-      "name": "Real Betis",
-      "nameTh": "เรอัล เบติส",
-      "logo": "/logos/real-betis.svg",
-      "form": [
-        "W",
-        "D",
-        "L",
-        "W",
-        "D"
-      ],
-      "last5Pts": 8,
-      "last5Ppg": 1.6,
-      "currentStreak": "D1",
-      "unbeatenRun": 2,
-      "winStreak": 0
     },
     {
       "slug": "valencia",
@@ -3405,6 +3387,24 @@
       "last5Pts": 7,
       "last5Ppg": 1.4,
       "currentStreak": "L2",
+      "unbeatenRun": 0,
+      "winStreak": 0
+    },
+    {
+      "slug": "real-betis",
+      "name": "Real Betis",
+      "nameTh": "เรอัล เบติส",
+      "logo": "/logos/real-betis.svg",
+      "form": [
+        "D",
+        "L",
+        "W",
+        "D",
+        "L"
+      ],
+      "last5Pts": 5,
+      "last5Ppg": 1.0,
+      "currentStreak": "L1",
       "unbeatenRun": 0,
       "winStreak": 0
     },
@@ -3579,8 +3579,8 @@
       "logo": "/logos/real-betis.svg",
       "color": "#00954C",
       "homePpg": 2.0,
-      "awayPpg": 1.88,
-      "diff": 0.12,
+      "awayPpg": 1.67,
+      "diff": 0.33,
       "homePts": 16,
       "awayPts": 15
     },
@@ -3594,6 +3594,18 @@
       "awayPpg": 1.5,
       "diff": 0.39,
       "homePts": 17,
+      "awayPts": 12
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "homePpg": 1.67,
+      "awayPpg": 1.5,
+      "diff": 0.17,
+      "homePts": 15,
       "awayPts": 12
     },
     {
@@ -3619,18 +3631,6 @@
       "diff": 0.78,
       "homePts": 16,
       "awayPts": 9
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "homePpg": 1.5,
-      "awayPpg": 1.5,
-      "diff": 0.0,
-      "homePts": 12,
-      "awayPts": 12
     },
     {
       "slug": "alaves",
@@ -3786,7 +3786,7 @@
       "color": "#A50044",
       "currentPts": 51,
       "projectedPts": 105.4,
-      "titlePct": 97.69,
+      "titlePct": 97.71,
       "uclPct": 99.99,
       "relegationPct": 0.0
     },
@@ -3821,10 +3821,10 @@
       "logo": "/logos/real-betis.svg",
       "color": "#00954C",
       "currentPts": 31,
-      "projectedPts": 71.52,
-      "titlePct": 0.03,
-      "uclPct": 85.6,
-      "relegationPct": 0.05
+      "projectedPts": 67.58,
+      "titlePct": 0.01,
+      "uclPct": 71.23,
+      "relegationPct": 0.12
     },
     {
       "slug": "sevilla",
@@ -3837,6 +3837,18 @@
       "titlePct": 0.01,
       "uclPct": 54.27,
       "relegationPct": 0.27
+    },
+    {
+      "slug": "athletic-club",
+      "name": "Athletic Club",
+      "nameTh": "อาธเลติก บิลเบา",
+      "logo": "/logos/athletic-club.svg",
+      "color": "#EE2523",
+      "currentPts": 27,
+      "projectedPts": 60.41,
+      "titlePct": 0.0,
+      "uclPct": 33.48,
+      "relegationPct": 0.68
     },
     {
       "slug": "villarreal",
@@ -3861,18 +3873,6 @@
       "titlePct": 0.0,
       "uclPct": 7.15,
       "relegationPct": 4.9
-    },
-    {
-      "slug": "athletic-club",
-      "name": "Athletic Club",
-      "nameTh": "อาธเลติก บิลเบา",
-      "logo": "/logos/athletic-club.svg",
-      "color": "#EE2523",
-      "currentPts": 24,
-      "projectedPts": 57.41,
-      "titlePct": 0.0,
-      "uclPct": 20.53,
-      "relegationPct": 1.39
     },
     {
       "slug": "alaves",
@@ -4415,16 +4415,16 @@
     {
       "id": "title-projection",
       "category": "Projection",
-      "titleEn": "Model projects Barcelona at 105.40 pts (97.69% title odds)",
-      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 105.40 แต้ม โอกาสแชมป์ 97.69%",
-      "summaryEn": "Based on current PPG and goal difference through MW17, Barcelona project to 105.40 pts with a 97.69% chance of lifting the La Liga trophy.",
-      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW17 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 105.40 แต้ม และโอกาสคว้าแชมป์ 97.69%",
-      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW17)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 105.40 แต้ม | โอกาสแชมป์ 97.69% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
+      "titleEn": "Model projects Barcelona at 105.40 pts (97.71% title odds)",
+      "titleTh": "โมเดลคาดการณ์ บาร์เซโลนา จบที่ 105.40 แต้ม โอกาสแชมป์ 97.71%",
+      "summaryEn": "Based on current PPG and goal difference through MW17, Barcelona project to 105.40 pts with a 97.71% chance of lifting the La Liga trophy.",
+      "summaryTh": "จากฟอร์มปัจจุบันหลังผ่าน MW17 โมเดลประเมิน บาร์เซโลนา มีโอกาสจบฤดูกาลที่ 105.40 แต้ม และโอกาสคว้าแชมป์ 97.71%",
+      "captionTh": "🔮 คาดการณ์แชมป์ลาลีกา 2026-2027 (อัปเดต MW17)\n\nเต็ง 1: บาร์เซโลนา — คาดการณ์จบ 105.40 แต้ม | โอกาสแชมป์ 97.71% | โอกาสติดท็อป 4 99.99%\nอ้างอิงฐานข้อมูลลาลีกาตั้งแต่ 2014-2015\n\n#LaLiga #ลาลีกา #คาดการณ์แชมป์",
       "clubSlugs": [
         "barcelona"
       ],
       "metricLabel": "Title Odds",
-      "metricValue": "97.69%"
+      "metricValue": "97.71%"
     }
   ]
 }
