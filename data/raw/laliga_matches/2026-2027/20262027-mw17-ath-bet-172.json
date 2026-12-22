@@ -267,8 +267,9 @@
             "id": 501241,
             "match_event_kind": {
               "id": 12,
-              "name": "Straight Red",
-              "collection": "booking"
+              "name": "Red",
+              "collection": "booking",
+              "providerName": "Straight Red"
             },
             "lineup": {
               "team": {
@@ -3091,28 +3092,28 @@
           ],
           "stats": {
             "home": {
-              "accurate_back_zone_pass": 179,
+              "accurate_back_zone_pass": 178,
               "accurate_chipped_pass": 12,
               "accurate_corners_intobox": 2,
               "accurate_cross": 5,
               "accurate_cross_nocorner": 3,
-              "accurate_fwd_zone_pass": 198,
+              "accurate_fwd_zone_pass": 197,
               "accurate_goal_kicks": 5,
               "accurate_keeper_sweeper": 2,
               "accurate_keeper_throws": 6,
               "accurate_launches": 3,
               "accurate_layoffs": 6,
               "accurate_long_balls": 19,
-              "accurate_pass": 372,
+              "accurate_pass": 370,
               "accurate_throws": 18,
               "aerial_lost": 10,
               "aerial_won": 18,
               "att_assist_openplay": 12,
               "att_assist_setplay": 1,
               "att_bx_centre": 6,
-              "att_bx_left": 2,
+              "att_bx_left": 1,
               "att_bx_right": 1,
-              "att_cmiss_high": 2,
+              "att_cmiss_high": 1,
               "att_corner": 3,
               "att_fastbreak": 4,
               "att_freekick_goal": 1,
@@ -3139,14 +3140,13 @@
               "att_rf_goal": 1,
               "att_rf_target": 1,
               "att_rf_total": 11,
-              "att_sv_low_centre": 1,
-              "att_sv_low_left": 1,
+              "att_sv_low_left": 2,
               "attempted_tackle_foul": 6,
               "attempts_conceded_ibox": 7,
               "attempts_conceded_obox": 4,
               "attempts_ibox": 11,
               "attempts_obox": 7,
-              "backward_pass": 62,
+              "backward_pass": 61,
               "ball_recovery": 57,
               "big_chance_created": 3,
               "big_chance_missed": 3,
@@ -3155,27 +3155,28 @@
               "blocked_cross": 1,
               "blocked_pass": 14,
               "blocked_scoring_att": 8,
-              "challenge_lost": 6,
+              "carries": 136,
+              "challenge_lost": 7,
               "contentious_decision": 1,
               "corner_taken": 5,
               "crosses_18yard": 11,
               "crosses_18yardplus": 5,
-              "defensive_actions": 24,
+              "defensive_actions": 25,
               "direct_setpiece_goals": 1,
               "dispossessed": 16,
               "diving_save": 3,
-              "duel_lost": 52,
-              "duel_won": 57,
+              "duel_lost": 53,
+              "duel_won": 59,
               "effective_blocked_cross": 1,
-              "effective_clearance": 21,
-              "effective_head_clearance": 11,
+              "effective_clearance": 24,
+              "effective_head_clearance": 14,
               "error_lead_to_goal": 1,
               "final_third_entries": 48,
               "final_third_entries_open_play": 43,
               "fk_foul_lost": 7,
               "fk_foul_won": 7,
               "fouled_final_third": 3,
-              "fwd_pass": 192,
+              "fwd_pass": 188,
               "goal_assist": 1,
               "goal_assist_openplay": 1,
               "goal_kicks": 10,
@@ -3186,35 +3187,36 @@
               "goals_obox": 1,
               "goals_openplay": 1,
               "good_high_claim": 4,
-              "head_clearance": 11,
+              "head_clearance": 14,
               "interception": 6,
               "interception_won": 6,
               "keeper_throws": 6,
-              "leftside_pass": 106,
-              "long_pass_own_to_opp": 68,
-              "long_pass_own_to_opp_success": 39,
+              "leftside_pass": 107,
+              "long_pass_own_to_opp": 66,
+              "long_pass_own_to_opp_success": 38,
               "lost_corners": 3,
               "midfielder_goals": 2,
               "offtarget_att_assist": 4,
               "ontarget_att_assist": 10,
               "ontarget_scoring_att": 4,
-              "open_play_pass": 427,
-              "ppda": 14.1,
+              "open_play_pass": 423,
+              "ppda": 13.5,
               "opposition_passes": 338,
               "outfielder_block": 2,
               "overrun": 1,
               "passes_left": 64,
-              "passes_right": 57,
-              "pen_area_entries": 31,
-              "pen_area_entries_open_play": 25,
+              "passes_right": 56,
+              "pen_area_entries": 30,
+              "pen_area_entries_open_play": 24,
               "poss_lost_all": 147,
               "poss_lost_ctrl": 147,
               "poss_won_att_3rd": 3,
               "poss_won_def_3rd": 21,
               "poss_won_mid_3rd": 19,
-              "possession_percentage": 48.4,
+              "possession_percentage": 48.2,
+              "progressive_carries": 72,
               "pts_gained_losing_pos": 3,
-              "put_through": 25,
+              "put_through": 26,
               "rightside_pass": 94,
               "saved_ibox": 2,
               "saved_obox": 1,
@@ -3227,41 +3229,41 @@
               "successful_final_third_entries": 37,
               "successful_final_third_entries_open_play": 34,
               "successful_final_third_passes": 100,
-              "successful_open_play_pass": 357,
+              "successful_open_play_pass": 355,
               "successful_pen_area_entries": 14,
               "successful_pen_area_entries_open_play": 12,
               "successful_put_through": 14,
               "total_att_assist": 14,
-              "total_back_zone_pass": 192,
+              "total_back_zone_pass": 191,
               "total_chipped_pass": 24,
-              "total_clearance": 21,
-              "total_contest": 29,
+              "total_clearance": 24,
+              "total_contest": 30,
               "total_corners_intobox": 5,
               "total_cross": 21,
               "total_cross_nocorner": 16,
               "total_fastbreak": 4,
-              "total_final_third_passes": 133,
+              "total_final_third_passes": 132,
               "total_flick_on": 3,
-              "total_fwd_zone_pass": 283,
+              "total_fwd_zone_pass": 280,
               "total_high_claim": 5,
               "total_keeper_sweeper": 2,
               "total_launches": 9,
               "total_layoffs": 6,
               "total_long_balls": 42,
               "total_offside": 3,
-              "total_pass": 454,
+              "total_pass": 450,
               "total_pull_back": 1,
               "total_red_card": 1,
               "total_scoring_att": 18,
-              "total_tackle": 16,
+              "total_tackle": 17,
               "total_through_ball": 1,
               "total_throws": 18,
               "total_yel_card": 1,
-              "touches": 682,
-              "touches_in_final_third": 196,
+              "touches": 685,
+              "touches_in_final_third": 195,
               "touches_in_opp_box": 39,
-              "unsuccessful_touch": 16,
-              "won_contest": 16,
+              "unsuccessful_touch": 18,
+              "won_contest": 17,
               "won_corners": 5,
               "won_tackle": 10,
               "formation_used": 4231
@@ -3284,11 +3286,10 @@
               "aerial_lost": 18,
               "aerial_won": 10,
               "att_assist_openplay": 7,
-              "att_bx_centre": 3,
+              "att_bx_centre": 2,
               "att_bx_left": 2,
               "att_bx_right": 1,
               "att_cmiss_left": 2,
-              "att_cmiss_right": 1,
               "att_corner": 1,
               "att_fastbreak": 4,
               "att_goal_low_centre": 1,
@@ -3322,31 +3323,33 @@
               "attempts_obox": 4,
               "backward_pass": 67,
               "ball_recovery": 54,
-              "big_chance_created": 3,
-              "big_chance_missed": 2,
+              "big_chance_created": 4,
+              "big_chance_missed": 3,
               "big_chance_saves": 2,
               "big_chance_scored": 1,
-              "blocked_cross": 2,
+              "blocked_cross": 3,
               "blocked_pass": 9,
               "blocked_scoring_att": 2,
-              "challenge_lost": 16,
+              "carries": 128,
+              "challenge_lost": 17,
               "corner_taken": 3,
               "crosses_18yard": 9,
               "crosses_18yardplus": 9,
-              "defensive_actions": 30,
-              "dispossessed": 9,
-              "duel_lost": 57,
-              "duel_won": 52,
-              "effective_blocked_cross": 2,
-              "effective_clearance": 25,
-              "effective_head_clearance": 9,
+              "defensive_actions": 31,
+              "dispossessed": 8,
+              "duel_lost": 59,
+              "duel_won": 53,
+              "effective_blocked_cross": 3,
+              "effective_clearance": 26,
+              "effective_head_clearance": 10,
               "error_lead_to_shot": 1,
-              "final_third_entries": 57,
+              "final_third_entries": 58,
               "final_third_entries_open_play": 52,
               "first_half_goals": 1,
               "fk_foul_lost": 7,
               "fk_foul_won": 7,
-              "fwd_pass": 151,
+              "freekick_cross": 1,
+              "fwd_pass": 150,
               "goal_assist": 1,
               "goal_assist_intentional": 1,
               "goal_assist_openplay": 1,
@@ -3358,10 +3361,11 @@
               "goals_conceded_obox": 1,
               "goals_ibox": 1,
               "goals_openplay": 1,
-              "head_clearance": 9,
+              "good_high_claim": 1,
+              "head_clearance": 10,
               "hit_woodwork": 1,
-              "interception": 15,
-              "interception_won": 15,
+              "interception": 16,
+              "interception_won": 16,
               "interceptions_in_box": 2,
               "keeper_throws": 4,
               "last_man_tackle": 1,
@@ -3374,20 +3378,21 @@
               "ontarget_att_assist": 4,
               "ontarget_scoring_att": 4,
               "open_play_pass": 464,
-              "ppda": 10.7,
-              "opposition_passes": 321,
+              "ppda": 10.3,
+              "opposition_passes": 318,
               "outfielder_block": 7,
               "passes_left": 97,
               "passes_right": 62,
               "pen_area_entries": 33,
               "pen_area_entries_open_play": 28,
-              "poss_lost_all": 137,
-              "poss_lost_ctrl": 137,
+              "poss_lost_all": 136,
+              "poss_lost_ctrl": 136,
               "poss_won_att_3rd": 3,
               "poss_won_def_3rd": 23,
               "poss_won_mid_3rd": 22,
-              "possession_percentage": 51.6,
+              "possession_percentage": 51.8,
               "post_scoring_att": 1,
+              "progressive_carries": 77,
               "pts_dropped_winning_pos": 3,
               "punches": 2,
               "put_through": 24,
@@ -3408,31 +3413,32 @@
               "successful_put_through": 9,
               "total_att_assist": 8,
               "total_back_zone_pass": 213,
-              "total_chipped_pass": 19,
-              "total_clearance": 25,
-              "total_contest": 13,
+              "total_chipped_pass": 18,
+              "total_clearance": 26,
+              "total_contest": 16,
               "total_corners_intobox": 3,
-              "total_cross": 21,
-              "total_cross_nocorner": 18,
+              "total_cross": 22,
+              "total_cross_nocorner": 19,
               "total_fastbreak": 5,
-              "total_final_third_passes": 148,
+              "total_final_third_passes": 147,
               "total_flick_on": 4,
               "total_fwd_zone_pass": 295,
+              "total_high_claim": 1,
               "total_keeper_sweeper": 1,
               "total_launches": 13,
               "total_layoffs": 6,
-              "total_long_balls": 44,
+              "total_long_balls": 43,
               "total_offside": 4,
-              "total_pass": 487,
+              "total_pass": 486,
               "total_scoring_att": 11,
               "total_tackle": 29,
               "total_throws": 19,
               "total_yel_card": 3,
-              "touches": 714,
-              "touches_in_final_third": 163,
+              "touches": 718,
+              "touches_in_final_third": 162,
               "touches_in_opp_box": 14,
-              "unsuccessful_touch": 26,
-              "won_contest": 6,
+              "unsuccessful_touch": 24,
+              "won_contest": 7,
               "won_corners": 3,
               "won_tackle": 15,
               "formation_used": 4231
@@ -3446,7 +3452,941 @@
           "last-minute",
           "stats"
         ],
-        "partidazo": []
+        "partidazo": [],
+        "officialResultSource": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-athletic-club-real-betis-17",
+        "fotmobSupplement": {
+          "id": "5868172",
+          "url": "https://www.fotmob.com/matches/athletic-club-vs-real-betis/2d7p20#5868172",
+          "expectedGoals": {
+            "home": 2.29,
+            "away": 1.76
+          },
+          "players": {
+            "home": {
+              "1": {
+                "position": "GK",
+                "stats": {
+                  "minutes": 90,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "rating": 7.83,
+                  "passes": 31,
+                  "passPct": 58.06
+                }
+              },
+              "15": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 57,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 0,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xg": 0.28,
+                  "xa": 0.02,
+                  "keyPasses": 1,
+                  "rating": 7.06,
+                  "passes": 24,
+                  "passPct": 95.83
+                }
+              },
+              "3": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 1,
+                  "tackles": 2,
+                  "interceptions": 0,
+                  "xa": 0.02,
+                  "keyPasses": 1,
+                  "rating": 7.68,
+                  "passes": 61,
+                  "passPct": 85.25
+                }
+              },
+              "14": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 0,
+                  "tackles": 2,
+                  "interceptions": 1,
+                  "xg": 0.2,
+                  "xa": 0.01,
+                  "keyPasses": 1,
+                  "rating": 7.76,
+                  "passes": 65,
+                  "passPct": 92.31
+                }
+              },
+              "17": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "fouled": 1,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xa": 0.13,
+                  "keyPasses": 1,
+                  "rating": 7.43,
+                  "passes": 47,
+                  "passPct": 82.98
+                }
+              },
+              "16": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 27,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 0,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xg": 0.08,
+                  "xa": 0.01,
+                  "keyPasses": 0,
+                  "rating": 5.34,
+                  "passes": 17,
+                  "passPct": 76.47
+                }
+              },
+              "24": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 56,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 4,
+                  "interceptions": 0,
+                  "xa": 0.12,
+                  "keyPasses": 1,
+                  "rating": 7.05,
+                  "passes": 31,
+                  "passPct": 83.87
+                }
+              },
+              "23": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 80,
+                  "goals": 1,
+                  "assists": 0,
+                  "shots": 4,
+                  "sot": 1,
+                  "fouls": 2,
+                  "fouled": 2,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xg": 0.96,
+                  "xa": 0.36,
+                  "keyPasses": 1,
+                  "rating": 8.05,
+                  "passes": 39,
+                  "passPct": 82.05
+                }
+              },
+              "8": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 1,
+                  "shots": 4,
+                  "sot": 1,
+                  "fouls": 0,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xg": 0.42,
+                  "xa": 0.26,
+                  "keyPasses": 5,
+                  "rating": 7.97,
+                  "passes": 36,
+                  "passPct": 86.11
+                }
+              },
+              "10": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 1,
+                  "assists": 0,
+                  "shots": 4,
+                  "sot": 2,
+                  "fouls": 1,
+                  "fouled": 4,
+                  "offsides": 3,
+                  "tackles": 2,
+                  "interceptions": 0,
+                  "xg": 0.24,
+                  "xa": 0.09,
+                  "keyPasses": 1,
+                  "rating": 8.43,
+                  "passes": 26,
+                  "passPct": 76.92
+                }
+              },
+              "9": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 44,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 2,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xg": 0.02,
+                  "xa": 0.08,
+                  "keyPasses": 2,
+                  "rating": 5.34,
+                  "passes": 9,
+                  "passPct": 44.44
+                }
+              },
+              "28": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 53,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 2,
+                  "xg": 0.05,
+                  "xa": 0.03,
+                  "keyPasses": 0,
+                  "rating": 6.82,
+                  "passes": 32,
+                  "passPct": 87.5
+                }
+              },
+              "6": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 31,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 1,
+                  "tackles": 1,
+                  "interceptions": 1,
+                  "xg": 0.04,
+                  "keyPasses": 0,
+                  "rating": 6.52,
+                  "passes": 16,
+                  "passPct": 81.25
+                }
+              },
+              "12": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 33,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 2,
+                  "xa": 0.09,
+                  "keyPasses": 0,
+                  "rating": 6.71,
+                  "passes": 11,
+                  "passPct": 63.64
+                }
+              },
+              "20": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 10,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "keyPasses": 0,
+                  "rating": 6,
+                  "passes": 0
+                }
+              },
+              "18": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 10,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "keyPasses": 0,
+                  "rating": 6.28,
+                  "passes": 5,
+                  "passPct": 80.0
+                }
+              },
+              "13": {
+                "position": "GK"
+              },
+              "4": {
+                "position": "DF"
+              },
+              "31": {
+                "position": "DF"
+              },
+              "7": {
+                "position": "FW"
+              },
+              "33": {
+                "position": "FW"
+              },
+              "21": {
+                "position": "FW"
+              },
+              "22": {
+                "position": "FW"
+              }
+            },
+            "away": {
+              "1": {
+                "position": "GK",
+                "stats": {
+                  "minutes": 90,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "rating": 6.35,
+                  "passes": 34,
+                  "passPct": 82.35
+                }
+              },
+              "2": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 61,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 2,
+                  "interceptions": 1,
+                  "keyPasses": 0,
+                  "rating": 6.62,
+                  "passes": 18,
+                  "passPct": 72.22
+                }
+              },
+              "5": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 1,
+                  "tackles": 4,
+                  "interceptions": 5,
+                  "xa": 0.01,
+                  "keyPasses": 0,
+                  "rating": 7.11,
+                  "passes": 53,
+                  "passPct": 88.68
+                }
+              },
+              "4": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 1,
+                  "tackles": 5,
+                  "interceptions": 1,
+                  "keyPasses": 0,
+                  "rating": 7.02,
+                  "passes": 43,
+                  "passPct": 97.67
+                }
+              },
+              "23": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 81,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 1,
+                  "fouled": 1,
+                  "offsides": 1,
+                  "tackles": 4,
+                  "interceptions": 2,
+                  "xa": 0.02,
+                  "keyPasses": 0,
+                  "rating": 6.8,
+                  "passes": 44,
+                  "passPct": 95.45
+                }
+              },
+              "18": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 1,
+                  "assists": 0,
+                  "shots": 2,
+                  "sot": 1,
+                  "fouls": 2,
+                  "fouled": 3,
+                  "tackles": 4,
+                  "interceptions": 0,
+                  "xg": 0.46,
+                  "xa": 0.02,
+                  "keyPasses": 0,
+                  "rating": 7.83,
+                  "passes": 36,
+                  "passPct": 94.44
+                }
+              },
+              "21": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 1,
+                  "tackles": 3,
+                  "interceptions": 3,
+                  "xa": 0.06,
+                  "keyPasses": 1,
+                  "rating": 7.07,
+                  "passes": 65,
+                  "passPct": 86.15
+                }
+              },
+              "24": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 90,
+                  "goals": 0,
+                  "assists": 1,
+                  "shots": 3,
+                  "sot": 1,
+                  "fouls": 0,
+                  "fouled": 2,
+                  "tackles": 2,
+                  "interceptions": 3,
+                  "xg": 0.16,
+                  "xa": 0.2,
+                  "keyPasses": 4,
+                  "rating": 8.16,
+                  "passes": 46,
+                  "passPct": 71.74
+                }
+              },
+              "22": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 61,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 1,
+                  "fouls": 0,
+                  "fouled": 1,
+                  "tackles": 3,
+                  "interceptions": 1,
+                  "xg": 0.42,
+                  "xa": 0.01,
+                  "keyPasses": 0,
+                  "rating": 6.58,
+                  "passes": 33,
+                  "passPct": 78.79
+                }
+              },
+              "10": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 72,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 1,
+                  "offsides": 1,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xg": 0.08,
+                  "xa": 0.04,
+                  "keyPasses": 0,
+                  "rating": 6.4,
+                  "passes": 34,
+                  "passPct": 82.35
+                }
+              },
+              "9": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 72,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 0,
+                  "offsides": 1,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "xg": 0.14,
+                  "xa": 0.01,
+                  "keyPasses": 0,
+                  "rating": 6.13,
+                  "passes": 17,
+                  "passPct": 70.59
+                }
+              },
+              "15": {
+                "position": "MF",
+                "stats": {
+                  "minutes": 29,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "xa": 0.02,
+                  "keyPasses": 0,
+                  "rating": 6.2,
+                  "passes": 20,
+                  "passPct": 95.0
+                }
+              },
+              "27": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 29,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "xa": 0.02,
+                  "keyPasses": 0,
+                  "rating": 6.03,
+                  "passes": 11,
+                  "passPct": 90.91
+                }
+              },
+              "17": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 18,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 2,
+                  "sot": 1,
+                  "fouls": 0,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "xg": 0.1,
+                  "xa": 0.42,
+                  "keyPasses": 1,
+                  "rating": 6.49,
+                  "passes": 17,
+                  "passPct": 76.47
+                }
+              },
+              "19": {
+                "position": "FW",
+                "stats": {
+                  "minutes": 18,
+                  "goals": 0,
+                  "assists": 0,
+                  "shots": 1,
+                  "sot": 0,
+                  "fouls": 0,
+                  "offsides": 1,
+                  "tackles": 0,
+                  "interceptions": 0,
+                  "xg": 0.4,
+                  "keyPasses": 1,
+                  "rating": 6.39,
+                  "passes": 4,
+                  "passPct": 75.0
+                }
+              },
+              "11": {
+                "position": "DF",
+                "stats": {
+                  "minutes": 9,
+                  "goals": 0,
+                  "assists": 0,
+                  "fouls": 0,
+                  "tackles": 1,
+                  "interceptions": 0,
+                  "xa": 0.02,
+                  "keyPasses": 1,
+                  "passes": 11,
+                  "passPct": 100.0
+                }
+              },
+              "13": {
+                "position": "GK"
+              },
+              "31": {
+                "position": "GK"
+              },
+              "12": {
+                "position": "DF"
+              },
+              "3": {
+                "position": "DF"
+              },
+              "6": {
+                "position": "MF"
+              },
+              "14": {
+                "position": "FW"
+              }
+            }
+          }
+        },
+        "optaCrosses": {
+          "url": "https://dataviz.theanalyst.com/opta-football-match-centre/?competitionId=34pl8szyvrbwcmfkuocjm3r6t&seasonId=830epggffy1nfkfyrtpqdwhlg&matchId=8f2ndo7yyakubtya5q1a0yuc4",
+          "home": {
+            "1": 0,
+            "17": 6,
+            "14": 0,
+            "3": 0,
+            "15": 1,
+            "24": 2,
+            "16": 0,
+            "10": 4,
+            "8": 1,
+            "23": 5,
+            "9": 1,
+            "12": 1,
+            "28": 0,
+            "18": 0,
+            "6": 0,
+            "20": 0
+          },
+          "away": {
+            "1": 0,
+            "23": 0,
+            "4": 0,
+            "5": 0,
+            "2": 1,
+            "21": 0,
+            "18": 0,
+            "10": 1,
+            "22": 2,
+            "24": 4,
+            "9": 0,
+            "15": 0,
+            "11": 5,
+            "27": 2,
+            "19": 0,
+            "17": 7
+          }
+        },
+        "fbrefPlayerSupplement": {
+          "url": "https://fbref.com/en/matches/a996c2dd/Athletic-Club-Real-Betis-December-21-2026-La-Liga",
+          "players": {
+            "home": {
+              "1": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "14": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 2,
+                "ownGoals": 0
+              },
+              "17": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "offsides": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "3": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "15": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "16": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "8": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "23": {
+                "pk": 0,
+                "pkAtt": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "24": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 3,
+                "ownGoals": 0
+              },
+              "10": {
+                "pk": 0,
+                "pkAtt": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "9": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "28": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "18": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "20": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "6": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "12": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              }
+            },
+            "away": {
+              "1": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "5": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 3,
+                "ownGoals": 0
+              },
+              "4": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 3,
+                "ownGoals": 0
+              },
+              "23": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "2": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "21": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 2,
+                "ownGoals": 0
+              },
+              "24": {
+                "pk": 0,
+                "pkAtt": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "18": {
+                "pk": 0,
+                "pkAtt": 0,
+                "offsides": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "22": {
+                "pk": 0,
+                "pkAtt": 0,
+                "offsides": 0,
+                "tacklesWon": 3,
+                "ownGoals": 0
+              },
+              "10": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              },
+              "9": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "27": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "15": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "19": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "17": {
+                "pk": 0,
+                "pkAtt": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 0,
+                "ownGoals": 0
+              },
+              "11": {
+                "pk": 0,
+                "pkAtt": 0,
+                "shots": 0,
+                "sot": 0,
+                "fouled": 0,
+                "offsides": 0,
+                "tacklesWon": 1,
+                "ownGoals": 0
+              }
+            }
+          }
+        }
       },
       "lang": "en",
       "country": "GB",
