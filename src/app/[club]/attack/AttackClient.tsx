@@ -13,7 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { ChartFrame } from "@/components/ChartFrame";
-import { useClubDossier } from "@/components/ClubShell";
+import { getAccessibleAccentText, getContrastTextOnBg, useClubDossier } from "@/components/ClubShell";
 import { KpiCard } from "@/components/KpiCard";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { getCompLabel } from "@/lib/competitions";
@@ -288,6 +288,8 @@ export function AttackClient() {
   }, [logVenue, seasonMatches]);
 
   const accent = getClubAccent(dossier?.club, theme);
+  const accentText = getAccessibleAccentText(accent, theme);
+  const accentFg = getContrastTextOnBg(accent);
 
   if (!dossier || seasons.length === 0) {
     return (
@@ -335,7 +337,7 @@ export function AttackClient() {
               className="rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
               style={
                 viewMode === mode
-                  ? { backgroundColor: accent, color: "#ffffff" }
+                  ? { backgroundColor: accent, color: accentFg }
                   : { color: "var(--text-secondary)" }
               }
             >
@@ -414,9 +416,9 @@ export function AttackClient() {
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="card-surface p-5 lg:col-span-7">
           <div className="mb-4">
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Shot Conversion Funnel", "กรวยแปลงโอกาสยิงเป็นประตู")}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {tr(
                 lang,
@@ -433,7 +435,7 @@ export function AttackClient() {
                 count: formatInt(stats.totalShots),
                 rate: "100.00%",
                 width: stats.totalShots ? 100 : 0,
-                color: "var(--info)",
+                color: "var(--info-text)",
               },
               {
                 step: tr(lang, "2. Shots on Target (SoT)", "2. ยิงตรงกรอบ (SoT)"),
@@ -441,7 +443,7 @@ export function AttackClient() {
                 rate: formatPercent(stats.shotAccPct),
                 width:
                   stats.shotAccPct !== null ? Math.min(100, Math.max(8, stats.shotAccPct)) : 0,
-                color: "var(--warning)",
+                color: "var(--warning-text)",
               },
               {
                 step: tr(lang, "3. Goals Scored (GF)", "3. ประตูที่ทำได้ (GF)"),
@@ -451,7 +453,7 @@ export function AttackClient() {
                   stats.conversionPct !== null
                     ? Math.min(100, Math.max(6, stats.conversionPct * 2.5))
                     : 0,
-                color: "var(--success)",
+                color: "var(--success-text)",
               },
             ].map((stage) => (
               <div key={stage.step}>
@@ -491,9 +493,9 @@ export function AttackClient() {
         {/* Spot-Kick Split */}
         <div className="card-surface flex flex-col justify-between p-5 lg:col-span-5">
           <div>
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Spot-Kick Split", "สัดส่วนประตูโอเพ่นเพลย์ vs จุดโทษ")}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {tr(
                 lang,
@@ -522,7 +524,7 @@ export function AttackClient() {
               <div className="text-[11px] font-semibold uppercase text-[var(--text-muted)]">
                 {tr(lang, "Penalty Goals / Won", "จุดโทษเข้า / ได้")}
               </div>
-              <div className="mt-1 font-display text-2xl font-bold" style={{ color: accent }}>
+              <div className="mt-1 font-display text-2xl font-bold" style={{ color: accentText }}>
                 {stats.pkGoals !== null ? formatInt(stats.pkGoals) : "—"} /{" "}
                 {formatInt(stats.pkWon)}
               </div>
@@ -548,9 +550,9 @@ export function AttackClient() {
       <section className="card-surface p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Season Pace Comparator", "เปรียบเทียบสปีดออกสตาร์ทฤดูกาล")}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {tr(
                 lang,
@@ -592,7 +594,7 @@ export function AttackClient() {
                   className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
                   style={
                     paceMetric === m.id
-                      ? { backgroundColor: accent, color: "#ffffff" }
+                      ? { backgroundColor: accent, color: accentFg }
                       : { color: "var(--text-muted)" }
                   }
                 >
@@ -609,7 +611,7 @@ export function AttackClient() {
             <div className="border-b px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]" style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}>
               {tr(lang, `Start Ranking (After ${paceN} Games)`, `อันดับการออกสตาร์ท (หลัง ${paceN} นัด)`)}
             </div>
-            <div className="max-h-[300px] overflow-auto">
+            <div className="max-h-[300px] overflow-auto" tabIndex={0} role="region" aria-label={tr(lang, "Attack start ranking table", "ตารางอันดับการออกสตาร์ทเกมรุก")}>
               <table className="w-full border-collapse text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b text-[11px] text-[var(--text-muted)]" style={{ borderColor: "var(--border-light)" }}>
@@ -662,7 +664,7 @@ export function AttackClient() {
                 `เทียบคู่แข่งและสนามเดียวกัน (${selectedSeason} vs ${prevSeason || "—"})`
               )}
             </div>
-            <div className="max-h-[300px] overflow-auto">
+            <div className="max-h-[300px] overflow-auto" tabIndex={0} role="region" aria-label={tr(lang, "Attack like-for-like fixtures table", "ตารางเทียบคู่แข่งเกมรุก")}>
               <table className="w-full border-collapse text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b text-[11px] text-[var(--text-muted)]" style={{ borderColor: "var(--border-light)" }}>
@@ -800,9 +802,9 @@ export function AttackClient() {
       {/* Per-season Attack Stats Table */}
       <section className="card-surface overflow-hidden">
         <div className="border-b px-5 py-4" style={{ borderColor: "var(--border-light)" }}>
-          <h3 className="font-display text-lg font-bold text-[var(--text)]">
+          <h2 className="font-display text-lg font-bold text-[var(--text)]">
             {tr(lang, "Per-Season Attack Stats", "สถิติเกมรุกรายฤดูกาล")}
-          </h3>
+          </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs tabular-nums">
@@ -888,9 +890,9 @@ export function AttackClient() {
           style={{ borderColor: "var(--border-light)" }}
         >
           <div>
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Shooting Matchlog Browser", "บันทึกการยิงประตูรายนัด")}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {selectedSeason} · {tr(lang, "Click any match to inspect shot map & stats", "คลิกที่แมตช์เพื่อดูแผนที่ลูกยิงและรายละเอียด")}
             </p>

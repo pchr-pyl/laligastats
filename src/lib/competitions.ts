@@ -25,7 +25,7 @@ export const COMP_META: Record<CompGroup, CompetitionMeta> = {
     labelTh: "ทุกรายการ",
     shortEn: "All",
     shortTh: "ทั้งหมด",
-    color: "#ff4b44",
+    color: "#c81e1a",
     fbrefIds: ["12", "c569", "c646", "c8", "c19", "c882", "c122", "c719"],
   },
   laliga: {
@@ -34,7 +34,7 @@ export const COMP_META: Record<CompGroup, CompetitionMeta> = {
     labelTh: "ลาลีกา",
     shortEn: "La Liga",
     shortTh: "ลาลีกา",
-    color: "#ff4b44",
+    color: "#c81e1a",
     fbrefIds: ["12"],
   },
   copa_del_rey: {
@@ -43,7 +43,7 @@ export const COMP_META: Record<CompGroup, CompetitionMeta> = {
     labelTh: "โกปา เดล เรย์",
     shortEn: "Copa del Rey",
     shortTh: "โกปาฯ",
-    color: "#d97706",
+    color: "#b45309",
     fbrefIds: ["c569"],
   },
   supercopa: {
@@ -52,7 +52,7 @@ export const COMP_META: Record<CompGroup, CompetitionMeta> = {
     labelTh: "ซูเปร์โกปา เด เอสปันญา",
     shortEn: "Supercopa",
     shortTh: "ซูเปร์โกปา",
-    color: "#9333ea",
+    color: "#7e22ce",
     fbrefIds: ["c646"],
   },
   europe: {
@@ -61,7 +61,7 @@ export const COMP_META: Record<CompGroup, CompetitionMeta> = {
     labelTh: "บอลยุโรป",
     shortEn: "Europe",
     shortTh: "ยุโรป",
-    color: "#2563eb",
+    color: "#1d4ed8",
     fbrefIds: ["c8", "c19", "c882", "c122", "c719"],
   },
 };

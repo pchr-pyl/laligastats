@@ -71,13 +71,13 @@ function cellCodeStyle(code: string): React.CSSProperties {
     return { backgroundColor: "#7c3aed", color: "#ffffff" };
   }
   if (code === "UCL") {
-    return { backgroundColor: "var(--info-soft)", color: "var(--info)" };
+    return { backgroundColor: "var(--info-soft)", color: "var(--info-text)" };
   }
   if (code === "UEL") {
-    return { backgroundColor: "var(--warning-soft)", color: "var(--warning)" };
+    return { backgroundColor: "var(--warning-soft)", color: "var(--warning-text)" };
   }
   if (code === "UECL") {
-    return { backgroundColor: "var(--success-soft)", color: "var(--success)" };
+    return { backgroundColor: "var(--success-soft)", color: "var(--success-text)" };
   }
   return { backgroundColor: "var(--bg-secondary)", color: "var(--text-disabled)" };
 }
@@ -92,26 +92,21 @@ export function EuropeMatrixAndTrophies({
   const [trophyFilter, setTrophyFilter] = useState<TrophyFilter>("all");
   const [leaderTab, setLeaderTab] = useState<LeaderboardTab>("all");
 
-  // Build Historical Qualification Matrix (2014/15–2026/27)
+  // Build Historical Qualification Matrix dynamically from available seasons
   const matrixSeasons = useMemo(() => {
-    const base = [
-      "2014-2015",
-      "2015-2016",
-      "2016-2017",
-      "2017-2018",
-      "2018-2019",
-      "2019-2020",
-      "2020-2021",
-      "2021-2022",
-      "2022-2023",
-      "2023-2024",
-      "2024-2025",
-      "2025-2026",
-      "2026-2027",
-    ];
-    const set = new Set([...base, ...seasons]);
-    return Array.from(set).sort();
+    const sorted = Array.from(new Set(seasons)).sort();
+    return sorted;
   }, [seasons]);
+  const matrixRangeLabel = useMemo(() => {
+    const fmt = (s: string) => {
+      const p = s.split("-");
+      return p.length === 2 && p[0].length === 4 && p[1].length === 4
+        ? `${p[0]}/${p[1].slice(2)}`
+        : s;
+    };
+    if (matrixSeasons.length === 0) return "";
+    return `${fmt(matrixSeasons[0])}–${fmt(matrixSeasons[matrixSeasons.length - 1])}`;
+  }, [matrixSeasons]);
 
   const matrixClubRows = useMemo(() => {
     const byClub = new Map<
@@ -272,8 +267,8 @@ export function EuropeMatrixAndTrophies({
           <div>
             <h2 className="font-display text-xl font-bold text-[var(--text)]">
               {lang === "th"
-                ? "เมทริกซ์ประวัติศาสตร์ทีมสเปนในบอลยุโรป (2014/15–2026/27)"
-                : "Historical Qualification Matrix (2014/15–2026/27)"}
+                ? `เมทริกซ์ประวัติศาสตร์ทีมสเปนในบอลยุโรป${matrixRangeLabel ? ` (${matrixRangeLabel})` : ""}`
+                : `Historical Qualification Matrix${matrixRangeLabel ? ` (${matrixRangeLabel})` : ""}`}
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {lang === "th"
@@ -295,7 +290,7 @@ export function EuropeMatrixAndTrophies({
               className="rounded-md px-3 py-1 cursor-pointer"
               style={
                 matrixView === "matrix"
-                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                   : { color: "var(--text-muted)" }
               }
             >
@@ -307,7 +302,7 @@ export function EuropeMatrixAndTrophies({
               className="rounded-md px-3 py-1 cursor-pointer"
               style={
                 matrixView === "yearByYear"
-                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                   : { color: "var(--text-muted)" }
               }
             >
@@ -354,10 +349,10 @@ export function EuropeMatrixAndTrophies({
                     <td className="sticky left-0 z-10 bg-[var(--surface)] px-2.5 py-2 font-semibold text-[var(--text)] whitespace-nowrap">
                       <Link
                         href={`/${row.slug}/`}
-                        className="inline-flex items-center gap-1.5 hover:text-[var(--brand)]"
+                        className="inline-flex items-center gap-1.5 hover:text-[var(--brand-text)]"
                       >
                         {row.logo && (
-                          <img src={row.logo} alt={row.name} className="h-4 w-4 object-contain" />
+                          <img src={row.logo} alt="" className="h-4 w-4 object-contain" />
                         )}
                         <span>{lang === "th" && row.nameTh ? row.nameTh : row.name}</span>
                       </Link>
@@ -446,7 +441,7 @@ export function EuropeMatrixAndTrophies({
       <section id="finals-trophies" className="scroll-mt-24 card-surface p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Trophy size={18} className="text-[var(--warning)]" />
+            <Trophy size={18} className="text-[var(--warning-text)]" />
             <div>
               <h2 className="font-display text-xl font-bold text-[var(--text)]">
                 {lang === "th"
@@ -482,7 +477,7 @@ export function EuropeMatrixAndTrophies({
                 className="rounded-md px-2.5 py-1 cursor-pointer"
                 style={
                   trophyFilter === f.id
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                     : { color: "var(--text-muted)" }
                 }
               >
@@ -504,7 +499,7 @@ export function EuropeMatrixAndTrophies({
               }}
             >
               <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                <span className="text-[var(--brand)]">
+                <span className="text-[var(--brand-text)]">
                   {lang === "th" && row.competitionTh ? row.competitionTh : row.competition}
                 </span>
                 <span className="tabular-nums text-[var(--text-muted)]">{row.season}</span>
@@ -515,7 +510,7 @@ export function EuropeMatrixAndTrophies({
                   {row.winnerLogo && (
                     <img
                       src={row.winnerLogo}
-                      alt={row.winnerName}
+                      alt=""
                       className="h-6 w-6 shrink-0 object-contain"
                     />
                   )}
@@ -536,8 +531,8 @@ export function EuropeMatrixAndTrophies({
                     className="rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase"
                     style={
                       row.isRunnerUp
-                        ? { backgroundColor: "var(--info-soft)", color: "var(--info)" }
-                        : { backgroundColor: "var(--warning-soft)", color: "var(--warning)" }
+                        ? { backgroundColor: "var(--info-soft)", color: "var(--info-text)" }
+                        : { backgroundColor: "var(--warning-soft)", color: "var(--warning-text)" }
                     }
                   >
                     {row.isRunnerUp
@@ -604,7 +599,7 @@ export function EuropeMatrixAndTrophies({
                 className="rounded-md px-3 py-1 cursor-pointer"
                 style={
                   leaderTab === tab.id
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                     : { color: "var(--text-muted)" }
                 }
               >
@@ -645,10 +640,10 @@ export function EuropeMatrixAndTrophies({
                   <td className="py-2.5 font-semibold text-[var(--text)] whitespace-nowrap">
                     <Link
                       href={`/${row.slug}/`}
-                      className="inline-flex items-center gap-2 hover:text-[var(--brand)]"
+                      className="inline-flex items-center gap-2 hover:text-[var(--brand-text)]"
                     >
                       {row.logo && (
-                        <img src={row.logo} alt={row.name} className="h-4 w-4 object-contain" />
+                        <img src={row.logo} alt="" className="h-4 w-4 object-contain" />
                       )}
                       <span>{lang === "th" && row.nameTh ? row.nameTh : row.name}</span>
                       {row.trophies > 0 && (
@@ -656,7 +651,7 @@ export function EuropeMatrixAndTrophies({
                           className="rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
                           style={{
                             backgroundColor: "var(--warning-soft)",
-                            color: "var(--warning)",
+                            color: "var(--warning-text)",
                           }}
                         >
                           🏆 {formatInt(row.trophies)}
@@ -666,11 +661,11 @@ export function EuropeMatrixAndTrophies({
                   </td>
                   <td className="py-2.5 text-right tabular-nums">{formatInt(row.seasons)}</td>
                   <td className="py-2.5 text-right tabular-nums">{formatInt(row.mp)}</td>
-                  <td className="py-2.5 text-right tabular-nums font-semibold text-[var(--success)]">
+                  <td className="py-2.5 text-right tabular-nums font-semibold text-[var(--success-text)]">
                     {formatInt(row.w)}
                   </td>
                   <td className="py-2.5 text-right tabular-nums">{formatInt(row.d)}</td>
-                  <td className="py-2.5 text-right tabular-nums text-[var(--danger)]">
+                  <td className="py-2.5 text-right tabular-nums text-[var(--danger-text)]">
                     {formatInt(row.l)}
                   </td>
                   <td className="py-2.5 text-right tabular-nums">{formatInt(row.gf)}</td>
@@ -681,7 +676,7 @@ export function EuropeMatrixAndTrophies({
                   <td className="py-2.5 text-right tabular-nums font-semibold">
                     {formatPercent(row.winPct)}
                   </td>
-                  <td className="py-2.5 text-right tabular-nums font-bold text-[var(--brand)]">
+                  <td className="py-2.5 text-right tabular-nums font-bold text-[var(--brand-text)]">
                     {formatDecimal(row.ppg)}
                   </td>
                 </tr>

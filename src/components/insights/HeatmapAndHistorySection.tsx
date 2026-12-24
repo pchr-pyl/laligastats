@@ -22,13 +22,13 @@ interface HeatmapAndHistorySectionProps {
 
 function rankCellStyle(rank: number): React.CSSProperties {
   if (rank <= 4) {
-    return { backgroundColor: "var(--success-soft)", color: "var(--success)" };
+    return { backgroundColor: "var(--success-soft)", color: "var(--success-text)" };
   }
   if (rank <= 7) {
-    return { backgroundColor: "var(--info-soft)", color: "var(--info)" };
+    return { backgroundColor: "var(--info-soft)", color: "var(--info-text)" };
   }
   if (rank >= 18) {
-    return { backgroundColor: "var(--danger-soft)", color: "var(--danger)" };
+    return { backgroundColor: "var(--danger-soft)", color: "var(--danger-text)" };
   }
   return { backgroundColor: "var(--bg-secondary)", color: "var(--text-secondary)" };
 }
@@ -235,7 +235,7 @@ export function HeatmapAndHistorySection({
                   className="rounded-md px-2.5 py-1 cursor-pointer"
                   style={
                     heatmapView === "club"
-                      ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                      ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                       : { color: "var(--text-muted)" }
                   }
                 >
@@ -247,7 +247,7 @@ export function HeatmapAndHistorySection({
                   className="rounded-md px-2.5 py-1 cursor-pointer"
                   style={
                     heatmapView === "matrix"
-                      ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                      ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                       : { color: "var(--text-muted)" }
                   }
                 >
@@ -268,7 +268,7 @@ export function HeatmapAndHistorySection({
                     borderColor: "var(--border)",
                   }}
                 >
-                  <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--success)]">
+                  <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--success-text)]">
                     {lang === "th" ? "จุดแข็ง (Top 6 ในลีก)" : "Strengths (Top 6 in La Liga)"}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -280,7 +280,7 @@ export function HeatmapAndHistorySection({
                           className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
                           style={{
                             backgroundColor: "var(--success-soft)",
-                            color: "var(--success)",
+                            color: "var(--success-text)",
                           }}
                         >
                           <span>{lang === "th" ? m.labelTh : m.labelEn}</span>
@@ -303,7 +303,7 @@ export function HeatmapAndHistorySection({
                     borderColor: "var(--border)",
                   }}
                 >
-                  <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--danger)]">
+                  <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--danger-text)]">
                     {lang === "th" ? "จุดอ่อน (Bottom 6 ในลีก)" : "Weak spots (Bottom 6 in La Liga)"}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -315,7 +315,7 @@ export function HeatmapAndHistorySection({
                           className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
                           style={{
                             backgroundColor: "var(--danger-soft)",
-                            color: "var(--danger)",
+                            color: "var(--danger-text)",
                           }}
                         >
                           <span>{lang === "th" ? m.labelTh : m.labelEn}</span>
@@ -388,12 +388,12 @@ export function HeatmapAndHistorySection({
                         <td className="sticky left-0 z-10 bg-[var(--surface)] px-2.5 py-1.5 font-semibold text-[var(--text)] whitespace-nowrap">
                           <Link
                             href={`/${row.slug}/`}
-                            className="inline-flex items-center gap-1.5 hover:text-[var(--brand)]"
+                            className="inline-flex items-center gap-1.5 hover:text-[var(--brand-text)]"
                           >
                             {(row.logo || info?.logo) && (
                               <img
                                 src={row.logo || info?.logo}
-                                alt={row.name}
+                                alt=""
                                 className="h-4 w-4 object-contain"
                               />
                             )}
@@ -495,7 +495,7 @@ export function HeatmapAndHistorySection({
                       className="font-bold"
                       style={{
                         color:
-                          activeHistoryRow.delta >= 0 ? "var(--success)" : "var(--danger)",
+                          activeHistoryRow.delta >= 0 ? "var(--success-text)" : "var(--danger-text)",
                       }}
                     >
                       {formatSignedDecimal(activeHistoryRow.delta)}
@@ -555,7 +555,7 @@ export function HeatmapAndHistorySection({
                         width={Math.max(barW, 2)}
                         height={14}
                         rx={3}
-                        fill={isPos ? "var(--success)" : "var(--danger)"}
+                        fill={isPos ? "var(--success-text)" : "var(--danger-text)"}
                         opacity={isSel ? 1 : 0.78}
                       />
                       <text
@@ -564,7 +564,7 @@ export function HeatmapAndHistorySection({
                         textAnchor={isPos ? "start" : "end"}
                         fontSize={10}
                         fontWeight={700}
-                        fill={isPos ? "var(--success)" : "var(--danger)"}
+                        fill={isPos ? "var(--success-text)" : "var(--danger-text)"}
                       >
                         {formatSignedDecimal(row.delta)}
                       </text>
@@ -617,7 +617,7 @@ export function HeatmapAndHistorySection({
                         <td
                           className="py-1.5 text-right tabular-nums font-bold"
                           style={{
-                            color: row.delta >= 0 ? "var(--success)" : "var(--danger)",
+                            color: row.delta >= 0 ? "var(--success-text)" : "var(--danger-text)",
                           }}
                         >
                           {formatSignedDecimal(row.delta)}
@@ -628,7 +628,7 @@ export function HeatmapAndHistorySection({
                               className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
                               style={{
                                 backgroundColor: "var(--success-soft)",
-                                color: "var(--success)",
+                                color: "var(--success-text)",
                               }}
                             >
                               {lang === "th" ? "ดีสุด" : "BEST"}
@@ -638,7 +638,7 @@ export function HeatmapAndHistorySection({
                               className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
                               style={{
                                 backgroundColor: "var(--danger-soft)",
-                                color: "var(--danger)",
+                                color: "var(--danger-text)",
                               }}
                             >
                               {lang === "th" ? "แย่สุด" : "WORST"}
@@ -711,7 +711,7 @@ export function HeatmapAndHistorySection({
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-display text-2xl font-bold tabular-nums text-[var(--brand)]">
+                      <div className="font-display text-2xl font-bold tabular-nums text-[var(--brand-text)]">
                         {formatDecimal(activeManager.ppg)}
                       </div>
                       <div className="text-[11px] text-[var(--text-muted)]">PPG</div>
@@ -844,13 +844,13 @@ export function HeatmapAndHistorySection({
                         <td className="py-2 text-[var(--text-secondary)]">
                           <Link
                             href={`/${m.clubSlug}/managers/`}
-                            className="inline-flex items-center gap-1.5 hover:text-[var(--brand)]"
+                            className="inline-flex items-center gap-1.5 hover:text-[var(--brand-text)]"
                             onClick={(e) => e.stopPropagation()}
                           >
                             {m.clubLogo && (
                               <img
                                 src={m.clubLogo}
-                                alt={m.clubName}
+                                alt=""
                                 className="h-4 w-4 object-contain"
                               />
                             )}
@@ -858,7 +858,7 @@ export function HeatmapAndHistorySection({
                           </Link>
                         </td>
                         <td className="py-2 text-right tabular-nums">{formatInt(m.mp)}</td>
-                        <td className="py-2 text-right tabular-nums font-bold text-[var(--brand)]">
+                        <td className="py-2 text-right tabular-nums font-bold text-[var(--brand-text)]">
                           {formatDecimal(m.ppg)}
                         </td>
                         <td className="py-2 text-right tabular-nums">

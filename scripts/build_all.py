@@ -42,8 +42,38 @@ from la_liga_config import (
     load_managers,
     norm_name,
     round2,
-    write_json,
+    sanitize_numbers,
 )
+import os
+import tempfile
+import time
+
+
+def write_json(path: Path, payload: Any, *, indent: int | None = None) -> None:
+    """Write minified JSON by default (separators=(',', ':')) with atomic replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cleaned = sanitize_numbers(payload)
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False
+    ) as f:
+        temp_path = Path(f.name)
+        try:
+            if indent is None:
+                json.dump(cleaned, f, ensure_ascii=False, separators=(",", ":"))
+            else:
+                json.dump(cleaned, f, ensure_ascii=False, indent=indent)
+            f.close()
+            for attempt in range(4):
+                try:
+                    temp_path.replace(path)
+                    break
+                except OSError as exc:
+                    if os.name != "nt" or exc.winerror not in (5, 32, 33) or attempt == 3:
+                        raise
+                    time.sleep(0.15 * (attempt + 1))
+        finally:
+            f.close()
+            temp_path.unlink(missing_ok=True)
 
 POS_ROLE_TH: dict[str, str] = {
     "GK": "ผู้รักษาประตู",

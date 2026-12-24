@@ -264,7 +264,7 @@ export function SquadClient() {
 
         <Link
           href="/players-compare/"
-          className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
           style={{
             backgroundColor: "var(--bg-secondary)",
             borderColor: "var(--border)",
@@ -409,10 +409,11 @@ export function SquadClient() {
               <Search size={12} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="text"
+                aria-label={tr(lang, "Search player", "ค้นหานักเตะ")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={tr(lang, "Search player...", "ค้นหานักเตะ...")}
-                className="w-full rounded-lg border py-1.5 pl-7 pr-2.5 text-xs focus:border-[var(--brand)] focus:outline-none"
+                className="w-full rounded-lg border py-1.5 pl-7 pr-2.5 text-xs focus:border-[var(--brand)]"
                 style={{
                   backgroundColor: "var(--bg-secondary)",
                   borderColor: "var(--border)",
@@ -545,7 +546,7 @@ export function SquadClient() {
                     <td className="px-3.5 py-2.5 text-right">
                       <Link
                         href={`/players-compare/?player=${encodeURIComponent(p.id)}`}
-                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
                         style={{
                           backgroundColor: "var(--bg-secondary)",
                           borderColor: "var(--border)",

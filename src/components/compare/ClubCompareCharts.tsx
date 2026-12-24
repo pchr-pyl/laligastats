@@ -256,8 +256,8 @@ export function ClubCompareCharts({
             : xgMode === "xga"
               ? perMatch ? "xGA ต่อนัด" : "ประตูเสียคาดหวัง (xGA)"
               : perMatch ? "xGD ต่อนัด" : "ผลต่าง xGD",
-        subtitleEn: "Understat chance quality ('—' where unavailable)",
-        subtitleTh: "คุณภาพโอกาสจาก Understat (แสดง '—' หากไม่มีข้อมูล)",
+        subtitleEn: "Expected goals chance quality ('—' where unavailable)",
+        subtitleTh: "คุณภาพโอกาสทำประตู xG (แสดง '—' หากไม่มีข้อมูล)",
         isSigned: xgMode === "xgd",
         getValue: (p) => {
           if (xgMode === "xg") return per(p.xg, p.mp);
@@ -293,7 +293,7 @@ export function ClubCompareCharts({
               ? {
                   backgroundColor: "var(--brand-soft)",
                   borderColor: "var(--brand)",
-                  color: "var(--brand)",
+                  color: "var(--brand-text)",
                 }
               : {
                   backgroundColor: "var(--surface)",
@@ -377,7 +377,7 @@ export function ClubCompareCharts({
                         className="rounded-md px-2 py-0.5 uppercase cursor-pointer"
                         style={
                           xgMode === m
-                            ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                            ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                             : { color: "var(--text-muted)" }
                         }
                       >

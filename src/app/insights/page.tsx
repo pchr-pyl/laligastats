@@ -31,6 +31,16 @@ import type {
   ManifestData,
 } from "@/lib/types";
 
+function shortSeasonRange(from: string, to: string): string {
+  const fmt = (s: string) => {
+    const p = s.split("-");
+    return p.length === 2 && p[0].length === 4 && p[1].length === 4
+      ? `${p[0].slice(2)}/${p[1].slice(2)}`
+      : s;
+  };
+  return `${fmt(from)}–${fmt(to)}`;
+}
+
 const ANCHOR_PILLS = [
   { id: "matchweek-pulse", en: "Matchweek Pulse", th: "สรุปประจำสัปดาห์" },
   { id: "power-quadrant", en: "Power Quadrant", th: "กราฟพลัง 20 ทีม" },
@@ -177,8 +187,8 @@ export default function InsightsPage() {
         value: leader ? `${formatDecimal(leader.ppg)} PPG` : formatDecimal(leaderProj?.projectedPts),
         subtitle: leaderProj
           ? lang === "th"
-            ? `คาดการณ์จบ ${formatDecimal(leaderProj.projectedPts)} แต้ม`
-            : `On pace for ${formatDecimal(leaderProj.projectedPts)} pts`
+            ? `คาดจบ ${formatDecimal(leaderProj.projectedPts)} แต้ม`
+            : `Pace: ${formatDecimal(leaderProj.projectedPts)} pts`
           : undefined,
         logo: leader?.logo || leaderProj?.logo,
         href: leader ? `/${leader.slug}/` : undefined,
@@ -192,8 +202,8 @@ export default function InsightsPage() {
         value: xgOver ? formatSignedDecimal(xgOver.attackLuck) : "—",
         subtitle: xgUnder
           ? lang === "th"
-            ? `ฝืดสุด: ${xgUnder.nameTh || xgUnder.name} (${formatSignedDecimal(xgUnder.attackLuck)})`
-            : `Coldest: ${xgUnder.name} (${formatSignedDecimal(xgUnder.attackLuck)})`
+            ? `ต่ำสุด: ${xgUnder.nameTh || xgUnder.name} (${formatSignedDecimal(xgUnder.attackLuck)})`
+            : `${xgUnder.name} (${formatSignedDecimal(xgUnder.attackLuck)})`
           : undefined,
         logo: xgOver?.logo,
       },
@@ -243,24 +253,28 @@ export default function InsightsPage() {
     };
   }, [insights, standings, leagueMw, lang]);
 
+  const coverageRangeShort = shortSeasonRange(coverageFrom, insights?.season || manifest?.latestSeason || "2026-2027");
+
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
       {/* Hero Section */}
       <section className="card-surface mb-6 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                lang === "en" ? "uppercase tracking-wider" : ""
+              }`}
               style={{
                 backgroundColor: "var(--brand-soft)",
-                color: "var(--brand)",
+                color: "var(--brand-text)",
               }}
             >
               <Sparkles size={13} />
               <span>
                 {lang === "th"
-                  ? `ลาลีกา อินไซต์ · ฐานข้อมูล ${coverageFrom}–${insights?.season || "2026-2027"}`
-                  : `La Liga Analytics · Coverage ${coverageFrom}–${insights?.season || "2026-2027"}`}
+                  ? `ลาลีกา อินไซต์ · ${coverageRangeShort}`
+                  : `La Liga Analytics · ${coverageRangeShort}`}
               </span>
             </div>
             <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
@@ -313,7 +327,7 @@ export default function InsightsPage() {
           <a
             href="#fb-storylines"
             className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-white transition-opacity hover:opacity-90"
-            style={{ backgroundColor: "var(--brand)" }}
+            style={{ backgroundColor: "var(--brand-fill)" }}
           >
             <Share2 size={12} />
             <span>{lang === "th" ? "FB Storylines" : "FB Storylines"}</span>
@@ -322,9 +336,14 @@ export default function InsightsPage() {
       </section>
 
       {loading && (
-        <div className="card-surface flex min-h-[260px] items-center justify-center p-10 text-sm text-[var(--text-muted)]">
-          <RefreshCw size={18} className="mr-2 animate-spin text-[var(--brand)]" />
-          <span>{lang === "th" ? "กำลังโหลดข้อมูลวิเคราะห์ลาลีกา..." : "Loading La Liga analytics..."}</span>
+        <div className="space-y-6" aria-busy="true" aria-label={lang === "th" ? "กำลังโหลดข้อมูลวิเคราะห์ลาลีกา" : "Loading La Liga analytics"}>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={`ins-kpi-sk-${i}`} className="card-surface h-[108px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+            ))}
+          </div>
+          <div className="card-surface h-[180px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+          <div className="card-surface h-[420px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
         </div>
       )}
 
@@ -415,7 +434,7 @@ export default function InsightsPage() {
                     : insights.weeklyBriefing.bulletsEn
                   ).map((bullet, idx) => (
                     <li
-                      key={idx}
+                      key={`${idx}-${bullet.slice(0, 16)}`}
                       className="flex items-start gap-2 rounded-lg border px-3 py-2 text-xs text-[var(--text-secondary)]"
                       style={{
                         backgroundColor: "var(--bg-secondary)",
@@ -497,9 +516,9 @@ export default function InsightsPage() {
                         borderColor: "var(--border)",
                       }}
                     >
-                      <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] tabular-nums">
+                      <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] tabular-nums">
                         <span>{formatDateShort(m.date, lang)}</span>
-                        <span className="font-semibold text-[var(--brand)]">
+                        <span className="font-semibold text-[var(--brand-text)]">
                           {scheduleTab === "next"
                             ? `${formatBkkTime(m.timeBkk || m.timeUtc)} ICT`
                             : "FT"}
@@ -509,7 +528,7 @@ export default function InsightsPage() {
                         <div className="flex items-center justify-between gap-1.5">
                           <span className="flex min-w-0 items-center gap-1.5 font-semibold text-[var(--text)]">
                             {m.homeLogo && (
-                              <img src={m.homeLogo} alt={m.homeName} className="h-3.5 w-3.5 shrink-0 object-contain" />
+                              <img src={m.homeLogo} alt="" className="h-3.5 w-3.5 shrink-0 object-contain" />
                             )}
                             <span className="truncate">
                               {lang === "th" && m.homeNameTh ? m.homeNameTh : m.homeShort || m.homeName}
@@ -524,7 +543,7 @@ export default function InsightsPage() {
                         <div className="flex items-center justify-between gap-1.5">
                           <span className="flex min-w-0 items-center gap-1.5 font-semibold text-[var(--text)]">
                             {m.awayLogo && (
-                              <img src={m.awayLogo} alt={m.awayName} className="h-3.5 w-3.5 shrink-0 object-contain" />
+                              <img src={m.awayLogo} alt="" className="h-3.5 w-3.5 shrink-0 object-contain" />
                             )}
                             <span className="truncate">
                               {lang === "th" && m.awayNameTh ? m.awayNameTh : m.awayShort || m.awayName}
@@ -578,6 +597,6 @@ export default function InsightsPage() {
           />
         </div>
       )}
-    </main>
+    </div>
   );
 }

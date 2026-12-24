@@ -292,9 +292,9 @@ export function ManagersClient() {
           <section className="card-surface p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-lg font-bold text-[var(--text)]">
+                <h2 className="font-display text-lg font-bold text-[var(--text)]">
                   {tr(lang, "Era Timeline", "ไทม์ไลน์ยุคผู้จัดการทีม")}
-                </h3>
+                </h2>
                 <p className="text-xs text-[var(--text-muted)]">
                   {tr(
                     lang,
@@ -374,13 +374,13 @@ export function ManagersClient() {
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-display text-lg font-bold text-[var(--text)]">
+                    <h2 className="font-display text-lg font-bold text-[var(--text)]">
                       {selectedManager.name}
-                    </h3>
+                    </h2>
                     {selectedManager.isCurrent && (
                       <span
                         className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                        style={{ backgroundColor: "var(--success-soft)", color: "var(--success)" }}
+                        style={{ backgroundColor: "var(--success-soft)", color: "var(--success-text)" }}
                       >
                         {tr(lang, "Current", "ปัจจุบัน")}
                       </span>
@@ -428,9 +428,9 @@ export function ManagersClient() {
                         >
                           <td className="px-3.5 py-2.5 font-bold text-[var(--text)]">{r.season}</td>
                           <td className="px-2.5 py-2.5 text-right">{formatInt(r.mp)}</td>
-                          <td className="px-2.5 py-2.5 text-right text-[var(--success)]">{formatInt(r.w)}</td>
-                          <td className="px-2.5 py-2.5 text-right text-[var(--warning)]">{formatInt(r.d)}</td>
-                          <td className="px-2.5 py-2.5 text-right text-[var(--danger)]">{formatInt(r.l)}</td>
+                          <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(r.w)}</td>
+                          <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(r.d)}</td>
+                          <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(r.l)}</td>
                           <td className="px-2.5 py-2.5 text-right">{formatInt(r.gf)}</td>
                           <td className="px-2.5 py-2.5 text-right">{formatInt(r.ga)}</td>
                           <td className="px-2.5 py-2.5 text-right font-semibold">{formatSignedInt(r.gd)}</td>
@@ -445,9 +445,9 @@ export function ManagersClient() {
                           {selectedManager.seasons?.join(", ") || tr(lang, "Tenure Total", "รวมตลอดการคุมทีม")}
                         </td>
                         <td className="px-2.5 py-2.5 text-right">{formatInt(selectedManager.mp)}</td>
-                        <td className="px-2.5 py-2.5 text-right text-[var(--success)]">{formatInt(selectedManager.w)}</td>
-                        <td className="px-2.5 py-2.5 text-right text-[var(--warning)]">{formatInt(selectedManager.d)}</td>
-                        <td className="px-2.5 py-2.5 text-right text-[var(--danger)]">{formatInt(selectedManager.l)}</td>
+                        <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(selectedManager.w)}</td>
+                        <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(selectedManager.d)}</td>
+                        <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(selectedManager.l)}</td>
                         <td className="px-2.5 py-2.5 text-right">{formatInt(selectedManager.gf)}</td>
                         <td className="px-2.5 py-2.5 text-right">{formatInt(selectedManager.ga)}</td>
                         <td className="px-2.5 py-2.5 text-right font-semibold">
@@ -470,9 +470,9 @@ export function ManagersClient() {
       {tab === "leaderboard" && (
         <section className="card-surface overflow-hidden">
           <div className="border-b px-5 py-4" style={{ borderColor: "var(--border-light)" }}>
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Manager Leaderboard", "ตารางอันดับผลงานผู้จัดการทีม")}
-            </h3>
+            </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] border-collapse text-left text-xs tabular-nums">
@@ -509,7 +509,7 @@ export function ManagersClient() {
                       <td className="px-3 py-2.5 font-bold text-[var(--text)]">
                         {m.name}{" "}
                         {m.isCurrent && (
-                          <span className="ml-1 rounded px-1.5 py-0.5 text-[10px]" style={{ backgroundColor: "var(--success-soft)", color: "var(--success)" }}>
+                          <span className="ml-1 rounded px-1.5 py-0.5 text-[10px]" style={{ backgroundColor: "var(--success-soft)", color: "var(--success-text)" }}>
                             {tr(lang, "Now", "ปัจจุบัน")}
                           </span>
                         )}
@@ -519,9 +519,9 @@ export function ManagersClient() {
                         {m.to ? formatDateShort(m.to, lang) : tr(lang, "Present", "ปัจจุบัน")}
                       </td>
                       <td className="px-2.5 py-2.5 text-right">{formatInt(m.mp)}</td>
-                      <td className="px-2.5 py-2.5 text-right text-[var(--success)]">{formatInt(m.w)}</td>
-                      <td className="px-2.5 py-2.5 text-right text-[var(--warning)]">{formatInt(m.d)}</td>
-                      <td className="px-2.5 py-2.5 text-right text-[var(--danger)]">{formatInt(m.l)}</td>
+                      <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(m.w)}</td>
+                      <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(m.d)}</td>
+                      <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(m.l)}</td>
                       <td className="px-2.5 py-2.5 text-right">
                         {formatInt(m.gf)}:{formatInt(m.ga)}
                       </td>
@@ -617,7 +617,7 @@ export function ManagersClient() {
                   </div>
                   <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
                     <div style={{ width: `${pctA}%`, backgroundColor: accent }} />
-                    <div style={{ width: `${100 - pctA}%`, backgroundColor: "var(--info)" }} />
+                    <div style={{ width: `${100 - pctA}%`, backgroundColor: "var(--info-fill)" }} />
                   </div>
                 </div>
               );
@@ -643,9 +643,9 @@ export function ManagersClient() {
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h4 className="font-display text-lg font-bold text-[var(--text)]">
+                      <h3 className="font-display text-lg font-bold text-[var(--text)]">
                         {m.name}
-                      </h4>
+                      </h3>
                       <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
                         <Calendar size={11} />
                         <span>
@@ -665,9 +665,9 @@ export function ManagersClient() {
                   </div>
 
                   <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
-                    <div style={{ width: `${wPct}%`, backgroundColor: "var(--success)" }} />
-                    <div style={{ width: `${dPct}%`, backgroundColor: "var(--warning)" }} />
-                    <div style={{ width: `${lPct}%`, backgroundColor: "var(--danger)" }} />
+                    <div style={{ width: `${wPct}%`, backgroundColor: "var(--success-fill)" }} />
+                    <div style={{ width: `${dPct}%`, backgroundColor: "var(--warning-fill)" }} />
+                    <div style={{ width: `${lPct}%`, backgroundColor: "var(--danger-fill)" }} />
                   </div>
 
                   <div className="mt-3 grid grid-cols-3 gap-2 text-xs tabular-nums">
@@ -693,12 +693,12 @@ export function ManagersClient() {
                     className="flex flex-wrap items-center gap-1.5 border-t pt-3 text-[11px]"
                     style={{ borderColor: "var(--border-light)" }}
                   >
-                    <Award size={13} className="text-[var(--warning)]" />
+                    <Award size={13} className="text-[var(--warning-text)]" />
                     {m.trophies.map((trp) => (
                       <span
                         key={trp}
                         className="rounded-full px-2 py-0.5 font-semibold"
-                        style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning)" }}
+                        style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning-text)" }}
                       >
                         {trp}
                       </span>

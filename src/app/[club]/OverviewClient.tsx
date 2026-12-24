@@ -17,7 +17,7 @@ import {
   YAxis,
 } from "recharts";
 import { ChartFrame } from "@/components/ChartFrame";
-import { useClubDossier } from "@/components/ClubShell";
+import { getAccessibleAccentText, useClubDossier } from "@/components/ClubShell";
 import { KpiCard } from "@/components/KpiCard";
 import { getCompLabel } from "@/lib/competitions";
 import {
@@ -110,6 +110,7 @@ export function OverviewClient() {
   }, [latestMatches]);
 
   const accent = getClubAccent(dossier?.club, theme);
+  const accentText = getAccessibleAccentText(accent, theme);
 
   const chartData = useMemo(
     () =>
@@ -259,7 +260,7 @@ export function OverviewClient() {
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className="text-[11px] font-bold uppercase tracking-[0.08em]"
-                  style={{ color: accent }}
+                  style={{ color: accentText }}
                 >
                   {tr(lang, "Latest Season Pulse", "ชีพจรฤดูกาลล่าสุด")}
                 </span>
@@ -272,7 +273,7 @@ export function OverviewClient() {
                 {latestRow.rank !== null && (
                   <span
                     className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
-                    style={{ backgroundColor: "var(--brand-soft)", color: "var(--brand)" }}
+                    style={{ backgroundColor: "var(--brand-soft)", color: "var(--brand-text)" }}
                   >
                     {tr(lang, `Rank #${latestRow.rank}`, `อันดับ #${latestRow.rank}`)}
                   </span>
@@ -321,15 +322,15 @@ export function OverviewClient() {
           <div className="mt-4">
             <div className="flex h-3 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
               <div
-                style={{ width: `${winBarPct}%`, backgroundColor: "var(--success)" }}
+                style={{ width: `${winBarPct}%`, backgroundColor: "var(--success-fill)" }}
                 title={`W: ${formatPercent(winBarPct)}`}
               />
               <div
-                style={{ width: `${drawBarPct}%`, backgroundColor: "var(--warning)" }}
+                style={{ width: `${drawBarPct}%`, backgroundColor: "var(--warning-fill)" }}
                 title={`D: ${formatPercent(drawBarPct)}`}
               />
               <div
-                style={{ width: `${lossBarPct}%`, backgroundColor: "var(--danger)" }}
+                style={{ width: `${lossBarPct}%`, backgroundColor: "var(--danger-fill)" }}
                 title={`L: ${formatPercent(lossBarPct)}`}
               />
             </div>
@@ -342,7 +343,7 @@ export function OverviewClient() {
               <Link
                 href={`/${slug}/season/`}
                 className="font-semibold hover:underline"
-                style={{ color: accent }}
+                style={{ color: accentText }}
               >
                 {tr(lang, "Open full season detail →", "ดูรายละเอียดเต็มฤดูกาล →")}
               </Link>
@@ -725,7 +726,7 @@ export function OverviewClient() {
                       <Link
                         href={`/${slug}/season/?season=${encodeURIComponent(row.season)}`}
                         className="hover:underline"
-                        style={{ color: accent }}
+                        style={{ color: accentText }}
                       >
                         {row.season}
                       </Link>
@@ -737,13 +738,13 @@ export function OverviewClient() {
                       {row.rank !== null ? formatInt(row.rank) : "—"}
                     </td>
                     <td className="px-2.5 py-2.5 text-right">{formatInt(row.mp)}</td>
-                    <td className="px-2.5 py-2.5 text-right font-medium text-[var(--success)]">
+                    <td className="px-2.5 py-2.5 text-right font-medium text-[var(--success-text)]">
                       {formatInt(row.w)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--warning)]">
+                    <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">
                       {formatInt(row.d)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--danger)]">
+                    <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">
                       {formatInt(row.l)}
                     </td>
                     <td className="px-2.5 py-2.5 text-right">{formatInt(row.gf)}</td>

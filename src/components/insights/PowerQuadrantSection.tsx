@@ -395,7 +395,7 @@ export function PowerQuadrantSection({
                 className="rounded-md px-2.5 py-1 transition-colors cursor-pointer"
                 style={
                   quadrantMode === "expected"
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                     : { color: "var(--text-muted)" }
                 }
               >
@@ -407,7 +407,7 @@ export function PowerQuadrantSection({
                 className="rounded-md px-2.5 py-1 transition-colors cursor-pointer"
                 style={
                   quadrantMode === "actual"
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                     : { color: "var(--text-muted)" }
                 }
               >
@@ -661,7 +661,7 @@ export function PowerQuadrantSection({
                   </span>
                   <Link
                     href={`/${hoveredQuadItem.slug}/`}
-                    className="font-semibold text-[var(--brand)] hover:underline"
+                    className="font-semibold text-[var(--brand-text)] hover:underline"
                   >
                     {lang === "th" ? "ดูข้อมูลสโมสร →" : "Open club →"}
                   </Link>
@@ -723,7 +723,7 @@ export function PowerQuadrantSection({
                   style={
                     active
                       ? {
-                          backgroundColor: "var(--brand)",
+                          backgroundColor: "var(--brand-fill)",
                           borderColor: "var(--brand)",
                           color: "#ffffff",
                         }
@@ -895,7 +895,7 @@ export function PowerQuadrantSection({
                   {lang === "th" ? scatterTabMeta.yLabelTh : scatterTabMeta.yLabelEn}:{" "}
                   <strong className="text-[var(--text)]">{hoveredScatterItem.yDisplay}</strong>
                 </span>
-                <span className="font-semibold text-[var(--brand)]">
+                <span className="font-semibold text-[var(--brand-text)]">
                   {hoveredScatterItem.extra}
                 </span>
               </div>

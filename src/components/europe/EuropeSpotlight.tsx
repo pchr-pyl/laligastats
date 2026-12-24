@@ -153,7 +153,7 @@ export function EuropeSpotlight({
                 style={
                   selectedSeason === s
                     ? {
-                        backgroundColor: "var(--brand)",
+                        backgroundColor: "var(--brand-fill)",
                         borderColor: "var(--brand)",
                         color: "#ffffff",
                       }
@@ -252,7 +252,7 @@ export function EuropeSpotlight({
                               {row.clubLogo && (
                                 <img
                                   src={row.clubLogo}
-                                  alt={row.clubName}
+                                  alt=""
                                   className="h-5 w-5 shrink-0 object-contain"
                                 />
                               )}
@@ -318,13 +318,13 @@ export function EuropeSpotlight({
                                 </div>
                                 <div>
                                   <div className="text-[var(--text-muted)]">PPG</div>
-                                  <div className="font-bold text-[var(--brand)]">
+                                  <div className="font-bold text-[var(--brand-text)]">
                                     {formatDecimal(row.ppg)}
                                   </div>
                                 </div>
                                 <div>
                                   <div className="text-[var(--text-muted)]">Win %</div>
-                                  <div className="font-bold text-[var(--success)]">
+                                  <div className="font-bold text-[var(--success-text)]">
                                     {formatPercent(winRate)}
                                   </div>
                                 </div>
@@ -332,7 +332,7 @@ export function EuropeSpotlight({
                               <div className="mt-2 flex justify-end">
                                 <Link
                                   href={`/${row.clubSlug}/matches/`}
-                                  className="font-semibold text-[var(--brand)] hover:underline"
+                                  className="font-semibold text-[var(--brand-text)] hover:underline"
                                 >
                                   {lang === "th"
                                     ? "ดูโปรแกรมบอลยุโรปของทีมนี้ →"
@@ -356,7 +356,7 @@ export function EuropeSpotlight({
       <div className="card-surface p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <CalendarClock size={16} className="text-[var(--brand)]" />
+            <CalendarClock size={16} className="text-[var(--brand-text)]" />
             <h3 className="font-display text-base font-bold text-[var(--text)]">
               {lang === "th"
                 ? "โปรแกรมบอลยุโรปนัดถัดไป (เวลาไทย ICT)"
@@ -387,7 +387,7 @@ export function EuropeSpotlight({
               >
                 <div className="flex items-center justify-between text-[10px] font-bold text-[var(--text-muted)]">
                   <span className="uppercase">{fix.competition || "UEFA"}</span>
-                  <span className="tabular-nums text-[var(--brand)]">
+                  <span className="tabular-nums text-[var(--brand-text)]">
                     {formatDateShort(fix.date, lang)} ·{" "}
                     {formatBkkTime(fix.timeBkk || fix.timeUtc)} ICT
                   </span>

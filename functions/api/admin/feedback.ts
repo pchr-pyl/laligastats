@@ -74,10 +74,11 @@ export const onRequestPatch: PagesFunction = async (context) => {
 
     return jsonResponse({ ok: true, id, status }, 200);
   } catch (err) {
+    console.error("PATCH /api/admin/feedback error:", err);
     return jsonResponse(
       {
         ok: false,
-        error: err instanceof Error ? err.message : "Failed to update feedback",
+        error: "Failed to update feedback",
       },
       500
     );
@@ -127,10 +128,11 @@ export const onRequestDelete: PagesFunction = async (context) => {
 
     return jsonResponse({ ok: true, id, deleted: true }, 200);
   } catch (err) {
+    console.error("DELETE /api/admin/feedback error:", err);
     return jsonResponse(
       {
         ok: false,
-        error: err instanceof Error ? err.message : "Failed to delete feedback",
+        error: "Failed to delete feedback",
       },
       500
     );

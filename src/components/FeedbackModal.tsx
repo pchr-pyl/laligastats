@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { t } from "@/lib/i18n";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
 
 type FeedbackCategory = "bug" | "suggestion" | "other";
+const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 
 export function FeedbackModal() {
   const pathname = usePathname() || "/";
@@ -34,9 +36,18 @@ export function FeedbackModal() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const inFlightRef = useRef(false);
+  const isAdminRoute = pathname.startsWith("/admin");
 
   const readImageFile = useCallback((file: File) => {
-    if (!file.type.startsWith("image/")) return;
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      setErrorMsg(
+        lang === "th"
+          ? "รองรับเฉพาะไฟล์ภาพ PNG, JPG หรือ WebP เท่านั้น"
+          : "Only PNG, JPEG, or WebP images are supported."
+      );
+      return;
+    }
     if (file.size > 2_000_000) {
       setErrorMsg(
         lang === "th"
@@ -64,7 +75,7 @@ export function FeedbackModal() {
       if (!items) return;
       for (let i = 0; i < items.length; i += 1) {
         const item = items[i];
-        if (item.type.startsWith("image/")) {
+        if (ALLOWED_IMAGE_TYPES.has(item.type)) {
           const file = item.getAsFile();
           if (file) {
             e.preventDefault();
@@ -75,19 +86,11 @@ export function FeedbackModal() {
       }
     };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeFeedback();
-      }
-    };
-
     window.addEventListener("paste", handlePaste);
-    window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("paste", handlePaste);
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [feedbackOpen, readImageFile, closeFeedback]);
+  }, [feedbackOpen, readImageFile]);
 
   const resetForm = () => {
     setMessage("");
@@ -97,17 +100,23 @@ export function FeedbackModal() {
     setErrorMsg(null);
   };
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     closeFeedback();
     if (status === "success") {
       resetForm();
     }
-  };
+  }, [closeFeedback, status]);
+
+  const dialogRef = useDialogA11y<HTMLDivElement>({
+    open: feedbackOpen && !isAdminRoute,
+    onClose: handleClose,
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (message.trim().length < 3 || submitting) return;
+    if (message.trim().length < 3 || submitting || inFlightRef.current) return;
 
+    inFlightRef.current = true;
     setSubmitting(true);
     setStatus("idle");
     setErrorMsg(null);
@@ -116,6 +125,7 @@ export function FeedbackModal() {
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15_000),
         body: JSON.stringify({
           category,
           message: message.trim(),
@@ -136,6 +146,7 @@ export function FeedbackModal() {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : t(lang, "feedback.error"));
     } finally {
+      inFlightRef.current = false;
       setSubmitting(false);
     }
   };
@@ -150,6 +161,8 @@ export function FeedbackModal() {
     { id: "other", labelKey: "feedback.other", icon: <MessageSquare size={14} /> },
   ];
 
+  if (isAdminRoute) return null;
+
   return (
     <>
       {/* Persistent Bottom-Right Circular Red Trigger */}
@@ -158,18 +171,21 @@ export function FeedbackModal() {
         onClick={openFeedback}
         aria-label={t(lang, "feedback.button")}
         title={t(lang, "feedback.button")}
-        className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full text-white transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+        className="fixed z-40 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full text-white transition-transform hover:scale-105 active:scale-95 cursor-pointer"
         style={{
-          backgroundColor: "var(--brand)",
-          boxShadow: "0 8px 24px rgba(255, 75, 68, 0.42)",
+          bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))",
+          right: "calc(0.75rem + env(safe-area-inset-right, 0px))",
+          backgroundColor: "var(--brand-fill)",
+          boxShadow: "0 8px 24px rgba(200, 30, 26, 0.36)",
         }}
       >
-        <MessageSquarePlus size={20} />
+        <MessageSquarePlus size={19} />
       </button>
 
       {/* Modal Overlay */}
       {feedbackOpen && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="feedback-modal-title"
@@ -179,7 +195,7 @@ export function FeedbackModal() {
           }}
         >
           <div
-            className="w-full max-w-md rounded-2xl border p-5 sm:p-6"
+            className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border p-5 sm:p-6"
             style={{
               backgroundColor: "var(--surface-elevated)",
               borderColor: "var(--border)",
@@ -237,6 +253,7 @@ export function FeedbackModal() {
                         <button
                           key={cat.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setCategory(cat.id)}
                           className="flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold transition-all cursor-pointer"
                           style={
@@ -244,7 +261,7 @@ export function FeedbackModal() {
                               ? {
                                   backgroundColor: "var(--brand-soft)",
                                   borderColor: "var(--brand)",
-                                  color: "var(--brand)",
+                                  color: "var(--brand-text)",
                                 }
                               : {
                                   backgroundColor: "var(--bg-secondary)",
@@ -278,7 +295,7 @@ export function FeedbackModal() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={t(lang, "feedback.messagePlaceholder")}
-                    className="w-full rounded-xl border px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                    className="w-full rounded-xl border px-3 py-2 text-sm focus:border-[var(--brand)]"
                     style={{
                       backgroundColor: "var(--bg)",
                       borderColor: "var(--border)",
@@ -301,7 +318,7 @@ export function FeedbackModal() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t(lang, "feedback.emailPlaceholder")}
-                    className="w-full rounded-xl border px-3 py-2 text-sm outline-none focus:border-[var(--brand)]"
+                    className="w-full rounded-xl border px-3 py-2 text-sm focus:border-[var(--brand)]"
                     style={{
                       backgroundColor: "var(--bg)",
                       borderColor: "var(--border)",
@@ -318,7 +335,8 @@ export function FeedbackModal() {
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept="image/*"
+                    accept="image/png,image/jpeg,image/webp"
+                    aria-label={t(lang, "feedback.screenshot")}
                     className="hidden"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
@@ -378,15 +396,16 @@ export function FeedbackModal() {
                   </p>
                 )}
 
-                <div className="flex items-center justify-between pt-1">
-                  <span className="truncate text-[11px] text-[var(--text-muted)]">
-                    {pathname}
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <span className="truncate rounded-md bg-[var(--bg-secondary)] px-2 py-1 text-[11px] text-[var(--text-secondary)]">
+                    {lang === "th" ? `หน้า: ${pathname}` : `Page: ${pathname}`}
                   </span>
                   <button
                     type="submit"
                     disabled={submitting || message.trim().length < 3}
-                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white transition-opacity disabled:opacity-50 cursor-pointer"
-                    style={{ backgroundColor: "var(--brand)" }}
+                    aria-busy={submitting}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white transition-opacity disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    style={{ backgroundColor: "var(--brand-fill)" }}
                   >
                     <Send size={13} />
                     {submitting

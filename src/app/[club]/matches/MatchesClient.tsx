@@ -207,7 +207,7 @@ export function MatchesClient() {
                 className="rounded-full px-2 py-0.5 text-[10px] font-bold"
                 style={{
                   backgroundColor: "var(--brand-soft)",
-                  color: "var(--brand)",
+                  color: "var(--brand-text)",
                 }}
               >
                 {getCompLabel(getMatchComp(nextFixture), lang, true)}
@@ -274,7 +274,7 @@ export function MatchesClient() {
                   <Calendar size={12} className="text-[var(--text-muted)]" />
                   {formatDateShort(nextFixture.date, lang)}
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[var(--brand)]">
+                <span className="inline-flex items-center gap-1 font-semibold text-[var(--brand-text)]">
                   <Clock size={12} />
                   {formatBkkTime(nextFixture.timeBkk)} {tr(lang, "BKK", "เวลาไทย")}
                 </span>
@@ -472,7 +472,7 @@ export function MatchesClient() {
                     )}
 
                     <div className="min-w-0">
-                      <div className="truncate font-display text-base font-bold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
+                      <div className="truncate font-display text-base font-bold text-[var(--text)] group-hover:text-[var(--brand-text)] transition-colors">
                         {oppLabel}
                       </div>
                       <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">

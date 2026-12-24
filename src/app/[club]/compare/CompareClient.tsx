@@ -305,7 +305,7 @@ export function CompareClient() {
             <button
               type="button"
               onClick={() => applyPreset("latestBest")}
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+              className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)] cursor-pointer"
               style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text-secondary)" }}
             >
               {tr(lang, "Latest vs Best", "ล่าสุด vs ดีที่สุด")}
@@ -313,7 +313,7 @@ export function CompareClient() {
             <button
               type="button"
               onClick={() => applyPreset("last3")}
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+              className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)] cursor-pointer"
               style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text-secondary)" }}
             >
               {tr(lang, "Last 3 Seasons", "3 ฤดูกาลล่าสุด")}
@@ -321,7 +321,7 @@ export function CompareClient() {
             <button
               type="button"
               onClick={() => applyPreset("latestPrev")}
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+              className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)] cursor-pointer"
               style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text-secondary)" }}
             >
               {tr(lang, "Latest vs Previous", "ล่าสุด vs ปีก่อน")}
@@ -505,9 +505,9 @@ export function CompareClient() {
           style={{ borderColor: "var(--border-light)" }}
         >
           <div>
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Season Benchmark Table", "ตารางเปรียบเทียบสถิติข้ามฤดูกาล")}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {tableMode === "aligned"
                 ? tr(
@@ -589,9 +589,9 @@ export function CompareClient() {
                     </span>
                   </td>
                   <td className="px-2.5 py-2.5 text-right">{formatInt(row.mp)}</td>
-                  <td className="px-2.5 py-2.5 text-right text-[var(--success)]">{formatInt(row.w)}</td>
-                  <td className="px-2.5 py-2.5 text-right text-[var(--warning)]">{formatInt(row.d)}</td>
-                  <td className="px-2.5 py-2.5 text-right text-[var(--danger)]">{formatInt(row.l)}</td>
+                  <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(row.w)}</td>
+                  <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(row.d)}</td>
+                  <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(row.l)}</td>
                   <td className="px-2.5 py-2.5 text-right">{formatInt(row.gf)}</td>
                   <td className="px-2.5 py-2.5 text-right">{formatInt(row.ga)}</td>
                   <td

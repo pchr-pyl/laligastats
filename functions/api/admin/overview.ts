@@ -166,10 +166,11 @@ export const onRequestGet: PagesFunction = async (context) => {
       feedback,
     });
   } catch (err) {
+    console.error("GET /api/admin/overview error:", err);
     return jsonResponse(
       {
         ok: false,
-        error: err instanceof Error ? err.message : "Failed to load admin overview",
+        error: "Failed to load admin overview",
       },
       500
     );

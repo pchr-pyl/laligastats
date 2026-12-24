@@ -14,6 +14,9 @@ interface FeedbackPayload {
 
 const VALID_CATEGORIES = new Set<FeedbackCategory>(["bug", "suggestion", "other"]);
 const MAX_SCREENSHOT_BYTES = 2_500_000;
+const RASTER_DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const RATE_LIMIT_MAX = 10;
+const RATE_LIMIT_WINDOW_SEC = 600;
 
 export const onRequestPost: PagesFunction = async (context) => {
   let body: FeedbackPayload = {};
@@ -49,10 +52,41 @@ export const onRequestPost: PagesFunction = async (context) => {
       ? body.email.trim().slice(0, 200)
       : null;
 
+  if (context.env.CACHE_KV) {
+    const clientIp = (
+      context.request.headers.get("CF-Connecting-IP") ||
+      context.request.headers.get("X-Forwarded-For") ||
+      "anon"
+    )
+      .split(",")[0]
+      .trim()
+      .slice(0, 64);
+    const rateKey = `rl:feedback:${clientIp}`;
+    try {
+      const currentRaw = await context.env.CACHE_KV.get(rateKey, { type: "text" });
+      const count = currentRaw ? Number(currentRaw) || 0 : 0;
+      if (count >= RATE_LIMIT_MAX) {
+        return jsonResponse(
+          { ok: false, error: "Too many submissions. Please try again later." },
+          429,
+          { "Retry-After": String(RATE_LIMIT_WINDOW_SEC) }
+        );
+      }
+      await context.env.CACHE_KV.put(rateKey, String(count + 1), {
+        expirationTtl: RATE_LIMIT_WINDOW_SEC,
+      });
+    } catch {
+      // Fail open gracefully if KV rate-limit counter is unavailable
+    }
+  }
+
   let screenshotDataUrl: string | null = null;
   if (typeof body.screenshotDataUrl === "string" && body.screenshotDataUrl.length > 0) {
-    if (!body.screenshotDataUrl.startsWith("data:image/")) {
-      return jsonResponse({ ok: false, error: "Invalid screenshot format" }, 400);
+    if (!RASTER_DATA_URL_RE.test(body.screenshotDataUrl)) {
+      return jsonResponse(
+        { ok: false, error: "Invalid screenshot format. Allowed types: PNG, JPEG, WebP." },
+        400
+      );
     }
     if (body.screenshotDataUrl.length > MAX_SCREENSHOT_BYTES) {
       return jsonResponse({ ok: false, error: "Screenshot exceeds 2.5MB limit" }, 413);
@@ -102,10 +136,11 @@ export const onRequestPost: PagesFunction = async (context) => {
 
     return jsonResponse({ ok: true, stored: true, id: insertedId }, 201);
   } catch (err) {
+    console.error("POST /api/feedback error:", err);
     return jsonResponse(
       {
         ok: false,
-        error: err instanceof Error ? err.message : "Failed to save feedback",
+        error: "Failed to save feedback",
       },
       500
     );

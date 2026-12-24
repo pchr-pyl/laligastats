@@ -83,11 +83,12 @@ export function ClubDirectory({
           >
             <button
               type="button"
+              aria-pressed={mode === "current"}
               onClick={() => setMode("current")}
               className="rounded-full px-3 py-1 transition-all cursor-pointer"
               style={
                 mode === "current"
-                  ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                  ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
                   : { color: "var(--text-secondary)" }
               }
             >
@@ -97,11 +98,12 @@ export function ClubDirectory({
             </button>
             <button
               type="button"
+              aria-pressed={mode === "all"}
               onClick={() => setMode("all")}
               className="rounded-full px-3 py-1 transition-all cursor-pointer"
               style={
                 mode === "all"
-                  ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                  ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
                   : { color: "var(--text-secondary)" }
               }
             >
@@ -121,8 +123,9 @@ export function ClubDirectory({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label={lang === "th" ? "ค้นหาสโมสร" : "Search clubs"}
               placeholder={lang === "th" ? "ค้นหาสโมสร..." : "Search club..."}
-              className="h-9 w-full rounded-full border pl-8 pr-3 text-xs outline-none focus:border-[var(--brand)]"
+              className="h-9 w-full rounded-full border pl-8 pr-3 text-xs focus:border-[var(--brand)]"
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--border)",
@@ -161,7 +164,7 @@ export function ClubDirectory({
                   <div className="flex min-w-0 items-center gap-3">
                     <img
                       src={club.logo}
-                      alt={club.name}
+                      alt=""
                       width={38}
                       height={38}
                       className="h-[38px] w-[38px] shrink-0 object-contain"
@@ -210,10 +213,10 @@ export function ClubDirectory({
                     </div>
                   ) : (
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                       style={{
                         backgroundColor: "var(--bg-secondary)",
-                        color: "var(--text-muted)",
+                        color: "var(--text-secondary)",
                       }}
                     >
                       {lang === "th" ? "ประวัติศาสตร์" : "Historical"}

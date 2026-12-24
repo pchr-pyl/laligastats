@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
@@ -29,15 +30,15 @@ type TableFilter = "all" | "home" | "away" | "last5" | "xg";
 
 function FormChip({ result }: { result: ResultCode }) {
   const styles: Record<ResultCode, { bg: string; color: string }> = {
-    W: { bg: "var(--success-soft)", color: "var(--success)" },
-    D: { bg: "var(--warning-soft)", color: "var(--warning)" },
-    L: { bg: "var(--danger-soft)", color: "var(--danger)" },
+    W: { bg: "var(--success-soft)", color: "var(--success-text)" },
+    D: { bg: "var(--warning-soft)", color: "var(--warning-text)" },
+    L: { bg: "var(--danger-soft)", color: "var(--danger-text)" },
   };
-  const s = styles[result] || { bg: "var(--bg-secondary)", color: "var(--text-muted)" };
+  const s = styles[result] || { bg: "var(--bg-secondary)", color: "var(--text-secondary)" };
 
   return (
     <span
-      className="inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold"
+      className="inline-flex h-5 w-5 items-center justify-center rounded-md text-[11px] font-bold"
       style={{ backgroundColor: s.bg, color: s.color }}
     >
       {result}
@@ -46,10 +47,10 @@ function FormChip({ result }: { result: ResultCode }) {
 }
 
 function getZoneBorderColor(rank: number, zone?: StandingsRow["zone"]): string {
-  if (zone === "ucl" || (!zone && rank <= 4)) return "#2563eb";
-  if (zone === "uel" || (!zone && (rank === 5 || rank === 6))) return "#d97706";
-  if (zone === "uecl" || (!zone && rank === 7)) return "#10b981";
-  if (zone === "relegation" || (!zone && rank >= 18)) return "#dc2626";
+  if (zone === "ucl" || (!zone && rank <= 4)) return "var(--zone-ucl)";
+  if (zone === "uel" || (!zone && (rank === 5 || rank === 6))) return "var(--zone-uel)";
+  if (zone === "uecl" || (!zone && rank === 7)) return "var(--zone-uecl)";
+  if (zone === "relegation" || (!zone && rank >= 18)) return "var(--zone-rel)";
   return "transparent";
 }
 
@@ -224,8 +225,9 @@ export function StandingsTable({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label={lang === "th" ? "ค้นหาสโมสรในตารางคะแนน" : "Filter clubs in standings"}
               placeholder={lang === "th" ? "ค้นหาสโมสร..." : "Filter club..."}
-              className="h-9 w-full rounded-full border pl-8 pr-3 text-xs outline-none transition-colors focus:border-[var(--brand)]"
+              className="h-9 w-full rounded-full border pl-8 pr-3 text-xs transition-colors focus:border-[var(--brand)]"
               style={{
                 backgroundColor: "var(--bg)",
                 borderColor: "var(--border)",
@@ -239,7 +241,8 @@ export function StandingsTable({
         <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
-            className="inline-flex flex-wrap items-center gap-1 rounded-full border p-1"
+            aria-label={lang === "th" ? "ตัวกรองตารางคะแนน" : "Standings view filter"}
+            className="inline-flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full border p-1"
             style={{
               backgroundColor: "var(--bg-secondary)",
               borderColor: "var(--border)",
@@ -254,10 +257,10 @@ export function StandingsTable({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className="rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer"
+                  className="rounded-full px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer"
                   style={
                     active
-                      ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                      ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
                       : { color: "var(--text-secondary)" }
                   }
                 >
@@ -269,7 +272,7 @@ export function StandingsTable({
 
           {/* Matchweek Time-Travel Bar */}
           <div
-            className="flex items-center gap-2.5 rounded-full border px-3 py-1.5"
+            className="flex items-center gap-2 rounded-full border px-3 py-1"
             style={{
               backgroundColor: "var(--bg)",
               borderColor: "var(--border)",
@@ -279,7 +282,7 @@ export function StandingsTable({
               className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums"
               style={{
                 backgroundColor: "var(--brand-soft)",
-                color: "var(--brand)",
+                color: "var(--brand-text)",
               }}
             >
               {lang === "th" ? `สัปดาห์ที่ ${selectedMw}` : `Matchweek ${selectedMw}`}
@@ -289,40 +292,42 @@ export function StandingsTable({
               type="button"
               disabled={selectedMw <= 1}
               onClick={() => onSelectMw(Math.max(1, selectedMw - 1))}
-              aria-label="Previous matchweek"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+              aria-label={lang === "th" ? "สัปดาห์ก่อนหน้า" : "Previous matchweek"}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand-text)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
               style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
             >
-              <ChevronLeft size={14} />
+              <ChevronLeft size={15} />
             </button>
 
-            <input
-              type="range"
-              min={1}
-              max={maxMw}
-              value={selectedMw}
-              onChange={(e) => onSelectMw(Number(e.target.value))}
-              aria-label={t(lang, "home.timeTravel")}
-              className="h-1.5 w-28 cursor-pointer sm:w-40"
-              style={{ accentColor: "var(--brand)" }}
-            />
+            <div className="flex h-11 items-center">
+              <input
+                type="range"
+                min={1}
+                max={maxMw}
+                value={selectedMw}
+                onChange={(e) => onSelectMw(Number(e.target.value))}
+                aria-label={t(lang, "home.timeTravel")}
+                aria-valuetext={lang === "th" ? `สัปดาห์ที่ ${selectedMw} จาก ${maxMw}` : `Matchweek ${selectedMw} of ${maxMw}`}
+                className="w-28 cursor-pointer sm:w-40"
+              />
+            </div>
 
             <button
               type="button"
               disabled={selectedMw >= maxMw}
               onClick={() => onSelectMw(Math.min(maxMw, selectedMw + 1))}
-              aria-label="Next matchweek"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+              aria-label={lang === "th" ? "สัปดาห์ถัดไป" : "Next matchweek"}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand-text)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
               style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
             >
-              <ChevronRight size={14} />
+              <ChevronRight size={15} />
             </button>
 
             {selectedMw < maxMw && (
               <button
                 type="button"
                 onClick={() => onSelectMw(maxMw)}
-                className="text-[11px] font-semibold text-[var(--brand)] hover:underline cursor-pointer"
+                className="px-1 text-xs font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
               >
                 {lang === "th" ? "ล่าสุด" : "Latest"}
               </button>
@@ -380,20 +385,22 @@ export function StandingsTable({
                       {formatInt(row.viewRank)}
                     </td>
                     <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2.5">
+                      <Link
+                        href={`/${row.slug}/`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center gap-2.5 font-semibold text-[var(--text)] hover:text-[var(--brand-text)]"
+                      >
                         {row.logo && (
                           <img
                             src={row.logo}
-                            alt={row.displayName}
+                            alt=""
                             width={22}
                             height={22}
                             className="h-[22px] w-[22px] shrink-0 object-contain"
                           />
                         )}
-                        <span className="font-semibold text-[var(--text)]">
-                          {row.displayName}
-                        </span>
-                      </div>
+                        <span>{row.displayName}</span>
+                      </Link>
                     </td>
                     <td className="px-2.5 py-2.5 text-right text-[var(--text-secondary)]">
                       {formatInt(row.mp)}
@@ -420,9 +427,9 @@ export function StandingsTable({
                           ptsDelta === null
                             ? "var(--text-muted)"
                             : ptsDelta > 0.05
-                              ? "var(--success)"
+                              ? "var(--success-text)"
                               : ptsDelta < -0.05
-                                ? "var(--danger)"
+                                ? "var(--danger-text)"
                                 : "var(--text-secondary)",
                       }}
                     >
@@ -478,32 +485,43 @@ export function StandingsTable({
                         typeof row.rankChange === "number" &&
                         row.rankChange !== 0 ? (
                           <span
-                            className="text-[10px]"
+                            className="text-[11px]"
                             style={{
                               color:
-                                row.rankChange > 0 ? "var(--success)" : "var(--danger)",
+                                row.rankChange > 0 ? "var(--success-text)" : "var(--danger-text)",
                             }}
                           >
-                            {row.rankChange > 0 ? `▲` : `▼`}
+                            <span aria-hidden="true">{row.rankChange > 0 ? `▲` : `▼`}</span>
+                            <span className="sr-only">
+                              {row.rankChange > 0
+                                ? lang === "th"
+                                  ? `ขึ้น ${row.rankChange} อันดับ`
+                                  : `Up ${row.rankChange}`
+                                : lang === "th"
+                                  ? `ลง ${Math.abs(row.rankChange)} อันดับ`
+                                  : `Down ${Math.abs(row.rankChange)}`}
+                            </span>
                           </span>
                         ) : null}
                       </div>
                     </td>
                     <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2.5">
+                      <Link
+                        href={`/${row.slug}/`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center gap-2.5 font-semibold text-[var(--text)] hover:text-[var(--brand-text)]"
+                      >
                         {row.logo && (
                           <img
                             src={row.logo}
-                            alt={row.displayName}
+                            alt=""
                             width={22}
                             height={22}
                             className="h-[22px] w-[22px] shrink-0 object-contain"
                           />
                         )}
-                        <span className="font-semibold text-[var(--text)]">
-                          {row.displayName}
-                        </span>
-                      </div>
+                        <span>{row.displayName}</span>
+                      </Link>
                     </td>
                     <td className="px-2 py-2.5 text-right text-[var(--text-secondary)]">
                       {formatInt(row.mp)}
@@ -524,9 +542,9 @@ export function StandingsTable({
                       style={{
                         color:
                           row.gd > 0
-                            ? "var(--success)"
+                            ? "var(--success-text)"
                             : row.gd < 0
-                              ? "var(--danger)"
+                              ? "var(--danger-text)"
                               : "var(--text-secondary)",
                       }}
                     >
@@ -538,7 +556,7 @@ export function StandingsTable({
                     <td className="px-3 py-2.5">
                       <div className="flex items-center justify-center gap-1">
                         {(row.form || []).slice(-5).map((res, idx) => (
-                          <FormChip key={idx} result={res} />
+                          <FormChip key={`${row.slug}-f-${idx}-${res}`} result={res} />
                         ))}
                       </div>
                     </td>
@@ -548,7 +566,7 @@ export function StandingsTable({
                           {next.opponentLogo && (
                             <img
                               src={next.opponentLogo}
-                              alt={next.opponentShort}
+                              alt=""
                               width={18}
                               height={18}
                               className="h-[18px] w-[18px] object-contain"
@@ -558,7 +576,7 @@ export function StandingsTable({
                             {next.opponentShort}
                           </span>
                           <span
-                            className="rounded px-1 py-0.5 text-[10px] font-bold"
+                            className="rounded px-1 py-0.5 text-[11px] font-bold"
                             style={{
                               backgroundColor:
                                 next.venue === "H"
@@ -566,8 +584,8 @@ export function StandingsTable({
                                   : "var(--bg-secondary)",
                               color:
                                 next.venue === "H"
-                                  ? "var(--brand)"
-                                  : "var(--text-muted)",
+                                  ? "var(--brand-text)"
+                                  : "var(--text-secondary)",
                             }}
                           >
                             {next.venue}
@@ -591,19 +609,19 @@ export function StandingsTable({
         style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
       >
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[#2563eb]" />
+          <span className="h-2.5 w-2.5 rounded-xs" style={{ backgroundColor: "var(--zone-ucl)" }} />
           {t(lang, "home.zoneUcl")} (1–4)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[#d97706]" />
+          <span className="h-2.5 w-2.5 rounded-xs" style={{ backgroundColor: "var(--zone-uel)" }} />
           {t(lang, "home.zoneUel")} (5–6)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[#10b981]" />
+          <span className="h-2.5 w-2.5 rounded-xs" style={{ backgroundColor: "var(--zone-uecl)" }} />
           {t(lang, "home.zoneUecl")} (7)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[#dc2626]" />
+          <span className="h-2.5 w-2.5 rounded-xs" style={{ backgroundColor: "var(--zone-rel)" }} />
           {t(lang, "home.zoneRel")} (18–20)
         </span>
       </div>

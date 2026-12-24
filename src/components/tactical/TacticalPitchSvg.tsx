@@ -791,11 +791,33 @@ export function TacticalPitchSvg({
     const ringColor = side === "home" ? "#ffffff" : "#e2e8f0";
     const isLightKit = fill.toLowerCase() === "#f8fafc" || fill.toLowerCase() === "#ffffff";
 
+    const handlePlayerKeyDown = (e: React.KeyboardEvent<SVGGElement>) => {
+      if (isPlaying) return;
+      const step = e.shiftKey ? 5 : 1.5;
+      let dx = 0;
+      let dy = 0;
+      if (e.key === "ArrowLeft") dx = -step;
+      else if (e.key === "ArrowRight") dx = step;
+      else if (e.key === "ArrowUp") dy = -step;
+      else if (e.key === "ArrowDown") dy = step;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      onStartDrag();
+      const nx = Math.max(2, Math.min(98, token.x + (isHoriz ? dx : -dy)));
+      const ny = Math.max(2, Math.min(98, token.y + (isHoriz ? dy : dx)));
+      onMovePlayer(side, token.id, Number(nx.toFixed(2)), Number(ny.toFixed(2)));
+    };
+
     return (
       <g
         key={token.id}
+        role="button"
+        tabIndex={0}
+        aria-label={`${token.name} #${token.number} (${token.role}) at ${Math.round(token.x)}, ${Math.round(token.y)}. Use arrow keys to move.`}
         transform={`translate(${pos.x.toFixed(1)}, ${pos.y.toFixed(1)})`}
         onPointerDown={(e) => startPlayerDrag(e, side, token.id)}
+        onKeyDown={handlePlayerKeyDown}
         style={{
           cursor: activeTool === "select" && !isPlaying ? "grab" : "default",
           userSelect: "none",
@@ -827,6 +849,7 @@ export function TacticalPitchSvg({
         {/* Jersey Number */}
         {showNumbers && (
           <text
+            aria-hidden="true"
             x={0}
             y={0.5}
             fill={numColor}
@@ -842,7 +865,7 @@ export function TacticalPitchSvg({
 
         {/* Position / Role Mini-Badge */}
         {showPositions && (
-          <g transform={`translate(${radius * 0.72}, ${-radius * 0.72})`}>
+          <g aria-hidden="true" transform={`translate(${radius * 0.72}, ${-radius * 0.72})`}>
             <rect
               x={-13}
               y={-7.5}
@@ -871,7 +894,7 @@ export function TacticalPitchSvg({
 
         {/* Player Name Pill */}
         {showNames && (
-          <g transform={`translate(0, ${radius + 11})`}>
+          <g aria-hidden="true" transform={`translate(0, ${radius + 11})`}>
             <rect
               x={-Math.max(28, token.name.length * 3.5 + 10)}
               y={-8.5}
@@ -905,10 +928,32 @@ export function TacticalPitchSvg({
     const pos = toSvg(ball.x, ball.y);
     const r = 10.5 * Math.max(0.85, Math.min(1.25, tokenSize));
 
+    const handleBallKeyDown = (e: React.KeyboardEvent<SVGGElement>) => {
+      if (isPlaying) return;
+      const step = e.shiftKey ? 5 : 1.5;
+      let dx = 0;
+      let dy = 0;
+      if (e.key === "ArrowLeft") dx = -step;
+      else if (e.key === "ArrowRight") dx = step;
+      else if (e.key === "ArrowUp") dy = -step;
+      else if (e.key === "ArrowDown") dy = step;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      onStartDrag();
+      const nx = Math.max(2, Math.min(98, ball.x + (isHoriz ? dx : -dy)));
+      const ny = Math.max(2, Math.min(98, ball.y + (isHoriz ? dy : dx)));
+      onMoveBall(Number(nx.toFixed(2)), Number(ny.toFixed(2)), true);
+    };
+
     return (
       <g
+        role="button"
+        tabIndex={0}
+        aria-label={`Ball at ${Math.round(ball.x)}, ${Math.round(ball.y)}. Use arrow keys to move.`}
         transform={`translate(${pos.x.toFixed(1)}, ${pos.y.toFixed(1)})`}
         onPointerDown={startBallDrag}
+        onKeyDown={handleBallKeyDown}
         style={{
           cursor:
             (activeTool === "select" || activeTool === "ball") && !isPlaying

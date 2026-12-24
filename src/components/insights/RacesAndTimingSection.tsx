@@ -230,7 +230,7 @@ export function RacesAndTimingSection({
                   className="rounded-md px-2.5 py-1 cursor-pointer"
                   style={
                     raceBand === b.id
-                      ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                      ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                       : { color: "var(--text-muted)" }
                   }
                 >
@@ -376,7 +376,7 @@ export function RacesAndTimingSection({
                       className="rounded-md px-2.5 py-1 cursor-pointer"
                       style={
                         luckMode === m.id
-                          ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                          ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                           : { color: "var(--text-muted)" }
                       }
                     >
@@ -395,8 +395,8 @@ export function RacesAndTimingSection({
                   }}
                 >
                   {lang === "th"
-                    ? "หมายเหตุ: ข้อมูล Understat xG สำหรับฤดูกาล 2026-27 ยังไม่เปิดให้ดึง (แสดง '—' โดยไม่เมคตัวเลข) — กราฟจะอัปเดตอัตโนมัติทันทีที่ Understat พร้อมใช้งาน"
-                    : "Note: Understat xG is currently unavailable for 2026-27 (displaying '—' with zero fabricated values). Diverging bars populate automatically once Understat syncs."}
+                    ? "หมายเหตุ: ข้อมูล xG สำหรับฤดูกาลนี้ยังไม่ครบถ้วน (แสดง '—' โดยไม่เมคตัวเลข) — กราฟจะอัปเดตอัตโนมัติเมื่อข้อมูลพร้อมใช้งาน"
+                    : "Note: xG data is currently unavailable for this season (displaying '—' with zero fabricated values). Diverging bars populate automatically once synced."}
                 </div>
               )}
               <svg
@@ -585,11 +585,11 @@ export function RacesAndTimingSection({
           {/* 1st vs 2nd Half Split Bar */}
           <div className="mb-5">
             <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
-              <span className="text-[var(--info)]">
+              <span className="text-[var(--info-text)]">
                 {lang === "th" ? "ครึ่งแรก (0–45')" : "1st Half (0–45')"}:{" "}
                 {formatInt(timingSummary.firstHalf)} ({formatPercent(timingSummary.firstHalfPct)})
               </span>
-              <span className="text-[var(--brand)]">
+              <span className="text-[var(--brand-text)]">
                 {lang === "th" ? "ครึ่งหลัง (46–90+')" : "2nd Half (46–90+')"}:{" "}
                 {formatInt(timingSummary.secondHalf)} ({formatPercent(timingSummary.secondHalfPct)})
               </span>
@@ -598,13 +598,13 @@ export function RacesAndTimingSection({
               <div
                 style={{
                   width: `${timingSummary.firstHalfPct}%`,
-                  backgroundColor: "var(--info)",
+                  backgroundColor: "var(--info-fill)",
                 }}
               />
               <div
                 style={{
                   width: `${timingSummary.secondHalfPct}%`,
-                  backgroundColor: "var(--brand)",
+                  backgroundColor: "var(--brand-fill)",
                 }}
               />
             </div>
@@ -666,7 +666,7 @@ export function RacesAndTimingSection({
                   borderColor: "var(--border)",
                 }}
               >
-                <div className="mb-2 text-xs font-bold text-[var(--info)]">
+                <div className="mb-2 text-xs font-bold text-[var(--info-text)]">
                   {lang === "th" ? "⚡ ออกสตาร์ตไว (0–15')" : "⚡ Fast Starters (0–15')"}
                 </div>
                 <div className="space-y-1 text-xs">
@@ -675,7 +675,7 @@ export function RacesAndTimingSection({
                       <span className="truncate text-[var(--text)]">
                         {lang === "th" && c.nameTh ? c.nameTh : c.name}
                       </span>
-                      <span className="font-bold tabular-nums text-[var(--info)]">
+                      <span className="font-bold tabular-nums text-[var(--info-text)]">
                         {formatInt(c.buckets["0-15"])}
                       </span>
                     </div>
@@ -690,7 +690,7 @@ export function RacesAndTimingSection({
                   borderColor: "var(--border)",
                 }}
               >
-                <div className="mb-2 text-xs font-bold text-[var(--brand)]">
+                <div className="mb-2 text-xs font-bold text-[var(--brand-text)]">
                   {lang === "th" ? "🔥 นักฆ่าช่วงทดเจ็บ (76–90+')" : "🔥 Late Surgeons (76–90+')"}
                 </div>
                 <div className="space-y-1 text-xs">
@@ -699,7 +699,7 @@ export function RacesAndTimingSection({
                       <span className="truncate text-[var(--text)]">
                         {lang === "th" && c.nameTh ? c.nameTh : c.name}
                       </span>
-                      <span className="font-bold tabular-nums text-[var(--brand)]">
+                      <span className="font-bold tabular-nums text-[var(--brand-text)]">
                         {formatInt(c.buckets["76-90+"])}
                       </span>
                     </div>
@@ -751,9 +751,9 @@ export function RacesAndTimingSection({
               className="card-surface p-4"
               style={{ borderTop: `3px solid ${card.accent}` }}
             >
-              <h4 className="mb-3 font-display text-sm font-bold text-[var(--text)]">
+              <h3 className="mb-3 font-display text-sm font-bold text-[var(--text)]">
                 {lang === "th" ? card.titleTh : card.titleEn}
-              </h4>
+              </h3>
               <div className="space-y-2 text-xs">
                 {card.items.map((item, idx) => (
                   <div
@@ -767,13 +767,13 @@ export function RacesAndTimingSection({
                       {item.logo && (
                         <img
                           src={item.logo}
-                          alt={item.name}
+                          alt=""
                           className="h-4 w-4 shrink-0 object-contain"
                         />
                       )}
                       <Link
                         href={`/${item.slug}/`}
-                        className="truncate font-medium text-[var(--text)] hover:text-[var(--brand)]"
+                        className="truncate font-medium text-[var(--text)] hover:text-[var(--brand-text)]"
                       >
                         {lang === "th" && item.nameTh ? item.nameTh : item.name}
                       </Link>
@@ -795,15 +795,15 @@ export function RacesAndTimingSection({
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Hottest */}
           <div className="card-surface p-4">
-            <h4 className="mb-3 font-display text-base font-bold text-[var(--success)]">
+            <h3 className="mb-3 font-display text-base font-bold text-[var(--success-text)]">
               {lang === "th" ? "🔥 สโมสรฟอร์มร้อนแรงที่สุด (5 นัด)" : "🔥 Hottest Clubs (Last 5)"}
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               {hottest.map((c) => (
                 <div key={c.slug} className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     {c.logo && (
-                      <img src={c.logo} alt={c.name} className="h-4 w-4 object-contain" />
+                      <img src={c.logo} alt="" className="h-4 w-4 object-contain" />
                     )}
                     <span className="truncate font-semibold text-[var(--text)]">
                       {lang === "th" && c.nameTh ? c.nameTh : c.name}
@@ -818,17 +818,17 @@ export function RacesAndTimingSection({
                           style={{
                             backgroundColor:
                               r === "W"
-                                ? "var(--success)"
+                                ? "var(--success-fill)"
                                 : r === "D"
-                                  ? "var(--warning)"
-                                  : "var(--danger)",
+                                  ? "var(--warning-fill)"
+                                  : "var(--danger-fill)",
                           }}
                         >
                           {r}
                         </span>
                       ))}
                     </div>
-                    <span className="w-11 text-right font-bold tabular-nums text-[var(--success)]">
+                    <span className="w-11 text-right font-bold tabular-nums text-[var(--success-text)]">
                       {formatInt(c.last5Pts)} pts
                     </span>
                   </div>
@@ -839,15 +839,15 @@ export function RacesAndTimingSection({
 
           {/* Coldest */}
           <div className="card-surface p-4">
-            <h4 className="mb-3 font-display text-base font-bold text-[var(--danger)]">
+            <h3 className="mb-3 font-display text-base font-bold text-[var(--danger-text)]">
               {lang === "th" ? "❄️ สโมสรฟอร์มฝืดที่สุด (5 นัด)" : "❄️ Coldest Clubs (Last 5)"}
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               {coldest.map((c) => (
                 <div key={c.slug} className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     {c.logo && (
-                      <img src={c.logo} alt={c.name} className="h-4 w-4 object-contain" />
+                      <img src={c.logo} alt="" className="h-4 w-4 object-contain" />
                     )}
                     <span className="truncate font-semibold text-[var(--text)]">
                       {lang === "th" && c.nameTh ? c.nameTh : c.name}
@@ -862,17 +862,17 @@ export function RacesAndTimingSection({
                           style={{
                             backgroundColor:
                               r === "W"
-                                ? "var(--success)"
+                                ? "var(--success-fill)"
                                 : r === "D"
-                                  ? "var(--warning)"
-                                  : "var(--danger)",
+                                  ? "var(--warning-fill)"
+                                  : "var(--danger-fill)",
                           }}
                         >
                           {r}
                         </span>
                       ))}
                     </div>
-                    <span className="w-11 text-right font-bold tabular-nums text-[var(--danger)]">
+                    <span className="w-11 text-right font-bold tabular-nums text-[var(--danger-text)]">
                       {formatInt(c.last5Pts)} pts
                     </span>
                   </div>
@@ -883,15 +883,15 @@ export function RacesAndTimingSection({
 
           {/* Active Streaks */}
           <div className="card-surface p-4">
-            <h4 className="mb-3 font-display text-base font-bold text-[var(--text)]">
+            <h3 className="mb-3 font-display text-base font-bold text-[var(--text)]">
               {lang === "th" ? "📈 สถิติต่อเนื่องปัจจุบัน" : "📈 Active Streaks"}
-            </h4>
+            </h3>
             <div className="space-y-2 text-xs">
               {activeStreaks.map((c) => (
                 <div key={c.slug} className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     {c.logo && (
-                      <img src={c.logo} alt={c.name} className="h-4 w-4 object-contain" />
+                      <img src={c.logo} alt="" className="h-4 w-4 object-contain" />
                     )}
                     <span className="truncate font-semibold text-[var(--text)]">
                       {lang === "th" && c.nameTh ? c.nameTh : c.name}

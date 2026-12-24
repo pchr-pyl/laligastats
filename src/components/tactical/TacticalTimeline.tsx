@@ -93,8 +93,16 @@ export function TacticalTimeline({
                 ? "เล่นแอนิเมชัน (Space)"
                 : "Play animation (Space)"
             }
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-white transition-opacity disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-            style={{ backgroundColor: "var(--tb-accent)" }}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-white transition-opacity cursor-pointer disabled:cursor-not-allowed"
+            style={
+              scenes.length < 2
+                ? {
+                    backgroundColor: "var(--tb-input)",
+                    color: "var(--text-secondary)",
+                    border: "1px solid var(--tb-border)",
+                  }
+                : { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
+            }
           >
             {isPlaying ? <Pause size={14} /> : <Play size={14} />}
             <span>
@@ -227,12 +235,13 @@ export function TacticalTimeline({
             type="text"
             value={activeScene?.note ?? ""}
             onChange={(e) => setSceneNote(e.target.value)}
+            aria-label={lang === "th" ? "โน้ตโค้ชสำหรับซีนนี้" : "Coaching note for this scene"}
             placeholder={
               lang === "th"
                 ? "จดคำอธิบายแท็กติกสำหรับซีนนี้..."
                 : "Add coaching note for this scene..."
             }
-            className="h-8 w-full rounded-lg border px-2.5 text-xs outline-none"
+            className="h-8 w-full rounded-lg border px-2.5 text-xs"
             style={{
               backgroundColor: "var(--tb-input)",
               borderColor: "var(--tb-border)",
@@ -310,27 +319,30 @@ export function TacticalTimeline({
                   <button
                     type="button"
                     onClick={() => startRename(idx, scene.name)}
+                    aria-label={lang === "th" ? "เปลี่ยนชื่อซีน" : "Rename scene"}
                     title={lang === "th" ? "เปลี่ยนชื่อซีน" : "Rename scene"}
-                    className="rounded p-0.5 hover:bg-[var(--tb-hover)] text-[var(--text-muted)] cursor-pointer"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded hover:bg-[var(--tb-hover)] text-[var(--text-secondary)] cursor-pointer"
                   >
-                    <Pencil size={11} />
+                    <Pencil size={12} />
                   </button>
                   <button
                     type="button"
                     onClick={() => duplicateScene(idx)}
+                    aria-label={lang === "th" ? "ทำสำเนาซีน" : "Duplicate scene"}
                     title={lang === "th" ? "ทำสำเนาซีน" : "Duplicate scene"}
-                    className="rounded p-0.5 hover:bg-[var(--tb-hover)] text-[var(--text-muted)] cursor-pointer"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded hover:bg-[var(--tb-hover)] text-[var(--text-secondary)] cursor-pointer"
                   >
-                    <Copy size={11} />
+                    <Copy size={12} />
                   </button>
                   {scenes.length > 1 && (
                     <button
                       type="button"
                       onClick={() => deleteScene(idx)}
+                      aria-label={lang === "th" ? "ลบซีน" : "Delete scene"}
                       title={lang === "th" ? "ลบซีน" : "Delete scene"}
-                      className="rounded p-0.5 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] text-[var(--text-muted)] cursor-pointer"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded hover:bg-[var(--danger-soft)] hover:text-[var(--danger-text)] text-[var(--text-secondary)] cursor-pointer"
                     >
-                      <Trash2 size={11} />
+                      <Trash2 size={12} />
                     </button>
                   )}
                 </div>

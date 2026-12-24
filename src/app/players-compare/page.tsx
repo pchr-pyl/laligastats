@@ -288,7 +288,7 @@ export default function PlayersComparePage() {
             </h2>
             <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
               {p.clubLogo && (
-                <img src={p.clubLogo} alt={p.clubName} className="h-4 w-4 object-contain" />
+                <img src={p.clubLogo} alt="" className="h-4 w-4 object-contain" />
               )}
               <span>{lang === "th" && p.clubNameTh ? p.clubNameTh : p.clubName}</span>
             </div>
@@ -349,7 +349,7 @@ export default function PlayersComparePage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
       {/* Controls Header */}
       <section className="card-surface mb-6 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -383,8 +383,8 @@ export default function PlayersComparePage() {
                     className="rounded-md px-2.5 py-1 cursor-pointer tabular-nums"
                     style={
                       active
-                        ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
-                        : { color: "var(--text-muted)" }
+                        ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
+                        : { color: "var(--text-secondary)" }
                     }
                   >
                     {s.slice(2, 4)}/{s.slice(7, 9)}
@@ -407,8 +407,8 @@ export default function PlayersComparePage() {
                 className="rounded-md px-3 py-1 cursor-pointer"
                 style={
                   per90Mode
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
-                    : { color: "var(--text-muted)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
+                    : { color: "var(--text-secondary)" }
                 }
               >
                 {lang === "th" ? "ต่อ 90 นาที" : "Per 90"}
@@ -419,8 +419,8 @@ export default function PlayersComparePage() {
                 className="rounded-md px-3 py-1 cursor-pointer"
                 style={
                   !per90Mode
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
-                    : { color: "var(--text-muted)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
+                    : { color: "var(--text-secondary)" }
                 }
               >
                 {lang === "th" ? "รวมทั้งฤดูกาล" : "Season Totals"}
@@ -604,7 +604,7 @@ export default function PlayersComparePage() {
             style={{
               backgroundColor: "var(--info-soft)",
               borderColor: "var(--info)",
-              color: "var(--info)",
+              color: "var(--info-text)",
             }}
           >
             {lang === "th"
@@ -639,14 +639,14 @@ export default function PlayersComparePage() {
             <div className="lg:col-span-4 card-surface flex flex-col justify-between p-4 sm:p-5">
               <div>
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span style={{ color: COLOR_A }}>
-                    {formatInt(edgeStats.winsA)} {lang === "th" ? "แกน" : "axes"}
+                  <span style={{ color: "var(--brand-text)" }}>
+                    {formatInt(edgeStats.winsA)} {lang === "th" ? "แกน" : edgeStats.winsA === 1 ? "axis" : "axes"}
                   </span>
                   <span className="uppercase tracking-wider text-[var(--text-muted)]">
                     {lang === "th" ? "ความได้เปรียบโปรไฟล์" : "Profile Edge"}
                   </span>
-                  <span style={{ color: COLOR_B }}>
-                    {formatInt(edgeStats.winsB)} {lang === "th" ? "แกน" : "axes"}
+                  <span style={{ color: "var(--info-text)" }}>
+                    {formatInt(edgeStats.winsB)} {lang === "th" ? "แกน" : edgeStats.winsB === 1 ? "axis" : "axes"}
                   </span>
                 </div>
                 <div className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
@@ -692,9 +692,9 @@ export default function PlayersComparePage() {
             </div>
           </div>
 
-          {/* 6 Headline Comparisons */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {[
+          {/* Headline Comparisons (hide cards where both sides are missing '—') */}
+          {(() => {
+            const items = [
               {
                 labelEn: per90Mode ? "Goals / 90" : "Goals",
                 labelTh: per90Mode ? "ประตู / 90" : "ประตู",
@@ -742,23 +742,37 @@ export default function PlayersComparePage() {
                 b: formatDecimal(profileB.player.per90.keyPasses),
                 aBetter: profileA.player.per90.keyPasses > profileB.player.per90.keyPasses,
               },
-            ].map((item) => (
-              <div key={item.labelEn} className="card-surface p-3.5 text-center">
-                <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-                  {lang === "th" ? item.labelTh : item.labelEn}
-                </div>
-                <div className="mt-2 flex items-baseline justify-center gap-2 font-display text-lg font-bold tabular-nums">
-                  <span style={{ color: COLOR_A, opacity: item.aBetter ? 1 : 0.65 }}>
-                    {item.a}
-                  </span>
-                  <span className="text-xs font-normal text-[var(--text-disabled)]">vs</span>
-                  <span style={{ color: COLOR_B, opacity: item.aBetter ? 0.65 : 1 }}>
-                    {item.b}
-                  </span>
-                </div>
+            ].filter((item) => !(item.a === "—" && item.b === "—"));
+            if (items.length === 0) return null;
+            const gridCols =
+              items.length <= 3
+                ? "grid-cols-1 sm:grid-cols-3"
+                : items.length === 4
+                  ? "grid-cols-2 lg:grid-cols-4"
+                  : items.length === 5
+                    ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+                    : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
+            return (
+              <div className={`grid gap-3 ${gridCols}`}>
+                {items.map((item) => (
+                  <div key={item.labelEn} className="card-surface p-3.5 text-center">
+                    <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+                      {lang === "th" ? item.labelTh : item.labelEn}
+                    </div>
+                    <div className="mt-2 flex items-baseline justify-center gap-2 font-display text-lg font-bold tabular-nums">
+                      <span style={{ color: "var(--brand-text)", opacity: item.aBetter ? 1 : 0.72 }}>
+                        {item.a}
+                      </span>
+                      <span className="text-xs font-normal text-[var(--text-muted)]">vs</span>
+                      <span style={{ color: "var(--info-text)", opacity: item.aBetter ? 0.72 : 1 }}>
+                        {item.b}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            );
+          })()}
 
           {/* 10-Axis Radar / Dual Pizza Chart */}
           <PlayerRadarChart
@@ -787,6 +801,6 @@ export default function PlayersComparePage() {
           />
         </div>
       )}
-    </main>
+    </div>
   );
 }
