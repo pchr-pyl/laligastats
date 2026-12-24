@@ -1,0 +1,76 @@
+{
+  "match": [
+    {
+      "matchInfo": {
+        "id": "8fpianwlbsuud7l6iltqyge8k",
+        "date": "2026-12-20Z",
+        "time": "20:00:00Z",
+        "lastUpdated": "2026-12-20T21:51:48Z",
+        "competition": {
+          "id": "34pl8szyvrbwcmfkuocjm3r6t",
+          "name": "Primera División"
+        },
+        "contestant": [
+          {
+            "id": "1r541mega6d838hi0p44sv0h2",
+            "name": "Deportivo de A Coruña",
+            "shortName": "Deportivo",
+            "code": "DEP",
+            "position": "home"
+          },
+          {
+            "id": "3kq9cckrnlogidldtdie2fkbl",
+            "name": "Real Madrid",
+            "shortName": "Real Madrid",
+            "code": "RMA",
+            "position": "away"
+          }
+        ],
+        "tournamentCalendar": {
+          "id": "830epggffy1nfkfyrtpqdwhlg"
+        },
+        "venue": {
+          "longName": "Estadio Abanca-Riazor"
+        }
+      },
+      "liveData": {
+        "matchDetails": {
+          "matchStatus": "Played",
+          "periodId": 14,
+          "scores": {
+            "ft": {
+              "home": 0,
+              "away": 3
+            },
+            "total": {
+              "home": 0,
+              "away": 3
+            }
+          }
+        },
+        "card": [
+          {
+            "type": "YC",
+            "contestantId": "3kq9cckrnlogidldtdie2fkbl"
+          },
+          {
+            "type": "YC",
+            "contestantId": "1r541mega6d838hi0p44sv0h2"
+          },
+          {
+            "type": "YC",
+            "contestantId": "3kq9cckrnlogidldtdie2fkbl"
+          },
+          {
+            "type": "YC",
+            "contestantId": "1r541mega6d838hi0p44sv0h2"
+          },
+          {
+            "type": "YC",
+            "contestantId": "1r541mega6d838hi0p44sv0h2"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/lib/i18n";
 import React, { useEffect, useMemo, useState } from "react";
 import { Calendar, Clock, Filter, MapPin, Search, Users } from "lucide-react";
 import { useClubDossier } from "@/components/ClubShell";
@@ -499,6 +500,12 @@ export function MatchesClient() {
                         {m.status === "postponed"
                           ? tr(lang, "PPD", "เลื่อน")
                           : formatBkkTime(m.timeBkk)}
+                      </div>
+                    )}
+                    {isPlayed && m.fotmobXg && (
+                      <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
+                        {t(lang, "match.fotmobXg")}<br />
+                        {formatDecimal(m.venue === "A" ? m.fotmobXg.away : m.fotmobXg.home)} – {formatDecimal(m.venue === "A" ? m.fotmobXg.home : m.fotmobXg.away)}
                       </div>
                     )}
                     {(typeof m.xg === "number" || typeof m.xga === "number") && (

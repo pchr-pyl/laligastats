@@ -1,9 +1,10 @@
 "use client";
 
+import { t } from "@/lib/i18n";
 import React, { useMemo } from "react";
 import { Calendar, Clock, Sparkles } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import { formatBkkTime, formatDateShort, formatInt } from "@/lib/format";
+import { formatBkkTime, formatDateShort, formatDecimal, formatInt } from "@/lib/format";
 import type {
   ClubInfo,
   LeagueMatchweekData,
@@ -144,6 +145,12 @@ function MatchRowCard({
           )}
         </div>
       </div>
+
+      {isPlayed && match.fotmobXg && (
+        <span className="col-span-3 row-start-2 text-center text-[11px] tabular-nums text-[var(--text-secondary)]">
+          {t(lang, "match.fotmobXg")} {formatDecimal(match.fotmobXg.home)} – {formatDecimal(match.fotmobXg.away)}
+        </span>
+      )}
 
       {/* Away Side */}
       <div className="flex min-w-0 items-center justify-start gap-2">

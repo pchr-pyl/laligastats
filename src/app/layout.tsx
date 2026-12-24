@@ -3,7 +3,7 @@ import { IBM_Plex_Sans_Thai_Looped, Sarabun, Trirong } from "next/font/google";
 import "./globals.css";
 import { ThemeSync } from "@/components/ThemeSync";
 import { PageTracker } from "@/components/PageTracker";
-import { Navbar } from "@/components/Navbar";
+import { Navbar, SisterLeagueFooterLink } from "@/components/Navbar";
 import { FeedbackModal } from "@/components/FeedbackModal";
 import {
   BASE_OG,
@@ -150,7 +150,13 @@ export default function RootLayout({
             <span className="font-display font-semibold text-[var(--text-secondary)]">
               La Liga Stats — Spanish La Liga Club Analytics
             </span>
-            <span>EN / ไทย • Spanish Football Analytics Archive</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <SisterLeagueFooterLink />
+              <span aria-hidden="true" className="hidden sm:inline">
+                •
+              </span>
+              <span>EN / ไทย • Spanish Football Analytics Archive</span>
+            </div>
           </div>
         </footer>
         <FeedbackModal />

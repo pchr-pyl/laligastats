@@ -114,10 +114,11 @@ def _parse_int(val: Any) -> int | None:
         return None
     if isinstance(val, int) and not isinstance(val, bool):
         return val
+    raw_str = re.sub(r"\s*\([^)]*\)", "", str(val)).strip()
     s = re.sub(
         r"[^\d\-]",
         "",
-        str(val).split("-")[0] if re.match(r"^\d+-\d+$", str(val).strip()) else str(val),
+        raw_str.split("-")[0] if re.match(r"^\d+-\d+$", raw_str) else raw_str,
     )
     try:
         return int(s) if s else None
@@ -1006,6 +1007,13 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         entry = json.loads(path.read_text(encoding="utf-8"))
         report = entry["report"]
         europe_reports[(entry["clubSlug"], report["date"], entry["opponentFbrefId"])] = report
+    copa_reports: dict[tuple[str, str, str], dict[str, Any]] = {}
+    copa_dir = RAW_DIR / LATEST_SEASON / "copa-matches"
+    if copa_dir.exists():
+        for path in sorted(copa_dir.glob("*.json")):
+            entry = json.loads(path.read_text(encoding="utf-8"))
+            report = entry["report"]
+            copa_reports[(entry["clubSlug"], report["date"], entry["opponentFbrefId"])] = report
 
     for c in clubs:
         slug = c["slug"]
@@ -1041,7 +1049,12 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                     ven = "H" if ven_raw.startswith("h") else ("A" if ven_raw.startswith("a") else "N")
                     report = (
                         europe_reports.get((slug, sm.get("date"), opp_o.get("fbrefId")))
-                        if comp_grp == "europe" else None
+                        if comp_grp == "europe"
+                        else (
+                            copa_reports.get((slug, sm.get("date"), opp_o.get("fbrefId")))
+                            if comp_grp == "copa_del_rey"
+                            else None
+                        )
                     )
                     played = sm.get("played")
                     if report:
@@ -1080,12 +1093,14 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         club_stats = {stat["key"]: stat for stat in report["stats"]}
                         em_row.update(
                             id=report["id"], timeBkk=report["timeBkk"],
+                            round=report.get("round") or em_row["round"],
                             opponentSlug=report[opp_side]["slug"], opponentName=report[opp_side]["name"],
                             opponentNameTh=report[opp_side]["nameTh"], opponentLogo=report[opp_side].get("logo"),
                             xg=report[club_side]["xg"], xga=report[opp_side]["xg"],
                             formation=report[club_side]["formation"],
-                            possession=club_stats["possession"][club_side],
-                            shots=club_stats["shots"][club_side], shotsAgainst=club_stats["shots"][opp_side],
+                            possession=club_stats["possession"][club_side] if "possession" in club_stats else em_row["possession"],
+                            shots=club_stats["shots"][club_side] if "shots" in club_stats else None,
+                            shotsAgainst=club_stats["shots"][opp_side] if "shots" in club_stats else None,
                             hasDetail=True,
                         )
                     extra_comp_matches_2627.append(em_row)
@@ -1575,6 +1590,8 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     match_dir = PUBLIC_DATA_DIR / "match"
     match_dir.mkdir(parents=True, exist_ok=True)
     for report in europe_reports.values():
+        write_json(match_dir / f"{report['id']}.json", report)
+    for report in copa_reports.values():
         write_json(match_dir / f"{report['id']}.json", report)
     for f in played_latest:
         mid = f["id"]

@@ -1,3 +1,4 @@
+import type { ClubDossierData } from "./types";
 import fs from "fs";
 import path from "path";
 
@@ -75,4 +76,16 @@ export function getStaticClubSlugs(): string[] {
   }
 
   return Array.from(slugSet).sort((a, b) => a.localeCompare(b));
+}
+
+/** Match the empty states in ManagersClient and SquadClient at export time. */
+export function hasClubRecords(slug: string, section: "managers" | "squad"): boolean {
+  if (!/^[a-z0-9-]+$/.test(slug)) return false;
+  const file = path.join(process.cwd(), "public", "data", "club", slug + ".json");
+  const dossier: ClubDossierData = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (section === "managers") return dossier.managers.length > 0;
+  if (dossier.wages?.players?.length) return true;
+  return Array.isArray(dossier.squad)
+    ? dossier.squad.length > 0
+    : Object.values(dossier.squad).some((players) => players.length > 0);
 }
