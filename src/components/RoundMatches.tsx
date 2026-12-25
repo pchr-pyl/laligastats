@@ -3,7 +3,12 @@
 import React, { useMemo } from "react";
 import { Calendar, Clock, Sparkles } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import { formatBkkTime, formatDateShort, formatInt } from "@/lib/format";
+import {
+  formatBkkDate,
+  formatBkkTime,
+  formatInt,
+  resolveKickoffDate,
+} from "@/lib/format";
 import type {
   ClubInfo,
   LeagueMatchweekData,
@@ -15,6 +20,7 @@ export interface RoundMatchesProps {
   selectedMw: number;
   clubsMap?: Record<string, ClubInfo>;
   onSelectMatch: (matchId: string, matchIds: string[]) => void;
+  mode?: "both" | "results" | "fixtures";
 }
 
 function getMatchesForMw(
@@ -28,16 +34,27 @@ function getMatchesForMw(
   return (data.fixtures || []).filter((m) => m.matchweek === mw);
 }
 
+function isMatchPlayed(m: RoundMatchSummary): boolean {
+  return m.status === "played" && m.homeGoals !== null && m.awayGoals !== null;
+}
+
+function kickoffSortKey(m: RoundMatchSummary): number {
+  const d = resolveKickoffDate(m.date, m.timeUtc, m.timeBkk);
+  return d ? d.getTime() : 0;
+}
+
 function MatchRowCard({
   match,
   clubsMap,
   lang,
   onClick,
+  showMwBadge = false,
 }: {
   match: RoundMatchSummary;
   clubsMap: Record<string, ClubInfo>;
   lang: "en" | "th";
   onClick: () => void;
+  showMwBadge?: boolean;
 }) {
   const homeClub = clubsMap[match.homeSlug];
   const awayClub = clubsMap[match.awaySlug];
@@ -52,13 +69,22 @@ function MatchRowCard({
   const homeLogo = match.homeLogo || homeClub?.logo;
   const awayLogo = match.awayLogo || awayClub?.logo;
 
-  const isPlayed =
-    match.status === "played" &&
-    match.homeGoals !== null &&
-    match.awayGoals !== null;
+  const isPlayed = isMatchPlayed(match);
   const homeWon = isPlayed && (match.homeGoals ?? 0) > (match.awayGoals ?? 0);
   const awayWon = isPlayed && (match.awayGoals ?? 0) > (match.homeGoals ?? 0);
   const clickable = match.hasDetail === true;
+
+  const bkkDateLabel = formatBkkDate(
+    match.date,
+    lang,
+    match.timeUtc,
+    match.timeBkk
+  );
+  const bkkTimeLabel = match.timeBkk
+    ? formatBkkTime(match.timeBkk)
+    : match.timeUtc
+      ? formatBkkTime(`${match.timeUtc} UTC`)
+      : null;
 
   return (
     <button
@@ -72,7 +98,7 @@ function MatchRowCard({
             : "No detailed report for this match"
       }
       onClick={onClick}
-      className={`grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all ${
+      className={`grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all sm:gap-2.5 sm:px-3 sm:py-2.5 ${
         clickable
           ? "group hover:border-[var(--brand)] hover:shadow-xs cursor-pointer"
           : "cursor-default"
@@ -83,7 +109,7 @@ function MatchRowCard({
       }}
     >
       {/* Home Side */}
-      <div className="flex min-w-0 items-center justify-end gap-2">
+      <div className="flex min-w-0 items-center justify-end gap-1.5 sm:gap-2">
         <span
           className={`truncate text-right text-xs ${
             homeWon
@@ -108,7 +134,7 @@ function MatchRowCard({
       <div className="flex flex-col items-center">
         {isPlayed ? (
           <span
-            className="inline-flex min-w-[54px] items-center justify-center rounded-lg border px-2 py-0.5 font-display text-sm font-bold tabular-nums text-[var(--text)] transition-colors group-hover:border-[var(--brand)] group-hover:text-[var(--brand)]"
+            className="inline-flex min-w-[52px] items-center justify-center rounded-lg border px-2 py-0.5 font-display text-sm font-bold tabular-nums text-[var(--text)] transition-colors group-hover:border-[var(--brand)] group-hover:text-[var(--brand)]"
             style={{
               backgroundColor: "var(--surface)",
               borderColor: "var(--border)",
@@ -118,22 +144,32 @@ function MatchRowCard({
           </span>
         ) : (
           <span
-            className="inline-flex min-w-[60px] items-center justify-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--text-secondary)]"
+            className="inline-flex min-w-[58px] items-center justify-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--text-secondary)]"
             style={{
               backgroundColor: "var(--surface)",
               borderColor: "var(--border)",
             }}
           >
             <Clock size={10} className="text-[var(--text-muted)]" />
-            {match.timeBkk
-              ? formatBkkTime(match.timeBkk)
-              : match.timeUtc
-                ? formatBkkTime(match.timeUtc)
-                : "TBD"}
+            {bkkTimeLabel || "TBD"}
           </span>
         )}
-        <div className="mt-0.5 flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-          <span>{formatDateShort(match.date, lang)}</span>
+        <div className="mt-0.5 flex items-center gap-1 text-[10px] text-[var(--text-muted)] whitespace-nowrap">
+          {showMwBadge && (
+            <span
+              className="rounded px-1 py-px text-[9px] font-bold"
+              style={{
+                backgroundColor: "var(--brand-soft)",
+                color: "var(--brand)",
+              }}
+            >
+              MW{match.matchweek}
+            </span>
+          )}
+          <span>{bkkDateLabel}</span>
+          {isPlayed && bkkTimeLabel && (
+            <span className="hidden sm:inline">· {bkkTimeLabel}</span>
+          )}
           {match.hasTactical && (
             <span
               title={lang === "th" ? "มีข้อมูลแท็กติก" : "Tactical data available"}
@@ -146,7 +182,7 @@ function MatchRowCard({
       </div>
 
       {/* Away Side */}
-      <div className="flex min-w-0 items-center justify-start gap-2">
+      <div className="flex min-w-0 items-center justify-start gap-1.5 sm:gap-2">
         {awayLogo && (
           <img
             src={awayLogo}
@@ -175,135 +211,220 @@ export function RoundMatches({
   selectedMw,
   clubsMap = {},
   onSelectMatch,
+  mode = "both",
 }: RoundMatchesProps) {
   const lang = useAppStore((s) => s.lang);
   const totalMw = data.totalMatchweeks || 38;
 
-  const { resultsMw, fixturesMw, resultsList, fixturesList } = useMemo(() => {
+  const {
+    primaryResultsMw,
+    primaryResults,
+    recentPrevMw,
+    recentPrevResults,
+    fixturesMw,
+    upcomingFixtures,
+  } = useMemo(() => {
     const currentMatches = getMatchesForMw(data, selectedMw);
-    const currentPlayedCount = currentMatches.filter(
-      (m) => m.status === "played" && m.homeGoals !== null && m.awayGoals !== null
-    ).length;
+    const playedInSelected = currentMatches
+      .filter(isMatchPlayed)
+      .sort((a, b) => kickoffSortKey(b) - kickoffSortKey(a));
+    const upcomingInSelected = currentMatches
+      .filter((m) => !isMatchPlayed(m))
+      .sort((a, b) => kickoffSortKey(a) - kickoffSortKey(b));
 
-    // If selectedMw has played results and there is a next MW, show Results = selectedMw & Fixtures = selectedMw + 1.
-    // Otherwise if selectedMw > 1, show Results = selectedMw - 1 & Fixtures = selectedMw.
-    let resMw = selectedMw;
-    let fixMw = Math.min(totalMw, selectedMw + 1);
-
-    if (currentPlayedCount === 0 && selectedMw > 1) {
-      resMw = selectedMw - 1;
-      fixMw = selectedMw;
-    } else if (selectedMw >= totalMw && selectedMw > 1) {
-      resMw = selectedMw - 1;
-      fixMw = selectedMw;
+    // Case 1: Mixed / In-Progress Matchweek (e.g. MW16 has 1 completed FT + 9 scheduled)
+    if (playedInSelected.length > 0 && upcomingInSelected.length > 0) {
+      const prevMw = selectedMw > 1 ? selectedMw - 1 : null;
+      const prevPlayed = prevMw
+        ? getMatchesForMw(data, prevMw)
+            .filter(isMatchPlayed)
+            .sort((a, b) => kickoffSortKey(b) - kickoffSortKey(a))
+        : [];
+      return {
+        primaryResultsMw: selectedMw,
+        primaryResults: playedInSelected,
+        recentPrevMw: prevPlayed.length > 0 ? prevMw : null,
+        recentPrevResults: prevPlayed,
+        fixturesMw: selectedMw,
+        upcomingFixtures: upcomingInSelected,
+      };
     }
 
+    // Case 2: Fully Played Matchweek (e.g. MW15 or completed historical season)
+    if (playedInSelected.length > 0 && upcomingInSelected.length === 0) {
+      const nextMw = selectedMw < totalMw ? selectedMw + 1 : null;
+      const nextUpcoming = nextMw
+        ? getMatchesForMw(data, nextMw)
+            .filter((m) => !isMatchPlayed(m))
+            .sort((a, b) => kickoffSortKey(a) - kickoffSortKey(b))
+        : [];
+      return {
+        primaryResultsMw: selectedMw,
+        primaryResults: playedInSelected,
+        recentPrevMw: null,
+        recentPrevResults: [] as RoundMatchSummary[],
+        fixturesMw: nextMw ?? selectedMw,
+        upcomingFixtures: nextUpcoming,
+      };
+    }
+
+    // Case 3: Fully Unplayed Matchweek
+    const prevMw = selectedMw > 1 ? selectedMw - 1 : null;
+    const prevPlayed = prevMw
+      ? getMatchesForMw(data, prevMw)
+          .filter(isMatchPlayed)
+          .sort((a, b) => kickoffSortKey(b) - kickoffSortKey(a))
+      : [];
     return {
-      resultsMw: resMw,
-      fixturesMw: fixMw,
-      resultsList: getMatchesForMw(data, resMw),
-      fixturesList: getMatchesForMw(data, fixMw),
+      primaryResultsMw: prevMw ?? selectedMw,
+      primaryResults: prevPlayed,
+      recentPrevMw: null,
+      recentPrevResults: [] as RoundMatchSummary[],
+      fixturesMw: selectedMw,
+      upcomingFixtures: upcomingInSelected,
     };
   }, [data, selectedMw, totalMw]);
 
+  const allCompletedResults = useMemo(
+    () => [...primaryResults, ...recentPrevResults],
+    [primaryResults, recentPrevResults]
+  );
+
   const totalGoals = useMemo(() => {
-    return resultsList.reduce((acc, m) => {
+    return primaryResults.reduce((acc, m) => {
       if (m.homeGoals !== null && m.awayGoals !== null) {
         return acc + m.homeGoals + m.awayGoals;
       }
       return acc;
     }, 0);
-  }, [resultsList]);
+  }, [primaryResults]);
 
   const resultsIds = useMemo(
-    () => resultsList.filter((m) => m.hasDetail === true).map((m) => m.id),
-    [resultsList]
+    () => allCompletedResults.filter((m) => m.hasDetail === true).map((m) => m.id),
+    [allCompletedResults]
   );
   const fixturesIds = useMemo(
-    () => fixturesList.filter((m) => m.hasDetail === true).map((m) => m.id),
-    [fixturesList]
+    () => upcomingFixtures.filter((m) => m.hasDetail === true).map((m) => m.id),
+    [upcomingFixtures]
   );
+
+  const resultsCard = (
+    <div id="latest-results" className="card-surface scroll-mt-20 p-4 sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h2 className="font-display text-lg font-bold text-[var(--text)]">
+            {lang === "th"
+              ? `ผลล่าสุด · สัปดาห์ที่ ${primaryResultsMw}`
+              : `Latest Results · Matchweek ${primaryResultsMw}`}
+          </h2>
+        </div>
+        <span
+          className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
+          style={{
+            backgroundColor: "var(--brand-soft)",
+            color: "var(--brand)",
+          }}
+        >
+          {formatInt(totalGoals)} {lang === "th" ? "ประตู" : "goals"}
+        </span>
+      </div>
+
+      {primaryResults.length === 0 ? (
+        <div
+          className="rounded-xl border border-dashed p-6 text-center text-xs text-[var(--text-muted)]"
+          style={{ borderColor: "var(--border)" }}
+        >
+          {lang === "th"
+            ? "ยังไม่มีผลการแข่งขันที่จบแล้วในสัปดาห์นี้"
+            : "No completed results for this matchweek yet."}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {primaryResults.map((m) => (
+            <MatchRowCard
+              key={m.id}
+              match={m}
+              clubsMap={clubsMap}
+              lang={lang}
+              showMwBadge={recentPrevResults.length > 0}
+              onClick={() => onSelectMatch(m.id, resultsIds)}
+            />
+          ))}
+
+          {recentPrevMw && recentPrevResults.length > 0 && (
+            <div className="pt-2">
+              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <span>
+                  {lang === "th"
+                    ? `สัปดาห์ที่ ${recentPrevMw} (จบแล้ว)`
+                    : `Matchweek ${recentPrevMw} · Completed`}
+                </span>
+                <span className="h-px flex-1 bg-[var(--border)]" />
+              </div>
+              <div className="space-y-2">
+                {recentPrevResults.map((m) => (
+                  <MatchRowCard
+                    key={m.id}
+                    match={m}
+                    clubsMap={clubsMap}
+                    lang={lang}
+                    onClick={() => onSelectMatch(m.id, resultsIds)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
+  const fixturesCard = (
+    <div id="fixtures" className="card-surface scroll-mt-20 p-4 sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-bold text-[var(--text)]">
+          {lang === "th"
+            ? `โปรแกรมแข่งขัน · สัปดาห์ที่ ${fixturesMw}`
+            : `Upcoming Fixtures · Matchweek ${fixturesMw}`}
+        </h2>
+        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-secondary)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <Calendar size={11} />
+          {lang === "th" ? "เวลาไทย (ICT)" : "BKK Time (ICT)"}
+        </span>
+      </div>
+
+      {upcomingFixtures.length === 0 ? (
+        <div
+          className="rounded-xl border border-dashed p-6 text-center text-xs text-[var(--text-muted)]"
+          style={{ borderColor: "var(--border)" }}
+        >
+          {lang === "th"
+            ? "ไม่มีโปรแกรมแข่งขันที่ยังไม่แข่งสำหรับสัปดาห์นี้"
+            : "No upcoming fixtures remaining for this matchweek."}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {upcomingFixtures.map((m) => (
+            <MatchRowCard
+              key={m.id}
+              match={m}
+              clubsMap={clubsMap}
+              lang={lang}
+              onClick={() => onSelectMatch(m.id, fixturesIds)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  if (mode === "results") return resultsCard;
+  if (mode === "fixtures") return fixturesCard;
 
   return (
     <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-      {/* Left: Results */}
-      <div className="card-surface p-4 sm:p-5">
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              {lang === "th"
-                ? `ผลการแข่งขัน · สัปดาห์ที่ ${resultsMw}`
-                : `Results · Matchweek ${resultsMw}`}
-            </h2>
-          </div>
-          <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
-            style={{
-              backgroundColor: "var(--brand-soft)",
-              color: "var(--brand)",
-            }}
-          >
-            {formatInt(totalGoals)} {lang === "th" ? "ประตู" : "goals"}
-          </span>
-        </div>
-
-        {resultsList.length === 0 ? (
-          <div
-            className="rounded-xl border border-dashed p-6 text-center text-xs text-[var(--text-muted)]"
-            style={{ borderColor: "var(--border)" }}
-          >
-            {lang === "th" ? "ไม่มีผลการแข่งขันในสัปดาห์นี้" : "No results for this matchweek."}
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {resultsList.map((m) => (
-              <MatchRowCard
-                key={m.id}
-                match={m}
-                clubsMap={clubsMap}
-                lang={lang}
-                onClick={() => onSelectMatch(m.id, resultsIds)}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Right: Fixtures */}
-      <div className="card-surface p-4 sm:p-5">
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-bold text-[var(--text)]">
-            {lang === "th"
-              ? `โปรแกรมแข่งขัน · สัปดาห์ที่ ${fixturesMw}`
-              : `Fixtures · Matchweek ${fixturesMw}`}
-          </h2>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-secondary)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-            <Calendar size={11} />
-            {lang === "th" ? "เวลาไทย (UTC+7)" : "BKK Time (UTC+7)"}
-          </span>
-        </div>
-
-        {fixturesList.length === 0 ? (
-          <div
-            className="rounded-xl border border-dashed p-6 text-center text-xs text-[var(--text-muted)]"
-            style={{ borderColor: "var(--border)" }}
-          >
-            {lang === "th" ? "ไม่มีโปรแกรมในสัปดาห์นี้" : "No fixtures scheduled for this matchweek."}
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {fixturesList.map((m) => (
-              <MatchRowCard
-                key={m.id}
-                match={m}
-                clubsMap={clubsMap}
-                lang={lang}
-                onClick={() => onSelectMatch(m.id, fixturesIds)}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+      {resultsCard}
+      {fixturesCard}
     </section>
   );
 }

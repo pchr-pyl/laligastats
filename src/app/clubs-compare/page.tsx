@@ -132,34 +132,6 @@ export default function ClubsComparePage() {
 
   const clubs = useMemo(() => data?.clubs ?? [], [data]);
 
-  // Lazily fetch real 13-season club dossiers for selected clubs so multi-season charts show exact per-season stats and Segunda gaps
-  useEffect(() => {
-    let cancelled = false;
-    const missing = selectedSlugs.filter((slug) => !dossiers[slug]);
-    if (missing.length === 0) return;
-
-    Promise.all(
-      missing.map((slug) =>
-        fetchClubDossier(slug)
-          .then((d) => [slug, d] as const)
-          .catch(() => null)
-      )
-    ).then((results) => {
-      if (cancelled) return;
-      const updates: Record<string, ClubDossierData> = {};
-      for (const item of results) {
-        if (item) updates[item[0]] = item[1];
-      }
-      if (Object.keys(updates).length > 0) {
-        setDossiers((prev) => ({ ...prev, ...updates }));
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedSlugs, dossiers]);
-
   const availableSeasons = useMemo(() => {
     if (manifest?.seasons?.length) return [...manifest.seasons].sort();
     const set = new Set<string>();
@@ -703,7 +675,11 @@ export default function ClubsComparePage() {
           </section>
 
           {/* Squad Structure & Wage Efficiency */}
-          <ClubWageEfficiency lang={lang} selectedClubs={selectedClubs} />
+          <ClubWageEfficiency
+            lang={lang}
+            selectedClubs={selectedClubs}
+            dossiers={dossiers}
+          />
         </div>
       )}
     </main>

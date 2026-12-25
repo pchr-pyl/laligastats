@@ -23,12 +23,13 @@ import { KpiCard } from "@/components/KpiCard";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { getCompLabel } from "@/lib/competitions";
 import {
-  formatDateShort,
+  formatBkkDate,
   formatDecimal,
   formatInt,
   formatPercent,
   formatSignedInt,
 } from "@/lib/format";
+import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
 import { useAppStore } from "@/store/useAppStore";
 import {
   computeResultForMatch,
@@ -161,7 +162,7 @@ export function SeasonClient() {
   }, [compGroup, dossier?.matches, seasonRows]);
 
   const [selectedSeason, setSelectedSeason] = useState<string>("");
-  const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
+  const { activeMatchId, openMatch, closeMatch } = useMatchUrlSync();
 
   useEffect(() => {
     if (seasons.length === 0) return;
@@ -707,7 +708,7 @@ export function SeasonClient() {
                   <tr
                     key={m.id}
                     onClick={() => {
-                      if (m.hasDetail) setActiveMatchId(m.id);
+                      if (m.hasDetail) openMatch(m.id);
                     }}
                     className={`border-b transition-colors ${
                       m.hasDetail
@@ -720,7 +721,7 @@ export function SeasonClient() {
                       {m.round || (m.matchweek ? `MW ${formatInt(m.matchweek)}` : "—")}
                     </td>
                     <td className="px-3 py-2.5 text-[var(--text-muted)]">
-                      {formatDateShort(m.date, lang)}
+                      {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
                     </td>
                     <td className="px-3 py-2.5 text-[var(--text-secondary)]">
                       {getCompLabel(getMatchComp(m), lang, true)}
@@ -771,8 +772,8 @@ export function SeasonClient() {
       <MatchDetailModal
         matchId={activeMatchId}
         matchIds={seasonMatches.filter((m) => m.hasDetail).map((m) => m.id)}
-        onSelectMatch={(id) => setActiveMatchId(id)}
-        onClose={() => setActiveMatchId(null)}
+        onSelectMatch={openMatch}
+        onClose={closeMatch}
       />
     </div>
   );

@@ -13,7 +13,7 @@ import type {
   SquadPlayerRow,
 } from "@/lib/types";
 import type { Lang, ThemeMode } from "@/store/useAppStore";
-import { formatDecimal, formatInt } from "@/lib/format";
+import { formatDecimal, formatInt, resolveKickoffDate } from "@/lib/format";
 
 /**
  * Formats integer counts as exact integers and floating-point values strictly to 2 decimals.
@@ -27,6 +27,7 @@ export function formatCountOrDecimal(val: number | null | undefined): string {
  * Extended match row allowing optional granular FBref matchlog columns when present in JSON.
  */
 export interface ExtendedClubMatchRow extends ClubMatchRow {
+  timeUtc?: string | null;
   day?: string | null;
   attendance?: number | null;
   referee?: string | null;
@@ -635,12 +636,20 @@ export function getMiscMetricForSeason(
   return map[season] ?? null;
 }
 
-export function getDayOfWeekShort(dateStr: string | null | undefined, lang: Lang): string {
+export function getDayOfWeekShort(
+  dateStr: string | null | undefined,
+  lang: Lang,
+  timeUtc?: string | null,
+  timeBkk?: string | null
+): string {
   if (!dateStr) return "—";
-  const d = new Date(dateStr.includes("T") ? dateStr : `${dateStr}T12:00:00Z`);
+  const resolved = resolveKickoffDate(dateStr, timeUtc, timeBkk);
+  const d =
+    resolved ?? new Date(dateStr.includes("T") ? dateStr : `${dateStr}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return "—";
   try {
     return new Intl.DateTimeFormat(lang === "th" ? "th-TH" : "en-GB", {
+      timeZone: "Asia/Bangkok",
       weekday: "short",
     }).format(d);
   } catch {

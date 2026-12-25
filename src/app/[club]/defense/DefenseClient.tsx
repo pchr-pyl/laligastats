@@ -22,13 +22,14 @@ import { KpiCard } from "@/components/KpiCard";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { getCompLabel } from "@/lib/competitions";
 import {
-  formatDateShort,
+  formatBkkDate,
   formatDecimal,
   formatInt,
   formatPercent,
   formatSignedDecimal,
   formatSignedInt,
 } from "@/lib/format";
+import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
 import { useAppStore } from "@/store/useAppStore";
 import {
   computeLikeForLike,
@@ -91,7 +92,7 @@ export function DefenseClient() {
   const [viewMode, setViewMode] = useState<ViewMode>("totals");
   const [paceN, setPaceN] = useState<number>(15);
   const [paceMetric, setPaceMetric] = useState<DefensePaceMetric>("ga");
-  const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
+  const { activeMatchId, openMatch, closeMatch } = useMatchUrlSync();
 
   useEffect(() => {
     if (seasons.length === 0) return;
@@ -513,7 +514,7 @@ export function DefenseClient() {
                     <tr
                       key={row.key}
                       onClick={() => {
-                        if (row.current.hasDetail) setActiveMatchId(row.current.id);
+                        if (row.current.hasDetail) openMatch(row.current.id);
                       }}
                       className={`border-b transition-colors ${
                         row.current.hasDetail
@@ -772,7 +773,7 @@ export function DefenseClient() {
                   <tr
                     key={m.id}
                     onClick={() => {
-                      if (m.hasDetail) setActiveMatchId(m.id);
+                      if (m.hasDetail) openMatch(m.id);
                     }}
                     className={`border-b transition-colors ${
                       m.hasDetail
@@ -782,7 +783,7 @@ export function DefenseClient() {
                     style={{ borderColor: "var(--border-light)" }}
                   >
                     <td className="px-3 py-2.5 text-[var(--text-muted)]">
-                      {formatDateShort(m.date, lang)}
+                      {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
                     </td>
                     <td className="px-2.5 py-2.5 text-[var(--text-secondary)]">
                       {getCompLabel(getMatchComp(m), lang, true)}
@@ -840,8 +841,8 @@ export function DefenseClient() {
       <MatchDetailModal
         matchId={activeMatchId}
         matchIds={seasonMatches.filter((m) => m.hasDetail).map((m) => m.id)}
-        onSelectMatch={(id) => setActiveMatchId(id)}
-        onClose={() => setActiveMatchId(null)}
+        onSelectMatch={openMatch}
+        onClose={closeMatch}
       />
     </div>
   );

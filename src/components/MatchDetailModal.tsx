@@ -3,9 +3,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
+  Check,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Link2,
   MapPin,
   Shield,
   Users,
@@ -21,6 +24,7 @@ import {
 import { fetchMatchDetail } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import {
+  formatBkkDateTime,
   formatBkkTime,
   formatDateShort,
   formatDecimal,
@@ -43,6 +47,7 @@ export interface MatchDetailModalProps {
   matchIds?: string[];
   onSelectMatch?: (matchId: string) => void;
   onClose: () => void;
+  standalone?: boolean;
 }
 
 function MatchTeamHeading({
@@ -627,6 +632,7 @@ export function MatchDetailModal({
   matchIds,
   onSelectMatch,
   onClose,
+  standalone = false,
 }: MatchDetailModalProps) {
   const lang = useAppStore((s) => s.lang);
   const [data, setData] = useState<MatchDetailData | null>(null);
@@ -637,6 +643,7 @@ export function MatchDetailModal({
   const [tacticalOverlay, setTacticalOverlay] = useState<TacticalOverlay>("passNetwork");
   const [playerTeamTab, setPlayerTeamTab] = useState<"home" | "away">("home");
   const [hoveredShot, setHoveredShot] = useState<MatchShotEvent | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const currentIdx = useMemo(() => {
     if (!matchId || !matchIds || matchIds.length === 0) return -1;
@@ -802,22 +809,51 @@ export function MatchDetailModal({
         },
       ];
 
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={lang === "th" ? "รายละเอียดแมตช์" : "Match Details"}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-2.5 backdrop-blur-xs sm:p-5"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+  const handleCopyLink = () => {
+    if (!matchId || typeof window === "undefined") return;
+    const currentUrl = new URL(window.location.href);
+    const hasMatchParam =
+      currentUrl.searchParams.has("match") ||
+      (currentUrl.pathname.startsWith("/match") && currentUrl.searchParams.has("id"));
+    const shareUrl = hasMatchParam
+      ? currentUrl.toString()
+      : `${window.location.origin}/match/?id=${encodeURIComponent(matchId)}`;
+
+    const finish = () => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(finish).catch(() => {
+        try {
+          const el = document.createElement("textarea");
+          el.value = shareUrl;
+          el.style.position = "fixed";
+          el.style.opacity = "0";
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand("copy");
+          document.body.removeChild(el);
+          finish();
+        } catch {
+          // ignore
+        }
+      });
+    }
+  };
+
+  const dataTimeUtc = (data as (MatchDetailData & { timeUtc?: string | null }) | null)?.timeUtc;
+
+  const modalCard = (
       <div
-        className="flex max-h-[92vh] w-full max-w-[1060px] flex-col overflow-hidden rounded-2xl border"
+        className={`flex w-full max-w-[1060px] flex-col overflow-hidden rounded-2xl border ${
+          standalone ? "mx-auto" : "max-h-[92vh]"
+        }`}
         style={{
           backgroundColor: "var(--surface)",
           borderColor: "var(--border)",
-          boxShadow: "var(--shadow-lg)",
+          boxShadow: standalone ? "var(--shadow-md)" : "var(--shadow-lg)",
         }}
       >
         {/* Dark Navy / Brand Banner Header */}
@@ -829,8 +865,17 @@ export function MatchDetailModal({
           }}
         >
           {/* Top bar */}
-          <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
+              {standalone && (
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white/90 hover:bg-white/20"
+                >
+                  <ArrowLeft size={12} />
+                  <span>{t(lang, "match.backHome")}</span>
+                </Link>
+              )}
               <span
                 className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                 style={{ backgroundColor: "rgba(255, 75, 68, 0.28)", color: "#ffd2cf" }}
@@ -850,14 +895,22 @@ export function MatchDetailModal({
                 </span>
               )}
               {data?.date && (
-                <span className="text-[11px] text-white/70">
-                  {formatDateShort(data.date, lang)}
-                  {data.timeBkk ? ` · ${formatBkkTime(data.timeBkk)} ICT` : ""}
+                <span className="text-[11px] text-white/80">
+                  {formatBkkDateTime(data.date, lang, dataTimeUtc, data.timeBkk)}
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex h-7 items-center gap-1 rounded-full bg-white/10 px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 cursor-pointer"
+                title={t(lang, "match.copyLink")}
+              >
+                {copied ? <Check size={13} className="text-emerald-300" /> : <Link2 size={13} />}
+                <span>{copied ? t(lang, "match.linkCopied") : t(lang, "match.copyLink")}</span>
+              </button>
               {matchIds && matchIds.length > 1 && onSelectMatch && (
                 <>
                   <button
@@ -880,14 +933,16 @@ export function MatchDetailModal({
                   </button>
                 </>
               )}
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close modal"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"
-              >
-                <X size={16} />
-              </button>
+              {!standalone && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"
+                >
+                  <X size={16} />
+                </button>
+              )}
             </div>
           </div>
 
@@ -897,8 +952,30 @@ export function MatchDetailModal({
               {lang === "th" ? "กำลังโหลดข้อมูลแมตช์..." : "Loading match report..."}
             </div>
           ) : error || !data ? (
-            <div className="py-6 text-center text-sm text-red-200">
-              {error || (lang === "th" ? "ไม่พบข้อมูลแมตช์" : "Match report unavailable")}
+            <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
+              <div className="font-display text-lg font-bold text-white">
+                {t(lang, "match.notFoundTitle")}
+              </div>
+              <p className="max-w-md text-xs text-white/75">
+                {t(lang, "match.notFoundDesc")}
+              </p>
+              {standalone ? (
+                <Link
+                  href="/"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white/25"
+                >
+                  <ArrowLeft size={13} />
+                  <span>{t(lang, "match.backHome")}</span>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="mt-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white/25 cursor-pointer"
+                >
+                  {lang === "th" ? "ปิดหน้าต่าง" : "Close"}
+                </button>
+              )}
             </div>
           ) : (
             <>
@@ -967,37 +1044,39 @@ export function MatchDetailModal({
         </div>
 
         {/* 7 Tabs Navigation */}
-        <div
-          className="flex items-center gap-1 overflow-x-auto border-b px-4 py-2 sm:px-6"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border)",
-          }}
-        >
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer"
-                style={
-                  active
-                    ? { backgroundColor: "var(--brand)", color: "#ffffff" }
-                    : { color: "var(--text-secondary)" }
-                }
-              >
-                {tab.icon}
-                <span>{lang === "th" ? tab.labelTh : tab.labelEn}</span>
-              </button>
-            );
-          })}
-        </div>
+        {data && (
+          <div
+            className="flex items-center gap-1 overflow-x-auto border-b px-4 py-2 sm:px-6"
+            style={{
+              backgroundColor: "var(--bg-secondary)",
+              borderColor: "var(--border)",
+            }}
+          >
+            {tabs.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer"
+                  style={
+                    active
+                      ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                      : { color: "var(--text-secondary)" }
+                  }
+                >
+                  {tab.icon}
+                  <span>{lang === "th" ? tab.labelTh : tab.labelEn}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Tab Content Scroll Body */}
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
-          {!data || loading ? null : (
+        {data && !loading && (
+          <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
             <>
               {/* 1. FACTS TAB */}
               {activeTab === "facts" && (
@@ -2477,41 +2556,70 @@ export function MatchDetailModal({
                 </div>
               )}
             </>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Match sources */}
-        <div
-          className="flex items-center justify-between border-t px-4 py-3 text-xs sm:px-6"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border)",
-          }}
-        >
-          <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {sourceLinks.map(({ url, label }) => url && (
-              <a
-                key={url}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[var(--brand)] hover:underline"
-              >
-                <span>{label}</span>
-                <ExternalLink size={13} />
-              </a>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-            style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+        {data && (
+          <div
+            className="flex items-center justify-between border-t px-4 py-3 text-xs sm:px-6"
+            style={{
+              backgroundColor: "var(--bg-secondary)",
+              borderColor: "var(--border)",
+            }}
           >
-            {lang === "th" ? "ปิดหน้าต่าง" : "Close"}
-          </button>
-        </div>
+            <div className="flex flex-wrap gap-x-3 gap-y-1">
+              {sourceLinks.map(({ url, label }) => url && (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--brand)] hover:underline"
+                >
+                  <span>{label}</span>
+                  <ExternalLink size={13} />
+                </a>
+              ))}
+            </div>
+            {standalone ? (
+              <Link
+                href="/"
+                className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+              >
+                {t(lang, "match.backHome")}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+              >
+                {lang === "th" ? "ปิดหน้าต่าง" : "Close"}
+              </button>
+            )}
+          </div>
+        )}
       </div>
+  );
+
+  if (standalone) {
+    return modalCard;
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={lang === "th" ? "รายละเอียดแมตช์" : "Match Details"}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-2.5 backdrop-blur-xs sm:p-5"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      {modalCard}
     </div>
   );
 }

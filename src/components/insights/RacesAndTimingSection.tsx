@@ -580,10 +580,18 @@ export function RacesAndTimingSection({
               : "1st vs 2nd half split, 15-minute goal buckets, Fast Starters & Late Surgeons"
           }
           exportName="laliga-goal-timing"
-          minHeight={310}
+          minHeight={220}
         >
-          {/* 1st vs 2nd Half Split Bar */}
-          <div className="mb-5">
+          {(insights.goalTiming?.length ?? 0) === 0 ? (
+            <div className="flex min-h-[160px] items-center justify-center rounded-xl border p-6 text-center text-xs text-[var(--text-muted)]" style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}>
+              {lang === "th"
+                ? "ยังไม่มีข้อมูลช่วงเวลาการทำประตูรายนาทีสำหรับฤดูกาลนี้"
+                : "Minute-level goal timing data is not available yet for this season."}
+            </div>
+          ) : (
+            <>
+              {/* 1st vs 2nd Half Split Bar */}
+              <div className="mb-5">
             <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
               <span className="text-[var(--info)]">
                 {lang === "th" ? "ครึ่งแรก (0–45')" : "1st Half (0–45')"}:{" "}
@@ -708,9 +716,18 @@ export function RacesAndTimingSection({
               </div>
             </div>
           </div>
+            </>
+          )}
         </ChartFrame>
 
         {/* Comebacks, Late Winners & Blown Leads (4 Clutch & Collapse Cards) */}
+        {(insights.clutchIndex?.length ?? 0) === 0 ? (
+          <div className="card-surface p-5 text-center text-xs text-[var(--text-muted)]">
+            {lang === "th"
+              ? "ยังไม่มีข้อมูลเกมพลิก (Comebacks) และประตูท้ายเกมสำหรับฤดูกาลนี้"
+              : "Comebacks, late winners & blown leads data is not available yet for this season."}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
@@ -790,6 +807,7 @@ export function RacesAndTimingSection({
             </div>
           ))}
         </div>
+        )}
 
         {/* Hottest & Coldest Clubs + Active Streaks */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

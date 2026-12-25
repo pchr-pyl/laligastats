@@ -8,13 +8,14 @@ import { KpiCard } from "@/components/KpiCard";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { COMP_META, COMP_ORDER, getCompLabel, type CompGroup } from "@/lib/competitions";
 import {
+  formatBkkDate,
   formatBkkTime,
-  formatDateShort,
   formatDecimal,
   formatInt,
   formatPercent,
   formatSignedInt,
 } from "@/lib/format";
+import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
 import { useAppStore } from "@/store/useAppStore";
 import {
   computeResultForMatch,
@@ -50,7 +51,7 @@ export function MatchesClient() {
   const [resultFilter, setResultFilter] = useState<ResultFilter>("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
+  const { activeMatchId, openMatch, closeMatch } = useMatchUrlSync();
 
   useEffect(() => {
     if (seasons.length === 0) return;
@@ -220,7 +221,7 @@ export function MatchesClient() {
               type="button"
               disabled={!nextFixture.hasDetail}
               onClick={() => {
-                if (nextFixture.hasDetail) setActiveMatchId(nextFixture.id);
+                if (nextFixture.hasDetail) openMatch(nextFixture.id);
               }}
               className={`mt-3 flex flex-col gap-2 text-left transition-opacity ${
                 nextFixture.hasDetail
@@ -272,7 +273,7 @@ export function MatchesClient() {
               <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums text-[var(--text-secondary)]">
                 <span className="inline-flex items-center gap-1">
                   <Calendar size={12} className="text-[var(--text-muted)]" />
-                  {formatDateShort(nextFixture.date, lang)}
+                  {formatBkkDate(nextFixture.date, lang, nextFixture.timeUtc, nextFixture.timeBkk)}
                 </span>
                 <span className="inline-flex items-center gap-1 font-semibold text-[var(--brand)]">
                   <Clock size={12} />
@@ -412,7 +413,7 @@ export function MatchesClient() {
                 type="button"
                 disabled={!m.hasDetail}
                 onClick={() => {
-                  if (m.hasDetail) setActiveMatchId(m.id);
+                  if (m.hasDetail) openMatch(m.id);
                 }}
                 className={`card-surface group flex flex-col gap-3 p-4 text-left transition-all ${
                   m.hasDetail
@@ -438,7 +439,7 @@ export function MatchesClient() {
                   </div>
 
                   <div className="flex items-center gap-2 tabular-nums text-[var(--text-muted)]">
-                    <span>{formatDateShort(m.date, lang)}</span>
+                    <span>{formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}</span>
                     {m.timeBkk && (
                       <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-secondary)]">
                         <Clock size={11} />
@@ -548,8 +549,8 @@ export function MatchesClient() {
       <MatchDetailModal
         matchId={activeMatchId}
         matchIds={modalMatchIds}
-        onSelectMatch={(id) => setActiveMatchId(id)}
-        onClose={() => setActiveMatchId(null)}
+        onSelectMatch={openMatch}
+        onClose={closeMatch}
       />
     </div>
   );

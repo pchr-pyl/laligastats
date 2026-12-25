@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Columns3, Info, Search } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { t } from "@/lib/i18n";
 import {
@@ -63,41 +63,53 @@ export function StandingsTable({
   const lang = useAppStore((s) => s.lang);
   const [filter, setFilter] = useState<TableFilter>("all");
   const [query, setQuery] = useState("");
+  const [mobileFullTable, setMobileFullTable] = useState(false);
 
   const maxMw = Math.max(1, data.latestMatchweek || 1);
   const clampedMw = Math.min(maxMw, Math.max(1, selectedMw));
   const snapshot = data.matchweeks?.[String(clampedMw)];
   const baseRows: StandingsRow[] = snapshot?.standings || data.standings || [];
 
-  // Map each club slug -> Next opponent in selectedMw + 1 (or first scheduled match > selectedMw)
+  // Map each club slug -> Next opponent in clampedMw + 1 (or unplayed in clampedMw)
   const nextFixtureByClub = useMemo(() => {
     const map: Record<
       string,
       { opponentSlug: string; opponentShort: string; opponentLogo?: string; venue: "H" | "A" }
     > = {};
 
-    const nextMwMatches =
-      data.matchweeks?.[String(selectedMw + 1)]?.matches ||
-      (data.fixtures || []).filter((f) => f.matchweek === selectedMw + 1);
+    const currentUnplayed = (
+      data.matchweeks?.[String(clampedMw)]?.matches ||
+      (data.fixtures || []).filter((f) => f.matchweek === clampedMw)
+    ).filter((m) => m.status !== "played");
 
-    for (const m of nextMwMatches) {
+    const nextMwMatches =
+      data.matchweeks?.[String(clampedMw + 1)]?.matches ||
+      (data.fixtures || []).filter((f) => f.matchweek === clampedMw + 1);
+
+    const sourceMatches = currentUnplayed.length > 0 ? [...currentUnplayed, ...nextMwMatches] : nextMwMatches;
+
+    for (const m of sourceMatches) {
       const homeClub = clubsMap[m.homeSlug];
       const awayClub = clubsMap[m.awaySlug];
-      map[m.homeSlug] = {
-        opponentSlug: m.awaySlug,
-        opponentShort: m.awayShort || awayClub?.shortName || m.awayName.slice(0, 3).toUpperCase(),
-        opponentLogo: m.awayLogo || awayClub?.logo,
-        venue: "H",
-      };
-      map[m.awaySlug] = {
-        opponentSlug: m.homeSlug,
-        opponentShort: m.homeShort || homeClub?.shortName || m.homeName.slice(0, 3).toUpperCase(),
-        opponentLogo: m.homeLogo || homeClub?.logo,
-        venue: "A",
-      };
+      if (!map[m.homeSlug]) {
+        map[m.homeSlug] = {
+          opponentSlug: m.awaySlug,
+          opponentShort: m.awayShort || awayClub?.shortName || m.awayName.slice(0, 3).toUpperCase(),
+          opponentLogo: m.awayLogo || awayClub?.logo,
+          venue: "H",
+        };
+      }
+      if (!map[m.awaySlug]) {
+        map[m.awaySlug] = {
+          opponentSlug: m.homeSlug,
+          opponentShort: m.homeShort || homeClub?.shortName || m.homeName.slice(0, 3).toUpperCase(),
+          opponentLogo: m.homeLogo || homeClub?.logo,
+          venue: "A",
+        };
+      }
     }
     return map;
-  }, [data, selectedMw, clubsMap]);
+  }, [data, clampedMw, clubsMap]);
 
   const displayedRows = useMemo(() => {
     const normalizedQ = query.trim().toLowerCase();
@@ -194,49 +206,80 @@ export function StandingsTable({
     { id: "all", labelEn: "All", labelTh: "ทั้งหมด" },
     { id: "home", labelEn: "Home", labelTh: "เหย้า" },
     { id: "away", labelEn: "Away", labelTh: "เยือน" },
-    { id: "last5", labelEn: "Last 5 matches", labelTh: "5 นัดล่าสุด" },
+    { id: "last5", labelEn: "Last 5", labelTh: "5 นัดล่าสุด" },
     { id: "xg", labelEn: "xG", labelTh: "xG" },
   ];
 
+  const compactColClass = mobileFullTable ? "" : "hidden sm:table-cell";
+
   return (
-    <section className="card-surface overflow-hidden">
+    <section id="standings" className="card-surface scroll-mt-20 overflow-hidden">
       {/* Header + Filter Controls */}
-      <div className="border-b p-4 sm:p-5" style={{ borderColor: "var(--border)" }}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="border-b p-3.5 sm:p-5" style={{ borderColor: "var(--border)" }}>
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <h2 className="font-display text-xl font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)] sm:text-xl">
               {t(lang, "home.standingsTitle")}
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+            <p className="mt-0.5 hidden text-xs text-[var(--text-muted)] sm:block">
               {lang === "th"
                 ? "คลิกที่สโมสรเพื่อเปิดหน้าวิเคราะห์เจาะลึก · ใช้แถบเลื่อนเพื่อย้อนดูตารางรายสัปดาห์"
                 : "Click any club to open its full dossier · Scrub the matchweek bar to time-travel."}
             </p>
           </div>
 
-          {/* Search Club Input */}
-          <div className="relative w-full sm:w-56">
-            <Search
-              size={14}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
-            />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={lang === "th" ? "ค้นหาสโมสร..." : "Filter club..."}
-              className="h-9 w-full rounded-full border pl-8 pr-3 text-xs outline-none transition-colors focus:border-[var(--brand)]"
-              style={{
-                backgroundColor: "var(--bg)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
-            />
+          <div className="flex items-center gap-2">
+            {/* Mobile Compact / Full Table Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileFullTable((v) => !v)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[11px] font-semibold transition-colors sm:hidden cursor-pointer"
+              style={
+                mobileFullTable
+                  ? {
+                      backgroundColor: "var(--brand-soft)",
+                      borderColor: "var(--brand)",
+                      color: "var(--brand)",
+                    }
+                  : {
+                      backgroundColor: "var(--bg-secondary)",
+                      borderColor: "var(--border)",
+                      color: "var(--text)",
+                    }
+              }
+            >
+              <Columns3 size={13} />
+              <span>
+                {mobileFullTable
+                  ? t(lang, "table.compactView")
+                  : t(lang, "table.fullTable")}
+              </span>
+            </button>
+
+            {/* Search Club Input */}
+            <div className="relative hidden sm:block sm:w-52">
+              <Search
+                size={14}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+              />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={lang === "th" ? "ค้นหาสโมสร..." : "Filter club..."}
+                className="h-9 w-full rounded-full border pl-8 pr-3 text-xs outline-none transition-colors focus:border-[var(--brand)]"
+                style={{
+                  backgroundColor: "var(--bg)",
+                  borderColor: "var(--border)",
+                  color: "var(--text)",
+                }}
+              />
+            </div>
           </div>
         </div>
 
         {/* Filter Tabs + Time-Travel Matchweek Slider */}
-        <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-3 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             className="inline-flex flex-wrap items-center gap-1 rounded-full border p-1"
@@ -254,7 +297,7 @@ export function StandingsTable({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className="rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer"
+                  className="rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 cursor-pointer"
                   style={
                     active
                       ? { backgroundColor: "var(--brand)", color: "#ffffff" }
@@ -269,56 +312,58 @@ export function StandingsTable({
 
           {/* Matchweek Time-Travel Bar */}
           <div
-            className="flex items-center gap-2.5 rounded-full border px-3 py-1.5"
+            className="flex items-center justify-between gap-2 rounded-full border px-2.5 py-1 sm:justify-start sm:px-3 sm:py-1.5"
             style={{
               backgroundColor: "var(--bg)",
               borderColor: "var(--border)",
             }}
           >
             <span
-              className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums"
+              className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums sm:px-2.5 sm:text-xs"
               style={{
                 backgroundColor: "var(--brand-soft)",
                 color: "var(--brand)",
               }}
             >
-              {lang === "th" ? `สัปดาห์ที่ ${selectedMw}` : `Matchweek ${selectedMw}`}
+              {lang === "th" ? `สัปดาห์ที่ ${clampedMw}` : `MW ${clampedMw}`}
             </span>
 
-            <button
-              type="button"
-              disabled={selectedMw <= 1}
-              onClick={() => onSelectMw(Math.max(1, selectedMw - 1))}
-              aria-label="Previous matchweek"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-              style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
-            >
-              <ChevronLeft size={14} />
-            </button>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                disabled={clampedMw <= 1}
+                onClick={() => onSelectMw(Math.max(1, clampedMw - 1))}
+                aria-label="Previous matchweek"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
+              >
+                <ChevronLeft size={14} />
+              </button>
 
-            <input
-              type="range"
-              min={1}
-              max={maxMw}
-              value={selectedMw}
-              onChange={(e) => onSelectMw(Number(e.target.value))}
-              aria-label={t(lang, "home.timeTravel")}
-              className="h-1.5 w-28 cursor-pointer sm:w-40"
-              style={{ accentColor: "var(--brand)" }}
-            />
+              <input
+                type="range"
+                min={1}
+                max={maxMw}
+                value={clampedMw}
+                onChange={(e) => onSelectMw(Number(e.target.value))}
+                aria-label={t(lang, "home.timeTravel")}
+                className="h-1.5 w-24 cursor-pointer sm:w-36"
+                style={{ accentColor: "var(--brand)" }}
+              />
 
-            <button
-              type="button"
-              disabled={selectedMw >= maxMw}
-              onClick={() => onSelectMw(Math.min(maxMw, selectedMw + 1))}
-              aria-label="Next matchweek"
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-              style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
-            >
-              <ChevronRight size={14} />
-            </button>
+              <button
+                type="button"
+                disabled={clampedMw >= maxMw}
+                onClick={() => onSelectMw(Math.min(maxMw, clampedMw + 1))}
+                aria-label="Next matchweek"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
+              >
+                <ChevronRight size={14} />
+              </button>
+            </div>
 
-            {selectedMw < maxMw && (
+            {clampedMw < maxMw && (
               <button
                 type="button"
                 onClick={() => onSelectMw(maxMw)}
@@ -329,12 +374,31 @@ export function StandingsTable({
             )}
           </div>
         </div>
+
+        {/* Concise xG delta explanation banner when xG tab is active */}
+        {filter === "xg" && (
+          <div
+            className="mt-3 flex items-center gap-2 rounded-xl border px-3 py-2 text-xs"
+            style={{
+              backgroundColor: "var(--info-soft)",
+              borderColor: "var(--border)",
+              color: "var(--text)",
+            }}
+          >
+            <Info size={14} className="shrink-0" style={{ color: "var(--info)" }} />
+            <span className="font-medium">{t(lang, "table.xgDeltaHelp")}</span>
+          </div>
+        )}
       </div>
 
       {/* Table Body */}
-      <div className="overflow-x-auto">
+      <div className={mobileFullTable ? "overflow-x-auto" : "sm:overflow-x-auto"}>
         {filter === "xg" ? (
-          <table className="w-full min-w-[720px] border-collapse text-xs">
+          <table
+            className={`w-full border-collapse text-xs ${
+              mobileFullTable ? "min-w-[680px]" : "sm:min-w-[680px]"
+            }`}
+          >
             <thead>
               <tr
                 className="border-b text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]"
@@ -343,15 +407,19 @@ export function StandingsTable({
                   borderColor: "var(--border)",
                 }}
               >
-                <th className="w-11 px-3 py-2.5 text-center">#</th>
-                <th className="px-3 py-2.5 text-left">{t(lang, "table.club")}</th>
-                <th className="px-2.5 py-2.5 text-right">PL</th>
-                <th className="px-2.5 py-2.5 text-right">xG</th>
-                <th className="px-2.5 py-2.5 text-right">xGA</th>
-                <th className="px-2.5 py-2.5 text-right">xGD</th>
-                <th className="px-2.5 py-2.5 text-right">xPTS</th>
-                <th className="px-2.5 py-2.5 text-right">{t(lang, "table.pts")}</th>
-                <th className="px-3 py-2.5 text-right">PTS−xPTS</th>
+                <th className="w-9 px-2 py-2.5 text-center sm:w-11 sm:px-3">#</th>
+                <th className="px-2 py-2.5 text-left sm:px-3">{t(lang, "table.club")}</th>
+                <th className={`px-2 py-2.5 text-right sm:px-2.5 ${compactColClass}`}>
+                  {t(lang, "table.mp")}
+                </th>
+                <th className={`px-2 py-2.5 text-right sm:px-2.5 ${compactColClass}`}>xG</th>
+                <th className={`px-2 py-2.5 text-right sm:px-2.5 ${compactColClass}`}>xGA</th>
+                <th className={`px-2 py-2.5 text-right sm:px-2.5 ${compactColClass}`}>xGD</th>
+                <th className="px-2 py-2.5 text-right sm:px-2.5">xPTS</th>
+                <th className={`px-2 py-2.5 text-right sm:px-2.5 ${compactColClass}`}>
+                  {t(lang, "table.pts")}
+                </th>
+                <th className="px-2.5 py-2.5 text-right sm:px-3">Pts−xPTS</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-light)] tabular-nums">
@@ -376,45 +444,51 @@ export function StandingsTable({
                       borderLeft: `3px solid ${getZoneBorderColor(row.viewRank, row.zone)}`,
                     }}
                   >
-                    <td className="px-3 py-2.5 text-center font-semibold text-[var(--text-secondary)]">
+                    <td className="px-2 py-2.5 text-center font-semibold text-[var(--text-secondary)] sm:px-3">
                       {formatInt(row.viewRank)}
                     </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2.5">
+                    <td className="max-w-[140px] px-2 py-2.5 sm:max-w-none sm:px-3">
+                      <div className="flex items-center gap-2">
                         {row.logo && (
                           <img
                             src={row.logo}
                             alt={row.displayName}
-                            width={22}
-                            height={22}
-                            className="h-[22px] w-[22px] shrink-0 object-contain"
+                            width={20}
+                            height={20}
+                            className="h-5 w-5 shrink-0 object-contain sm:h-[22px] sm:w-[22px]"
                           />
                         )}
-                        <span className="font-semibold text-[var(--text)]">
+                        <span className="truncate font-semibold text-[var(--text)]">
                           {row.displayName}
                         </span>
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--text-secondary)]">
+                    <td
+                      className={`px-2 py-2.5 text-right text-[var(--text-secondary)] sm:px-2.5 ${compactColClass}`}
+                    >
                       {formatInt(row.mp)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right font-medium">
+                    <td className={`px-2 py-2.5 text-right font-medium sm:px-2.5 ${compactColClass}`}>
                       {formatDecimal(row.xg)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--text-secondary)]">
+                    <td
+                      className={`px-2 py-2.5 text-right text-[var(--text-secondary)] sm:px-2.5 ${compactColClass}`}
+                    >
                       {formatDecimal(row.xga)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right font-medium">
+                    <td className={`px-2 py-2.5 text-right font-medium sm:px-2.5 ${compactColClass}`}>
                       {formatSignedDecimal(xgd)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right font-bold text-[var(--text)]">
+                    <td className="px-2 py-2.5 text-right font-bold text-[var(--text)] sm:px-2.5">
                       {formatDecimal(row.xpts)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right font-bold text-[var(--text)]">
+                    <td
+                      className={`px-2 py-2.5 text-right font-bold text-[var(--text)] sm:px-2.5 ${compactColClass}`}
+                    >
                       {formatInt(row.pts)}
                     </td>
                     <td
-                      className="px-3 py-2.5 text-right font-bold"
+                      className="px-2.5 py-2.5 text-right font-bold sm:px-3"
                       style={{
                         color:
                           ptsDelta === null
@@ -434,7 +508,11 @@ export function StandingsTable({
             </tbody>
           </table>
         ) : (
-          <table className="w-full min-w-[780px] border-collapse text-xs">
+          <table
+            className={`w-full border-collapse text-xs ${
+              mobileFullTable ? "min-w-[740px]" : "sm:min-w-[740px]"
+            }`}
+          >
             <thead>
               <tr
                 className="border-b text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]"
@@ -443,18 +521,22 @@ export function StandingsTable({
                   borderColor: "var(--border)",
                 }}
               >
-                <th className="w-12 px-3 py-2.5 text-center">#</th>
-                <th className="px-3 py-2.5 text-left">{t(lang, "table.club")}</th>
-                <th className="px-2 py-2.5 text-right">PL</th>
-                <th className="px-2 py-2.5 text-right">{t(lang, "table.w")}</th>
-                <th className="px-2 py-2.5 text-right">{t(lang, "table.d")}</th>
-                <th className="px-2 py-2.5 text-right">{t(lang, "table.l")}</th>
-                <th className="px-2 py-2.5 text-right">{t(lang, "table.gf")}</th>
-                <th className="px-2 py-2.5 text-right">{t(lang, "table.ga")}</th>
-                <th className="px-2 py-2.5 text-right">{t(lang, "table.gd")}</th>
-                <th className="px-2.5 py-2.5 text-right">{t(lang, "table.pts")}</th>
-                <th className="px-3 py-2.5 text-center">{t(lang, "table.form")}</th>
-                <th className="px-3 py-2.5 text-right">
+                <th className="w-10 px-2 py-2.5 text-center sm:w-12 sm:px-3">#</th>
+                <th className="px-2 py-2.5 text-left sm:px-3">{t(lang, "table.club")}</th>
+                <th className="w-12 px-2 py-2.5 text-right">{t(lang, "table.mp")}</th>
+                <th className={`px-2 py-2.5 text-right ${compactColClass}`}>{t(lang, "table.w")}</th>
+                <th className={`px-2 py-2.5 text-right ${compactColClass}`}>{t(lang, "table.d")}</th>
+                <th className={`px-2 py-2.5 text-right ${compactColClass}`}>{t(lang, "table.l")}</th>
+                <th className={`px-2 py-2.5 text-right ${compactColClass}`}>{t(lang, "table.gf")}</th>
+                <th className={`px-2 py-2.5 text-right ${compactColClass}`}>{t(lang, "table.ga")}</th>
+                <th className={`px-2 py-2.5 text-right ${compactColClass}`}>{t(lang, "table.gd")}</th>
+                <th className="w-14 px-2.5 py-2.5 text-right sm:w-auto sm:px-2.5">
+                  {t(lang, "table.pts")}
+                </th>
+                <th className={`px-3 py-2.5 text-center ${compactColClass}`}>
+                  {t(lang, "table.form")}
+                </th>
+                <th className={`px-3 py-2.5 text-right ${compactColClass}`}>
                   {lang === "th" ? "นัดถัดไป" : "Next"}
                 </th>
               </tr>
@@ -471,8 +553,8 @@ export function StandingsTable({
                       borderLeft: `3px solid ${getZoneBorderColor(row.viewRank, row.zone)}`,
                     }}
                   >
-                    <td className="px-3 py-2.5 text-center">
-                      <div className="inline-flex items-center gap-1 font-semibold text-[var(--text-secondary)]">
+                    <td className="px-2 py-2.5 text-center sm:px-3">
+                      <div className="inline-flex items-center gap-0.5 font-semibold text-[var(--text-secondary)]">
                         <span>{formatInt(row.viewRank)}</span>
                         {filter === "all" &&
                         typeof row.rankChange === "number" &&
@@ -489,18 +571,18 @@ export function StandingsTable({
                         ) : null}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2.5">
+                    <td className="max-w-[175px] px-2 py-2.5 sm:max-w-none sm:px-3">
+                      <div className="flex items-center gap-2">
                         {row.logo && (
                           <img
                             src={row.logo}
                             alt={row.displayName}
-                            width={22}
-                            height={22}
-                            className="h-[22px] w-[22px] shrink-0 object-contain"
+                            width={20}
+                            height={20}
+                            className="h-5 w-5 shrink-0 object-contain sm:h-[22px] sm:w-[22px]"
                           />
                         )}
-                        <span className="font-semibold text-[var(--text)]">
+                        <span className="truncate font-semibold text-[var(--text)]">
                           {row.displayName}
                         </span>
                       </div>
@@ -508,19 +590,29 @@ export function StandingsTable({
                     <td className="px-2 py-2.5 text-right text-[var(--text-secondary)]">
                       {formatInt(row.mp)}
                     </td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(row.w)}</td>
-                    <td className="px-2 py-2.5 text-right text-[var(--text-secondary)]">
+                    <td className={`px-2 py-2.5 text-right ${compactColClass}`}>
+                      {formatInt(row.w)}
+                    </td>
+                    <td
+                      className={`px-2 py-2.5 text-right text-[var(--text-secondary)] ${compactColClass}`}
+                    >
                       {formatInt(row.d)}
                     </td>
-                    <td className="px-2 py-2.5 text-right text-[var(--text-secondary)]">
+                    <td
+                      className={`px-2 py-2.5 text-right text-[var(--text-secondary)] ${compactColClass}`}
+                    >
                       {formatInt(row.l)}
                     </td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(row.gf)}</td>
-                    <td className="px-2 py-2.5 text-right text-[var(--text-secondary)]">
+                    <td className={`px-2 py-2.5 text-right ${compactColClass}`}>
+                      {formatInt(row.gf)}
+                    </td>
+                    <td
+                      className={`px-2 py-2.5 text-right text-[var(--text-secondary)] ${compactColClass}`}
+                    >
                       {formatInt(row.ga)}
                     </td>
                     <td
-                      className="px-2 py-2.5 text-right font-semibold"
+                      className={`px-2 py-2.5 text-right font-semibold ${compactColClass}`}
                       style={{
                         color:
                           row.gd > 0
@@ -535,14 +627,14 @@ export function StandingsTable({
                     <td className="px-2.5 py-2.5 text-right font-display text-sm font-bold text-[var(--text)]">
                       {formatInt(row.pts)}
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className={`px-3 py-2.5 ${compactColClass}`}>
                       <div className="flex items-center justify-center gap-1">
                         {(row.form || []).slice(-5).map((res, idx) => (
                           <FormChip key={idx} result={res} />
                         ))}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td className={`px-3 py-2.5 text-right ${compactColClass}`}>
                       {next ? (
                         <div className="inline-flex items-center justify-end gap-1.5">
                           {next.opponentLogo && (
@@ -587,7 +679,7 @@ export function StandingsTable({
 
       {/* Zone Legend */}
       <div
-        className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t px-4 py-3 text-[11px] text-[var(--text-muted)] sm:px-5"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t px-3.5 py-3 text-[11px] text-[var(--text-muted)] sm:gap-x-5 sm:px-5"
         style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
       >
         <span className="inline-flex items-center gap-1.5">

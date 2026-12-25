@@ -1,8 +1,17 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BarChart2, ChevronDown, GitCompareArrows, RefreshCw } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart2,
+  Calendar,
+  ChevronDown,
+  GitCompareArrows,
+  ListOrdered,
+  RefreshCw,
+  Trophy,
+} from "lucide-react";
 import {
   fetchClubs,
   fetchInsights,
@@ -14,6 +23,7 @@ import {
   formatInt,
   formatSignedDecimal,
 } from "@/lib/format";
+import { t } from "@/lib/i18n";
 import { useAppStore } from "@/store/useAppStore";
 import { KpiCard } from "@/components/KpiCard";
 import { StandingsTable } from "@/components/StandingsTable";
@@ -52,6 +62,45 @@ export default function HomePage() {
 
   const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
   const [modalMatchIds, setModalMatchIds] = useState<string[]>([]);
+  const pushedMatchRef = useRef(false);
+  const initialMwFromUrlRef = useRef<number | null>(null);
+
+  // Sync URL query params (?match=, ?season=, ?mw=) on mount & popstate (Back button)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const readUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlMatch = params.get("match");
+      setActiveMatchId(urlMatch && urlMatch.trim() ? urlMatch.trim() : null);
+
+      const urlSeason = params.get("season");
+      if (urlSeason && /^\d{4}-\d{4}$/.test(urlSeason)) {
+        setSeason(urlSeason);
+      }
+
+      const urlMw = params.get("mw");
+      if (urlMw) {
+        const parsedMw = Number(urlMw);
+        if (Number.isInteger(parsedMw) && parsedMw >= 1 && parsedMw <= 38) {
+          initialMwFromUrlRef.current = parsedMw;
+          setSelectedMw(parsedMw);
+        }
+      }
+    };
+
+    readUrl();
+
+    const onPopState = () => {
+      pushedMatchRef.current = false;
+      const params = new URLSearchParams(window.location.search);
+      const urlMatch = params.get("match");
+      setActiveMatchId(urlMatch && urlMatch.trim() ? urlMatch.trim() : null);
+    };
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [setSeason]);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,7 +119,16 @@ export default function HomePage() {
         setClubs(c);
         setLeagueData(l);
         setInsightsData(ins);
-        setSelectedMw(l.latestMatchweek || m.latestMatchweek || 1);
+        const maxMw = l.latestMatchweek || m.latestMatchweek || 1;
+        if (
+          initialMwFromUrlRef.current !== null &&
+          initialMwFromUrlRef.current <= maxMw
+        ) {
+          setSelectedMw(initialMwFromUrlRef.current);
+          initialMwFromUrlRef.current = null;
+        } else {
+          setSelectedMw(maxMw);
+        }
         setLoading(false);
       })
       .catch((err) => {
@@ -83,6 +141,70 @@ export default function HomePage() {
       cancelled = true;
     };
   }, [season, retryTick]);
+
+  const buildMatchUrl = useCallback(
+    (matchId: string | null) => {
+      if (typeof window === "undefined") return "/";
+      const url = new URL(window.location.href);
+      const latestS = manifest?.latestSeason || "2026-2027";
+      const latestM = leagueData?.latestMatchweek || manifest?.latestMatchweek || 1;
+
+      if (season !== latestS) {
+        url.searchParams.set("season", season);
+      } else {
+        url.searchParams.delete("season");
+      }
+
+      if (selectedMw !== latestM) {
+        url.searchParams.set("mw", String(selectedMw));
+      } else {
+        url.searchParams.delete("mw");
+      }
+
+      if (matchId) {
+        url.searchParams.set("match", matchId);
+      } else {
+        url.searchParams.delete("match");
+      }
+
+      return `${url.pathname}${url.search}${url.hash}`;
+    },
+    [leagueData?.latestMatchweek, manifest?.latestMatchweek, manifest?.latestSeason, season, selectedMw]
+  );
+
+  const handleOpenMatch = useCallback(
+    (matchId: string, ids: string[]) => {
+      setModalMatchIds(ids);
+      setActiveMatchId(matchId);
+      if (typeof window !== "undefined") {
+        window.history.pushState({ matchId }, "", buildMatchUrl(matchId));
+        pushedMatchRef.current = true;
+      }
+    },
+    [buildMatchUrl]
+  );
+
+  const handleSwitchMatch = useCallback(
+    (nextId: string) => {
+      setActiveMatchId(nextId);
+      if (typeof window !== "undefined") {
+        window.history.replaceState({ matchId: nextId }, "", buildMatchUrl(nextId));
+      }
+    },
+    [buildMatchUrl]
+  );
+
+  const handleCloseMatch = useCallback(() => {
+    if (typeof window !== "undefined") {
+      if (pushedMatchRef.current) {
+        pushedMatchRef.current = false;
+        window.history.back();
+        return;
+      }
+      window.history.replaceState({}, "", buildMatchUrl(null));
+    }
+    setActiveMatchId(null);
+  }, [buildMatchUrl]);
 
   const clubsMap = useMemo(() => {
     const map: Record<string, ClubInfo> = {};
@@ -321,18 +443,19 @@ export default function HomePage() {
     (leagueData ? (leagueData.latestMatchweek || 0) < (leagueData.totalMatchweeks || 38) : true);
 
   return (
-    <div className="space-y-8">
-      {/* Editorial Hero Section */}
+    <div className="space-y-5 sm:space-y-7">
+      {/* Compact Editorial Hero Section */}
       <section
-        className="card-surface relative overflow-hidden p-5 sm:p-7"
+        className="card-surface relative overflow-hidden p-4 sm:p-6"
         style={{
           background:
-            "linear-gradient(135deg, var(--surface) 0%, var(--surface) 62%, var(--brand-soft) 100%)",
+            "linear-gradient(135deg, var(--surface) 0%, var(--surface) 64%, var(--brand-soft) 100%)",
         }}
       >
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-bold tracking-[0.08em] uppercase"
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-1.5 sm:space-y-2">
+            <div
+              className="inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase sm:px-3 sm:py-1 sm:text-[11px]"
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--border)",
@@ -354,25 +477,25 @@ export default function HomePage() {
                   : `LA LIGA · ${season} · COMPLETED`}
             </div>
 
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
               {lang === "th" ? `ลาลิก้า ${seasonShort}` : `La Liga ${seasonShort}`}
             </h1>
 
-            <p className="text-sm text-[var(--text-secondary)]">
+            <p className="hidden text-sm text-[var(--text-secondary)] sm:block">
               {lang === "th"
-                ? "ศูนย์รวมสถิติลาลีกาสเปนแบบเจาะลึก ย้อนดูตารางคะแนนรายสัปดาห์ เปรียบเทียบ xG ผลงานเกมเหย้า-เยือน และข้อมูลทุกสโมสร"
-                : "Spanish Primera División analytics: matchweek time-travel standings, expected goals (xG), tactical match reports, and full club dossiers."}
+                ? "ศูนย์รวมสถิติลาลีกาสเปนแบบเจาะลึก ผลแข่งล่าสุด ตารางคะแนนย้อนเวลา วิเคราะห์ xG และข้อมูลทุกสโมสร"
+                : "Spanish Primera División analytics: latest scores, matchweek time-travel standings, expected goals (xG), and full club dossiers."}
             </p>
           </div>
 
           {/* Season Picker + CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
               <select
                 aria-label={lang === "th" ? "เลือกฤดูกาล" : "Select season"}
                 value={season}
                 onChange={(e) => setSeason(e.target.value)}
-                className="h-10 appearance-none rounded-full border pl-4 pr-9 text-xs font-bold outline-none cursor-pointer"
+                className="h-9 appearance-none rounded-full border pl-3.5 pr-8 text-xs font-bold outline-none sm:h-10 sm:pl-4 sm:pr-9 cursor-pointer"
                 style={{
                   backgroundColor: "var(--surface)",
                   borderColor: "var(--border)",
@@ -387,23 +510,23 @@ export default function HomePage() {
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] sm:right-3"
               />
             </div>
 
             <Link
               href="/insights/"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:h-10 sm:px-4"
               style={{ backgroundColor: "var(--brand)" }}
             >
               <BarChart2 size={14} />
-              <span>{lang === "th" ? "บทวิเคราะห์ประจำสัปดาห์" : "Weekly Insights"}</span>
-              <ArrowRight size={13} />
+              <span>{lang === "th" ? "เจาะลึกประจำสัปดาห์" : "Weekly Insights"}</span>
+              <ArrowRight size={13} className="hidden sm:inline" />
             </Link>
 
             <Link
               href="/clubs-compare/"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+              className="hidden h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] sm:inline-flex"
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--border)",
@@ -414,24 +537,62 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+
+        {/* 3 Crisp Quick-Jump Pills directly under Season Selector */}
+        <nav
+          aria-label={lang === "th" ? "ทางลัดหน้าแรก" : "Quick jump"}
+          className="mt-3.5 flex flex-wrap items-center gap-2 border-t pt-3"
+          style={{ borderColor: "var(--border-light)" }}
+        >
+          <a
+            href="#latest-results"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <Trophy size={12} style={{ color: "var(--brand)" }} />
+            <span>{t(lang, "home.jumpResults")}</span>
+          </a>
+          <a
+            href="#standings"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <ListOrdered size={12} style={{ color: "var(--info)" }} />
+            <span>{t(lang, "home.jumpStandings")}</span>
+          </a>
+          <a
+            href="#fixtures"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <Calendar size={12} style={{ color: "var(--success)" }} />
+            <span>{t(lang, "home.jumpFixtures")}</span>
+          </a>
+        </nav>
       </section>
 
       {/* Loading / Error States */}
       {loading ? (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={i}
-                className="card-surface h-28 animate-pulse p-4"
-                style={{ backgroundColor: "var(--surface)" }}
-              />
-            ))}
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            <div
+              className="card-surface h-80 animate-pulse xl:col-span-7"
+              style={{ backgroundColor: "var(--surface)" }}
+            />
+            <div
+              className="card-surface h-80 animate-pulse xl:col-span-5"
+              style={{ backgroundColor: "var(--surface)" }}
+            />
           </div>
-          <div
-            className="card-surface h-96 animate-pulse"
-            style={{ backgroundColor: "var(--surface)" }}
-          />
         </div>
       ) : error || !leagueData ? (
         <div className="card-surface flex flex-col items-center justify-center gap-3 p-10 text-center">
@@ -451,43 +612,68 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          {/* 8 Clickable KPI Cards */}
+          {/* Primary Data Grid:
+              Mobile (390px): Latest Results -> Standings -> Upcoming Fixtures
+              Desktop (1440px): Standings (7 cols, 2 rows) alongside Latest Results + Upcoming Fixtures rail (5 cols) */}
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-start">
+            <div className="order-1 xl:order-2 xl:col-span-5">
+              <RoundMatches
+                mode="results"
+                data={leagueData}
+                selectedMw={selectedMw}
+                clubsMap={clubsMap}
+                onSelectMatch={handleOpenMatch}
+              />
+            </div>
+
+            <div className="order-2 xl:order-1 xl:col-span-7 xl:row-span-2">
+              <StandingsTable
+                data={leagueData}
+                selectedMw={selectedMw}
+                onSelectMw={setSelectedMw}
+                clubsMap={clubsMap}
+              />
+            </div>
+
+            <div className="order-3 xl:order-3 xl:col-span-5">
+              <RoundMatches
+                mode="fixtures"
+                data={leagueData}
+                selectedMw={selectedMw}
+                clubsMap={clubsMap}
+                onSelectMatch={handleOpenMatch}
+              />
+            </div>
+          </div>
+
+          {/* Grouped KPI Stat Cards (after primary results/standings/fixtures) */}
           <section
             aria-label={lang === "th" ? "ตัวชี้วัดสำคัญลาลีกา" : "La Liga Key Metrics"}
-            className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+            className="space-y-3"
           >
-            {kpiCards.map((card) => (
-              <KpiCard
-                key={card.id}
-                label={card.label}
-                title={card.title}
-                value={card.value}
-                subtitle={card.subtitle}
-                clubLogo={card.clubLogo}
-                accentColor={card.accentColor}
-                href={card.href}
-              />
-            ))}
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="font-display text-xl font-bold text-[var(--text)]">
+                {lang === "th" ? "สถิติเด่นประจำฤดูกาล" : "Season Snapshot"}
+              </h2>
+              <span className="text-xs text-[var(--text-muted)]">
+                {lang === "th" ? `อัปเดตถึงสัปดาห์ที่ ${selectedMw}` : `Through Matchweek ${selectedMw}`}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
+              {kpiCards.map((card) => (
+                <KpiCard
+                  key={card.id}
+                  label={card.label}
+                  title={card.title}
+                  value={card.value}
+                  subtitle={card.subtitle}
+                  clubLogo={card.clubLogo}
+                  accentColor={card.accentColor}
+                  href={card.href}
+                />
+              ))}
+            </div>
           </section>
-
-          {/* Interactive Standings Table with Time-Travel */}
-          <StandingsTable
-            data={leagueData}
-            selectedMw={selectedMw}
-            onSelectMw={setSelectedMw}
-            clubsMap={clubsMap}
-          />
-
-          {/* Round Results & Fixtures */}
-          <RoundMatches
-            data={leagueData}
-            selectedMw={selectedMw}
-            clubsMap={clubsMap}
-            onSelectMatch={(matchId, ids) => {
-              setModalMatchIds(ids);
-              setActiveMatchId(matchId);
-            }}
-          />
 
           {/* Explore Every Club Directory */}
           <ClubDirectory
@@ -498,12 +684,12 @@ export default function HomePage() {
         </>
       )}
 
-      {/* Match Detail Tactical Modal */}
+      {/* Match Detail Tactical Modal (shareable via /?match=<id>) */}
       <MatchDetailModal
         matchId={activeMatchId}
         matchIds={modalMatchIds}
-        onSelectMatch={(nextId) => setActiveMatchId(nextId)}
-        onClose={() => setActiveMatchId(null)}
+        onSelectMatch={handleSwitchMatch}
+        onClose={handleCloseMatch}
       />
     </div>
   );
