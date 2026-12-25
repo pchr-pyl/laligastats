@@ -2,16 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BarChart2,
-  Calendar,
-  ChevronDown,
-  GitCompareArrows,
-  ListOrdered,
-  RefreshCw,
-  Trophy,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   fetchClubs,
   fetchInsights,
@@ -25,11 +16,14 @@ import {
 } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useAppStore } from "@/store/useAppStore";
-import { KpiCard } from "@/components/KpiCard";
-import { StandingsTable } from "@/components/StandingsTable";
-import { RoundMatches } from "@/components/RoundMatches";
-import { ClubDirectory } from "@/components/ClubDirectory";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
+import { AllClubs } from "@/components/dx/AllClubs";
+import { Crest, ClubLink, Notice } from "@/components/dx/bits";
+import { Skeleton } from "@/components/dx/kit";
+import { Standings } from "@/components/dx/home/Standings";
+import { Fixtures, Results, roundFor } from "@/components/dx/home/Round";
+import { Leaders } from "@/components/dx/home/Leaders";
+import { clubVars } from "@/lib/dx/theme";
 import type {
   ClubInfo,
   InsightsData,
@@ -136,6 +130,7 @@ export default function HomePage() {
   }, [season, setSeason, urlSeasonChecked]);
 
   useEffect(() => {
+    if (!urlSeasonChecked) return;
     let cancelled = false;
     setLoading(true);
     setError(null);
@@ -173,7 +168,7 @@ export default function HomePage() {
     return () => {
       cancelled = true;
     };
-  }, [season, retryTick]);
+  }, [season, retryTick, urlSeasonChecked]);
 
   const buildMatchUrl = useCallback(
     (matchId: string | null) => {
@@ -368,6 +363,7 @@ export default function HomePage() {
             ? `${formatInt(leader.w)} ชนะ · ${formatInt(leader.mp)} นัด`
             : `${formatInt(leader.w)}W · ${formatInt(leader.mp)} played`,
         clubLogo: clubLogo(leader),
+        slug: leader.slug,
         accentColor: "#ff4b44",
         href: `/${leader.slug}/`,
       },
@@ -381,6 +377,7 @@ export default function HomePage() {
             ? `${formatDecimal(bestAttack.mp > 0 ? bestAttack.gf / bestAttack.mp : 0)} ประตู/นัด`
             : `${formatDecimal(bestAttack.mp > 0 ? bestAttack.gf / bestAttack.mp : 0)} GF/match`,
         clubLogo: clubLogo(bestAttack),
+        slug: bestAttack.slug,
         accentColor: "#16a34a",
         href: `/${bestAttack.slug}/`,
       },
@@ -394,6 +391,7 @@ export default function HomePage() {
             ? `เสีย ${formatDecimal(bestDefence.mp > 0 ? bestDefence.ga / bestDefence.mp : 0)} ประตู/นัด`
             : `${formatDecimal(bestDefence.mp > 0 ? bestDefence.ga / bestDefence.mp : 0)} GA/match`,
         clubLogo: clubLogo(bestDefence),
+        slug: bestDefence.slug,
         accentColor: "#2563eb",
         href: `/${bestDefence.slug}/`,
       },
@@ -410,6 +408,7 @@ export default function HomePage() {
             ? "รอข้อมูล xG"
             : "Pending xG sync",
         clubLogo: mostXg ? clubLogo(mostXg) : null,
+        slug: mostXg?.slug,
         accentColor: "#7c3aed",
         href: mostXg ? `/${mostXg.slug}/` : "/insights/",
       },
@@ -420,6 +419,7 @@ export default function HomePage() {
         value: overPerformer ? formatSignedDecimal(overPerformer.delta) : "—",
         subtitle: lang === "th" ? "Pts − xPTS" : "Pts − xPTS",
         clubLogo: overPerformer ? clubLogo(overPerformer.row) : null,
+        slug: overPerformer?.row.slug,
         accentColor: "#10b981",
         href: overPerformer ? `/${overPerformer.row.slug}/` : "/insights/",
       },
@@ -430,6 +430,7 @@ export default function HomePage() {
         value: underPerformer ? formatSignedDecimal(underPerformer.delta) : "—",
         subtitle: lang === "th" ? "Pts − xPTS" : "Pts − xPTS",
         clubLogo: underPerformer ? clubLogo(underPerformer.row) : null,
+        slug: underPerformer?.row.slug,
         accentColor: "#dc2626",
         href: underPerformer ? `/${underPerformer.row.slug}/` : "/insights/",
       },
@@ -443,6 +444,7 @@ export default function HomePage() {
             ? `จาก ${formatInt(mostCleanSheets.mp)} นัด`
             : `in ${formatInt(mostCleanSheets.mp)} matches`,
         clubLogo: clubLogo(mostCleanSheets),
+        slug: mostCleanSheets.slug,
         accentColor: "#0891b2",
         href: `/${mostCleanSheets.slug}/`,
       },
@@ -453,6 +455,7 @@ export default function HomePage() {
         value: topScorerValue,
         subtitle: topScorerSubtitle,
         clubLogo: topScorerLogo,
+        slug: topScorerClubSlug ?? undefined,
         accentColor: "#d97706",
         href: topScorerClubSlug ? `/${topScorerClubSlug}/` : "/insights/",
       },
@@ -473,257 +476,131 @@ export default function HomePage() {
     season === latestSeason &&
     (leagueData ? (leagueData.latestMatchweek || 0) < (leagueData.totalMatchweeks || 38) : true);
 
+  const round = leagueData ? roundFor(leagueData, selectedMw) : null;
+  const latestMw = leagueData?.latestMatchweek || 1;
+
   return (
-    <div className="space-y-5 sm:space-y-7">
+    <div className="dx">
       <link rel="canonical" href="https://laligastats.pages.dev/" />
-      {/* Compact Editorial Hero Section */}
-      <section
-        className="card-surface relative overflow-hidden p-4 sm:p-6"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--surface) 0%, var(--surface) 64%, var(--brand-soft) 100%)",
-        }}
-      >
-        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-1.5 sm:space-y-2">
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-[11px] font-bold sm:px-3 sm:py-1 ${
-                lang === "en" ? "tracking-[0.08em] uppercase" : ""
-              }`}
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-                color: isSeasonInProgress ? "var(--brand-text)" : "var(--success-text)",
-              }}
+      <section className="dx-hero">
+        <div className="dx-wrap">
+          <p className="dx-hero-badge">
+            <i aria-hidden data-live={isSeasonInProgress || undefined} />
+            {isSeasonInProgress
+              ? lang === "th"
+                ? `ลาลีกา · ${coverageBadgeRange} · กำลังแข่งขัน`
+                : `LA LIGA · ${coverageBadgeRange} · IN PROGRESS`
+              : lang === "th"
+                ? `ลาลีกา · ${seasonShort} · จบฤดูกาล`
+                : `LA LIGA · ${seasonShort} · COMPLETED`}
+          </p>
+          <div className="dx-hero-row">
+            <h1>{lang === "th" ? `ลาลิก้า ${seasonShort}` : `La Liga ${seasonShort}`}</h1>
+            <select
+              className="dx-select"
+              aria-label={lang === "th" ? "เลือกฤดูกาล" : "Select season"}
+              value={season}
+              onChange={(e) => setSeason(e.target.value)}
             >
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{
-                  backgroundColor: isSeasonInProgress ? "var(--brand-fill)" : "var(--success-fill)",
-                }}
-              />
-              {isSeasonInProgress
-                ? lang === "th"
-                  ? `ลาลีกา · ${coverageBadgeRange} · กำลังแข่งขัน`
-                  : `LA LIGA · ${coverageBadgeRange} · IN PROGRESS`
-                : lang === "th"
-                  ? `ลาลีกา · ${seasonShort} · จบฤดูกาล`
-                  : `LA LIGA · ${seasonShort} · COMPLETED`}
-            </div>
-
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
-              {lang === "th" ? `ลาลิก้า ${seasonShort}` : `La Liga ${seasonShort}`}
-            </h1>
-
-            <p className="hidden text-sm text-[var(--text-secondary)] sm:block">
-              {lang === "th"
-                ? "ศูนย์รวมสถิติลาลีกาสเปนแบบเจาะลึก ผลแข่งล่าสุด ตารางคะแนนย้อนเวลา วิเคราะห์ xG และข้อมูลทุกสโมสร"
-                : "Spanish Primera División analytics: latest scores, matchweek time-travel standings, expected goals (xG), and full club dossiers."}
-            </p>
+              {availableSeasons.map((s) => (
+                <option key={s} value={s}>
+                  {lang === "th" ? `ฤดูกาล ${s}` : `Season ${s}`}
+                </option>
+              ))}
+            </select>
           </div>
-
-          {/* Season Picker + CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <select
-                aria-label={lang === "th" ? "เลือกฤดูกาล" : "Select season"}
-                value={season}
-                onChange={(e) => setSeason(e.target.value)}
-                className="h-9 appearance-none rounded-full border pl-3.5 pr-8 text-xs font-bold sm:h-10 sm:pl-4 sm:pr-9 cursor-pointer"
-                style={{
-                  backgroundColor: "var(--surface)",
-                  borderColor: "var(--border)",
-                  color: "var(--text)",
-                }}
-              >
-                {availableSeasons.map((s) => (
-                  <option key={s} value={s}>
-                    {lang === "th" ? `ฤดูกาล ${s}` : `Season ${s}`}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                size={14}
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] sm:right-3"
-              />
-            </div>
-
-            <Link
-              href="/insights/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:h-10 sm:px-4"
-              style={{ backgroundColor: "var(--brand-fill)" }}
-            >
-              <BarChart2 size={14} />
-              <span>{lang === "th" ? "เจาะลึกประจำสัปดาห์" : "Weekly Insights"}</span>
-              <ArrowRight size={13} className="hidden sm:inline" />
-            </Link>
-
-            <Link
-              href="/clubs-compare/"
-              className="hidden h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)] sm:inline-flex"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-              }}
-            >
-              <GitCompareArrows size={14} />
-              <span>{lang === "th" ? "เปรียบเทียบสโมสร" : "Compare Clubs"}</span>
-            </Link>
-          </div>
+          <p className="dx-hero-lede">
+            {lang === "th"
+              ? "ศูนย์รวมสถิติลาลีกาสเปนแบบเจาะลึก ผลแข่งล่าสุด ตารางคะแนนย้อนเวลา วิเคราะห์ xG และข้อมูลทุกสโมสร"
+              : "Spanish Primera División analytics: latest scores, matchweek time-travel standings, expected goals (xG), and full club dossiers."}
+          </p>
+          <nav className="dx-hero-links" aria-label={lang === "th" ? "ทางลัดหน้าแรก" : "Quick jump"}>
+            <a href="#latest-results">{t(lang, "home.jumpResults")}</a>
+            <a href="#standings">{t(lang, "home.jumpStandings")}</a>
+            <a href="#fixtures">{t(lang, "home.jumpFixtures")}</a>
+            <Link prefetch={false} href="/insights/">{lang === "th" ? "เจาะลึกประจำสัปดาห์" : "Weekly Insights"}</Link>
+            <Link prefetch={false} href="/clubs-compare/">{lang === "th" ? "เปรียบเทียบสโมสร" : "Compare Clubs"}</Link>
+          </nav>
         </div>
-
-        {/* 3 Crisp Quick-Jump Pills directly under Season Selector */}
-        <nav
-          aria-label={lang === "th" ? "ทางลัดหน้าแรก" : "Quick jump"}
-          className="mt-3.5 flex flex-wrap items-center gap-2 border-t pt-3"
-          style={{ borderColor: "var(--border-light)" }}
-        >
-          <a
-            href="#latest-results"
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
-            style={{
-              backgroundColor: "var(--surface)",
-              borderColor: "var(--border)",
-            }}
-          >
-            <Trophy size={12} style={{ color: "var(--brand)" }} />
-            <span>{t(lang, "home.jumpResults")}</span>
-          </a>
-          <a
-            href="#standings"
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
-            style={{
-              backgroundColor: "var(--surface)",
-              borderColor: "var(--border)",
-            }}
-          >
-            <ListOrdered size={12} style={{ color: "var(--info)" }} />
-            <span>{t(lang, "home.jumpStandings")}</span>
-          </a>
-          <a
-            href="#fixtures"
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
-            style={{
-              backgroundColor: "var(--surface)",
-              borderColor: "var(--border)",
-            }}
-          >
-            <Calendar size={12} style={{ color: "var(--success)" }} />
-            <span>{t(lang, "home.jumpFixtures")}</span>
-          </a>
-        </nav>
       </section>
 
-      {/* Loading / Error States (dimension-matched skeleton prevents CLS) */}
       {loading ? (
-        <div className="space-y-5" aria-busy="true" aria-label={lang === "th" ? "กำลังโหลดข้อมูล" : "Loading"}>
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-            <div
-              className="card-surface h-[680px] animate-pulse xl:col-span-7"
-              style={{ backgroundColor: "var(--surface)" }}
-            />
-            <div
-              className="card-surface h-[680px] animate-pulse xl:col-span-5"
-              style={{ backgroundColor: "var(--surface)" }}
-            />
-          </div>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={`home-kpi-sk-${i}`}
-                className="card-surface h-[108px] animate-pulse p-4"
-                style={{ backgroundColor: "var(--surface)" }}
-              />
-            ))}
-          </div>
-        </div>
-      ) : error || !leagueData ? (
-        <div className="card-surface flex flex-col items-center justify-center gap-3 p-10 text-center">
-          <p className="text-sm font-semibold text-[var(--text)]">
-            {lang === "th" ? "ไม่สามารถโหลดข้อมูลลาลีกาได้" : "Could not load La Liga dataset"}
-          </p>
-          <p className="text-xs text-[var(--text-muted)]">{error}</p>
-          <button
-            type="button"
-            onClick={() => setRetryTick((x) => x + 1)}
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white cursor-pointer"
-            style={{ backgroundColor: "var(--brand-fill)" }}
-          >
-            <RefreshCw size={13} />
-            {lang === "th" ? "ลองใหม่อีกครั้ง" : "Retry"}
-          </button>
-        </div>
+        <Skeleton h={900} />
+      ) : error || !leagueData || !round ? (
+        <Notice
+          title={lang === "th" ? "ไม่สามารถโหลดข้อมูลลาลีกาได้" : "Could not load La Liga dataset"}
+          body={error ?? undefined}
+          action={
+            <button type="button" className="dx-btn dx-btn-solid" onClick={() => setRetryTick((x) => x + 1)}>
+              {lang === "th" ? "ลองใหม่อีกครั้ง" : "Retry"}
+            </button>
+          }
+        />
       ) : (
         <>
-          {/* Primary Data Grid:
-              Mobile (390px): Latest Results -> Standings -> Upcoming Fixtures
-              Desktop (1440px): Standings (7 cols, 2 rows) alongside Latest Results + Upcoming Fixtures rail (5 cols) */}
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-start">
-            <div className="order-1 xl:order-2 xl:col-span-5">
-              <RoundMatches
-                mode="results"
-                data={leagueData}
-                selectedMw={selectedMw}
-                clubsMap={clubsMap}
-                onSelectMatch={handleOpenMatch}
-              />
-            </div>
+          <Results
+            key={`${leagueData.season}-${selectedMw}`}
+            round={round}
+            clubsMap={clubsMap}
+            onOpen={handleOpenMatch}
+            bar={
+              <div className="dx-weekbar">
+                <button type="button" className="dx-tool" disabled={selectedMw <= 1} onClick={() => setSelectedMw(selectedMw - 1)} aria-label={lang === "th" ? "สัปดาห์ก่อนหน้า" : "Previous matchweek"}>
+                  <ChevronLeft size={19} aria-hidden />
+                </button>
+                <p aria-live="polite">
+                  <b>{lang === "th" ? `${season} สัปดาห์ที่ ${selectedMw}` : `${season}, matchweek ${selectedMw}`}</b>
+                </p>
+                <button type="button" className="dx-tool" disabled={selectedMw >= latestMw} onClick={() => setSelectedMw(selectedMw + 1)} aria-label={lang === "th" ? "สัปดาห์ถัดไป" : "Next matchweek"}>
+                  <ChevronRight size={19} aria-hidden />
+                </button>
+                {selectedMw < latestMw && (
+                  <button type="button" className="dx-tool" onClick={() => setSelectedMw(latestMw)}>
+                    {lang === "th" ? "ล่าสุด" : "Latest"}
+                  </button>
+                )}
+              </div>
+            }
+          />
 
-            <div className="order-2 xl:order-1 xl:col-span-7 xl:row-span-2">
-              <StandingsTable
-                data={leagueData}
-                selectedMw={selectedMw}
-                onSelectMw={setSelectedMw}
-                clubsMap={clubsMap}
-              />
-            </div>
-
-            <div className="order-3 xl:order-3 xl:col-span-5">
-              <RoundMatches
-                mode="fixtures"
-                data={leagueData}
-                selectedMw={selectedMw}
-                clubsMap={clubsMap}
-                onSelectMatch={handleOpenMatch}
-              />
-            </div>
+          <div className="dx-wrap dx-main">
+            <Standings data={leagueData} selectedMw={selectedMw} onSelectMw={setSelectedMw} clubsMap={clubsMap} />
+            <Leaders season={leagueData.season} latest={latestSeason} insights={insightsData} clubsMap={clubsMap} />
           </div>
 
-          {/* Grouped KPI Stat Cards (after primary results/standings/fixtures) */}
-          <section
-            aria-label={lang === "th" ? "ตัวชี้วัดสำคัญลาลีกา" : "La Liga Key Metrics"}
-            className="space-y-3"
-          >
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="font-display text-xl font-bold text-[var(--text)]">
-                {lang === "th" ? "สถิติเด่นประจำฤดูกาล" : "Season Snapshot"}
-              </h2>
-              <span className="text-xs text-[var(--text-muted)]">
-                {lang === "th" ? `อัปเดตถึงสัปดาห์ที่ ${selectedMw}` : `Through Matchweek ${selectedMw}`}
-              </span>
+          <Fixtures round={round} clubsMap={clubsMap} onOpen={handleOpenMatch} />
+
+          <section className="dx-wrap dx-directory" aria-label={lang === "th" ? "ตัวชี้วัดสำคัญลาลีกา" : "La Liga Key Metrics"}>
+            <div className="dx-sechead">
+              <h2>{lang === "th" ? "สถิติเด่นประจำฤดูกาล" : "Season Snapshot"}</h2>
+              <p className="dx-note">{lang === "th" ? `อัปเดตถึงสัปดาห์ที่ ${selectedMw}` : `Through Matchweek ${selectedMw}`}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
+            <ul className="dx-marks8">
               {kpiCards.map((card) => (
-                <KpiCard
-                  key={card.id}
-                  label={card.label}
-                  title={card.title}
-                  value={card.value}
-                  subtitle={card.subtitle}
-                  clubLogo={card.clubLogo}
-                  accentColor={card.accentColor}
-                  href={card.href}
-                />
+                <li key={card.id} style={clubVars(card.slug ? clubsMap[card.slug]?.color : null)}>
+                  <Link prefetch={false} href={card.href}>
+                    <Crest slug={card.slug} src={card.clubLogo} size={44} />
+                    <span>
+                      <small>{card.label}</small>
+                      <b>{card.title}</b>
+                      <small>{card.subtitle}</small>
+                    </span>
+                    <em>{card.value}</em>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
-          {/* Explore Every Club Directory */}
-          <ClubDirectory
-            clubs={clubs}
-            standings={leagueData.standings || activeStandings}
-            seasonLabel={seasonShort}
-          />
+          <section className="dx-wrap dx-directory" id="clubs">
+            <h2>{lang === "th" ? "สำรวจทุกสโมสรลาลีกา" : "Explore Every Club"}</h2>
+            <p className="dx-lede">
+              {lang === "th"
+                ? "คลิกเพื่อดูข้อมูลเจาะลึก 9 แท็บ ทั้งผลงาน ขุมกำลัง ค่าเหนื่อย และสถิติผู้จัดการทีม"
+                : "Open full 9-tab club dossiers covering seasons, matches, attack, defense, squad, wages & managers."}
+            </p>
+            <AllClubs clubs={clubs} standings={activeStandings} season={season} seasonLabel={shortSeasonCode(season)} />
+          </section>
         </>
       )}
 

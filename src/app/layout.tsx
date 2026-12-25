@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Thai_Looped, Sarabun, Trirong } from "next/font/google";
+import { Anuphan, Kanit, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import "./globals.css";
+import "./redesign.css";
+import { MainFrame } from "@/components/MainFrame";
 import { ThemeSync } from "@/components/ThemeSync";
 import { PageTracker } from "@/components/PageTracker";
 import { Navbar, SisterLeagueFooterLink } from "@/components/Navbar";
@@ -15,24 +17,24 @@ import {
   buildWebsiteJsonLd,
 } from "@/lib/seo";
 
-const trirong = Trirong({
-  subsets: ["latin", "thai"],
-  weight: ["400", "600", "700"],
-  variable: "--font-display",
+// All three are SIL Open Font License, self-hosted at build time by next/font.
+const score = Sofia_Sans_Extra_Condensed({
+  variable: "--f-score",
+  weight: ["700", "900"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
-
-const ibmPlexThaiLooped = IBM_Plex_Sans_Thai_Looped({
-  subsets: ["latin", "thai"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+const thai = Kanit({
+  variable: "--f-thai",
+  weight: ["600"],
+  subsets: ["thai"],
   display: "swap",
+  preload: false,
 });
-
-const sarabun = Sarabun({
-  subsets: ["latin", "thai"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sarabun",
+const text = Anuphan({
+  variable: "--f-text",
+  weight: ["400", "500", "700"],
+  subsets: ["latin", "latin-ext", "thai"],
   display: "swap",
 });
 
@@ -41,8 +43,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0a0b" },
+    { media: "(prefers-color-scheme: light)", color: "#3d0d10" },
+    { media: "(prefers-color-scheme: dark)", color: "#3d0d10" },
   ],
 };
 
@@ -118,7 +120,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${trirong.variable} ${ibmPlexThaiLooped.variable} ${sarabun.variable}`}
+      className={`${score.variable} ${thai.variable} ${text.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
@@ -134,34 +136,15 @@ export default function RootLayout({
         <ThemeSync />
         <PageTracker />
         <Navbar />
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6"
-        >
-          {children}
-        </main>
-        <footer
-          role="contentinfo"
-          className="mt-12 border-t py-6 text-center text-xs text-[var(--text-muted)]"
-          style={{
-            backgroundColor: "var(--surface)",
-            borderColor: "var(--border)",
-            paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))",
-          }}
-        >
-          <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 pr-16 sm:flex-row sm:px-6 sm:pr-20">
-            <span className="font-display font-semibold text-[var(--text-secondary)]">
-              La Liga Stats — Spanish La Liga Club Analytics
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-              <SisterLeagueFooterLink />
-              <span aria-hidden="true" className="hidden sm:inline">
-                •
-              </span>
-              <span>EN / ไทย • Spanish Football Analytics Archive</span>
-            </div>
-          </div>
+        <MainFrame>{children}</MainFrame>
+        <footer role="contentinfo" className="dx dx-foot" style={{ paddingBottom: "calc(2.75rem + env(safe-area-inset-bottom))" }}>
+          <p>
+            <b>La Liga Stats — Spanish La Liga Club Analytics</b>
+          </p>
+          <p className="dx-foot-src">EN / ไทย • Spanish Football Analytics Archive</p>
+          <p>
+            <SisterLeagueFooterLink />
+          </p>
         </footer>
         <FeedbackModal />
       </body>

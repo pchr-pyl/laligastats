@@ -6,29 +6,34 @@
   color-scheme: light;
 
   /* Core Surfaces */
-  --bg: #f7f7f8;
-  --bg-secondary: #f1f2f4;
+  --bg: #f6f3f1;
+  --bg-secondary: #ebe5e1;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
 
   /* Text Hierarchy */
-  --text: #18181b;
-  --text-secondary: #52525b;
-  --text-muted: #595962;
-  --text-disabled: #76767f;
+  --text: #2a0b0c;
+  --text-secondary: #67504d;
+  --text-muted: #67504d;
+  --text-disabled: #8a7774;
 
   /* Borders */
-  --border: #e4e4e7;
-  --border-light: #efeff1;
+  --border: #dfd5d0;
+  --border-light: #ebe5e1;
 
   /* Brand — La Liga Coral-Red (WCAG 2.2 AA tuned) */
-  --brand: #d02620;
+  --brand: #cc2a1e;
   --brand-hover: #a81815;
-  --brand-soft: #fdeae8;
-  --brand-fill: #c81e1a;
+  --brand-soft: #fbe7e3;
+  --brand-fill: #c4261b;
   --brand-fill-hover: #a81815;
-  --brand-text: #b91c1c;
+  --brand-text: #b3221a;
   --brand-accent: #ff4b44;
+
+  /* Redesign fonts (ported components read --display / --body inside .dx) */
+  --font-display: var(--f-score), var(--f-thai), var(--f-text);
+  --font-body: var(--f-text);
+  --font-sarabun: var(--f-text);
 
   /* Semantic Status & Chart Tokens (WCAG 2.2 AA tuned) */
   --success: #15803d;
@@ -81,28 +86,28 @@
   color-scheme: dark;
 
   /* Core Surfaces */
-  --bg: #0d0a0b;
-  --bg-secondary: #120e10;
-  --surface: #181314;
-  --surface-elevated: #201a1c;
+  --bg: #1a0a0a;
+  --bg-secondary: #391d1c;
+  --surface: #2a1313;
+  --surface-elevated: #391d1c;
 
   /* Text Hierarchy */
-  --text: #f5f2f2;
-  --text-secondary: #c4bcbe;
-  --text-muted: #a3989c;
-  --text-disabled: #6f666a;
+  --text: #fcf5f3;
+  --text-secondary: #d2b7b2;
+  --text-muted: #c0a5a0;
+  --text-disabled: #8a706c;
 
   /* Borders */
-  --border: #2c2426;
-  --border-light: #231d1f;
+  --border: #4e2e2c;
+  --border-light: #3d2322;
 
   /* Brand — La Liga Coral-Red (Dark, WCAG 2.2 AA tuned) */
-  --brand: #ff6b63;
+  --brand: #ff8572;
   --brand-hover: #ff8a84;
-  --brand-soft: #3a1614;
+  --brand-soft: #4a1c18;
   --brand-fill: #c81e1a;
   --brand-fill-hover: #a81815;
-  --brand-text: #ff8a84;
+  --brand-text: #ff9a8a;
   --brand-accent: #ff5a52;
 
   /* Semantic Status & Chart Tokens (Dark, WCAG 2.2 AA tuned) */
