@@ -1,25 +1,11 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ComposedChart,
-  Legend,
-  Line,
-  LineChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { ChartFrame } from "@/components/ChartFrame";
 import { useClubDossier } from "@/components/ClubShell";
-import { KpiCard } from "@/components/KpiCard";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
+import { ResultMark, Tabs } from "@/components/dx/bits";
+import { BarChart, LineChart } from "@/components/dx/charts";
+import { DataTable, Figure, Figures, Missing, Pills, Select, type Col } from "@/components/dx/kit";
 import { getCompLabel } from "@/lib/competitions";
 import {
   formatBkkDate,
@@ -29,6 +15,7 @@ import {
   formatSignedDecimal,
   formatSignedInt,
 } from "@/lib/format";
+import type { SquadPlayerRow } from "@/lib/types";
 import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
 import { useAppStore } from "@/store/useAppStore";
 import {
@@ -36,15 +23,12 @@ import {
   computeResultForMatch,
   computeSeasonPaceRankings,
   filterMatchesByComp,
-  formatCountOrDecimal,
   formatSeasonShort,
-  getClubAccent,
   getDefenseMetricForSeason,
   getMatchComp,
   getMatchSaves,
   getMatchSota,
   getPlayedMatches,
-  getResultStyles,
   getSeasonRowsForComp,
   normalizeMetricMap,
   normalizePosGroup,
@@ -52,39 +36,25 @@ import {
   sortSeasonsDesc,
   tr,
   type ExtendedClubMatchRow,
+  type LikeForLikeRow,
+  type PaceSeasonSummary,
 } from "@/app/[club]/_lib/clubHelpers";
 
 type DefensePaceMetric = "pts" | "ga" | "xga" | "shotsAgainst" | "sotAgainst" | "cs";
 type ViewMode = "totals" | "perMatch";
 
-const TOOLTIP_STYLE: React.CSSProperties = {
-  backgroundColor: "var(--surface-elevated)",
-  border: "1px solid var(--border)",
-  borderRadius: "10px",
-  fontSize: "12px",
-  color: "var(--text)",
-};
-
 export function DefenseClient() {
   const { slug, dossier, compGroup } = useClubDossier();
   const lang = useAppStore((s) => s.lang);
-  const theme = useAppStore((s) => s.theme);
 
   const seasonRows = useMemo(
     () => (dossier ? getSeasonRowsForComp(dossier, compGroup) : []),
     [compGroup, dossier]
   );
-
-  const defenseMap = useMemo(
-    () => normalizeMetricMap(dossier?.defense),
-    [dossier?.defense]
-  );
+  const defenseMap = useMemo(() => normalizeMetricMap(dossier?.defense), [dossier?.defense]);
 
   const seasons = useMemo(() => {
-    const set = new Set<string>([
-      ...seasonRows.map((r) => r.season),
-      ...Object.keys(defenseMap),
-    ]);
+    const set = new Set<string>([...seasonRows.map((r) => r.season), ...Object.keys(defenseMap)]);
     return sortSeasonsDesc(Array.from(set));
   }, [defenseMap, seasonRows]);
 
@@ -103,7 +73,6 @@ export function DefenseClient() {
     () => filterMatchesByComp(dossier?.matches || [], compGroup),
     [compGroup, dossier?.matches]
   );
-
   const seasonMatches = useMemo(
     () =>
       getPlayedMatches(compMatches)
@@ -131,16 +100,12 @@ export function DefenseClient() {
     const mp = seasonRow?.mp ?? seasonMatches.length;
     const ga = defRow?.ga ?? seasonRow?.ga ?? seasonMatches.reduce((a, m) => a + (m.ga ?? 0), 0);
     const xga = defRow?.xga ?? seasonRow?.xga ?? null;
-    // Goals prevented = xGA - GA (positive means keeper/defense conceded fewer than expected)
     const prevented = xga !== null ? xga - ga : null;
     const cs =
       defRow?.cleanSheets ??
       seasonRow?.cleanSheets ??
       seasonMatches.filter((m) => (m.ga ?? 0) === 0).length;
-    const csPct =
-      defRow?.cleanSheetPct ??
-      seasonRow?.cleanSheetPct ??
-      (mp > 0 ? (cs / mp) * 100 : 0);
+    const csPct = defRow?.cleanSheetPct ?? seasonRow?.cleanSheetPct ?? (mp > 0 ? (cs / mp) * 100 : 0);
 
     let shaSum = 0;
     let shaCount = 0;
@@ -150,8 +115,7 @@ export function DefenseClient() {
         shaCount += 1;
       }
     }
-    const shaPer90 =
-      defRow?.shotsAgainstPer90 ?? (shaCount > 0 ? shaSum / shaCount : null);
+    const shaPer90 = defRow?.shotsAgainstPer90 ?? (shaCount > 0 ? shaSum / shaCount : null);
     const totalSha =
       shaCount === mp && shaCount > 0
         ? shaSum
@@ -176,7 +140,6 @@ export function DefenseClient() {
     };
   }, [defRow, seasonMatches, seasonRow]);
 
-  // Pace rankings — for GA/xGA/ShA/SoTA lower is better; for Pts/CS higher is better
   const paceRankings = useMemo(() => {
     const raw = computeSeasonPaceRankings(compMatches, paceN);
     const lowerBetter =
@@ -204,33 +167,35 @@ export function DefenseClient() {
     [compMatches, prevSeason, selectedSeason]
   );
 
-  // Multi-season defense chart series
-  const multiSeasonChart = useMemo(() => {
+  const perSeasonRows = useMemo(() => {
     return seasonRows.map((r) => {
       const d = defenseMap[r.season];
       const ga = d?.ga ?? r.ga;
       const xga = d?.xga ?? r.xga ?? null;
-      const prevented = xga !== null ? Number((xga - ga).toFixed(2)) : null;
+      const prevented = xga !== null ? xga - ga : null;
+      const cs = d?.cleanSheets ?? r.cleanSheets ?? null;
       const csPct =
         d?.cleanSheetPct ??
         r.cleanSheetPct ??
-        (r.mp > 0 && typeof r.cleanSheets === "number"
-          ? (r.cleanSheets / r.mp) * 100
-          : null);
+        (r.mp > 0 && cs !== null ? (cs / r.mp) * 100 : null);
       return {
         season: r.season,
         label: formatSeasonShort(r.season),
         ga,
-        xga: xga !== null ? Number(xga.toFixed(2)) : null,
+        ga90: d?.gaPer90 ?? (r.mp > 0 ? ga / r.mp : null),
+        xga,
+        xga90: d?.xgaPer90 ?? (xga !== null && r.mp > 0 ? xga / r.mp : null),
         prevented,
-        csPct: csPct !== null ? Number(csPct.toFixed(2)) : null,
-        savePct:
-          typeof d?.savePct === "number" ? Number(d.savePct.toFixed(2)) : null,
+        cs,
+        csPct,
+        sha90: d?.shotsAgainstPer90 ?? null,
+        savePct: d?.savePct ?? null,
+        tkl90: d?.tacklesPer90 ?? null,
+        int90: d?.interceptionsPer90 ?? null,
       };
     });
   }, [defenseMap, seasonRows]);
 
-  // Goalkeepers from squad
   const goalkeepers = useMemo(() => {
     if (!dossier) return [];
     const squadMap = normalizeSquadMap(dossier.squad, dossier.latestSeason);
@@ -244,606 +209,321 @@ export function DefenseClient() {
       .sort((a, b) => (b.minutes ?? 0) - (a.minutes ?? 0));
   }, [dossier, selectedSeason]);
 
-  const accent = getClubAccent(dossier?.club, theme);
+  const modalMatchIds = useMemo(
+    () => seasonMatches.filter((m) => m.hasDetail).map((m) => m.id),
+    [seasonMatches]
+  );
+
+  const paceCols = useMemo<Col<PaceSeasonSummary>[]>(
+    () => [
+      { k: "mp", h: "MP", v: (r) => r.gamesCount, f: (r) => formatInt(r.gamesCount) },
+      { k: "pts", h: "Pts", best: true, v: (r) => r.pts, f: (r) => formatInt(r.pts) },
+      { k: "ga", h: "GA", low: true, best: true, v: (r) => r.ga, f: (r) => formatInt(r.ga) },
+      { k: "xga", h: "xGA", low: true, dec: 2, v: (r) => r.xga },
+      { k: "cs", h: "CS", best: true, v: (r) => r.cs, f: (r) => formatInt(r.cs) },
+      { k: "sha", h: "ShA", low: true, v: (r) => r.shotsAgainst, f: (r) => formatInt(r.shotsAgainst) },
+    ],
+    []
+  );
+
+  const lflCols = useMemo<Col<LikeForLikeRow>[]>(
+    () => [
+      { k: "venue", h: "V", v: (r) => r.venue },
+      { k: "cur", h: formatSeasonShort(selectedSeason), v: (r) => `${formatInt(r.current.gf)}–${formatInt(r.current.ga)}` },
+      { k: "prev", h: prevSeason ? formatSeasonShort(prevSeason) : "—", v: (r) => (r.previous ? `${formatInt(r.previous.gf)}–${formatInt(r.previous.ga)}` : "—") },
+      { k: "dpts", h: "ΔPts", v: (r) => r.ptsDelta, f: (r) => formatSignedInt(r.ptsDelta) },
+      { k: "dga", h: "ΔGA", low: true, v: (r) => r.gaDelta, f: (r) => formatSignedInt(r.gaDelta) },
+    ],
+    [prevSeason, selectedSeason]
+  );
+
+  const gkCols = useMemo<Col<SquadPlayerRow>[]>(
+    () => [
+      { k: "age", h: tr(lang, "Age", "อายุ"), v: (p) => p.age, f: (p) => formatInt(p.age) },
+      { k: "apps", h: "Apps", v: (p) => p.appearances, f: (p) => formatInt(p.appearances) },
+      { k: "starts", h: "Starts", v: (p) => p.starts, f: (p) => formatInt(p.starts) },
+      { k: "min", h: "Min", v: (p) => p.minutes, f: (p) => formatInt(p.minutes) },
+      { k: "pass", h: "Pass%", v: (p) => p.passPct, f: (p) => formatPercent(p.passPct) },
+    ],
+    [lang]
+  );
+
+  const seasonCols = useMemo<Col<(typeof perSeasonRows)[number]>[]>(
+    () => [
+      { k: "ga", h: "GA", low: true, best: true, v: (r) => r.ga, f: (r) => formatInt(r.ga) },
+      { k: "ga90", h: "GA/90", low: true, best: true, dec: 2, v: (r) => r.ga90 },
+      { k: "xga", h: "xGA", low: true, dec: 2, v: (r) => r.xga },
+      { k: "xga90", h: "xGA/90", low: true, dec: 2, v: (r) => r.xga90 },
+      { k: "prev", h: "xGA−GA", sign: true, dec: 2, v: (r) => r.prevented },
+      { k: "cs", h: "CS", best: true, v: (r) => r.cs, f: (r) => formatInt(r.cs) },
+      { k: "csPct", h: "CS%", best: true, v: (r) => r.csPct, f: (r) => formatPercent(r.csPct) },
+      { k: "sha90", h: "ShA/90", low: true, dec: 2, v: (r) => r.sha90 },
+      { k: "savePct", h: "Save%", v: (r) => r.savePct, f: (r) => formatPercent(r.savePct) },
+      { k: "tkl90", h: "Tkl/90", dec: 2, v: (r) => r.tkl90 },
+      { k: "int90", h: "Int/90", dec: 2, v: (r) => r.int90 },
+    ],
+    []
+  );
+
+  const logCols = useMemo<Col<ExtendedClubMatchRow>[]>(
+    () => [
+      { k: "comp", h: tr(lang, "Comp", "รายการ"), left: true, v: (m) => getCompLabel(getMatchComp(m), lang, true) },
+      { k: "venue", h: "V", v: (m) => m.venue },
+      { k: "opp", h: tr(lang, "Opponent", "คู่แข่ง"), left: true, v: (m) => (lang === "th" && m.opponentNameTh ? m.opponentNameTh : m.opponentName) },
+      {
+        k: "res",
+        h: tr(lang, "Res", "ผล"),
+        v: (m) => computeResultForMatch(m) ?? "",
+        f: (m) => {
+          const r = computeResultForMatch(m);
+          return r ? <ResultMark r={r} /> : "—";
+        },
+      },
+      { k: "ga", h: "GA", low: true, v: (m) => m.ga, f: (m) => formatInt(m.ga) },
+      { k: "xga", h: "xGA", low: true, dec: 2, v: (m) => m.xga },
+      { k: "sha", h: "ShA", low: true, v: (m) => m.shotsAgainst, f: (m) => formatInt(m.shotsAgainst) },
+      { k: "sota", h: "SoTA", low: true, v: (m) => getMatchSota(m), f: (m) => formatInt(getMatchSota(m)) },
+      { k: "saves", h: "Saves", v: (m) => getMatchSaves(m), f: (m) => formatInt(getMatchSaves(m)) },
+    ],
+    [lang]
+  );
 
   if (!dossier || seasons.length === 0) {
-    return (
-      <div className="card-surface p-8 text-center text-sm text-[var(--text-muted)]">
-        {tr(lang, "No defensive data available.", "ไม่มีข้อมูลเกมรับ")}
-      </div>
-    );
+    return <Missing>{tr(lang, "No defense data available.", "ไม่มีข้อมูลเกมรับ")}</Missing>;
   }
 
-  const maxSlider = Math.max(5, Math.min(38, seasonMatches.length || 38));
+  const per = viewMode === "perMatch";
+  const maxN = Math.max(1, seasonMatches.length || 38);
 
   return (
-    <div className="space-y-6">
-      {/* Season & Totals/Per-Match Bar */}
-      <div className="card-surface flex flex-wrap items-center justify-between gap-3 p-4">
-        <label className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-          <span>{tr(lang, "Season", "ฤดูกาล")}</span>
-          <select
-            value={selectedSeason}
-            onChange={(e) => setSelectedSeason(e.target.value)}
-            className="rounded-lg border px-3 py-1.5 text-xs font-bold tabular-nums focus:border-[var(--brand)] focus:outline-none cursor-pointer"
-            style={{
-              backgroundColor: "var(--bg-secondary)",
-              borderColor: "var(--border)",
-              color: "var(--text)",
-            }}
-          >
-            {seasons.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <div
-          className="inline-flex rounded-full border p-0.5"
-          style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}
-        >
-          {(["totals", "perMatch"] as ViewMode[]).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setViewMode(mode)}
-              className="rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
-              style={
-                viewMode === mode
-                  ? { backgroundColor: accent, color: "#ffffff" }
-                  : { color: "var(--text-secondary)" }
-              }
-            >
-              {mode === "totals"
-                ? tr(lang, "Totals", "รวมทั้งฤดูกาล")
-                : tr(lang, "Per match", "เฉลี่ยต่อนัด")}
-            </button>
-          ))}
+    <>
+      <section>
+        <div className="dx-sechead">
+          <h2>{tr(lang, "Defensive Profile", "เจาะลึกเกมรับ")}</h2>
+          <div className="dx-ctrls dx-ctrls-tight">
+            <Select
+              label={tr(lang, "Season", "ฤดูกาล")}
+              value={selectedSeason}
+              onChange={setSelectedSeason}
+              options={seasons.map((s) => ({ v: s, label: s }))}
+            />
+            <Tabs
+              label={tr(lang, "Display mode", "รูปแบบค่า")}
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { v: "totals", label: tr(lang, "Totals", "ยอดรวม") },
+                { v: "perMatch", label: tr(lang, "Per match", "ต่อนัด") },
+              ]}
+            />
+          </div>
         </div>
-      </div>
 
-      {/* 6 Defensive KPIs */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <KpiCard
-          label={tr(lang, "Goals Against", "ประตูที่เสีย")}
-          title={viewMode === "totals" ? "Season GA" : "GA / Match"}
-          value={
-            viewMode === "totals"
-              ? formatInt(stats.ga)
-              : formatDecimal(stats.gaPerMatch)
-          }
-          subtitle={`${formatInt(stats.mp)} ${tr(lang, "MP", "นัด")}`}
-          accentColor="var(--danger)"
-        />
-        <KpiCard
-          label="Expected GA (xGA)"
-          title={viewMode === "totals" ? "Season xGA" : "xGA / Match"}
-          value={
-            viewMode === "totals"
-              ? formatDecimal(stats.xga)
-              : formatDecimal(stats.xgaPerMatch)
-          }
-          subtitle={tr(lang, "Chances conceded", "โอกาสที่ถูกยิง")}
-          accentColor="var(--warning)"
-        />
-        <KpiCard
-          label={tr(lang, "Goals Prevented", "ป้องกันประตู (xGA−GA)")}
-          title={tr(lang, "xGA minus GA", "ส่วนต่างเกมรับ")}
-          value={formatSignedDecimal(stats.prevented)}
-          subtitle={
-            stats.prevented !== null && stats.prevented >= 0
-              ? tr(lang, "Outperforming xGA", "เหนียวกว่าค่าเฉลี่ย")
-              : tr(lang, "Conceding above xGA", "เสียประตูมากกว่า xGA")
-          }
-          accentColor={
-            stats.prevented !== null && stats.prevented >= 0 ? "var(--success)" : "var(--danger)"
-          }
-        />
-        <KpiCard
-          label={tr(lang, "Clean Sheets", "คลีนชีต")}
-          title={formatPercent(stats.csPct)}
-          value={formatInt(stats.cs)}
-          subtitle={tr(lang, "Shutouts kept", "เกมไม่เสียประตู")}
-          accentColor="var(--info)"
-        />
-        <KpiCard
-          label={tr(lang, "Shots Against", "ถูกยิงทั้งหมด")}
-          title={viewMode === "totals" ? tr(lang, "Total ShA", "ถูกยิงรวม") : "ShA / 90"}
-          value={
-            viewMode === "totals"
-              ? formatInt(stats.totalSha)
-              : formatDecimal(stats.shaPer90)
-          }
-          subtitle={
-            defRow?.sotAgainstPer90 !== undefined && defRow?.sotAgainstPer90 !== null
-              ? `SoTA/90: ${formatDecimal(defRow.sotAgainstPer90)}`
-              : "—"
-          }
-          accentColor="var(--chart-neutral)"
-        />
-        <KpiCard
-          label={tr(lang, "Save %", "อัตราเซฟ %")}
-          title={tr(lang, "Shot-Stopping", "ประสิทธิภาพผู้รักษาประตู")}
-          value={formatPercent(stats.savePct)}
-          subtitle={
-            defRow?.ppda !== undefined && defRow?.ppda !== null
-              ? `PPDA: ${formatDecimal(defRow.ppda)}`
-              : "—"
-          }
-          accentColor={accent}
+        <Figures
+          items={[
+            {
+              l: tr(lang, "Goals Conceded (GA)", "ประตูที่เสีย"),
+              v: per ? formatDecimal(stats.gaPerMatch) : formatInt(stats.ga),
+              sub: `${formatInt(stats.mp)} MP`,
+            },
+            {
+              l: tr(lang, "Expected GA (xGA)", "ค่า xGA"),
+              v: per ? formatDecimal(stats.xgaPerMatch) : formatDecimal(stats.xga),
+              sub: tr(lang, "Chances conceded", "โอกาสที่เปิดให้คู่แข่ง"),
+            },
+            {
+              l: tr(lang, "Goals Prevented (xGA − GA)", "ป้องกันประตูได้ (xGA − GA)"),
+              v: formatSignedDecimal(stats.prevented),
+              sub:
+                stats.prevented === null
+                  ? "—"
+                  : stats.prevented >= 0
+                    ? tr(lang, "Outperforming xGA", "เสียประตูน้อยกว่าค่าคาดหวัง")
+                    : tr(lang, "Conceding above xGA", "เสียประตูมากกว่าค่าคาดหวัง"),
+              tone: stats.prevented == null ? undefined : stats.prevented >= 0 ? "up" : "down",
+            },
+            {
+              l: tr(lang, "Clean Sheets", "คลีนชีต"),
+              v: formatInt(stats.cs),
+              sub: formatPercent(stats.csPct),
+            },
+            {
+              l: tr(lang, "Shots Against", "โดนยิง"),
+              v: per ? formatDecimal(stats.shaPer90) : formatInt(stats.totalSha),
+              sub: tr(lang, "Defensive volume", "ปริมาณการโดนยิง"),
+            },
+            {
+              l: tr(lang, "Save %", "อัตราเซฟ"),
+              v: formatPercent(stats.savePct),
+              sub: tr(lang, "Goalkeeper shot-stopping", "ประสิทธิภาพผู้รักษาประตู"),
+            },
+          ]}
         />
       </section>
 
-      {/* Season Pace Comparator (Defense) */}
-      <section className="card-surface p-5 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Pace Comparator & Like-for-Like */}
+      <section>
+        <div className="dx-sechead">
           <div>
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              {tr(lang, "Defensive Season Pace", "เทียบสปีดเกมรับรายฤดูกาล")}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              {tr(
-                lang,
-                `Rankings after the first ${paceN} matches (lower is better for GA/xGA/ShA/SoTA)`,
-                `จัดอันดับหลังผ่าน ${paceN} นัดแรก (ค่าน้อยกว่าดีกว่าสำหรับ GA/xGA/ShA/SoTA)`
-              )}
+            <h2>{tr(lang, "Defensive Pace Comparator", "เปรียบเทียบความเหนียวแน่นข้ามฤดูกาล")}</h2>
+            <p className="dx-lede">
+              {tr(lang, `First ${paceN} matches ranked across club eras`, `เปรียบเทียบเกมรับใน ${paceN} นัดแรกของแต่ละฤดูกาล`)}
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
-              <span>
-                {tr(lang, "First", "ผ่าน")} {formatInt(paceN)} {tr(lang, "games", "นัด")}
-              </span>
-              <input
-                type="range"
-                min={1}
-                max={maxSlider}
-                value={Math.min(paceN, maxSlider)}
-                onChange={(e) => setPaceN(Number(e.target.value))}
-                className="w-28 accent-[var(--brand)] cursor-pointer"
-              />
-            </label>
-
-            <div className="inline-flex flex-wrap rounded-lg border p-0.5" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}>
-              {(
-                [
-                  { id: "pts", label: "Pts" },
-                  { id: "ga", label: "GA" },
-                  { id: "xga", label: "xGA" },
-                  { id: "shotsAgainst", label: "ShA" },
-                  { id: "sotAgainst", label: "SoTA" },
-                  { id: "cs", label: "CS" },
-                ] as Array<{ id: DefensePaceMetric; label: string }>
-              ).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setPaceMetric(m.id)}
-                  className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
-                  style={
-                    paceMetric === m.id
-                      ? { backgroundColor: accent, color: "#ffffff" }
-                      : { color: "var(--text-muted)" }
-                  }
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <label className="dx-range">
+            <span>{tr(lang, `First ${paceN} games`, `${paceN} นัดแรก`)}</span>
+            <input
+              type="range"
+              min={1}
+              max={maxN}
+              value={Math.min(paceN, maxN)}
+              onChange={(e) => setPaceN(Number(e.target.value))}
+            />
+          </label>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {/* Start Ranking */}
-          <div className="overflow-hidden rounded-xl border" style={{ borderColor: "var(--border-light)" }}>
-            <div className="border-b px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]" style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}>
-              {tr(lang, `Start Ranking (After ${paceN} Games)`, `อันดับเกมรับหลัง ${paceN} นัด`)}
-            </div>
-            <div className="max-h-[300px] overflow-auto" tabIndex={0} role="region" aria-label={tr(lang, "Defense start ranking table", "ตารางอันดับเกมรับ")}>
-              <table className="w-full border-collapse text-left text-xs tabular-nums">
-                <thead>
-                  <tr className="border-b text-[11px] text-[var(--text-muted)]" style={{ borderColor: "var(--border-light)" }}>
-                    <th className="px-3 py-2">#</th>
-                    <th className="px-3 py-2">{tr(lang, "Season", "ฤดูกาล")}</th>
-                    <th className="px-2 py-2 text-right">Pts</th>
-                    <th className="px-2 py-2 text-right">GA</th>
-                    <th className="px-2 py-2 text-right">xGA</th>
-                    <th className="px-2 py-2 text-right">ShA</th>
-                    <th className="px-2 py-2 text-right">SoTA</th>
-                    <th className="px-3 py-2 text-right">CS</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {paceRankings.map((row, idx) => {
-                    const isCurr = row.season === selectedSeason;
-                    return (
-                      <tr
-                        key={row.season}
-                        className="border-b"
-                        style={{
-                          borderColor: "var(--border-light)",
-                          backgroundColor: isCurr ? "var(--brand-soft)" : undefined,
-                        }}
-                      >
-                        <td className="px-3 py-2 font-semibold text-[var(--text-muted)]">
-                          {formatInt(idx + 1)}
-                        </td>
-                        <td className="px-3 py-2 font-bold text-[var(--text)]">{row.season}</td>
-                        <td className="px-2 py-2 text-right">{formatInt(row.pts)}</td>
-                        <td className="px-2 py-2 text-right font-semibold">{formatInt(row.ga)}</td>
-                        <td className="px-2 py-2 text-right">{formatDecimal(row.xga)}</td>
-                        <td className="px-2 py-2 text-right">{formatInt(row.shotsAgainst)}</td>
-                        <td className="px-2 py-2 text-right">{formatInt(row.sotAgainst)}</td>
-                        <td className="px-3 py-2 text-right font-semibold text-[var(--info-text)]">
-                          {formatInt(row.cs)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
+        <Pills
+          label={tr(lang, "Rank by", "เรียงตาม")}
+          value={paceMetric}
+          onChange={setPaceMetric}
+          options={[
+            { v: "ga", label: "GA" },
+            { v: "xga", label: "xGA" },
+            { v: "cs", label: "CS" },
+            { v: "pts", label: "Pts" },
+            { v: "shotsAgainst", label: "ShA" },
+            { v: "sotAgainst", label: "SoTA" },
+          ]}
+        />
 
-          {/* Like-for-like Defensive Fixtures */}
-          <div className="overflow-hidden rounded-xl border" style={{ borderColor: "var(--border-light)" }}>
-            <div className="border-b px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]" style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}>
+        <div className="dx-grid2 dx-gap-s">
+          <div>
+            <h3>{tr(lang, `Defensive start ranking (${paceN} games)`, `อันดับเกมรับช่วงออกสตาร์ต (${paceN} นัด)`)}</h3>
+            <DataTable
+              rows={paceRankings}
+              cols={paceCols}
+              id={(r) => r.season}
+              head={tr(lang, "Season", "ฤดูกาล")}
+              rowAttr={(r) => ({ "data-me": r.season === selectedSeason ? "" : undefined })}
+              name={(r) => r.season}
+            />
+          </div>
+          <div>
+            <h3>
               {tr(
                 lang,
-                `Like-for-Like Fixtures (${selectedSeason} vs ${prevSeason || "—"})`,
-                `เทียบคู่แข่งและสนามเดียวกัน (${selectedSeason} vs ${prevSeason || "—"})`
+                `Like-for-like fixtures (${selectedSeason} vs ${prevSeason ?? "—"})`,
+                `เทียบคู่แข่งเดียวกัน (${selectedSeason} vs ${prevSeason ?? "—"})`
               )}
-            </div>
-            <div className="max-h-[300px] overflow-auto" tabIndex={0} role="region" aria-label={tr(lang, "Defense like-for-like fixtures table", "ตารางเทียบคู่แข่งเกมรับ")}>
-              <table className="w-full border-collapse text-left text-xs tabular-nums">
-                <thead>
-                  <tr className="border-b text-[11px] text-[var(--text-muted)]" style={{ borderColor: "var(--border-light)" }}>
-                    <th className="px-3 py-2">{tr(lang, "Opponent", "คู่แข่ง")}</th>
-                    <th className="px-2 py-2">V</th>
-                    <th className="px-2.5 py-2 text-center">{formatSeasonShort(selectedSeason)}</th>
-                    <th className="px-2.5 py-2 text-center">{formatSeasonShort(prevSeason)}</th>
-                    <th className="px-2.5 py-2 text-right">ΔGA</th>
-                    <th className="px-3 py-2 text-right">ΔxGA</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {likeForLike.slice(0, 20).map((row) => (
-                    <tr
-                      key={row.key}
-                      onClick={() => {
-                        if (row.current.hasDetail) openMatch(row.current.id);
-                      }}
-                      className={`border-b transition-colors ${
-                        row.current.hasDetail
-                          ? "hover:bg-[var(--bg-secondary)] cursor-pointer"
-                          : ""
-                      }`}
-                      style={{ borderColor: "var(--border-light)" }}
-                    >
-                      <td className="px-3 py-2 font-semibold text-[var(--text)]">
-                        {lang === "th" && row.opponentNameTh ? row.opponentNameTh : row.opponentName}
-                      </td>
-                      <td className="px-2 py-2 text-[var(--text-muted)]">{row.venue}</td>
-                      <td className="px-2.5 py-2 text-center font-semibold">
-                        {formatInt(row.current.gf)}–{formatInt(row.current.ga)}
-                      </td>
-                      <td className="px-2.5 py-2 text-center text-[var(--text-muted)]">
-                        {row.previous
-                          ? `${formatInt(row.previous.gf)}–${formatInt(row.previous.ga)}`
-                          : "—"}
-                      </td>
-                      <td
-                        className="px-2.5 py-2 text-right font-bold"
-                        style={{
-                          color:
-                            row.gaDelta !== null && row.gaDelta < 0
-                              ? "var(--success)"
-                              : row.gaDelta !== null && row.gaDelta > 0
-                                ? "var(--danger)"
-                                : "var(--text-muted)",
-                        }}
-                      >
-                        {formatSignedInt(row.gaDelta)}
-                      </td>
-                      <td className="px-3 py-2 text-right text-[var(--text-secondary)]">
-                        {formatSignedDecimal(row.xgaDelta)}
-                      </td>
-                    </tr>
-                  ))}
-                  {likeForLike.length === 0 && (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-6 text-center text-[var(--text-muted)]">
-                        {tr(lang, "No overlapping fixtures yet.", "ยังไม่มีคู่แข่งที่เทียบได้")}
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+            </h3>
+            <DataTable
+              rows={likeForLike}
+              cols={lflCols}
+              id={(r) => r.key}
+              head={tr(lang, "Opponent", "คู่แข่ง")}
+              name={(r) => (lang === "th" && r.opponentNameTh ? r.opponentNameTh : r.opponentName)}
+            />
           </div>
         </div>
       </section>
 
-      {/* 3 Defensive & Goalkeeping Charts */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <ChartFrame
-          title={tr(lang, "GA & xGA by Season", "ประตูเสีย & ค่า xGA รายฤดูกาล")}
-          subtitle={tr(lang, "Conceded goals vs Expected GA", "ประตูที่เสียจริงเทียบค่า xGA")}
-          exportName={`${slug}-defense-ga-xga`}
-          minHeight={260}
+      {/* Multi-Season Defense Charts */}
+      <section className="dx-grid2">
+        <Figure
+          title={tr(lang, "GA & xGA by Season", "ประตูที่เสียและ xGA รายฤดูกาล")}
+          file={`${slug}-defense-ga-xga`}
+          labels
         >
-          <div className="h-[260px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={multiSeasonChart} margin={{ top: 10, right: 12, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--text-muted)" }} />
-                <YAxis tick={{ fontSize: 10, fill: "var(--text-muted)" }} />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  formatter={(val: unknown, name: string) => {
-                    const num = typeof val === "number" ? val : null;
-                    return [name === "GA" ? formatInt(num) : formatDecimal(num), name];
-                  }}
-                />
-                <Legend wrapperStyle={{ fontSize: "11px" }} />
-                <Bar dataKey="ga" name="GA" fill="var(--danger)" fillOpacity={0.8} radius={[4, 4, 0, 0]} maxBarSize={24} />
-                <Line type="monotone" dataKey="xga" name="xGA" stroke="var(--warning)" strokeWidth={2.4} dot={{ r: 3 }} connectNulls />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartFrame>
+          {(labels) => (
+            <BarChart
+              name="GA & xGA"
+              x={perSeasonRows.map((r) => r.label)}
+              xFull={(i) => perSeasonRows[i]?.season}
+              labels={labels}
+              series={[{ k: "ga", name: "GA", color: "var(--lost)", v: perSeasonRows.map((r) => r.ga) }]}
+              line={{ k: "xga", name: "xGA", color: "var(--el-zone)", v: perSeasonRows.map((r) => r.xga) }}
+              show={(v, s) => (s.k === "ga" ? formatInt(v) : formatDecimal(v))}
+            />
+          )}
+        </Figure>
 
-        <ChartFrame
-          title={tr(lang, "Goalkeeping by Season", "สถิติผู้รักษาประตูรายฤดูกาล")}
-          subtitle={tr(lang, "Save % and Clean Sheet % trends", "แนวโน้มเปอร์เซ็นต์การเซฟและคลีนชีต")}
-          exportName={`${slug}-defense-goalkeeping`}
-          minHeight={260}
+        <Figure
+          title={tr(lang, "Clean Sheet % & Save %", "อัตราคลีนชีตและอัตราเซฟ (%)")}
+          file={`${slug}-defense-rates`}
+          labels
         >
-          <div className="h-[260px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={multiSeasonChart} margin={{ top: 10, right: 12, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--text-muted)" }} />
-                <YAxis
-                  domain={[0, 100]}
-                  tick={{ fontSize: 10, fill: "var(--text-muted)" }}
-                  tickFormatter={(v) => `${v}%`}
-                />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  formatter={(val: unknown, name: string) => [
-                    formatPercent(typeof val === "number" ? val : null),
-                    name,
-                  ]}
-                />
-                <Legend wrapperStyle={{ fontSize: "11px" }} />
-                <Line type="monotone" dataKey="savePct" name={tr(lang, "Save %", "เซฟ %")} stroke="var(--success)" strokeWidth={2.4} dot={{ r: 3 }} connectNulls />
-                <Line type="monotone" dataKey="csPct" name={tr(lang, "Clean Sheet %", "คลีนชีต %")} stroke="var(--info)" strokeWidth={2.4} dot={{ r: 3 }} connectNulls />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartFrame>
-
-        <ChartFrame
-          title={tr(lang, "Goals Prevented (PSxG / xGA−GA)", "จำนวนประตูที่ช่วยป้องกันได้")}
-          subtitle={tr(lang, "Positive = fewer goals conceded than expected", "ค่าบวก = เสียประตูน้อยกว่าค่าคาดหวัง")}
-          exportName={`${slug}-defense-prevented`}
-          minHeight={260}
-        >
-          <div className="h-[260px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={multiSeasonChart} margin={{ top: 10, right: 12, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--text-muted)" }} />
-                <YAxis tick={{ fontSize: 10, fill: "var(--text-muted)" }} />
-                <ReferenceLine y={0} stroke="var(--border)" />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  formatter={(val: unknown, name: string) => [
-                    formatSignedDecimal(typeof val === "number" ? val : null),
-                    name,
-                  ]}
-                />
-                <Bar dataKey="prevented" name={tr(lang, "Prevented", "ป้องกันได้")} radius={[4, 4, 0, 0]} maxBarSize={24}>
-                  {multiSeasonChart.map((entry) => (
-                    <Cell
-                      key={entry.season}
-                      fill={
-                        entry.prevented !== null && entry.prevented >= 0
-                          ? "var(--success)"
-                          : "var(--danger)"
-                      }
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartFrame>
+          {(labels) => (
+            <LineChart
+              name="CS% & Save%"
+              x={perSeasonRows.map((r) => r.label)}
+              xFull={(i) => perSeasonRows[i]?.season}
+              labels={labels}
+              min={0}
+              max={100}
+              series={[
+                { k: "cs", name: "CS%", color: "var(--won)", v: perSeasonRows.map((r) => r.csPct) },
+                { k: "save", name: "Save%", color: "var(--cl-zone)", dash: true, v: perSeasonRows.map((r) => r.savePct) },
+              ]}
+              show={(v) => formatPercent(v)}
+            />
+          )}
+        </Figure>
       </section>
 
-      {/* Goalkeeper Comparison Cards */}
-      <section className="card-surface p-5">
-        <div className="mb-4">
-          <h2 className="font-display text-lg font-bold text-[var(--text)]">
-            {tr(lang, "Goalkeeper Comparison", "เปรียบเทียบผู้รักษาประตูในทีม")}
-          </h2>
-          <p className="text-xs text-[var(--text-muted)]">
-            {selectedSeason} · {tr(lang, "Squad goalkeepers ordered by minutes played", "ผู้รักษาประตูเรียงตามนาทีที่ลงสนาม")}
-          </p>
-        </div>
+      {/* Goalkeepers */}
+      {goalkeepers.length > 0 && (
+        <section>
+          <h2>{tr(lang, "Goalkeepers", "ผู้รักษาประตู")}</h2>
+          <DataTable
+            rows={goalkeepers}
+            cols={gkCols}
+            id={(p) => p.name}
+            head={tr(lang, "Goalkeeper", "ผู้รักษาประตู")}
+            name={(p) => p.name}
+          />
+        </section>
+      )}
 
-        {goalkeepers.length === 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">
-            {tr(lang, "No goalkeeper squad records available for this season.", "ไม่มีข้อมูลผู้รักษาประตูในฤดูกาลนี้")}
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {goalkeepers.map((gk) => (
-              <div
-                key={gk.id}
-                className="rounded-xl border p-4"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                }}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-display text-base font-bold text-[var(--text)]">
-                      {gk.name}
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      {gk.nationality || "—"} · {tr(lang, "Age", "อายุ")} {formatInt(gk.age)}
-                      {gk.number ? ` · #${formatInt(gk.number)}` : ""}
-                    </div>
-                  </div>
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                    style={{ backgroundColor: "var(--info-soft)", color: "var(--info-text)" }}
-                  >
-                    GK
-                  </span>
-                </div>
-
-                <div className="mt-3 grid grid-cols-3 gap-2 border-t pt-3 text-xs tabular-nums" style={{ borderColor: "var(--border)" }}>
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--text-muted)]">Apps</div>
-                    <div className="font-bold text-[var(--text)]">{formatInt(gk.appearances)}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--text-muted)]">Min</div>
-                    <div className="font-bold text-[var(--text)]">{formatInt(gk.minutes)}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase text-[var(--text-muted)]">Pass%</div>
-                    <div className="font-bold text-[var(--text)]">{formatPercent(gk.passPct)}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+      {/* Per-Season Defense Table */}
+      <section>
+        <h2>{tr(lang, "Per-Season Defense Stats", "ตารางสถิติเกมรับรายฤดูกาล")}</h2>
+        <DataTable
+          rows={perSeasonRows}
+          cols={seasonCols}
+          id={(r) => r.season}
+          head={tr(lang, "Season", "ฤดูกาล")}
+          newest
+          name={(r) => r.season}
+        />
       </section>
 
-      {/* Goalkeeper Matchlog Browser */}
-      <section className="card-surface overflow-hidden">
-        <div className="border-b px-5 py-4" style={{ borderColor: "var(--border-light)" }}>
-          <h2 className="font-display text-lg font-bold text-[var(--text)]">
-            {tr(lang, "Goalkeeper Matchlog Browser", "บันทึกเกมรับและผู้รักษาประตูรายนัด")}
-          </h2>
-          <p className="text-xs text-[var(--text-muted)]">
-            {selectedSeason} · {tr(lang, "Click any row to open Match Center", "คลิกที่แถวเพื่อเปิดศูนย์ข้อมูลแมตช์")}
-          </p>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] border-collapse text-left text-xs tabular-nums">
-            <thead>
-              <tr
-                className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
-              >
-                <th className="px-3 py-2.5">{tr(lang, "Date", "วันที่")}</th>
-                <th className="px-2.5 py-2.5">{tr(lang, "Comp", "รายการ")}</th>
-                <th className="px-2 py-2.5">V</th>
-                <th className="px-3 py-2.5">{tr(lang, "Opponent", "คู่แข่ง")}</th>
-                <th className="px-2.5 py-2.5 text-center">{tr(lang, "Res", "ผล")}</th>
-                <th className="px-2.5 py-2.5 text-right">GA</th>
-                <th className="px-2.5 py-2.5 text-right">xGA</th>
-                <th className="px-2.5 py-2.5 text-right">xGA−GA</th>
-                <th className="px-2.5 py-2.5 text-right">ShA</th>
-                <th className="px-2.5 py-2.5 text-right">SoTA</th>
-                <th className="px-2.5 py-2.5 text-right">{tr(lang, "Saves", "เซฟ")}</th>
-                <th className="px-3 py-2.5 text-right">CS</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...seasonMatches].reverse().map((m: ExtendedClubMatchRow) => {
-                const res = computeResultForMatch(m);
-                const st = getResultStyles(res);
-                const sota = getMatchSota(m);
-                const saves = getMatchSaves(m);
-                const prevDiff =
-                  m.ga !== null && typeof m.xga === "number" ? m.xga - m.ga : null;
-                const isCs = m.ga === 0;
-                return (
-                  <tr
-                    key={m.id}
-                    onClick={() => {
-                      if (m.hasDetail) openMatch(m.id);
-                    }}
-                    className={`border-b transition-colors ${
-                      m.hasDetail
-                        ? "hover:bg-[var(--bg-secondary)] cursor-pointer"
-                        : ""
-                    }`}
-                    style={{ borderColor: "var(--border-light)" }}
-                  >
-                    <td className="px-3 py-2.5 text-[var(--text-muted)]">
-                      {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-[var(--text-secondary)]">
-                      {getCompLabel(getMatchComp(m), lang, true)}
-                    </td>
-                    <td className="px-2 py-2.5 text-[var(--text-muted)]">{m.venue}</td>
-                    <td className="px-3 py-2.5 font-semibold text-[var(--text)]">
-                      {lang === "th" && m.opponentNameTh ? m.opponentNameTh : m.opponentName}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-center">
-                      <span
-                        className="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold"
-                        style={{ backgroundColor: st.bg, color: st.color }}
-                      >
-                        {st.label}
-                      </span>
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right font-bold">{formatInt(m.ga)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatDecimal(m.xga)}</td>
-                    <td
-                      className="px-2.5 py-2.5 text-right font-semibold"
-                      style={{
-                        color:
-                          prevDiff !== null && prevDiff >= 0
-                            ? "var(--success)"
-                            : prevDiff !== null
-                              ? "var(--danger)"
-                              : "var(--text-muted)",
-                      }}
-                    >
-                      {formatSignedDecimal(prevDiff)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right">{formatCountOrDecimal(m.shotsAgainst)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(sota)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(saves)}</td>
-                    <td className="px-3 py-2.5 text-right">
-                      {isCs ? (
-                        <span
-                          className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                          style={{ backgroundColor: "var(--info-soft)", color: "var(--info-text)" }}
-                        >
-                          CS
-                        </span>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+      {/* Defensive Matchlog */}
+      <section>
+        <h2>{tr(lang, "Defensive Matchlog", "บันทึกเกมรับรายนัด")}</h2>
+        <DataTable
+          rows={seasonMatches}
+          cols={logCols}
+          id={(m) => m.id}
+          head={tr(lang, "Date", "วันที่")}
+          newest
+          name={(m) =>
+            m.hasDetail ? (
+              <button type="button" className="dx-link" onClick={() => openMatch(m.id)}>
+                {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
+              </button>
+            ) : (
+              <span>{formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}</span>
+            )
+          }
+        />
       </section>
 
       <MatchDetailModal
         matchId={activeMatchId}
-        matchIds={seasonMatches.filter((m) => m.hasDetail).map((m) => m.id)}
+        matchIds={modalMatchIds}
         onSelectMatch={openMatch}
         onClose={closeMatch}
       />
-    </div>
+    </>
   );
 }

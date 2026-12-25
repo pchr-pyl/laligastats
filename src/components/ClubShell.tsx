@@ -3,35 +3,31 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  Activity,
-  BarChart3,
-  CalendarDays,
-  ChevronDown,
-  GitCompareArrows,
-  LayoutDashboard,
-  MapPin,
-  RefreshCw,
-  Shield,
-  SlidersHorizontal,
-  Swords,
-  UserCog,
-  Users,
-} from "lucide-react";
-import { CompetitionTabs } from "@/components/CompetitionTabs";
-import { COMP_ORDER, type CompGroup } from "@/lib/competitions";
+import { COMP_ORDER, getCompLabel, type CompGroup } from "@/lib/competitions";
 import { fetchClubDossier, fetchClubs, fetchManifest } from "@/lib/data";
+import {
+  formatBkkDate,
+  formatBkkTime,
+  formatDecimal,
+  formatInt,
+  formatPercent,
+  formatSignedInt,
+} from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { clubVars } from "@/lib/dx/theme";
+import { Crest, Notice, Roll, Words } from "@/components/dx/bits";
+import { Pills, Skeleton } from "@/components/dx/kit";
 import type { ClubDossierData, ClubInfo, ManifestData } from "@/lib/types";
 import { useAppStore } from "@/store/useAppStore";
 import {
   filterMatchesByComp,
   formatSeasonShort,
   formatSeasonStartYear,
-  getClubAccent,
   getClubDisplayName,
+  getSeasonRowsForComp,
   sortSeasonsAsc,
   tr,
+  type ExtendedClubMatchRow,
 } from "@/app/[club]/_lib/clubHelpers";
 
 export interface ClubDossierContextValue {
@@ -61,43 +57,18 @@ interface SubTabDef {
   suffix: string;
   labelEn: string;
   labelTh: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
 }
 
 const CLUB_SUBTABS: SubTabDef[] = [
-  { id: "overview", suffix: "", labelEn: "Overview", labelTh: "ภาพรวม", icon: LayoutDashboard },
-  {
-    id: "matches",
-    suffix: "/matches",
-    labelEn: "Scores & Fixtures",
-    labelTh: "ผลแข่งและโปรแกรม",
-    icon: CalendarDays,
-  },
-  {
-    id: "season",
-    suffix: "/season",
-    labelEn: "Season detail",
-    labelTh: "เจาะลึกรายฤดูกาล",
-    icon: BarChart3,
-  },
-  { id: "attack", suffix: "/attack", labelEn: "Attack", labelTh: "เกมรุก", icon: Swords },
-  { id: "defense", suffix: "/defense", labelEn: "Defense", labelTh: "เกมรับ", icon: Shield },
-  {
-    id: "misc",
-    suffix: "/misc",
-    labelEn: "Miscellaneous",
-    labelTh: "วินัยและอื่นๆ",
-    icon: SlidersHorizontal,
-  },
-  { id: "squad", suffix: "/squad", labelEn: "Squad", labelTh: "ขุมกำลัง", icon: Users },
-  { id: "managers", suffix: "/managers", labelEn: "Managers", labelTh: "ผู้จัดการทีม", icon: UserCog },
-  {
-    id: "compare",
-    suffix: "/compare",
-    labelEn: "Compare",
-    labelTh: "เทียบข้ามฤดูกาล",
-    icon: GitCompareArrows,
-  },
+  { id: "overview", suffix: "", labelEn: "Overview", labelTh: "ภาพรวม" },
+  { id: "matches", suffix: "/matches", labelEn: "Scores & Fixtures", labelTh: "ผลแข่งและโปรแกรม" },
+  { id: "season", suffix: "/season", labelEn: "Season detail", labelTh: "เจาะลึกรายฤดูกาล" },
+  { id: "attack", suffix: "/attack", labelEn: "Attack", labelTh: "เกมรุก" },
+  { id: "defense", suffix: "/defense", labelEn: "Defense", labelTh: "เกมรับ" },
+  { id: "misc", suffix: "/misc", labelEn: "Miscellaneous", labelTh: "วินัยและอื่นๆ" },
+  { id: "squad", suffix: "/squad", labelEn: "Squad", labelTh: "ขุมกำลัง" },
+  { id: "managers", suffix: "/managers", labelEn: "Managers", labelTh: "ผู้จัดการทีม" },
+  { id: "compare", suffix: "/compare", labelEn: "Compare", labelTh: "เทียบข้ามฤดูกาล" },
 ];
 
 function parseHexRgb(hex: string): [number, number, number] | null {
@@ -145,8 +116,7 @@ export function getContrastTextOnBg(bgHex: string): string {
 export function getAccessibleAccentText(accentHex: string, theme: "light" | "dark"): string {
   const rgb = parseHexRgb(accentHex);
   if (!rgb) return "var(--brand-text)";
-  // Check against worst-case surface in each theme (#f7f7f8 light, #201a1c dark elevated)
-  const bgRgb: [number, number, number] = theme === "dark" ? [32, 26, 28] : [247, 247, 248];
+  const bgRgb: [number, number, number] = theme === "dark" ? [42, 19, 19] : [246, 243, 241];
   const bgLum = srgbRelLuminance(bgRgb);
   let cur: [number, number, number] = [...rgb];
   if (contrastRatio(srgbRelLuminance(cur), bgLum) >= 4.7) {
@@ -165,55 +135,14 @@ export function getAccessibleAccentText(accentHex: string, theme: "light" | "dar
       return rgbToHex(candidate[0], candidate[1], candidate[2]);
     }
   }
-  return theme === "dark" ? "#f5f2f2" : "#111827";
+  return theme === "dark" ? "#fcf5f3" : "#2a0b0c";
 }
 
-function ClubCrest({
-  logo,
-  name,
-  shortName,
-  accent,
-}: {
-  logo?: string;
-  name: string;
-  shortName?: string;
-  accent: string;
-}) {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [logo]);
-
-  if (logo && !failed) {
-    return (
-      <div
-        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-[72px] sm:w-[72px]"
-        style={{
-          backgroundColor: "var(--surface-elevated)",
-          borderColor: "var(--border)",
-        }}
-      >
-        <img
-          src={logo}
-          alt=""
-          width={56}
-          height={56}
-          onError={() => setFailed(true)}
-          className="h-full w-full object-contain"
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-bold shadow-xs sm:h-[72px] sm:w-[72px]"
-      style={{ backgroundColor: accent, color: getContrastTextOnBg(accent) }}
-    >
-      {(shortName || name.slice(0, 3)).toUpperCase()}
-    </div>
-  );
+function ordinal(n: number, lang: string): string {
+  if (lang === "th") return "";
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return s[(v - 20) % 10] ?? s[v] ?? s[0];
 }
 
 export interface ClubShellProps {
@@ -225,20 +154,6 @@ export function ClubShell({ slug, children }: ClubShellProps) {
   const pathname = usePathname() || `/${slug}`;
   const router = useRouter();
   const lang = useAppStore((s) => s.lang);
-  const theme = useAppStore((s) => s.theme);
-  const [domTheme, setDomTheme] = useState<"light" | "dark">(theme);
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    const sync = () => {
-      const attr = document.documentElement.getAttribute("data-theme");
-      setDomTheme(attr === "dark" ? "dark" : "light");
-    };
-    sync();
-    const obs = new MutationObserver(sync);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => obs.disconnect();
-  }, [theme]);
 
   const [dossier, setDossier] = useState<ClubDossierData | null>(null);
   const [clubs, setClubs] = useState<ClubInfo[]>([]);
@@ -278,7 +193,6 @@ export function ClubShell({ slug, children }: ClubShellProps) {
       if (dossierRes.status === "fulfilled") {
         const loaded = dossierRes.value;
         setDossier(loaded);
-        // Reset cup/europe filter when switching to a club without matches in that comp
         setCompGroup((prevComp) => {
           if (prevComp === "all" || prevComp === "laliga") return prevComp;
           const hasComp = filterMatchesByComp(loaded.matches || [], prevComp).length > 0;
@@ -300,11 +214,9 @@ export function ClubShell({ slug, children }: ClubShellProps) {
     };
   }, [slug, reloadTick]);
 
-  // Normalized pathname without trailing slash
   const normalizedPath =
     pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
 
-  // Detect active sub-tab suffix so club switching preserves it
   const activeSubTab = useMemo(() => {
     for (const tab of CLUB_SUBTABS) {
       if (!tab.suffix) continue;
@@ -321,8 +233,7 @@ export function ClubShell({ slug, children }: ClubShellProps) {
   const handleSwitchClub = useCallback(
     (nextSlug: string) => {
       if (!nextSlug || nextSlug === slug) return;
-      const target = `/${nextSlug}${activeSubTab.suffix}/`;
-      router.push(target);
+      router.push(`/${nextSlug}${activeSubTab.suffix}/`);
     },
     [activeSubTab.suffix, router, slug]
   );
@@ -332,9 +243,6 @@ export function ClubShell({ slug, children }: ClubShellProps) {
     return clubs.find((c) => c.slug === slug) ?? null;
   }, [clubs, dossier?.club, slug]);
 
-  const accent = getClubAccent(clubInfo, domTheme);
-  const accentText = useMemo(() => getAccessibleAccentText(accent, domTheme), [accent, domTheme]);
-  const accentPillFg = useMemo(() => getContrastTextOnBg(accent), [accent]);
   const xgSourceLabel = useMemo(() => {
     const src = manifest?.sources;
     if (src && typeof src === "object" && !Array.isArray(src)) {
@@ -353,14 +261,32 @@ export function ClubShell({ slug, children }: ClubShellProps) {
   const latestSeason = manifest?.latestSeason || dossier?.latestSeason || "2026-2027";
   const coverageRangeLabel = `${formatSeasonStartYear(coverageFrom)}–${formatSeasonShort(latestSeason)}`;
 
-  const compCounts = useMemo<Partial<Record<CompGroup, number>> | undefined>(() => {
-    if (!dossier?.matches || dossier.matches.length === 0) return undefined;
+  const compCounts = useMemo<Partial<Record<CompGroup, number>>>(() => {
     const counts: Partial<Record<CompGroup, number>> = {};
+    if (!dossier?.matches || dossier.matches.length === 0) return counts;
     for (const c of COMP_ORDER) {
       counts[c] = filterMatchesByComp(dossier.matches, c).length;
     }
     return counts;
   }, [dossier?.matches]);
+
+  const latestLeagueRow = useMemo(() => {
+    if (!dossier) return null;
+    const rows = getSeasonRowsForComp(dossier, "laliga");
+    return rows.length > 0 ? rows[rows.length - 1] : null;
+  }, [dossier]);
+
+  const nextMatch = useMemo(() => {
+    if (!dossier?.matches?.length) return null;
+    const upcoming = (dossier.matches as ExtendedClubMatchRow[])
+      .filter(
+        (m) =>
+          m.season === latestSeason &&
+          (m.status === "scheduled" || (m.gf === null && m.status !== "postponed"))
+      )
+      .sort((a, b) => a.date.localeCompare(b.date));
+    return upcoming[0] ?? null;
+  }, [dossier?.matches, latestSeason]);
 
   const currentClubs = useMemo(() => clubs.filter((c) => c.inCurrentSeason), [clubs]);
   const historicalClubs = useMemo(() => clubs.filter((c) => !c.inCurrentSeason), [clubs]);
@@ -387,104 +313,42 @@ export function ClubShell({ slug, children }: ClubShellProps) {
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
         .join(" ");
 
+  const smallHero = activeSubTab.id !== "overview";
+  const isOverview = !smallHero;
+
   return (
     <ClubDossierContext.Provider value={ctxValue}>
-      <div className="space-y-5">
-        {/* Club Dossier Header Banner */}
-        <section
-          className="card-surface relative overflow-hidden p-5 sm:p-6"
-          style={{
-            borderTopWidth: "4px",
-            borderTopStyle: "solid",
-            borderTopColor: accent,
-          }}
-        >
-          {/* Subtle corner radial wash */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-[0.08] blur-2xl"
-            style={{ backgroundColor: accent }}
-          />
+      <div className="dx" style={clubVars(clubInfo?.color)}>
+        {/* Full-bleed club-colored hero */}
+        <section className="dx-clubhero" data-small={smallHero || undefined}>
+          <span className="dx-clubhero-crest" aria-hidden="true">
+            <Crest slug={slug} src={clubInfo?.logo} size={420} />
+          </span>
 
-          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-4">
-              <ClubCrest
-                logo={clubInfo?.logo || `/logos/${slug}.svg`}
-                name={clubDisplayName}
-                shortName={clubInfo?.shortName}
-                accent={accent}
-              />
-
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${
-                      lang === "en" ? "uppercase tracking-[0.09em]" : ""
-                    }`}
-                    style={{ color: accentText }}
-                  >
-                    <Activity size={12} />
-                    {tr(
-                      lang,
-                      `LA LIGA CLUB DOSSIER · ${coverageRangeLabel}`,
-                      `แฟ้มข้อมูลสโมสรลาลีกา · ${coverageRangeLabel}`
-                    )}
-                  </span>
-                  {clubInfo && !clubInfo.inCurrentSeason && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                        lang === "en" ? "uppercase tracking-wide" : ""
-                      }`}
-                      style={{
-                        backgroundColor: "var(--bg-secondary)",
-                        color: "var(--text-secondary)",
-                      }}
-                    >
-                      {tr(lang, "Historical", "สโมสรในอดีต")}
-                    </span>
+          <div className="dx-wrap dx-clubhero-in">
+            <div className="dx-clubhero-top">
+              <div className="dx-clubhero-eyebrow">
+                <span>
+                  {tr(
+                    lang,
+                    `LA LIGA CLUB DOSSIER · ${coverageRangeLabel}`,
+                    `แฟ้มข้อมูลสโมสรลาลีกา · ${coverageRangeLabel}`
                   )}
-                </div>
-
-                <h1 className="mt-1 truncate font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
-                  {clubDisplayName}
-                </h1>
-
-                <div className="mt-1.5 flex min-h-[20px] flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)]">
-                  {clubInfo?.stadium && (
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin size={12} className="text-[var(--text-muted)]" />
-                      {lang === "th" && clubInfo.stadiumTh
-                        ? clubInfo.stadiumTh
-                        : clubInfo.stadium}
-                      {clubInfo.city ? ` · ${clubInfo.city}` : ""}
-                    </span>
-                  )}
-                  {clubInfo?.seasons && clubInfo.seasons.length > 0 && (
-                    <span className="tabular-nums text-[var(--text-muted)]">
-                      {clubInfo.seasons.length}{" "}
-                      {tr(lang, "La Liga seasons tracked", "ฤดูกาลลาลีกาในฐานข้อมูล")}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Switch Club Dropdown */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <label className="relative flex items-center">
-                <span className="sr-only">
-                  {tr(lang, "Switch club", "เปลี่ยนสโมสร")}
                 </span>
+                {clubInfo && !clubInfo.inCurrentSeason && (
+                  <span className="dx-clubhero-badge">
+                    {tr(lang, "Historical", "สโมสรในอดีต")}
+                  </span>
+                )}
+              </div>
+
+              <label className="dx-inl">
+                <span className="dx-sr">{tr(lang, "Switch club", "เปลี่ยนสโมสร")}</span>
                 <select
                   aria-label={tr(lang, "Switch club", "เปลี่ยนสโมสร")}
                   value={slug}
                   onChange={(e) => handleSwitchClub(e.target.value)}
-                  className="h-10 appearance-none rounded-xl border pl-3.5 pr-9 text-xs font-semibold transition-colors focus:border-[var(--brand)] cursor-pointer"
-                  style={{
-                    backgroundColor: "var(--bg-secondary)",
-                    borderColor: "var(--border)",
-                    color: "var(--text)",
-                  }}
+                  className="dx-select dx-clubhero-select"
                 >
                   {currentClubs.length > 0 && (
                     <optgroup label={t(lang, "home.currentClubs")}>
@@ -504,129 +368,183 @@ export function ClubShell({ slug, children }: ClubShellProps) {
                       ))}
                     </optgroup>
                   )}
-                  {clubs.length === 0 && (
-                    <option value={slug}>{clubDisplayName}</option>
-                  )}
+                  {clubs.length === 0 && <option value={slug}>{clubDisplayName}</option>}
                 </select>
-                <ChevronDown
-                  size={14}
-                  className="pointer-events-none absolute right-3 text-[var(--text-muted)]"
-                />
               </label>
             </div>
-          </div>
 
-          {/* 9 Pill Sub-Tabs with right-edge scroll fade cue */}
-          <div className="relative mt-5 border-t pt-4" style={{ borderColor: "var(--border-light)" }}>
-            <nav
-              aria-label={tr(lang, "Club dossier sections", "หมวดหมู่ข้อมูลสโมสร")}
-              className="flex items-center gap-1.5 overflow-x-auto pb-1 pr-8 lg:pr-0"
-            >
-              {CLUB_SUBTABS.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeSubTab.id === tab.id;
-                const href = `/${slug}${tab.suffix}/`;
-                return (
-                  <Link
-                    key={tab.id}
-                    href={href}
-                    aria-current={isActive ? "page" : undefined}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all"
-                    style={
-                      isActive
-                        ? {
-                            backgroundColor: accent,
-                            color: accentPillFg,
-                            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.16)",
-                          }
-                        : {
-                            backgroundColor: "var(--bg-secondary)",
-                            color: "var(--text-secondary)",
-                          }
-                    }
-                  >
-                    <Icon size={13} />
-                    <span>{lang === "th" ? tab.labelTh : tab.labelEn}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-1 right-0 top-4 w-10 lg:hidden"
-              style={{
-                background: "linear-gradient(to left, var(--surface) 20%, transparent)",
-              }}
-            />
-          </div>
+            <h1>
+              <Words text={clubDisplayName} />
+            </h1>
 
-          {/* Shared Competition Tabs Row */}
-          <div className="mt-3.5 flex min-h-[38px] flex-wrap items-center justify-between gap-3">
-            <CompetitionTabs
-              value={compGroup}
-              onChange={setCompGroup}
-              counts={compCounts}
-            />
-            <span className="min-h-[16px] text-[11px] text-[var(--text-muted)]">
-              {manifest?.updatedAt
-                ? `${t(lang, "common.updated")}: ${manifest.updatedAt.slice(0, 10)}`
-                : ""}
-            </span>
+            <div className="dx-clubhero-meta">
+              {clubInfo?.stadium && (
+                <span>
+                  {lang === "th" && clubInfo.stadiumTh ? clubInfo.stadiumTh : clubInfo.stadium}
+                  {clubInfo.city ? ` · ${clubInfo.city}` : ""}
+                </span>
+              )}
+              {clubInfo?.seasons && clubInfo.seasons.length > 0 && (
+                <span>
+                  {formatInt(clubInfo.seasons.length)}{" "}
+                  {tr(lang, "La Liga seasons tracked", "ฤดูกาลลาลีกาในฐานข้อมูล")}
+                </span>
+              )}
+            </div>
+
+            {latestLeagueRow && (
+              <p className="dx-clubhero-rank">
+                {lang === "th" && latestLeagueRow.rank != null && <small>อันดับ</small>}
+                {latestLeagueRow.rank != null ? (
+                  <>
+                    <Roll value={latestLeagueRow.rank} />
+                    <sup>{ordinal(latestLeagueRow.rank, lang)}</sup>
+                  </>
+                ) : (
+                  <span>—</span>
+                )}
+                <small className="dx-clubhero-s">{latestLeagueRow.season}</small>
+              </p>
+            )}
+
+            {isOverview && latestLeagueRow && (
+              <dl className="dx-facts">
+                <div>
+                  <dt>{tr(lang, "Points", "คะแนน")}</dt>
+                  <dd>{formatInt(latestLeagueRow.pts)}</dd>
+                </div>
+                <div>
+                  <dt>{tr(lang, "Won, drawn, lost", "ชนะ เสมอ แพ้")}</dt>
+                  <dd>
+                    {formatInt(latestLeagueRow.w)}–{formatInt(latestLeagueRow.d)}–{formatInt(latestLeagueRow.l)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{tr(lang, "Goals", "ประตูได้เสีย")}</dt>
+                  <dd>
+                    {formatInt(latestLeagueRow.gf)}:{formatInt(latestLeagueRow.ga)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{tr(lang, "Goal difference", "ผลต่าง")}</dt>
+                  <dd>{formatSignedInt(latestLeagueRow.gd)}</dd>
+                </div>
+                <div>
+                  <dt>{tr(lang, "Points / match", "แต้ม/นัด")}</dt>
+                  <dd>{formatDecimal(latestLeagueRow.ppg)}</dd>
+                </div>
+                <div>
+                  <dt>{tr(lang, "Win %", "ชนะ %")}</dt>
+                  <dd>{formatPercent(latestLeagueRow.winPct)}</dd>
+                </div>
+              </dl>
+            )}
+
+            {isOverview && nextMatch && (
+              <p className="dx-nextup">
+                <span>{tr(lang, "Next", "นัดต่อไป")}</span>
+                <Crest slug={nextMatch.opponentSlug} src={nextMatch.opponentLogo} size={24} />
+                <b>
+                  {lang === "th" && nextMatch.opponentNameTh
+                    ? nextMatch.opponentNameTh
+                    : nextMatch.opponentName}
+                </b>
+                <span>
+                  {nextMatch.venue === "H"
+                    ? tr(lang, "at home", "เหย้า")
+                    : nextMatch.venue === "A"
+                      ? tr(lang, "away", "เยือน")
+                      : tr(lang, "neutral", "สนามกลาง")}
+                </span>
+                <span>
+                  {formatBkkDate(nextMatch.date, lang, nextMatch.timeUtc, nextMatch.timeBkk)}
+                  {nextMatch.timeBkk || nextMatch.timeUtc
+                    ? ` · ${formatBkkTime(nextMatch.timeBkk ?? `${nextMatch.timeUtc} UTC`)}`
+                    : ""}
+                </span>
+              </p>
+            )}
           </div>
         </section>
 
-        {/* Loading / Error / Page Content (dimension-matched skeleton prevents CLS) */}
+        {/* Sticky 9-tab club navigation */}
+        <nav
+          className="dx-subnav"
+          aria-label={tr(lang, "Club dossier sections", "หมวดหมู่ข้อมูลสโมสร")}
+        >
+          <div>
+            {CLUB_SUBTABS.map((tab) => {
+              const isActive = activeSubTab.id === tab.id;
+              const href = `/${slug}${tab.suffix}/`;
+              return (
+                <Link
+                  key={tab.id}
+                  prefetch={false}
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {lang === "th" ? tab.labelTh : tab.labelEn}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Shared Competition Filter Strip */}
+        <div className="dx-wrap dx-compbar">
+          <Pills
+            label={tr(lang, "Competition filter", "ตัวกรองรายการแข่งขัน")}
+            value={compGroup}
+            onChange={setCompGroup}
+            options={COMP_ORDER.map((c) => {
+              const cnt = compCounts[c];
+              return {
+                v: c,
+                label:
+                  cnt !== undefined
+                    ? `${getCompLabel(c, lang, true)} (${formatInt(cnt)})`
+                    : getCompLabel(c, lang, true),
+                off: cnt === 0 && c !== compGroup,
+              };
+            })}
+          />
+          {manifest?.updatedAt && (
+            <span className="dx-compbar-upd">
+              {t(lang, "common.updated")}: {manifest.updatedAt.slice(0, 10)}
+            </span>
+          )}
+        </div>
+
+        {/* Loading / Error / Page Content */}
         {loading ? (
-          <div
-            className="min-h-[1400px] space-y-5"
-            aria-busy="true"
-            aria-label={t(lang, "common.loading")}
-          >
-            <div className="card-surface h-[212px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
-            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div
-                  key={`club-kpi-sk-${i}`}
-                  className="card-surface h-[108px] animate-pulse p-4"
-                  style={{ backgroundColor: "var(--surface)" }}
-                />
-              ))}
-            </div>
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <div className="card-surface h-[380px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
-              <div className="card-surface h-[380px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
-            </div>
-            <div className="card-surface h-[460px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+          <div className="dx-wrap py-6">
+            <Skeleton h={720} label={t(lang, "common.loading")} />
           </div>
         ) : error || !dossier ? (
-          <div className="card-surface flex min-h-[260px] flex-col items-center justify-center gap-3 p-8 text-center">
-            <p className="font-display text-lg font-bold text-[var(--text)]">
-              {t(lang, "common.error")}
-            </p>
-            <p className="max-w-md text-xs text-[var(--text-muted)]">
-              {error ||
+          <div className="dx-wrap py-6">
+            <Notice
+              title={t(lang, "common.error")}
+              body={
+                error ||
                 tr(
                   lang,
                   `Club dossier data for "${slug}" is not yet available.`,
                   `ยังไม่มีไฟล์ข้อมูลสำหรับสโมสร "${slug}" ในขณะนี้`
-                )}
-            </p>
-            <button
-              type="button"
-              onClick={reload}
-              className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer"
-              style={{ backgroundColor: "var(--brand-fill)" }}
-            >
-              <RefreshCw size={13} />
-              <span>{t(lang, "common.retry")}</span>
-            </button>
+                )
+              }
+              action={
+                <button type="button" className="dx-btn dx-btn-solid" onClick={reload}>
+                  {t(lang, "common.retry")}
+                </button>
+              }
+            />
           </div>
         ) : (
-          <div>{children}</div>
+          <div className="dx-wrap dx-stack dx-viewin">{children}</div>
         )}
 
-        {/* Subtle Club Dossier Data Attribution Footer */}
-        <p className="pt-2 text-center text-[11px] text-[var(--text-muted)]">
+        {/* Attribution footer note */}
+        <p className="dx-wrap dx-note" style={{ paddingBottom: "2.5rem" }}>
           {tr(
             lang,
             `Data: fbref.com · xG: ${xgSourceLabel} (La Liga only, from ${formatSeasonStartYear(coverageFrom)})`,

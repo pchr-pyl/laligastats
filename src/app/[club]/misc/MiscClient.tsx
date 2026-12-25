@@ -2,15 +2,11 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useClubDossier } from "@/components/ClubShell";
-import { KpiCard } from "@/components/KpiCard";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
+import { ResultMark } from "@/components/dx/bits";
+import { DataTable, Figures, Missing, Pills, Select, type Col } from "@/components/dx/kit";
 import { getCompLabel } from "@/lib/competitions";
-import {
-  formatBkkDate,
-  formatBkkTime,
-  formatDecimal,
-  formatInt,
-} from "@/lib/format";
+import { formatBkkDate, formatDecimal, formatInt } from "@/lib/format";
 import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
 import { useAppStore } from "@/store/useAppStore";
 import {
@@ -21,7 +17,6 @@ import {
   getMatchComp,
   getMiscMetricForSeason,
   getPlayedMatches,
-  getResultStyles,
   getSeasonRowsForComp,
   normalizeMetricMap,
   sortSeasonsDesc,
@@ -59,10 +54,7 @@ export function MiscClient() {
   const miscMap = useMemo(() => normalizeMetricMap(dossier?.misc), [dossier?.misc]);
 
   const seasons = useMemo(() => {
-    const set = new Set<string>([
-      ...seasonRows.map((r) => r.season),
-      ...Object.keys(miscMap),
-    ]);
+    const set = new Set<string>([...seasonRows.map((r) => r.season), ...Object.keys(miscMap)]);
     return sortSeasonsDesc(Array.from(set));
   }, [miscMap, seasonRows]);
 
@@ -105,7 +97,6 @@ export function MiscClient() {
     [seasonRows, selectedSeason]
   );
 
-  // Compute 6 Discipline/Physical KPIs from filtered matchlog, falling back to season misc summary
   const kpis = useMemo(() => {
     const mp = seasonRow?.mp ?? seasonMatches.length;
     const isUnfiltered = venueFilter === "all" && resultFilter === "all";
@@ -162,299 +153,139 @@ export function MiscClient() {
     };
   }, [defRow, filteredMatches, miscRow, resultFilter, seasonMatches.length, seasonRow, venueFilter]);
 
+  const modalMatchIds = useMemo(
+    () => filteredMatches.filter((m) => m.hasDetail).map((m) => m.id),
+    [filteredMatches]
+  );
+
+  const cols = useMemo<Col<ExtendedClubMatchRow>[]>(
+    () => [
+      { k: "day", h: tr(lang, "Day", "วัน"), v: (m) => getDayOfWeekShort(m.date, lang) },
+      { k: "comp", h: tr(lang, "Comp", "รายการ"), left: true, v: (m) => getCompLabel(getMatchComp(m), lang, true) },
+      { k: "venue", h: "V", v: (m) => m.venue },
+      { k: "opp", h: tr(lang, "Opponent", "คู่แข่ง"), left: true, v: (m) => (lang === "th" && m.opponentNameTh ? m.opponentNameTh : m.opponentName) },
+      {
+        k: "res",
+        h: tr(lang, "Res", "ผล"),
+        v: (m) => computeResultForMatch(m) ?? "",
+        f: (m) => {
+          const r = computeResultForMatch(m);
+          return r ? <ResultMark r={r} /> : "—";
+        },
+      },
+      { k: "yc", h: "CrdY", low: true, v: (m) => m.crdY ?? m.yellowCards, f: (m) => formatInt(m.crdY ?? m.yellowCards) },
+      { k: "rc", h: "CrdR", low: true, v: (m) => m.crdR ?? m.redCards, f: (m) => formatInt(m.crdR ?? m.redCards) },
+      { k: "fls", h: "Fls", low: true, v: (m) => m.fls ?? m.fouls, f: (m) => formatInt(m.fls ?? m.fouls) },
+      { k: "off", h: "Off", low: true, v: (m) => m.off ?? m.offsides, f: (m) => formatInt(m.off ?? m.offsides) },
+      { k: "crs", h: "Crs", v: (m) => m.crs ?? m.crosses, f: (m) => formatInt(m.crs ?? m.crosses) },
+      { k: "int", h: "Int", v: (m) => m.int ?? m.interceptions, f: (m) => formatInt(m.int ?? m.interceptions) },
+      { k: "tkl", h: "TklW", v: (m) => m.tklW ?? m.tacklesWon, f: (m) => formatInt(m.tklW ?? m.tacklesWon) },
+    ],
+    [lang]
+  );
+
   if (!dossier || seasons.length === 0) {
     return (
-      <div className="card-surface p-8 text-center text-sm text-[var(--text-muted)]">
+      <Missing>
         {tr(lang, "No miscellaneous match data available.", "ไม่มีข้อมูลสถิติวินัยและอื่นๆ")}
-      </div>
+      </Missing>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* Season + Venue/Result Filters Bar */}
-      <div className="card-surface flex flex-wrap items-center justify-between gap-3 p-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-            <span>{tr(lang, "Season", "ฤดูกาล")}</span>
-            <select
-              value={selectedSeason}
-              onChange={(e) => setSelectedSeason(e.target.value)}
-              className="rounded-lg border px-3 py-1.5 text-xs font-bold tabular-nums focus:border-[var(--brand)] focus:outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
-            >
-              {seasons.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          {/* Venue pills */}
-          <div className="inline-flex rounded-lg border p-0.5" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}>
-            {(["all", "H", "A", "N"] as VenueFilter[]).map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setVenueFilter(v)}
-                className="rounded-md px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
-                style={
-                  venueFilter === v
-                    ? { backgroundColor: "var(--surface)", color: "var(--text)", boxShadow: "var(--shadow-sm)" }
-                    : { color: "var(--text-muted)" }
-                }
-              >
-                {v === "all"
-                  ? tr(lang, "All", "ทั้งหมด")
-                  : v === "H"
-                    ? tr(lang, "Home", "เหย้า")
-                    : v === "A"
-                      ? tr(lang, "Away", "เยือน")
-                      : tr(lang, "Neutral", "กลาง")}
-              </button>
-            ))}
-          </div>
-
-          {/* Result pills */}
-          <div className="inline-flex rounded-lg border p-0.5" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}>
-            {(["all", "W", "D", "L"] as ResultFilter[]).map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => setResultFilter(r)}
-                className="rounded-md px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
-                style={
-                  resultFilter === r
-                    ? { backgroundColor: "var(--surface)", color: "var(--text)", boxShadow: "var(--shadow-sm)" }
-                    : { color: "var(--text-muted)" }
-                }
-              >
-                {r === "all" ? tr(lang, "All", "ทั้งหมด") : r}
-              </button>
-            ))}
-          </div>
+    <>
+      <section>
+        <div className="dx-sechead">
+          <h2>{tr(lang, "Discipline & Physicality", "วินัยและสถิติเสริม")}</h2>
+          <span className="dx-count">
+            {formatInt(filteredMatches.length)} {tr(lang, "matches", "นัด")}
+          </span>
         </div>
 
-        <span className="text-xs tabular-nums text-[var(--text-muted)]">
-          {formatInt(filteredMatches.length)} {tr(lang, "matches", "นัด")}
-        </span>
-      </div>
+        <div className="dx-ctrls">
+          <Select
+            label={tr(lang, "Season", "ฤดูกาล")}
+            value={selectedSeason}
+            onChange={setSelectedSeason}
+            options={seasons.map((s) => ({ v: s, label: s }))}
+          />
+          <Pills
+            label={tr(lang, "Venue", "สนาม")}
+            value={venueFilter}
+            onChange={setVenueFilter}
+            options={[
+              { v: "all", label: tr(lang, "All", "ทั้งหมด") },
+              { v: "H", label: tr(lang, "Home", "เหย้า") },
+              { v: "A", label: tr(lang, "Away", "เยือน") },
+              { v: "N", label: tr(lang, "Neutral", "กลาง") },
+            ]}
+          />
+          <Pills
+            label={tr(lang, "Result", "ผลการแข่ง")}
+            value={resultFilter}
+            onChange={setResultFilter}
+            options={[
+              { v: "all", label: tr(lang, "All", "ทั้งหมด") },
+              { v: "W", label: "W" },
+              { v: "D", label: "D" },
+              { v: "L", label: "L" },
+            ]}
+          />
+        </div>
 
-      {/* 6 Discipline / Physical KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <KpiCard
-          label={tr(lang, "Yellow Cards", "ใบเหลือง")}
-          title={tr(lang, "Bookings", "จำนวนใบเหลือง")}
-          value={formatInt(kpis.yellowCards)}
-          subtitle={
-            kpis.yellowCards !== null && filteredMatches.length > 0
-              ? `${formatDecimal(kpis.yellowCards / filteredMatches.length)} / ${tr(lang, "MP", "นัด")}`
-              : "—"
-          }
-          accentColor="var(--warning)"
-        />
-        <KpiCard
-          label={tr(lang, "Red Cards", "ใบแดง")}
-          title={tr(lang, "Dismissals", "จำนวนใบแดง")}
-          value={formatInt(kpis.redCards)}
-          subtitle={selectedSeason}
-          accentColor="var(--danger)"
-        />
-        <KpiCard
-          label={tr(lang, "Fouls", "ทำฟาวล์")}
-          title={tr(lang, "Fouls Committed", "จำนวนครั้งที่ฟาวล์")}
-          value={formatInt(kpis.foulsTotal)}
-          subtitle={
-            kpis.foulsPer90 !== null
-              ? `${formatDecimal(kpis.foulsPer90)} / 90`
-              : "—"
-          }
-          accentColor="var(--brand)"
-        />
-        <KpiCard
-          label={tr(lang, "Offsides", "ล้ำหน้า")}
-          title={tr(lang, "Flagged Offside", "จำนวนครั้งล้ำหน้า")}
-          value={formatInt(kpis.offsidesTotal)}
-          subtitle={
-            kpis.offsidesPer90 !== null
-              ? `${formatDecimal(kpis.offsidesPer90)} / 90`
-              : "—"
-          }
-          accentColor="var(--info)"
-        />
-        <KpiCard
-          label={tr(lang, "Crosses", "เปิดบอลเข้ากรอบ")}
-          title={tr(lang, "Wide Delivery", "จำนวนการครอส")}
-          value={formatInt(kpis.crossesTotal)}
-          subtitle={
-            kpis.crossesTotal !== null && filteredMatches.length > 0
-              ? `${formatDecimal(kpis.crossesTotal / filteredMatches.length)} / ${tr(lang, "MP", "นัด")}`
-              : "—"
-          }
-          accentColor="var(--success)"
-        />
-        <KpiCard
-          label={tr(lang, "Int · Tkl Won", "ตัดบอล · เข้าปะทะชนะ")}
-          title={tr(lang, "Defensive Actions", "เกมรับเชิงรุก")}
-          value={
-            kpis.interceptionsTotal !== null || kpis.tacklesWonTotal !== null
-              ? `${formatInt(kpis.interceptionsTotal)} · ${formatInt(kpis.tacklesWonTotal)}`
-              : kpis.intPer90 !== null || kpis.tklPer90 !== null
-                ? `${formatDecimal(kpis.intPer90)} · ${formatDecimal(kpis.tklPer90)}`
-                : "—"
-          }
-          subtitle={
-            kpis.interceptionsTotal !== null || kpis.tacklesWonTotal !== null
-              ? tr(lang, "Interceptions · Tackles Won", "ตัดบอล · แท็กเกิลชนะ")
-              : tr(lang, "Per 90 (Int · TklW)", "ต่อ 90 นาที (ตัดบอล · ปะทะชนะ)")
-          }
-          accentColor="var(--chart-neutral)"
+        <Figures
+          items={[
+            { l: tr(lang, "Yellow Cards", "ใบเหลือง"), v: formatInt(kpis.yellowCards) },
+            { l: tr(lang, "Red Cards", "ใบแดง"), v: formatInt(kpis.redCards) },
+            {
+              l: tr(lang, "Fouls Committed", "ทำฟาวล์"),
+              v: formatInt(kpis.foulsTotal),
+              sub: kpis.foulsPer90 != null ? `${formatDecimal(kpis.foulsPer90)} / 90` : "—",
+            },
+            {
+              l: tr(lang, "Offsides", "ล้ำหน้า"),
+              v: formatInt(kpis.offsidesTotal),
+              sub: kpis.offsidesPer90 != null ? `${formatDecimal(kpis.offsidesPer90)} / 90` : "—",
+            },
+            {
+              l: tr(lang, "Tackles Won", "เข้าสกัดสำเร็จ"),
+              v: formatInt(kpis.tacklesWonTotal),
+              sub: kpis.tklPer90 != null ? `${formatDecimal(kpis.tklPer90)} / 90` : "—",
+            },
+            {
+              l: tr(lang, "Interceptions", "ตัดบอล"),
+              v: formatInt(kpis.interceptionsTotal),
+              sub: kpis.intPer90 != null ? `${formatDecimal(kpis.intPer90)} / 90` : "—",
+            },
+          ]}
         />
       </section>
 
-      {/* 22-Column Miscellaneous Match Log */}
-      <section className="card-surface overflow-hidden">
-        <div
-          className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
-          style={{ borderColor: "var(--border-light)" }}
-        >
-          <div>
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              {tr(lang, "Miscellaneous Match Log", "บันทึกสถิติวินัยและลูกตั้งเตะรายนัด")}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              {tr(
-                lang,
-                "22-column discipline, physical, and set-piece ledger · Click any row for Match Center",
-                "ตาราง 22 คอลัมน์แสดงใบเหลือง ใบแดง ฟาวล์ ล้ำหน้า ครอส ตัดบอล จุดโทษ · คลิกที่แถวเพื่อดูรายละเอียดแมตช์"
-              )}
-            </p>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[1340px] border-collapse text-left text-xs tabular-nums">
-            <thead>
-              <tr
-                className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
-              >
-                <th className="sticky left-0 z-10 bg-[var(--bg-secondary)] px-3 py-2.5">{tr(lang, "Date", "วันที่")}</th>
-                <th className="px-2.5 py-2.5">{tr(lang, "Time", "เวลา")}</th>
-                <th className="px-2.5 py-2.5">{tr(lang, "Comp", "รายการ")}</th>
-                <th className="px-2.5 py-2.5">{tr(lang, "Round", "รอบ")}</th>
-                <th className="px-2 py-2.5">{tr(lang, "Day", "วัน")}</th>
-                <th className="px-2 py-2.5">{tr(lang, "Venue", "สนาม")}</th>
-                <th className="px-2 py-2.5 text-center">{tr(lang, "Result", "ผล")}</th>
-                <th className="px-2 py-2.5 text-right">GF</th>
-                <th className="px-2 py-2.5 text-right">GA</th>
-                <th className="px-3 py-2.5">{tr(lang, "Opponent", "คู่แข่ง")}</th>
-                <th className="px-2 py-2.5 text-right">CrdY</th>
-                <th className="px-2 py-2.5 text-right">CrdR</th>
-                <th className="px-2 py-2.5 text-right">2CrdY</th>
-                <th className="px-2 py-2.5 text-right">Fls</th>
-                <th className="px-2 py-2.5 text-right">Fld</th>
-                <th className="px-2 py-2.5 text-right">Off</th>
-                <th className="px-2 py-2.5 text-right">Crs</th>
-                <th className="px-2 py-2.5 text-right">Int</th>
-                <th className="px-2 py-2.5 text-right">TklW</th>
-                <th className="px-2 py-2.5 text-right">PKwon</th>
-                <th className="px-2 py-2.5 text-right">PKcon</th>
-                <th className="px-3 py-2.5 text-right">OG</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredMatches.map((m) => {
-                const res = computeResultForMatch(m);
-                const st = getResultStyles(res);
-                return (
-                  <tr
-                    key={m.id}
-                    onClick={() => {
-                      if (m.hasDetail) openMatch(m.id);
-                    }}
-                    className={`border-b transition-colors ${
-                      m.hasDetail
-                        ? "hover:bg-[var(--bg-secondary)] cursor-pointer"
-                        : ""
-                    }`}
-                    style={{ borderColor: "var(--border-light)" }}
-                  >
-                    <td className="sticky left-0 z-10 bg-[var(--surface)] px-3 py-2.5 font-medium text-[var(--text-secondary)]">
-                      {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-[var(--text-muted)]">
-                      {formatBkkTime(m.timeBkk)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-[var(--text-secondary)]">
-                      {getCompLabel(getMatchComp(m), lang, true)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-[var(--text-muted)]">
-                      {m.round || (m.matchweek ? `MW ${formatInt(m.matchweek)}` : "—")}
-                    </td>
-                    <td className="px-2 py-2.5 text-[var(--text-muted)]">
-                      {m.day || getDayOfWeekShort(m.date, lang, m.timeUtc, m.timeBkk)}
-                    </td>
-                    <td className="px-2 py-2.5 font-semibold text-[var(--text-muted)]">
-                      {m.venue}
-                    </td>
-                    <td className="px-2 py-2.5 text-center">
-                      <span
-                        className="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold"
-                        style={{ backgroundColor: st.bg, color: st.color }}
-                      >
-                        {st.label}
-                      </span>
-                    </td>
-                    <td className="px-2 py-2.5 text-right font-semibold">{formatInt(m.gf)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.ga)}</td>
-                    <td className="px-3 py-2.5 font-semibold text-[var(--text)]">
-                      {lang === "th" && m.opponentNameTh ? m.opponentNameTh : m.opponentName}
-                    </td>
-                    <td className="px-2 py-2.5 text-right text-[var(--warning-text)]">
-                      {formatInt(m.crdY ?? m.yellowCards)}
-                    </td>
-                    <td className="px-2 py-2.5 text-right text-[var(--danger-text)]">
-                      {formatInt(m.crdR ?? m.redCards)}
-                    </td>
-                    <td className="px-2 py-2.5 text-right">
-                      {formatInt(m.twoCrdY ?? m.secondYellow)}
-                    </td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.fls ?? m.fouls)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.fld ?? m.fouled)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.off ?? m.offsides)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.crs ?? m.crosses)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.int ?? m.interceptions)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.tklW ?? m.tacklesWon)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.pkWon)}</td>
-                    <td className="px-2 py-2.5 text-right">{formatInt(m.pkCon)}</td>
-                    <td className="px-3 py-2.5 text-right">{formatInt(m.og ?? m.ownGoals)}</td>
-                  </tr>
-                );
-              })}
-              {filteredMatches.length === 0 && (
-                <tr>
-                  <td colSpan={22} className="px-4 py-8 text-center text-[var(--text-muted)]">
-                    {tr(lang, "No matches match the current filters.", "ไม่พบแมตช์ตามตัวกรองที่เลือก")}
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+      <section>
+        <h2>{tr(lang, "Miscellaneous Matchlog", "บันทึกสถิติวินัยรายนัด")}</h2>
+        <DataTable
+          rows={filteredMatches}
+          cols={cols}
+          id={(m) => m.id}
+          head={tr(lang, "Date", "วันที่")}
+          name={(m) =>
+            m.hasDetail ? (
+              <button type="button" className="dx-link" onClick={() => openMatch(m.id)}>
+                {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
+              </button>
+            ) : (
+              <span>{formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}</span>
+            )
+          }
+        />
       </section>
 
       <MatchDetailModal
         matchId={activeMatchId}
-        matchIds={filteredMatches.filter((m) => m.hasDetail).map((m) => m.id)}
+        matchIds={modalMatchIds}
         onSelectMatch={openMatch}
         onClose={closeMatch}
       />
-    </div>
+    </>
   );
 }

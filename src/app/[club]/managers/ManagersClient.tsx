@@ -1,20 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { Award, Calendar } from "lucide-react";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { ChartFrame } from "@/components/ChartFrame";
+import React, { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useClubDossier } from "@/components/ClubShell";
-import { KpiCard } from "@/components/KpiCard";
+import { Tabs } from "@/components/dx/bits";
+import { LineChart } from "@/components/dx/charts";
+import { DataTable, Duel, Figure, Figures, Missing, Select, type Col } from "@/components/dx/kit";
+import { useSeen } from "@/lib/dx/client";
 import {
   formatDateShort,
   formatDecimal,
@@ -22,35 +13,16 @@ import {
   formatPercent,
   formatSignedInt,
 } from "@/lib/format";
-import type { ManagerEra } from "@/lib/types";
+import type { ClubSeasonRow, ManagerEra } from "@/lib/types";
 import { useAppStore } from "@/store/useAppStore";
 import {
   computeRolling10Series,
   filterMatchesByComp,
-  getClubAccent,
   getSeasonRowsForComp,
   tr,
 } from "@/app/[club]/_lib/clubHelpers";
 
 type ManagerTab = "eras" | "leaderboard" | "h2h" | "classic";
-
-const ERA_PALETTE = [
-  "#ff4b44",
-  "#2563eb",
-  "#16a34a",
-  "#d97706",
-  "#9333ea",
-  "#0891b2",
-  "#e11d48",
-];
-
-const TOOLTIP_STYLE: React.CSSProperties = {
-  backgroundColor: "var(--surface-elevated)",
-  border: "1px solid var(--border)",
-  borderRadius: "10px",
-  fontSize: "12px",
-  color: "var(--text)",
-};
 
 function eraKey(m: ManagerEra): string {
   return m.id || `${m.name}-${m.from}`;
@@ -59,7 +31,7 @@ function eraKey(m: ManagerEra): string {
 export function ManagersClient() {
   const { slug, dossier, compGroup } = useClubDossier();
   const lang = useAppStore((s) => s.lang);
-  const theme = useAppStore((s) => s.theme);
+  const reignsRef = useSeen<HTMLDivElement>();
 
   const managers = useMemo(() => {
     const list = dossier?.managers || [];
@@ -117,599 +89,304 @@ export function ManagersClient() {
   const selectedManagerSeasons = useMemo(() => {
     if (!selectedManager) return [];
     const targetSeasons = new Set(selectedManager.seasons || []);
-    const matched = seasonRows.filter(
+    return seasonRows.filter(
       (r) =>
         targetSeasons.has(r.season) ||
-        (r.manager &&
-          r.manager.toLowerCase().includes(selectedManager.name.toLowerCase()))
+        (r.manager && r.manager.toLowerCase().includes(selectedManager.name.toLowerCase()))
     );
-    return matched;
   }, [seasonRows, selectedManager]);
 
-  const totalEraMp = useMemo(
-    () => chronologicalEras.reduce((acc, m) => acc + Math.max(1, m.mp), 0),
-    [chronologicalEras]
-  );
+  const avgPpg = useMemo(() => {
+    const totalMp = managers.reduce((a, m) => a + m.mp, 0);
+    const totalPts = managers.reduce((a, m) => a + m.pts, 0);
+    return totalMp > 0 ? totalPts / totalMp : 0;
+  }, [managers]);
 
   const mgrA = managers.find((m) => eraKey(m) === h2hA) ?? managers[0] ?? null;
   const mgrB = managers.find((m) => eraKey(m) === h2hB) ?? managers[1] ?? managers[0] ?? null;
+  const clubHex = dossier?.club?.color || "#cc2a1e";
 
-  const accent = getClubAccent(dossier?.club, theme);
+  const leaderCols = useMemo<Col<ManagerEra>[]>(
+    () => [
+      { k: "mp", h: "MP", best: true, v: (m) => m.mp, f: (m) => formatInt(m.mp) },
+      { k: "w", h: "W", v: (m) => m.w, f: (m) => formatInt(m.w) },
+      { k: "d", h: "D", v: (m) => m.d, f: (m) => formatInt(m.d) },
+      { k: "l", h: "L", low: true, v: (m) => m.l, f: (m) => formatInt(m.l) },
+      { k: "win", h: "Win%", best: true, v: (m) => m.winPct, f: (m) => formatPercent(m.winPct) },
+      { k: "gf", h: "GF", v: (m) => m.gf, f: (m) => formatInt(m.gf) },
+      { k: "ga", h: "GA", low: true, v: (m) => m.ga, f: (m) => formatInt(m.ga) },
+      { k: "gd", h: "GD", best: true, v: (m) => m.gd, f: (m) => formatSignedInt(m.gd) },
+      { k: "pts", h: "Pts", best: true, v: (m) => m.pts, f: (m) => formatInt(m.pts) },
+      { k: "ppg", h: "PPG", best: true, dec: 2, v: (m) => m.ppg },
+      {
+        k: "tenure",
+        h: tr(lang, "Tenure", "ช่วงเวลา"),
+        left: true,
+        v: (m) => m.from,
+        f: (m) =>
+          `${formatDateShort(m.from, lang)} – ${m.to ? formatDateShort(m.to, lang) : tr(lang, "Present", "ปัจจุบัน")}`,
+      },
+    ],
+    [lang]
+  );
+
+  const spellSeasonCols = useMemo<Col<ClubSeasonRow>[]>(
+    () => [
+      { k: "rk", h: tr(lang, "Rk", "อันดับ"), low: true, v: (r) => r.rank, f: (r) => (r.rank != null ? formatInt(r.rank) : "—") },
+      { k: "mp", h: "MP", v: (r) => r.mp, f: (r) => formatInt(r.mp) },
+      { k: "w", h: "W", v: (r) => r.w, f: (r) => formatInt(r.w) },
+      { k: "d", h: "D", v: (r) => r.d, f: (r) => formatInt(r.d) },
+      { k: "l", h: "L", low: true, v: (r) => r.l, f: (r) => formatInt(r.l) },
+      { k: "gd", h: "GD", v: (r) => r.gd, f: (r) => formatSignedInt(r.gd) },
+      { k: "pts", h: "Pts", v: (r) => r.pts, f: (r) => formatInt(r.pts) },
+      { k: "ppg", h: "PPG", dec: 2, v: (r) => r.ppg },
+    ],
+    [lang]
+  );
 
   if (!dossier || managers.length === 0) {
     return (
-      <div className="card-surface p-8 text-center text-sm text-[var(--text-muted)]">
+      <Missing>
         {tr(lang, "No manager records available for this club.", "ไม่มีข้อมูลผู้จัดการทีมสำหรับสโมสรนี้")}
-      </div>
+      </Missing>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* 4 Manager KPIs */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          label={tr(lang, "Current Manager", "ผู้จัดการทีมปัจจุบัน")}
-          title={kpis.current?.name || "—"}
-          value={formatDecimal(kpis.current?.ppg)}
-          subtitle={
-            kpis.current
-              ? `${formatInt(kpis.current.mp)} ${tr(lang, "MP", "นัด")} · ${formatPercent(kpis.current.winPct)} ${tr(lang, "Win%", "ชนะ%")}`
-              : "—"
-          }
-          accentColor={accent}
-        />
-        <KpiCard
-          label={tr(lang, "Highest PPG", "แต้มเฉลี่ยสูงสุด")}
-          title={kpis.highestPpg?.name || "—"}
-          value={formatDecimal(kpis.highestPpg?.ppg)}
-          subtitle={
-            kpis.highestPpg
-              ? `${formatInt(kpis.highestPpg.pts)} ${tr(lang, "Pts in", "แต้มจาก")} ${formatInt(kpis.highestPpg.mp)} ${tr(lang, "MP", "นัด")}`
-              : "—"
-          }
-          accentColor="var(--success)"
-        />
-        <KpiCard
-          label={tr(lang, "Best Win %", "อัตราชนะสูงสุด")}
-          title={kpis.bestWin?.name || "—"}
-          value={formatPercent(kpis.bestWin?.winPct)}
-          subtitle={
-            kpis.bestWin
-              ? `${formatInt(kpis.bestWin.w)}W–${formatInt(kpis.bestWin.d)}D–${formatInt(kpis.bestWin.l)}L`
-              : "—"
-          }
-          accentColor="var(--info)"
-        />
-        <KpiCard
-          label={tr(lang, "Longest Tenure", "คุมทีมยาวนานที่สุด")}
-          title={kpis.longest?.name || "—"}
-          value={formatInt(kpis.longest?.mp)}
-          subtitle={
-            kpis.longest
-              ? `${formatDateShort(kpis.longest.from, lang)} – ${kpis.longest.to ? formatDateShort(kpis.longest.to, lang) : tr(lang, "Present", "ปัจจุบัน")}`
-              : "—"
-          }
-          accentColor="var(--warning)"
+    <>
+      <section>
+        <div className="dx-sechead">
+          <h2>{tr(lang, "Managerial History", "ทำเนียบผู้จัดการทีม")}</h2>
+          <Tabs
+            label={tr(lang, "Manager views", "มุมมองกุนซือ")}
+            value={tab}
+            onChange={setTab}
+            options={[
+              { v: "eras", label: tr(lang, "Eras", "ยุคกุนซือ") },
+              { v: "leaderboard", label: tr(lang, "Leaderboard", "ตารางอันดับ") },
+              { v: "h2h", label: tr(lang, "Head-to-head", "เทียบตัวต่อตัว") },
+              { v: "classic", label: tr(lang, "Classic", "ทำเนียบกุนซือ") },
+            ]}
+          />
+        </div>
+
+        <Figures
+          items={[
+            {
+              l: tr(lang, "Current Manager", "ผู้จัดการทีมปัจจุบัน"),
+              v: formatDecimal(kpis.current?.ppg),
+              sub: kpis.current
+                ? `${kpis.current.name} · ${formatInt(kpis.current.mp)} MP`
+                : "—",
+            },
+            {
+              l: tr(lang, "Highest PPG", "แต้มเฉลี่ยสูงสุด"),
+              v: formatDecimal(kpis.highestPpg?.ppg),
+              sub: kpis.highestPpg
+                ? `${kpis.highestPpg.name} (${formatInt(kpis.highestPpg.mp)} MP)`
+                : "—",
+            },
+            {
+              l: tr(lang, "Best Win %", "อัตราชนะสูงสุด"),
+              v: formatPercent(kpis.bestWin?.winPct),
+              sub: kpis.bestWin?.name || "—",
+            },
+            {
+              l: tr(lang, "Longest Tenure", "คุมทีมยาวนานที่สุด"),
+              v: formatInt(kpis.longest?.mp),
+              sub: kpis.longest?.name || "—",
+            },
+          ]}
         />
       </section>
 
-      {/* Sub-Tabs Bar: Eras | Leaderboard | Head-to-head | Classic */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {(
-          [
-            { id: "eras", en: "Eras", th: "ยุคกุนซือ" },
-            { id: "leaderboard", en: "Leaderboard", th: "ตารางอันดับ" },
-            { id: "h2h", en: "Head-to-head", th: "เทียบตัวต่อตัว" },
-            { id: "classic", en: "Classic", th: "ทำเนียบกุนซือ" },
-          ] as Array<{ id: ManagerTab; en: string; th: string }>
-        ).map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id)}
-            className="rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer"
-            style={
-              tab === item.id
-                ? { backgroundColor: accent, color: "#ffffff", boxShadow: "var(--shadow-sm)" }
-                : {
-                    backgroundColor: "var(--surface)",
-                    border: "1px solid var(--border)",
-                    color: "var(--text-secondary)",
-                  }
-            }
-          >
-            {lang === "th" ? item.th : item.en}
-          </button>
-        ))}
-      </div>
-
-      {/* TAB 1: ERAS */}
       {tab === "eras" && (
-        <div className="space-y-6">
-          {/* Points per match — rolling 10 chart */}
-          <ChartFrame
-            title={tr(lang, "Points per Match — Rolling 10", "แต้มเฉลี่ยต่อนัด — ย้อนหลัง 10 นัด")}
-            subtitle={tr(
-              lang,
-              "Rolling 10-match points-per-game trajectory across managerial tenures",
-              "กราฟแต้มเฉลี่ยสะสม 10 นัดล่าสุดตลอดยุคการคุมทีม"
-            )}
-            exportName={`${slug}-managers-rolling10`}
-            minHeight={280}
-          >
-            {rollingSeries.length > 0 ? (
-              <div className="h-[280px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={rollingSeries} margin={{ top: 10, right: 16, left: -12, bottom: 4 }}>
-                    <defs>
-                      <linearGradient id="mgrRollGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor={accent} stopOpacity={0.32} />
-                        <stop offset="95%" stopColor={accent} stopOpacity={0.02} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fontSize: 10, fill: "var(--text-muted)" }}
-                      tickFormatter={(v: string) => v.slice(2, 7)}
-                    />
-                    <YAxis domain={[0, 3]} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                    <ReferenceLine y={2} stroke="var(--success)" strokeDasharray="4 4" />
-                    <ReferenceLine y={1.5} stroke="var(--border)" strokeDasharray="3 3" />
-                    <Tooltip
-                      contentStyle={TOOLTIP_STYLE}
-                      formatter={(val: unknown) => [
-                        formatDecimal(typeof val === "number" ? val : null),
-                        tr(lang, "Rolling 10 PPG", "เฉลี่ย 10 นัด"),
-                      ]}
-                      labelFormatter={(label, payload) => {
-                        const row = payload?.[0]?.payload as
-                          | { manager?: string; opponent?: string }
-                          | undefined;
-                        return `${label}${row?.manager ? ` · ${row.manager}` : ""}${row?.opponent ? ` vs ${row.opponent}` : ""}`;
-                      }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="ppg"
-                      stroke={accent}
-                      strokeWidth={2.5}
-                      fill="url(#mgrRollGrad)"
-                      dot={rollingSeries.length <= 45 ? { r: 2.5 } : false}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+        <>
+          <section>
+            <h3>{tr(lang, "Manager Reigns (width = matches, height = PPG)", "ยุคผู้จัดการทีม (กว้าง = นัด, สูง = PPG)")}</h3>
+            <p className="dx-lede">
+              {tr(lang, "Select any bar to inspect that manager's spell in detail.", "กดที่แท่งของกุนซือเพื่อดูรายละเอียดผลงานในยุคนั้น")}
+            </p>
+            <div className="dx-reigns" ref={reignsRef}>
+              <div className="dx-reigns-avg" style={{ bottom: `${Math.min(100, (avgPpg / 3) * 100)}%` }}>
+                <b>{tr(lang, "Avg", "เฉลี่ย")} {formatDecimal(avgPpg)}</b>
               </div>
-            ) : (
-              <div className="flex h-[200px] items-center justify-center text-xs text-[var(--text-muted)]">
-                {tr(lang, "Not enough sequential match records for a rolling curve.", "ข้อมูลแมตช์ต่อเนื่องยังไม่พอสำหรับกราฟ rolling 10")}
-              </div>
-            )}
-          </ChartFrame>
-
-          {/* Proportional Era Timeline Bar */}
-          <section className="card-surface p-5">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-display text-lg font-bold text-[var(--text)]">
-                  {tr(lang, "Era Timeline", "ไทม์ไลน์ยุคผู้จัดการทีม")}
-                </h2>
-                <p className="text-xs text-[var(--text-muted)]">
-                  {tr(
-                    lang,
-                    "Proportional by matches managed · Click any segment to inspect their breakdown",
-                    "สัดส่วนความกว้างตามจำนวนนัดที่คุมทีม · คลิกเพื่อดูรายละเอียดแต่ละยุค"
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex h-11 w-full overflow-hidden rounded-xl border" style={{ borderColor: "var(--border)" }}>
-              {chronologicalEras.map((era, idx) => {
-                const key = eraKey(era);
-                const widthPct = totalEraMp > 0 ? (Math.max(1, era.mp) / totalEraMp) * 100 : 100 / chronologicalEras.length;
-                const active = key === eraKey(selectedManager!);
-                const bg = ERA_PALETTE[idx % ERA_PALETTE.length];
+              {chronologicalEras.map((m, i) => {
+                const k = eraKey(m);
                 return (
                   <button
-                    key={key}
+                    key={k}
                     type="button"
-                    onClick={() => setSelectedEraKey(key)}
-                    title={`${era.name} (${formatInt(era.mp)} MP, ${formatDecimal(era.ppg)} PPG)`}
-                    className="relative flex h-full items-center justify-center overflow-hidden px-2 text-xs font-bold text-white transition-all cursor-pointer"
-                    style={{
-                      width: `${widthPct}%`,
-                      minWidth: "20px",
-                      backgroundColor: bg,
-                      opacity: active ? 1 : 0.68,
-                      outline: active ? "2px solid var(--text)" : "none",
-                      outlineOffset: "-2px",
-                    }}
+                    aria-pressed={k === selectedEraKey}
+                    aria-label={`${m.name}: ${formatDecimal(m.ppg)} PPG in ${formatInt(m.mp)} matches`}
+                    title={`${m.name} · ${formatDecimal(m.ppg)} PPG (${formatInt(m.mp)} MP)`}
+                    style={{ flexGrow: Math.max(2, m.mp) }}
+                    onClick={() => setSelectedEraKey(k)}
                   >
-                    {widthPct >= 8 && <span className="truncate">{era.name}</span>}
+                    <i style={{ "--v": Math.min(1, m.ppg / 3), "--k": i } as CSSProperties} />
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-2">
-              {chronologicalEras.map((era, idx) => {
-                const key = eraKey(era);
-                const active = key === eraKey(selectedManager!);
-                return (
-                  <button
-                    key={`pill-${key}`}
-                    type="button"
-                    onClick={() => setSelectedEraKey(key)}
-                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer"
-                    style={
-                      active
-                        ? {
-                            borderColor: ERA_PALETTE[idx % ERA_PALETTE.length],
-                            backgroundColor: "var(--bg-secondary)",
-                            color: "var(--text)",
-                          }
-                        : { borderColor: "var(--border)", color: "var(--text-muted)" }
-                    }
-                  >
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: ERA_PALETTE[idx % ERA_PALETTE.length] }}
+            {selectedManager && (
+              <div className="dx-spell">
+                <div className="dx-sechead">
+                  <div>
+                    <p className="dx-bigname">{selectedManager.name}</p>
+                    <p className="dx-lede">
+                      {formatDateShort(selectedManager.from, lang)} –{" "}
+                      {selectedManager.to
+                        ? formatDateShort(selectedManager.to, lang)
+                        : tr(lang, "Present", "ปัจจุบัน")}
+                      {selectedManager.isCurrent && ` · ${tr(lang, "Current", "ปัจจุบัน")}`}
+                    </p>
+                  </div>
+                </div>
+                <Figures
+                  items={[
+                    { l: "MP", v: formatInt(selectedManager.mp) },
+                    { l: "W–D–L", v: `${formatInt(selectedManager.w)}–${formatInt(selectedManager.d)}–${formatInt(selectedManager.l)}` },
+                    { l: "PPG", v: formatDecimal(selectedManager.ppg) },
+                    { l: "Win %", v: formatPercent(selectedManager.winPct) },
+                    { l: "GF:GA", v: `${formatInt(selectedManager.gf)}:${formatInt(selectedManager.ga)}`, sub: `GD ${formatSignedInt(selectedManager.gd)}` },
+                    { l: tr(lang, "Points", "คะแนน"), v: formatInt(selectedManager.pts) },
+                  ]}
+                />
+
+                {selectedManagerSeasons.length > 0 && (
+                  <div className="dx-gap-s">
+                    <h4>{tr(lang, "Seasons under this manager", "ฤดูกาลภายใต้การคุมทีม")}</h4>
+                    <DataTable
+                      rows={selectedManagerSeasons}
+                      cols={spellSeasonCols}
+                      id={(r) => `${r.season}-${r.compGroup}`}
+                      head={tr(lang, "Season", "ฤดูกาล")}
+                      newest
+                      name={(r) => r.season}
                     />
-                    <span>{era.name}</span>
-                    <span className="tabular-nums opacity-75">({formatInt(era.mp)})</span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Selected Manager Season Breakdown Table */}
-          {selectedManager && (
-            <section className="card-surface overflow-hidden">
-              <div
-                className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4"
-                style={{ borderColor: "var(--border-light)" }}
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h2 className="font-display text-lg font-bold text-[var(--text)]">
-                      {selectedManager.name}
-                    </h2>
-                    {selectedManager.isCurrent && (
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                        style={{ backgroundColor: "var(--success-soft)", color: "var(--success-text)" }}
-                      >
-                        {tr(lang, "Current", "ปัจจุบัน")}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    {formatDateShort(selectedManager.from, lang)} –{" "}
-                    {selectedManager.to
-                      ? formatDateShort(selectedManager.to, lang)
-                      : tr(lang, "Present", "ปัจจุบัน")}{" "}
-                    · {formatInt(selectedManager.mp)} MP · {formatInt(selectedManager.w)}W-
-                    {formatInt(selectedManager.d)}D-{formatInt(selectedManager.l)}L ·{" "}
-                    {formatDecimal(selectedManager.ppg)} PPG ({formatPercent(selectedManager.winPct)})
-                  </p>
-                </div>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] border-collapse text-left text-xs tabular-nums">
-                  <thead>
-                    <tr
-                      className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                      style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
-                    >
-                      <th className="px-3.5 py-2.5">{tr(lang, "Season", "ฤดูกาล")}</th>
-                      <th className="px-2.5 py-2.5 text-right">MP</th>
-                      <th className="px-2.5 py-2.5 text-right">W</th>
-                      <th className="px-2.5 py-2.5 text-right">D</th>
-                      <th className="px-2.5 py-2.5 text-right">L</th>
-                      <th className="px-2.5 py-2.5 text-right">GF</th>
-                      <th className="px-2.5 py-2.5 text-right">GA</th>
-                      <th className="px-2.5 py-2.5 text-right">GD</th>
-                      <th className="px-2.5 py-2.5 text-right">Pts</th>
-                      <th className="px-2.5 py-2.5 text-right">PPG</th>
-                      <th className="px-3.5 py-2.5 text-right">Win%</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {selectedManagerSeasons.length > 0 ? (
-                      selectedManagerSeasons.map((r) => (
-                        <tr
-                          key={r.season}
-                          className="border-b hover:bg-[var(--bg-secondary)]"
-                          style={{ borderColor: "var(--border-light)" }}
-                        >
-                          <td className="px-3.5 py-2.5 font-bold text-[var(--text)]">{r.season}</td>
-                          <td className="px-2.5 py-2.5 text-right">{formatInt(r.mp)}</td>
-                          <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(r.w)}</td>
-                          <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(r.d)}</td>
-                          <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(r.l)}</td>
-                          <td className="px-2.5 py-2.5 text-right">{formatInt(r.gf)}</td>
-                          <td className="px-2.5 py-2.5 text-right">{formatInt(r.ga)}</td>
-                          <td className="px-2.5 py-2.5 text-right font-semibold">{formatSignedInt(r.gd)}</td>
-                          <td className="px-2.5 py-2.5 text-right font-bold">{formatInt(r.pts)}</td>
-                          <td className="px-2.5 py-2.5 text-right font-semibold">{formatDecimal(r.ppg)}</td>
-                          <td className="px-3.5 py-2.5 text-right">{formatPercent(r.winPct)}</td>
-                        </tr>
-                      ))
-                    ) : (
-                      <tr className="border-b" style={{ borderColor: "var(--border-light)" }}>
-                        <td className="px-3.5 py-2.5 font-bold text-[var(--text)]">
-                          {selectedManager.seasons?.join(", ") || tr(lang, "Tenure Total", "รวมตลอดการคุมทีม")}
-                        </td>
-                        <td className="px-2.5 py-2.5 text-right">{formatInt(selectedManager.mp)}</td>
-                        <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(selectedManager.w)}</td>
-                        <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(selectedManager.d)}</td>
-                        <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(selectedManager.l)}</td>
-                        <td className="px-2.5 py-2.5 text-right">{formatInt(selectedManager.gf)}</td>
-                        <td className="px-2.5 py-2.5 text-right">{formatInt(selectedManager.ga)}</td>
-                        <td className="px-2.5 py-2.5 text-right font-semibold">
-                          {formatSignedInt(selectedManager.gd ?? selectedManager.gf - selectedManager.ga)}
-                        </td>
-                        <td className="px-2.5 py-2.5 text-right font-bold">{formatInt(selectedManager.pts)}</td>
-                        <td className="px-2.5 py-2.5 text-right font-semibold">{formatDecimal(selectedManager.ppg)}</td>
-                        <td className="px-3.5 py-2.5 text-right">{formatPercent(selectedManager.winPct)}</td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-        </div>
-      )}
-
-      {/* TAB 2: LEADERBOARD */}
-      {tab === "leaderboard" && (
-        <section className="card-surface overflow-hidden">
-          <div className="border-b px-5 py-4" style={{ borderColor: "var(--border-light)" }}>
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              {tr(lang, "Manager Leaderboard", "ตารางอันดับผลงานผู้จัดการทีม")}
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] border-collapse text-left text-xs tabular-nums">
-              <thead>
-                <tr
-                  className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                  style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
-                >
-                  <th className="px-3 py-2.5">#</th>
-                  <th className="px-3 py-2.5">{tr(lang, "Manager", "ผู้จัดการทีม")}</th>
-                  <th className="px-3 py-2.5">{tr(lang, "Tenure", "ช่วงเวลา")}</th>
-                  <th className="px-2.5 py-2.5 text-right">MP</th>
-                  <th className="px-2.5 py-2.5 text-right">W</th>
-                  <th className="px-2.5 py-2.5 text-right">D</th>
-                  <th className="px-2.5 py-2.5 text-right">L</th>
-                  <th className="px-2.5 py-2.5 text-right">GF:GA</th>
-                  <th className="px-2.5 py-2.5 text-right">Pts</th>
-                  <th className="px-2.5 py-2.5 text-right">PPG</th>
-                  <th className="px-3.5 py-2.5 text-right">Win%</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...managers]
-                  .sort((a, b) => b.ppg - a.ppg)
-                  .map((m, i) => (
-                    <tr
-                      key={eraKey(m)}
-                      className="border-b hover:bg-[var(--bg-secondary)]"
-                      style={{ borderColor: "var(--border-light)" }}
-                    >
-                      <td className="px-3 py-2.5 font-semibold text-[var(--text-muted)]">
-                        {formatInt(i + 1)}
-                      </td>
-                      <td className="px-3 py-2.5 font-bold text-[var(--text)]">
-                        {m.name}{" "}
-                        {m.isCurrent && (
-                          <span className="ml-1 rounded px-1.5 py-0.5 text-[10px]" style={{ backgroundColor: "var(--success-soft)", color: "var(--success-text)" }}>
-                            {tr(lang, "Now", "ปัจจุบัน")}
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2.5 text-[var(--text-muted)]">
-                        {formatDateShort(m.from, lang)} –{" "}
-                        {m.to ? formatDateShort(m.to, lang) : tr(lang, "Present", "ปัจจุบัน")}
-                      </td>
-                      <td className="px-2.5 py-2.5 text-right">{formatInt(m.mp)}</td>
-                      <td className="px-2.5 py-2.5 text-right text-[var(--success-text)]">{formatInt(m.w)}</td>
-                      <td className="px-2.5 py-2.5 text-right text-[var(--warning-text)]">{formatInt(m.d)}</td>
-                      <td className="px-2.5 py-2.5 text-right text-[var(--danger-text)]">{formatInt(m.l)}</td>
-                      <td className="px-2.5 py-2.5 text-right">
-                        {formatInt(m.gf)}:{formatInt(m.ga)}
-                      </td>
-                      <td className="px-2.5 py-2.5 text-right font-semibold">{formatInt(m.pts)}</td>
-                      <td className="px-2.5 py-2.5 text-right font-bold" style={{ color: accent }}>
-                        {formatDecimal(m.ppg)}
-                      </td>
-                      <td className="px-3.5 py-2.5 text-right">{formatPercent(m.winPct)}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* TAB 3: HEAD-TO-HEAD */}
-      {tab === "h2h" && mgrA && mgrB && (
-        <section className="card-surface p-5 space-y-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-              <span>{tr(lang, "Manager A", "ผู้จัดการทีม A")}</span>
-              <select
-                value={eraKey(mgrA)}
-                onChange={(e) => setH2hA(e.target.value)}
-                className="rounded-xl border px-3 py-2 text-sm font-bold focus:border-[var(--brand)] focus:outline-none cursor-pointer"
-                style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text)" }}
-              >
-                {managers.map((m) => (
-                  <option key={eraKey(m)} value={eraKey(m)}>
-                    {m.name} ({formatDecimal(m.ppg)} PPG)
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-              <span>{tr(lang, "Manager B", "ผู้จัดการทีม B")}</span>
-              <select
-                value={eraKey(mgrB)}
-                onChange={(e) => setH2hB(e.target.value)}
-                className="rounded-xl border px-3 py-2 text-sm font-bold focus:border-[var(--brand)] focus:outline-none cursor-pointer"
-                style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text)" }}
-              >
-                {managers.map((m) => (
-                  <option key={eraKey(m)} value={eraKey(m)}>
-                    {m.name} ({formatDecimal(m.ppg)} PPG)
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div className="space-y-3">
-            {[
-              { label: tr(lang, "Matches Managed", "จำนวนนัดที่คุม"), a: mgrA.mp, b: mgrB.mp, fmt: formatInt },
-              { label: "PPG", a: mgrA.ppg, b: mgrB.ppg, fmt: formatDecimal },
-              { label: tr(lang, "Win Rate %", "อัตราชนะ %"), a: mgrA.winPct, b: mgrB.winPct, fmt: formatPercent },
-              {
-                label: tr(lang, "Goals For / MP", "ประตูได้ / นัด"),
-                a: mgrA.mp > 0 ? mgrA.gf / mgrA.mp : 0,
-                b: mgrB.mp > 0 ? mgrB.gf / mgrB.mp : 0,
-                fmt: formatDecimal,
-              },
-              {
-                label: tr(lang, "Goals Against / MP", "ประตูเสีย / นัด"),
-                a: mgrA.mp > 0 ? mgrA.ga / mgrA.mp : 0,
-                b: mgrB.mp > 0 ? mgrB.ga / mgrB.mp : 0,
-                fmt: formatDecimal,
-                lowerBetter: true,
-              },
-            ].map((row) => {
-              const total = Math.abs(row.a) + Math.abs(row.b);
-              const pctA = total > 0 ? (Math.abs(row.a) / total) * 100 : 50;
-              const aWins = row.lowerBetter ? row.a < row.b : row.a > row.b;
-              const bWins = row.lowerBetter ? row.b < row.a : row.b > row.a;
-              return (
-                <div key={row.label} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs tabular-nums">
-                    <span
-                      className="font-bold"
-                      style={{ color: aWins ? "var(--success)" : "var(--text)" }}
-                    >
-                      {row.fmt(row.a)}
-                    </span>
-                    <span className="font-semibold text-[var(--text-muted)]">{row.label}</span>
-                    <span
-                      className="font-bold"
-                      style={{ color: bWins ? "var(--success)" : "var(--text)" }}
-                    >
-                      {row.fmt(row.b)}
-                    </span>
-                  </div>
-                  <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
-                    <div style={{ width: `${pctA}%`, backgroundColor: accent }} />
-                    <div style={{ width: `${100 - pctA}%`, backgroundColor: "var(--info-fill)" }} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* TAB 4: CLASSIC ARCHIVE CARDS */}
-      {tab === "classic" && (
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {managers.map((m, idx) => {
-            const color = ERA_PALETTE[idx % ERA_PALETTE.length];
-            const wPct = m.mp > 0 ? (m.w / m.mp) * 100 : 0;
-            const dPct = m.mp > 0 ? (m.d / m.mp) * 100 : 0;
-            const lPct = m.mp > 0 ? (m.l / m.mp) * 100 : 0;
-            return (
-              <div
-                key={`classic-${eraKey(m)}`}
-                className="card-surface flex flex-col justify-between gap-4 p-5"
-                style={{ borderTopWidth: "3px", borderTopColor: color }}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-[var(--text)]">
-                        {m.name}
-                      </h3>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                        <Calendar size={11} />
-                        <span>
-                          {formatDateShort(m.from, lang)} –{" "}
-                          {m.to ? formatDateShort(m.to, lang) : tr(lang, "Present", "ปัจจุบัน")}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="text-right tabular-nums">
-                      <div className="font-display text-2xl font-bold leading-none text-[var(--text)]">
-                        {formatDecimal(m.ppg)}
-                      </div>
-                      <div className="text-[10px] font-semibold uppercase text-[var(--text-muted)]">
-                        PPG
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
-                    <div style={{ width: `${wPct}%`, backgroundColor: "var(--success-fill)" }} />
-                    <div style={{ width: `${dPct}%`, backgroundColor: "var(--warning-fill)" }} />
-                    <div style={{ width: `${lPct}%`, backgroundColor: "var(--danger-fill)" }} />
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-3 gap-2 text-xs tabular-nums">
-                    <div>
-                      <div className="text-[10px] text-[var(--text-muted)]">MP</div>
-                      <div className="font-bold">{formatInt(m.mp)}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-[var(--text-muted)]">W-D-L</div>
-                      <div className="font-bold">
-                        {formatInt(m.w)}-{formatInt(m.d)}-{formatInt(m.l)}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-[var(--text-muted)]">Win%</div>
-                      <div className="font-bold">{formatPercent(m.winPct)}</div>
-                    </div>
-                  </div>
-                </div>
-
-                {m.trophies && m.trophies.length > 0 && (
-                  <div
-                    className="flex flex-wrap items-center gap-1.5 border-t pt-3 text-[11px]"
-                    style={{ borderColor: "var(--border-light)" }}
-                  >
-                    <Award size={13} className="text-[var(--warning-text)]" />
-                    {m.trophies.map((trp) => (
-                      <span
-                        key={trp}
-                        className="rounded-full px-2 py-0.5 font-semibold"
-                        style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning-text)" }}
-                      >
-                        {trp}
-                      </span>
-                    ))}
                   </div>
                 )}
               </div>
-            );
-          })}
+            )}
+          </section>
+
+          {rollingSeries.length > 0 && (
+            <Figure
+              title={tr(lang, "Points per Match — Rolling 10", "แต้มเฉลี่ยต่อนัด — ย้อนหลัง 10 นัด")}
+              lede={tr(lang, "Rolling 10-match PPG trajectory across managerial tenures", "กราฟแต้มเฉลี่ยสะสม 10 นัดล่าสุดตลอดยุคการคุมทีม")}
+              file={`${slug}-managers-rolling10`}
+            >
+              <LineChart
+                name="Rolling 10 PPG"
+                x={rollingSeries.map((r) => r.date.slice(2, 7))}
+                xFull={(i) => `${rollingSeries[i]?.date} · ${rollingSeries[i]?.manager}`}
+                min={0}
+                max={3}
+                guides={[{ v: avgPpg, label: `Avg ${formatDecimal(avgPpg)}` }]}
+                series={[
+                  {
+                    k: "ppg",
+                    name: tr(lang, "Rolling 10 PPG", "PPG เฉลี่ย 10 นัด"),
+                    color: clubHex,
+                    v: rollingSeries.map((r) => r.ppg),
+                  },
+                ]}
+                show={(v) => formatDecimal(v)}
+              />
+            </Figure>
+          )}
+        </>
+      )}
+
+      {tab === "leaderboard" && (
+        <section>
+          <h3>{tr(lang, "Manager Leaderboard", "ตารางอันดับผู้จัดการทีม")}</h3>
+          <DataTable
+            rows={managers}
+            cols={leaderCols}
+            id={(m) => eraKey(m)}
+            head={tr(lang, "Manager", "ผู้จัดการทีม")}
+            initial={{ k: "ppg", dir: 1 }}
+            name={(m) => (
+              <span>
+                <b>{m.name}</b>
+                {m.isCurrent && (
+                  <>
+                    {" "}
+                    <span className="dx-badge dx-badge-acc">{tr(lang, "Current", "ปัจจุบัน")}</span>
+                  </>
+                )}
+              </span>
+            )}
+          />
         </section>
       )}
-    </div>
+
+      {tab === "h2h" && mgrA && mgrB && (
+        <section>
+          <div className="dx-ctrls">
+            <Select
+              label={tr(lang, "Manager A", "กุนซือ A")}
+              value={eraKey(mgrA)}
+              onChange={setH2hA}
+              options={managers.map((m) => ({ v: eraKey(m), label: `${m.name} (${formatInt(m.mp)} MP)` }))}
+            />
+            <Select
+              label={tr(lang, "Manager B", "กุนซือ B")}
+              value={eraKey(mgrB)}
+              onChange={setH2hB}
+              options={managers.map((m) => ({ v: eraKey(m), label: `${m.name} (${formatInt(m.mp)} MP)` }))}
+            />
+          </div>
+          <Duel
+            a={mgrA.name}
+            b={mgrB.name}
+            colors={[clubHex, "var(--cl-zone)"]}
+            rows={[
+              { k: "mp", l: tr(lang, "Matches", "จำนวนนัด"), a: mgrA.mp, b: mgrB.mp, show: (v) => formatInt(v) },
+              { k: "ppg", l: tr(lang, "Points / Match", "แต้ม/นัด"), a: mgrA.ppg, b: mgrB.ppg, show: (v) => formatDecimal(v) },
+              { k: "win", l: tr(lang, "Win %", "ชนะ %"), a: mgrA.winPct, b: mgrB.winPct, show: (v) => formatPercent(v) },
+              { k: "gf", l: tr(lang, "Goals For / Match", "ยิงได้/นัด"), a: mgrA.mp > 0 ? mgrA.gf / mgrA.mp : null, b: mgrB.mp > 0 ? mgrB.gf / mgrB.mp : null, show: (v) => formatDecimal(v) },
+              { k: "ga", l: tr(lang, "Goals Against / Match", "เสียประตู/นัด"), a: mgrA.mp > 0 ? mgrA.ga / mgrA.mp : null, b: mgrB.mp > 0 ? mgrB.ga / mgrB.mp : null, low: true, show: (v) => formatDecimal(v) },
+              { k: "gd", l: tr(lang, "Goal Difference", "ผลต่างประตู"), a: mgrA.gd ?? null, b: mgrB.gd ?? null, show: (v) => formatSignedInt(v) },
+              { k: "pts", l: tr(lang, "Total Points", "คะแนนรวม"), a: mgrA.pts, b: mgrB.pts, show: (v) => formatInt(v) },
+            ]}
+          />
+        </section>
+      )}
+
+      {tab === "classic" && (
+        <section>
+          <h3>{tr(lang, "Chronological Directory", "ทำเนียบผู้จัดการทีมตามลำดับเวลา")}</h3>
+          <ul className="dx-list">
+            {managers.map((m) => (
+              <li key={eraKey(m)} className="dx-list-a">
+                <span className="dx-list-main">
+                  <span>
+                    <b>{m.name}</b>
+                    {m.isCurrent && (
+                      <>
+                        {" "}
+                        <span className="dx-badge dx-badge-acc">{tr(lang, "Current", "ปัจจุบัน")}</span>
+                      </>
+                    )}
+                  </span>
+                  <small>
+                    {formatDateShort(m.from, lang)} –{" "}
+                    {m.to ? formatDateShort(m.to, lang) : tr(lang, "Present", "ปัจจุบัน")} ·{" "}
+                    {formatInt(m.w)}W–{formatInt(m.d)}D–{formatInt(m.l)}L ({formatPercent(m.winPct)})
+                  </small>
+                </span>
+                <span className="dx-list-score">
+                  {formatDecimal(m.ppg)}
+                  <small>{formatInt(m.mp)} MP</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
   );
 }

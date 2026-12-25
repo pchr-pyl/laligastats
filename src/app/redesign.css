@@ -870,10 +870,10 @@ svg:not([data-seen]) > .dx-radar-s { transform: scale(0.2); }
 
 /* ---------- club ---------- */
 
-.dx-clubhero[data-small] .dx-clubhero-in { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding-block: 22px; }
+.dx-clubhero[data-small] .dx-clubhero-in { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 22px; padding-right: clamp(140px, 20vw, 260px); }
 .dx-clubhero[data-small] h1 { max-width: none; font-size: clamp(38px, 5vw, 68px); }
 .dx:lang(th) .dx-clubhero[data-small] h1 { font-size: clamp(26px, 3.4vw, 46px); }
-.dx-clubhero[data-small] .dx-clubhero-rank { font-size: clamp(34px, 3.6vw, 48px); padding-right: clamp(64px, 11vw, 150px); }
+.dx-clubhero[data-small] .dx-clubhero-rank { font-size: clamp(30px, 3.2vw, 44px); padding-right: 0; }
 .dx-clubhero[data-small] .dx-clubhero-crest img { width: clamp(96px, 13vw, 190px) !important; height: clamp(96px, 13vw, 190px) !important; }
 .dx-clubhero-rank .dx-clubhero-s { margin: 0 0 0 16px; font-family: var(--body); font-size: 18px; font-weight: 500; }
 .dx-clubhero-out { font-size: 18px; font-weight: 500; }
@@ -1039,3 +1039,23 @@ button.dx-fix { width: 100%; text-align: left; }
 .dx-met li > span:first-of-type { text-align: right; }
 .dx-met b { text-align: center; font-family: var(--display); font-size: 24px; }
 @media (max-width: 760px) { .dx-met li { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); } }
+
+/* ---------- club dossier additions ---------- */
+
+.dx-clubhero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px 18px; }
+.dx-clubhero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; font-weight: 700; opacity: 0.92; }
+.dx-clubhero-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ci) 16%, transparent); font-size: 12px; font-weight: 700; }
+.dx-clubhero-select { background-color: var(--deep); color: var(--on-deep); border: 1px solid color-mix(in srgb, var(--on-deep) 24%, transparent); font-weight: 700; height: 40px; }
+.dx-clubhero-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; opacity: 0.9; }
+.dx-compbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); background: var(--ground); }
+.dx-compbar-upd { font-size: 13px; color: var(--ink-2); }
+.dx-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; background: var(--sunk); color: var(--ink-2); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.dx-badge-acc { background: color-mix(in srgb, var(--cx, var(--accent)) 16%, transparent); color: var(--cx, var(--accent)); }
+.dx-nextcard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--cx, var(--accent)); }
+.dx-nextcard-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dx-nextcard-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; color: var(--ink-2); font-size: 14px; }
+.dx-games-btn { width: 100%; text-align: left; }
+.dx-games-btn:disabled { cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .dx-games-btn:not(:disabled):hover { background: var(--surface); }
+}

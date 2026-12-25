@@ -2,20 +2,20 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpDown, ExternalLink, Search } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { ChartFrame } from "@/components/ChartFrame";
 import { useClubDossier } from "@/components/ClubShell";
-import { KpiCard } from "@/components/KpiCard";
+import { Tabs } from "@/components/dx/bits";
+import { BarChart } from "@/components/dx/charts";
+import {
+  DataTable,
+  Figure,
+  Figures,
+  HBars,
+  Missing,
+  Pills,
+  SearchBox,
+  Select,
+  type Col,
+} from "@/components/dx/kit";
 import {
   formatCurrencyEur,
   formatDecimal,
@@ -25,7 +25,6 @@ import {
 import type { SquadPlayerRow } from "@/lib/types";
 import { useAppStore } from "@/store/useAppStore";
 import {
-  getClubAccent,
   normalizePosGroup,
   normalizeSquadMap,
   sortSeasonsDesc,
@@ -34,21 +33,12 @@ import {
 
 type PosFilter = "ALL" | "GK" | "DF" | "MF" | "FW";
 type StatMode = "totals" | "per90";
-type SortCol = "minutes" | "goals" | "assists" | "ga" | "appearances" | "age" | "passPct" | "name";
 
 const POS_COLORS: Record<"GK" | "DF" | "MF" | "FW", string> = {
-  GK: "#2563eb",
-  DF: "#16a34a",
-  MF: "#d97706",
-  FW: "#ff4b44",
-};
-
-const TOOLTIP_STYLE: React.CSSProperties = {
-  backgroundColor: "var(--surface-elevated)",
-  border: "1px solid var(--border)",
-  borderRadius: "10px",
-  fontSize: "12px",
-  color: "var(--text)",
+  GK: "var(--cl-zone)",
+  DF: "var(--won)",
+  MF: "var(--el-zone)",
+  FW: "var(--lost)",
 };
 
 function per90Val(total: number, minutes: number, precomputed?: number | null): number | null {
@@ -60,7 +50,6 @@ function per90Val(total: number, minutes: number, precomputed?: number | null): 
 export function SquadClient() {
   const { slug, dossier } = useClubDossier();
   const lang = useAppStore((s) => s.lang);
-  const theme = useAppStore((s) => s.theme);
 
   const squadMap = useMemo(
     () => (dossier ? normalizeSquadMap(dossier.squad, dossier.latestSeason) : {}),
@@ -79,8 +68,6 @@ export function SquadClient() {
   const [statMode, setStatMode] = useState<StatMode>("totals");
   const [posFilter, setPosFilter] = useState<PosFilter>("ALL");
   const [search, setSearch] = useState<string>("");
-  const [sortCol, setSortCol] = useState<SortCol>("minutes");
-  const [sortDir, setSortDir] = useState<"desc" | "asc">("desc");
 
   useEffect(() => {
     if (seasons.length === 0) return;
@@ -99,7 +86,9 @@ export function SquadClient() {
 
   const wagePlayers = useMemo<SquadPlayerRow[]>(() => {
     const base =
-      dossier?.wages?.players && dossier.wages.players.length > 0 && selectedSeason === dossier.wages.season
+      dossier?.wages?.players &&
+      dossier.wages.players.length > 0 &&
+      selectedSeason === dossier.wages.season
         ? dossier.wages.players
         : players;
     return [...base].sort((a, b) => (b.annualWageEur ?? 0) - (a.annualWageEur ?? 0));
@@ -144,34 +133,17 @@ export function SquadClient() {
 
   const filteredPlayers = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = players.filter((p) => {
+    return players.filter((p) => {
       if (posFilter !== "ALL" && normalizePosGroup(p.position) !== posFilter) return false;
       if (q && !`${p.name} ${p.role || ""} ${p.nationality || ""}`.toLowerCase().includes(q)) {
         return false;
       }
       return true;
     });
+  }, [players, posFilter, search]);
 
-    return [...list].sort((a, b) => {
-      const mul = sortDir === "desc" ? -1 : 1;
-      if (sortCol === "name") return a.name.localeCompare(b.name) * (sortDir === "asc" ? 1 : -1);
-      if (sortCol === "ga") return ((a.goals + a.assists) - (b.goals + b.assists)) * mul;
-      const va = (a[sortCol] as number | null | undefined) ?? -1;
-      const vb = (b[sortCol] as number | null | undefined) ?? -1;
-      return (va - vb) * mul;
-    });
-  }, [players, posFilter, search, sortCol, sortDir]);
+  const maxMin = useMemo(() => Math.max(1, ...players.map((p) => p.minutes || 0)), [players]);
 
-  const toggleSort = (col: SortCol) => {
-    if (sortCol === col) {
-      setSortDir((d) => (d === "desc" ? "asc" : "desc"));
-    } else {
-      setSortCol(col);
-      setSortDir(col === "name" ? "asc" : "desc");
-    }
-  };
-
-  // Chart 1: Wage Bill Share by Position
   const wageByPosition = useMemo(() => {
     const groups: Record<"GK" | "DF" | "MF" | "FW", number> = { GK: 0, DF: 0, MF: 0, FW: 0 };
     let total = 0;
@@ -184,13 +156,11 @@ export function SquadClient() {
     return (["GK", "DF", "MF", "FW"] as const).map((pos) => ({
       pos,
       annualEur: groups[pos],
-      annualM: Number((groups[pos] / 1_000_000).toFixed(2)),
-      sharePct: total > 0 ? Number(((groups[pos] / total) * 100).toFixed(2)) : 0,
+      sharePct: total > 0 ? (groups[pos] / total) * 100 : 0,
       color: POS_COLORS[pos],
     }));
   }, [wagePlayers]);
 
-  // Chart 2: Squad Age Profile
   const ageProfile = useMemo(() => {
     const buckets = [
       { label: "≤20", min: 0, max: 20, count: 0 },
@@ -208,565 +178,338 @@ export function SquadClient() {
     return buckets;
   }, [players]);
 
-  // Chart 3: Contracts by Expiry Year
   const contractExpiry = useMemo(() => {
-    const map = new Map<string, { year: string; players: number; annualEur: number }>();
+    const map = new Map<string, { year: string; players: number }>();
     for (const p of wagePlayers) {
-      const raw = p.contractUntil?.trim();
-      const match = raw?.match(/\d{4}/);
+      const match = p.contractUntil?.trim().match(/\d{4}/);
       const yr = match ? match[0] : tr(lang, "Unknown", "ไม่ระบุ");
-      const entry = map.get(yr) || { year: yr, players: 0, annualEur: 0 };
+      const entry = map.get(yr) || { year: yr, players: 0 };
       entry.players += 1;
-      entry.annualEur += p.annualWageEur ?? 0;
       map.set(yr, entry);
     }
-    return Array.from(map.values())
-      .map((item) => ({
-        ...item,
-        annualM: Number((item.annualEur / 1_000_000).toFixed(2)),
-      }))
-      .sort((a, b) => a.year.localeCompare(b.year));
+    return Array.from(map.values()).sort((a, b) => a.year.localeCompare(b.year));
   }, [lang, wagePlayers]);
 
-  const accent = getClubAccent(dossier?.club, theme);
+  const clubHex = dossier?.club?.color || "#cc2a1e";
+  const isPer90 = statMode === "per90";
+
+  const squadCols = useMemo<Col<SquadPlayerRow>[]>(
+    () => [
+      { k: "pos", h: tr(lang, "Pos", "ตำแหน่ง"), v: (p) => normalizePosGroup(p.position) },
+      { k: "age", h: tr(lang, "Age", "อายุ"), v: (p) => p.age, f: (p) => formatInt(p.age) },
+      { k: "apps", h: "Apps", v: (p) => p.appearances, f: (p) => formatInt(p.appearances) },
+      { k: "starts", h: "Starts", v: (p) => p.starts, f: (p) => formatInt(p.starts) },
+      {
+        k: "min",
+        h: "Min",
+        best: true,
+        v: (p) => p.minutes,
+        f: (p) => (
+          <span className="dx-minbar" style={{ "--v": (p.minutes || 0) / maxMin } as React.CSSProperties}>
+            {formatInt(p.minutes)}
+          </span>
+        ),
+      },
+      {
+        k: "gls",
+        h: isPer90 ? "Gls/90" : "Gls",
+        best: true,
+        v: (p) => (isPer90 ? per90Val(p.goals, p.minutes) : p.goals),
+        f: (p) => (isPer90 ? formatDecimal(per90Val(p.goals, p.minutes)) : formatInt(p.goals)),
+      },
+      {
+        k: "ast",
+        h: isPer90 ? "Ast/90" : "Ast",
+        best: true,
+        v: (p) => (isPer90 ? per90Val(p.assists, p.minutes) : p.assists),
+        f: (p) => (isPer90 ? formatDecimal(per90Val(p.assists, p.minutes)) : formatInt(p.assists)),
+      },
+      {
+        k: "ga",
+        h: isPer90 ? "G+A/90" : "G+A",
+        best: true,
+        v: (p) => (isPer90 ? per90Val(p.goals + p.assists, p.minutes) : p.goals + p.assists),
+        f: (p) =>
+          isPer90
+            ? formatDecimal(per90Val(p.goals + p.assists, p.minutes))
+            : formatInt(p.goals + p.assists),
+      },
+      {
+        k: "xg",
+        h: isPer90 ? "xG/90" : "xG",
+        dec: 2,
+        v: (p) =>
+          isPer90
+            ? p.xg != null && p.minutes > 0
+              ? (p.xg / p.minutes) * 90
+              : null
+            : p.xg,
+      },
+      {
+        k: "xa",
+        h: isPer90 ? "xA/90" : "xA",
+        dec: 2,
+        v: (p) =>
+          isPer90
+            ? p.xa != null && p.minutes > 0
+              ? (p.xa / p.minutes) * 90
+              : null
+            : p.xa,
+      },
+      { k: "sh90", h: "Sh/90", dec: 2, v: (p) => p.shotsPer90 },
+      { k: "kp90", h: "KP/90", dec: 2, v: (p) => p.keyPassesPer90 },
+      { k: "pass", h: "Pass%", v: (p) => p.passPct, f: (p) => formatPercent(p.passPct) },
+      {
+        k: "cards",
+        h: "YC/RC",
+        v: (p) => (p.yellowCards ?? 0) + (p.redCards ?? 0) * 3,
+        f: (p) => `${formatInt(p.yellowCards ?? 0)} / ${formatInt(p.redCards ?? 0)}`,
+      },
+      {
+        k: "cmp",
+        h: tr(lang, "Compare", "เทียบ"),
+        v: () => null,
+        f: (p) => (
+          <Link
+            prefetch={false}
+            href={`/players-compare/?sa=${encodeURIComponent(selectedSeason)}&sb=${encodeURIComponent(selectedSeason)}`}
+            className="dx-link"
+            title={tr(lang, `Compare ${p.name}`, `เปรียบเทียบ ${p.name}`)}
+          >
+            {tr(lang, "Compare", "เทียบ")}
+          </Link>
+        ),
+      },
+    ],
+    [isPer90, lang, maxMin, selectedSeason]
+  );
+
+  const wageCols = useMemo<Col<SquadPlayerRow>[]>(
+    () => [
+      { k: "pos", h: tr(lang, "Pos", "ตำแหน่ง"), v: (p) => normalizePosGroup(p.position) },
+      { k: "age", h: tr(lang, "Age", "อายุ"), v: (p) => p.age, f: (p) => formatInt(p.age) },
+      { k: "wk", h: tr(lang, "Weekly (EUR)", "รายสัปดาห์"), v: (p) => p.weeklyWageEur, f: (p) => formatCurrencyEur(p.weeklyWageEur) },
+      { k: "yr", h: tr(lang, "Annual (EUR)", "รายปี"), best: true, v: (p) => p.annualWageEur, f: (p) => formatCurrencyEur(p.annualWageEur) },
+      {
+        k: "share",
+        h: "% Payroll",
+        v: (p) => (totalAnnualWage && p.annualWageEur ? (p.annualWageEur / totalAnnualWage) * 100 : null),
+        f: (p) =>
+          totalAnnualWage && p.annualWageEur
+            ? formatPercent((p.annualWageEur / totalAnnualWage) * 100)
+            : "—",
+      },
+      { k: "contract", h: tr(lang, "Contract", "สัญญา"), v: (p) => p.contractUntil ?? "—" },
+    ],
+    [lang, totalAnnualWage]
+  );
 
   if (!dossier || players.length === 0) {
     return (
-      <div className="card-surface p-8 text-center text-sm text-[var(--text-muted)]">
+      <Missing>
         {tr(lang, "No squad data available for this club.", "ไม่มีข้อมูลขุมกำลังสำหรับสโมสรนี้")}
-      </div>
+      </Missing>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* Season Header Bar */}
-      <div className="card-surface flex flex-wrap items-center justify-between gap-3 p-4">
-        <label className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-          <span>{tr(lang, "Squad Season", "ขุมกำลังฤดูกาล")}</span>
-          <select
+    <>
+      <section>
+        <div className="dx-sechead">
+          <h2>{tr(lang, "Squad & Payroll", "ขุมกำลังและค่าเหนื่อย")}</h2>
+          <Select
+            label={tr(lang, "Squad Season", "ขุมกำลังฤดูกาล")}
             value={selectedSeason}
-            onChange={(e) => setSelectedSeason(e.target.value)}
-            className="rounded-lg border px-3 py-1.5 text-xs font-bold tabular-nums focus:border-[var(--brand)] focus:outline-none cursor-pointer"
-            style={{
-              backgroundColor: "var(--bg-secondary)",
-              borderColor: "var(--border)",
-              color: "var(--text)",
-            }}
-          >
-            {seasons.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </label>
+            onChange={setSelectedSeason}
+            options={seasons.map((s) => ({ v: s, label: s }))}
+          />
+        </div>
 
-        <Link
-          href="/players-compare/"
-          className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border)",
-            color: "var(--text-secondary)",
-          }}
-        >
-          <span>{tr(lang, "Open Player Comparison Tool", "เปิดเครื่องมือเปรียบเทียบนักเตะ")}</span>
-          <ExternalLink size={12} />
-        </Link>
-      </div>
-
-      {/* 6 Squad KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <KpiCard
-          label={tr(lang, "Yearly Wage Bill", "ค่าเหนื่อยรวมต่อปี")}
-          title={
-            hasWageData
-              ? dossier.wages?.source || tr(lang, "Annual Payroll (EUR)", "ค่าเหนื่อยรายปี (EUR)")
-              : tr(lang, "Wage data not available", "ยังไม่มีข้อมูลค่าเหนื่อย")
-          }
-          value={hasWageData ? formatCurrencyEur(totalAnnualWage) : "—"}
-          subtitle={
-            hasWageData && dossier.wages?.totalWeeklyEur
-              ? `${formatCurrencyEur(dossier.wages.totalWeeklyEur)} / ${tr(lang, "wk", "สัปดาห์")}`
-              : "—"
-          }
-          accentColor={accent}
-        />
-        <KpiCard
-          label={tr(lang, "Avg Age", "อายุเฉลี่ย")}
-          title={tr(lang, "Squad Profile", "อายุเฉลี่ยทีม")}
-          value={formatDecimal(kpis.avgAge)}
-          subtitle={tr(lang, "Years", "ปี")}
-          accentColor="var(--info)"
-        />
-        <KpiCard
-          label={tr(lang, "Players", "จำนวนนักเตะ")}
-          title={selectedSeason}
-          value={formatInt(players.length)}
-          subtitle={tr(lang, "Registered squad", "ผู้เล่นในทีมชุดใหญ่")}
-          accentColor="var(--chart-neutral)"
-        />
-        <KpiCard
-          label={tr(lang, "Top Earner", "ค่าเหนื่อยสูงสุด")}
-          title={
-            hasWageData && kpis.topEarner
-              ? kpis.topEarner.name
-              : tr(lang, "Wage data not available", "ยังไม่มีข้อมูลค่าเหนื่อย")
-          }
-          value={hasWageData && kpis.topEarner ? formatCurrencyEur(kpis.topEarner.annualWageEur) : "—"}
-          subtitle={
-            hasWageData && kpis.topEarner?.weeklyWageEur
-              ? `${formatCurrencyEur(kpis.topEarner.weeklyWageEur)} / ${tr(lang, "wk", "สัปดาห์")}`
-              : "—"
-          }
-          accentColor="var(--warning)"
-        />
-        <KpiCard
-          label={tr(lang, "Top Scorer", "ดาวซัลโว")}
-          title={kpis.topScorer?.name || "—"}
-          value={formatInt(kpis.topScorer?.goals)}
-          subtitle={
-            kpis.topScorer
-              ? `${formatDecimal(per90Val(kpis.topScorer.goals, kpis.topScorer.minutes, kpis.topScorer.goalsPer90))} / 90`
-              : "—"
-          }
-          accentColor="var(--success)"
-        />
-        <KpiCard
-          label={tr(lang, "Top Assister", "จอมแอสซิสต์")}
-          title={kpis.topAssister?.name || "—"}
-          value={formatInt(kpis.topAssister?.assists)}
-          subtitle={
-            kpis.topAssister
-              ? `${formatDecimal(per90Val(kpis.topAssister.assists, kpis.topAssister.minutes, kpis.topAssister.assistsPer90))} / 90`
-              : "—"
-          }
-          accentColor="var(--brand)"
+        <Figures
+          items={[
+            {
+              l: tr(lang, "Squad Size", "ขนาดทีม"),
+              v: formatInt(players.length),
+              sub:
+                kpis.avgAge != null
+                  ? `${tr(lang, "Avg age", "อายุเฉลี่ย")} ${formatDecimal(kpis.avgAge)}`
+                  : "—",
+            },
+            {
+              l: tr(lang, "Top Scorer", "ดาวซัลโวทีม"),
+              v: kpis.topScorer ? `${formatInt(kpis.topScorer.goals)}G` : "—",
+              sub: kpis.topScorer?.name || "—",
+            },
+            {
+              l: tr(lang, "Top Assister", "จอมแอสซิสต์"),
+              v: kpis.topAssister ? `${formatInt(kpis.topAssister.assists)}A` : "—",
+              sub: kpis.topAssister?.name || "—",
+            },
+            {
+              l: tr(lang, "Annual Wage Bill", "งบค่าเหนื่อยรายปี"),
+              v: hasWageData ? formatCurrencyEur(totalAnnualWage) : "—",
+              sub: hasWageData
+                ? kpis.topEarner
+                  ? `${tr(lang, "Top", "สูงสุด")}: ${kpis.topEarner.name}`
+                  : "—"
+                : tr(lang, "Wage data not available", "ยังไม่มีข้อมูลค่าเหนื่อย"),
+            },
+          ]}
         />
       </section>
 
-      {/* 16-Column Season Performance Table */}
-      <section className="card-surface overflow-hidden">
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4"
-          style={{ borderColor: "var(--border-light)" }}
+      {/* Squad Performance Table */}
+      <section>
+        <div className="dx-sechead">
+          <h2>{tr(lang, "Squad Performance", "ผลงานนักเตะในทีม")}</h2>
+          <Tabs
+            label={tr(lang, "Stat mode", "รูปแบบสถิติ")}
+            value={statMode}
+            onChange={setStatMode}
+            options={[
+              { v: "totals", label: tr(lang, "Totals", "ยอดรวม") },
+              { v: "per90", label: tr(lang, "Per 90", "ต่อ 90 นาที") },
+            ]}
+          />
+        </div>
+
+        <div className="dx-ctrls">
+          <Pills
+            label={tr(lang, "Position", "ตำแหน่ง")}
+            value={posFilter}
+            onChange={setPosFilter}
+            options={[
+              { v: "ALL", label: tr(lang, "All", "ทั้งหมด") },
+              { v: "GK", label: "GK" },
+              { v: "DF", label: "DF" },
+              { v: "MF", label: "MF" },
+              { v: "FW", label: "FW" },
+            ]}
+          />
+          <SearchBox
+            value={search}
+            onChange={setSearch}
+            label={tr(lang, "Filter player or role", "ค้นหาชื่อนักเตะ")}
+          />
+        </div>
+
+        <DataTable
+          rows={filteredPlayers}
+          cols={squadCols}
+          id={(p) => `${p.name}-${p.position}`}
+          head={tr(lang, "Player", "นักเตะ")}
+          initial={{ k: "min", dir: 1 }}
+          name={(p) => (
+            <span>
+              <b>{p.name}</b>
+              {p.role && (
+                <>
+                  {" "}
+                  <small>{p.role}</small>
+                </>
+              )}
+            </span>
+          )}
+        />
+      </section>
+
+      {/* Squad Age Profile & Wage Breakdown */}
+      <section className="dx-grid2">
+        <Figure
+          title={tr(lang, "Squad Age Profile", "โครงสร้างอายุของขุมกำลัง")}
+          file={`${slug}-squad-age`}
+          labels
         >
-          <div>
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              {tr(lang, "Season Performance", "ผลงานนักเตะประจำฤดูกาล")}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
+          {(labels) => (
+            <BarChart
+              name="Squad Age Profile"
+              x={ageProfile.map((b) => b.label)}
+              labels={labels}
+              series={[
+                {
+                  k: "cnt",
+                  name: tr(lang, "Players", "นักเตะ"),
+                  color: clubHex,
+                  v: ageProfile.map((b) => b.count),
+                },
+              ]}
+              show={(v) => formatInt(v)}
+            />
+          )}
+        </Figure>
+
+        <Figure
+          title={tr(lang, "Wage Bill by Position", "งบค่าเหนื่อยแยกตามตำแหน่ง")}
+          file={`${slug}-squad-wages`}
+          tools={hasWageData}
+        >
+          {hasWageData ? (
+            <HBars
+              items={wageByPosition.map((g) => ({
+                k: g.pos,
+                name: g.pos,
+                v: g.annualEur,
+                color: g.color,
+                show: `${formatCurrencyEur(g.annualEur)} (${formatPercent(g.sharePct)})`,
+              }))}
+            />
+          ) : (
+            <Missing>
               {tr(
                 lang,
-                "16-column squad output · Switch Totals / Per 90 or jump to Compare Players",
-                "ตารางผลงาน 16 คอลัมน์ · สลับดูยอดรวม/ต่อ 90 นาที หรือคลิกเทียบนักเตะ"
+                "Wage data not available for this club season.",
+                "ยังไม่มีข้อมูลค่าเหนื่อยสำหรับสโมสรในฤดูกาลนี้"
               )}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Totals / Per 90 toggle */}
-            <div className="inline-flex rounded-full border p-0.5" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}>
-              {(["totals", "per90"] as StatMode[]).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setStatMode(m)}
-                  className="rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer"
-                  style={
-                    statMode === m
-                      ? { backgroundColor: accent, color: "#ffffff" }
-                      : { color: "var(--text-secondary)" }
-                  }
-                >
-                  {m === "totals" ? tr(lang, "Totals", "รวม") : tr(lang, "Per 90", "ต่อ 90 นาที")}
-                </button>
-              ))}
-            </div>
-
-            {/* Position filter pills */}
-            <div className="inline-flex rounded-lg border p-0.5" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-secondary)" }}>
-              {(["ALL", "GK", "DF", "MF", "FW"] as PosFilter[]).map((pos) => (
-                <button
-                  key={pos}
-                  type="button"
-                  onClick={() => setPosFilter(pos)}
-                  className="rounded-md px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
-                  style={
-                    posFilter === pos
-                      ? { backgroundColor: "var(--surface)", color: "var(--text)", boxShadow: "var(--shadow-sm)" }
-                      : { color: "var(--text-muted)" }
-                  }
-                >
-                  {pos}
-                </button>
-              ))}
-            </div>
-
-            {/* Search */}
-            <div className="relative w-44">
-              <Search size={12} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-              <input
-                type="text"
-                aria-label={tr(lang, "Search player", "ค้นหานักเตะ")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={tr(lang, "Search player...", "ค้นหานักเตะ...")}
-                className="w-full rounded-lg border py-1.5 pl-7 pr-2.5 text-xs focus:border-[var(--brand)]"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                  color: "var(--text)",
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px] border-collapse text-left text-xs tabular-nums">
-            <thead>
-              <tr
-                className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
-              >
-                <th className="sticky left-0 z-10 bg-[var(--bg-secondary)] px-3.5 py-2.5">
-                  <button type="button" onClick={() => toggleSort("name")} className="inline-flex items-center gap-1 cursor-pointer">
-                    {tr(lang, "Player", "นักเตะ")} <ArrowUpDown size={11} />
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5">Pos</th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("age")} className="inline-flex items-center gap-1 cursor-pointer">
-                    {tr(lang, "Age", "อายุ")}
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("appearances")} className="cursor-pointer">
-                    Apps
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">Starts</th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("minutes")} className="inline-flex items-center gap-1 cursor-pointer">
-                    Min <ArrowUpDown size={11} />
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("goals")} className="cursor-pointer">
-                    {statMode === "totals" ? "Gls" : "G/90"}
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("assists")} className="cursor-pointer">
-                    {statMode === "totals" ? "Ast" : "A/90"}
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("ga")} className="cursor-pointer">
-                    {statMode === "totals" ? "G+A" : "G+A/90"}
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">{statMode === "totals" ? "xG" : "xG/90"}</th>
-                <th className="px-2.5 py-2.5 text-right">{statMode === "totals" ? "xA" : "xA/90"}</th>
-                <th className="px-2.5 py-2.5 text-right">Sh/90</th>
-                <th className="px-2.5 py-2.5 text-right">KP/90</th>
-                <th className="px-2.5 py-2.5 text-right">
-                  <button type="button" onClick={() => toggleSort("passPct")} className="cursor-pointer">
-                    Pass%
-                  </button>
-                </th>
-                <th className="px-2.5 py-2.5 text-right">YC/RC</th>
-                <th className="px-3.5 py-2.5 text-right">{tr(lang, "Compare", "เทียบ")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredPlayers.map((p) => {
-                const posGroup = normalizePosGroup(p.position);
-                const g90 = per90Val(p.goals, p.minutes, p.goalsPer90);
-                const a90 = per90Val(p.assists, p.minutes, p.assistsPer90);
-                const ga90 = g90 !== null && a90 !== null ? g90 + a90 : null;
-                return (
-                  <tr
-                    key={p.id}
-                    className="border-b transition-colors hover:bg-[var(--bg-secondary)]"
-                    style={{ borderColor: "var(--border-light)" }}
-                  >
-                    <td className="sticky left-0 z-10 bg-[var(--surface)] px-3.5 py-2.5">
-                      <div className="font-semibold text-[var(--text)]">
-                        {p.number ? (
-                          <span className="mr-1.5 text-[11px] text-[var(--text-muted)]">
-                            #{formatInt(p.number)}
-                          </span>
-                        ) : null}
-                        {p.name}
-                      </div>
-                      {p.role && (
-                        <div className="text-[10px] text-[var(--text-muted)]">{p.role}</div>
-                      )}
-                    </td>
-                    <td className="px-2.5 py-2.5">
-                      <span
-                        className="rounded px-1.5 py-0.5 text-[10px] font-bold text-white"
-                        style={{ backgroundColor: POS_COLORS[posGroup] }}
-                      >
-                        {posGroup}
-                      </span>
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(p.age)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(p.appearances)}</td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--text-muted)]">
-                      {formatInt(p.starts)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right font-medium">{formatInt(p.minutes)}</td>
-                    <td className="px-2.5 py-2.5 text-right font-bold text-[var(--text)]">
-                      {statMode === "totals" ? formatInt(p.goals) : formatDecimal(g90)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right font-semibold">
-                      {statMode === "totals" ? formatInt(p.assists) : formatDecimal(a90)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right font-semibold" style={{ color: accent }}>
-                      {statMode === "totals"
-                        ? formatInt(p.goals + p.assists)
-                        : formatDecimal(ga90)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right">
-                      {statMode === "totals" ? formatDecimal(p.xg) : formatDecimal(p.xgPer90)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right">
-                      {statMode === "totals" ? formatDecimal(p.xa) : formatDecimal(p.xaPer90)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right">{formatDecimal(p.shotsPer90)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatDecimal(p.keyPassesPer90)}</td>
-                    <td className="px-2.5 py-2.5 text-right">{formatPercent(p.passPct)}</td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--text-muted)]">
-                      {formatInt(p.yellowCards ?? 0)} / {formatInt(p.redCards ?? 0)}
-                    </td>
-                    <td className="px-3.5 py-2.5 text-right">
-                      <Link
-                        href={`/players-compare/?player=${encodeURIComponent(p.id)}`}
-                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
-                        style={{
-                          backgroundColor: "var(--bg-secondary)",
-                          borderColor: "var(--border)",
-                          color: "var(--text-secondary)",
-                        }}
-                      >
-                        {tr(lang, "Compare", "เทียบ")}
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+            </Missing>
+          )}
+        </Figure>
       </section>
 
-      {/* Squad Structure & Financial Charts */}
-      <section
-        className={`grid grid-cols-1 gap-5 ${
-          hasWageData && hasContractData
-            ? "lg:grid-cols-3"
-            : hasWageData || hasContractData
-              ? "lg:grid-cols-2"
-              : "lg:grid-cols-1"
-        }`}
-      >
-        {hasWageData && (
-          <ChartFrame
-            title={tr(lang, "Wage Bill Share by Position", "สัดส่วนค่าเหนื่อยตามตำแหน่ง")}
-            subtitle={tr(lang, "Percentage of total EUR payroll by position group", "เปอร์เซ็นต์ค่าเหนื่อยรวมตามกลุ่มตำแหน่ง")}
-            exportName={`${slug}-squad-wage-position`}
-            minHeight={250}
-          >
-            <div className="h-[250px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={wageByPosition} margin={{ top: 10, right: 12, left: -10, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                  <XAxis dataKey="pos" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                  <YAxis
-                    tick={{ fontSize: 11, fill: "var(--text-muted)" }}
-                    tickFormatter={(v) => `${v}%`}
-                  />
-                  <Tooltip
-                    contentStyle={TOOLTIP_STYLE}
-                    formatter={(val: unknown, _name: string, item: { payload?: { annualEur?: number } }) => [
-                      `${formatPercent(typeof val === "number" ? val : null)} (${formatCurrencyEur(item?.payload?.annualEur)})`,
-                      tr(lang, "Payroll Share", "สัดส่วนค่าเหนื่อย"),
-                    ]}
-                  />
-                  <Bar dataKey="sharePct" radius={[6, 6, 0, 0]} maxBarSize={42}>
-                    {wageByPosition.map((entry) => (
-                      <Cell key={entry.pos} fill={entry.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </ChartFrame>
-        )}
-
-        <ChartFrame
-          title={tr(lang, "Squad Age Profile", "โครงสร้างอายุนักเตะในทีม")}
-          subtitle={tr(lang, "Player distribution across age brackets", "จำนวนนักเตะแยกตามช่วงอายุ")}
-          exportName={`${slug}-squad-age-profile`}
-          minHeight={250}
+      {hasContractData && (
+        <Figure
+          title={tr(lang, "Contracts by Expiry Year", "สัญญาหมดอายุแยกตามปี")}
+          file={`${slug}-squad-contracts`}
+          labels
         >
-          <div className="h-[250px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={ageProfile} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  formatter={(val: unknown) => [
-                    formatInt(typeof val === "number" ? val : null),
-                    tr(lang, "Players", "คน"),
-                  ]}
-                />
-                <Bar dataKey="count" fill={accent} radius={[6, 6, 0, 0]} maxBarSize={36} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartFrame>
+          {(labels) => (
+            <BarChart
+              name="Contract Expiry"
+              x={contractExpiry.map((c) => c.year)}
+              labels={labels}
+              series={[
+                {
+                  k: "players",
+                  name: tr(lang, "Players", "นักเตะ"),
+                  color: clubHex,
+                  v: contractExpiry.map((c) => c.players),
+                },
+              ]}
+              show={(v) => formatInt(v)}
+            />
+          )}
+        </Figure>
+      )}
 
-        {hasContractData && (
-          <ChartFrame
-            title={tr(lang, "Contracts by Expiry Year", "ปีหมดสัญญาของนักเตะ")}
-            subtitle={tr(lang, "Squad headcount expiring each summer", "จำนวนนักเตะที่หมดสัญญาในแต่ละปี")}
-            exportName={`${slug}-squad-contracts`}
-            minHeight={250}
-          >
-            <div className="h-[250px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={contractExpiry} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
-                  <XAxis dataKey="year" tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
-                  <Tooltip
-                    contentStyle={TOOLTIP_STYLE}
-                    formatter={(val: unknown, _name: string, item: { payload?: { annualEur?: number } }) => [
-                      hasWageData
-                        ? `${formatInt(typeof val === "number" ? val : null)} (${formatCurrencyEur(item?.payload?.annualEur)})`
-                        : formatInt(typeof val === "number" ? val : null),
-                      tr(lang, "Expiring Contracts", "หมดสัญญา"),
-                    ]}
-                  />
-                  <Bar dataKey="players" fill="var(--info)" radius={[6, 6, 0, 0]} maxBarSize={36} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </ChartFrame>
-        )}
-      </section>
-
-      {/* 8-Column Squad Wages Table (EUR, strict 2-decimal %) */}
-      <section className="card-surface overflow-hidden">
-        <div
-          className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
-          style={{ borderColor: "var(--border-light)" }}
-        >
-          <div>
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              {tr(lang, "Squad Wages (EUR)", "โครงสร้างค่าเหนื่อยนักเตะ (ยูโร)")}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">
-              {hasWageData
-                ? tr(
-                    lang,
-                    "8-column payroll ledger ordered by annual gross EUR · Strict 2-decimal share %",
-                    "ตารางค่าเหนื่อย 8 คอลัมน์เรียงตามรายได้ต่อปี (EUR) · แสดงสัดส่วนทศนิยม 2 ตำแหน่ง"
-                  )
-                : tr(
-                    lang,
-                    "Wage data not available",
-                    "ยังไม่มีข้อมูลค่าเหนื่อย"
-                  )}
-            </p>
-          </div>
-          <span className="font-display text-base font-bold tabular-nums text-[var(--text)]">
-            {tr(lang, "Total", "รวม")}: {hasWageData ? formatCurrencyEur(totalAnnualWage) : "—"}
-          </span>
-        </div>
-
+      {/* Wage Bill Table */}
+      <section>
+        <h2>{tr(lang, "Wage Bill Breakdown", "รายละเอียดค่าเหนื่อยนักเตะ")}</h2>
         {!hasWageData && (
-          <div
-            className="border-b px-5 py-3 text-xs text-[var(--text-muted)]"
-            style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border-light)" }}
-          >
+          <p className="dx-note">
             {tr(
               lang,
-              "Wage data not available — verified payroll figures have not been ingested for this squad yet.",
-              "ยังไม่มีข้อมูลค่าเหนื่อย — ยังไม่มีข้อมูลค่าเหนื่อยที่ยืนยันแล้วสำหรับขุมกำลังชุดนี้"
+              "Wage data not available yet — figures display '—' until verified payroll data is published.",
+              "ยังไม่มีข้อมูลค่าเหนื่อย — ระบบแสดง '—' จนกว่าจะมีข้อมูลที่ยืนยันแล้ว"
             )}
-          </div>
+          </p>
         )}
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] border-collapse text-left text-xs tabular-nums">
-            <thead>
-              <tr
-                className="border-b text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}
-              >
-                <th className="px-3.5 py-2.5">{tr(lang, "Player", "นักเตะ")}</th>
-                <th className="px-2.5 py-2.5">Pos</th>
-                <th className="px-2.5 py-2.5 text-right">{tr(lang, "Age", "อายุ")}</th>
-                <th className="px-2.5 py-2.5 text-right">{tr(lang, "Weekly (EUR)", "รายสัปดาห์ (EUR)")}</th>
-                <th className="px-2.5 py-2.5 text-right">{tr(lang, "Annual (EUR)", "รายปี (EUR)")}</th>
-                <th className="px-2.5 py-2.5 text-right">{tr(lang, "% Payroll", "สัดส่วน %")}</th>
-                <th className="px-2.5 py-2.5 text-right">{tr(lang, "Contract", "หมดสัญญา")}</th>
-                <th className="px-3.5 py-2.5 text-right">{tr(lang, "Source", "แหล่งข้อมูล")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {wagePlayers.map((p) => {
-                const posGroup = normalizePosGroup(p.position);
-                const sharePct =
-                  totalAnnualWage && totalAnnualWage > 0 && typeof p.annualWageEur === "number"
-                    ? (p.annualWageEur / totalAnnualWage) * 100
-                    : null;
-                return (
-                  <tr
-                    key={`wage-${p.id}`}
-                    className="border-b hover:bg-[var(--bg-secondary)]"
-                    style={{ borderColor: "var(--border-light)" }}
-                  >
-                    <td className="px-3.5 py-2.5 font-semibold text-[var(--text)]">{p.name}</td>
-                    <td className="px-2.5 py-2.5">
-                      <span
-                        className="rounded px-1.5 py-0.5 text-[10px] font-bold text-white"
-                        style={{ backgroundColor: POS_COLORS[posGroup] }}
-                      >
-                        {posGroup}
-                      </span>
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right">{formatInt(p.age)}</td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--text-secondary)]">
-                      {formatCurrencyEur(p.weeklyWageEur)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right font-bold text-[var(--text)]">
-                      {formatCurrencyEur(p.annualWageEur)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right font-semibold" style={{ color: accent }}>
-                      {formatPercent(sharePct)}
-                    </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--text-secondary)]">
-                      {p.contractUntil || "—"}
-                    </td>
-                    <td className="px-3.5 py-2.5 text-right text-[11px] text-[var(--text-muted)]">
-                      {p.wageSource || dossier.wages?.source || "—"}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          rows={wagePlayers}
+          cols={wageCols}
+          id={(p) => `wage-${p.name}-${p.position}`}
+          head={tr(lang, "Player", "นักเตะ")}
+          name={(p) => p.name}
+        />
       </section>
-    </div>
+    </>
   );
 }
