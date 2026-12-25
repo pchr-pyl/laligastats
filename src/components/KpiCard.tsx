@@ -40,15 +40,15 @@ export function KpiCard({
       }}
       onClick={onClick}
     >
-      {/* Top Row: Uppercase muted label + optional club logo top-right */}
+      {/* Top Row: muted label + optional club logo top-right */}
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+        <span className="text-[11px] font-semibold text-[var(--text-muted)]">
           {label}
         </span>
         {clubLogo && (
           <img
             src={clubLogo}
-            alt={clubName || title}
+            alt=""
             width={28}
             height={28}
             className="h-7 w-7 shrink-0 object-contain"
@@ -77,7 +77,7 @@ export function KpiCard({
 
   if (href) {
     return (
-      <Link href={href} className="block h-full focus:outline-none">
+      <Link href={href} className="block h-full">
         {cardContent}
       </Link>
     );

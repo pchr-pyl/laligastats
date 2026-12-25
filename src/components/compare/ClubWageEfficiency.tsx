@@ -129,7 +129,7 @@ export function ClubWageEfficiency({
             style={{
               backgroundColor: "var(--success-soft)",
               borderColor: "var(--success)",
-              color: "var(--success)",
+              color: "var(--success-text)",
             }}
           >
             <Award size={14} />
@@ -291,12 +291,12 @@ export function ClubWageEfficiency({
                   <td className="py-2.5 font-semibold text-[var(--text)]">
                     <Link
                       href={`/${r.club.slug}/squad/`}
-                      className="inline-flex items-center gap-2 hover:text-[var(--brand)]"
+                      className="inline-flex items-center gap-2 hover:text-[var(--brand-text)]"
                     >
                       {r.club.logo && (
                         <img
                           src={r.club.logo}
-                          alt={r.club.name}
+                          alt=""
                           className="h-4 w-4 object-contain"
                         />
                       )}
@@ -324,7 +324,7 @@ export function ClubWageEfficiency({
                           isBest
                             ? {
                                 backgroundColor: "var(--success-soft)",
-                                color: "var(--success)",
+                                color: "var(--success-text)",
                               }
                             : { color: "var(--text)" }
                         }

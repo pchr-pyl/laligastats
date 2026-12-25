@@ -100,6 +100,74 @@ const CLUB_SUBTABS: SubTabDef[] = [
   },
 ];
 
+function parseHexRgb(hex: string): [number, number, number] | null {
+  const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!m) return null;
+  const raw = m[1];
+  const full = raw.length === 3 ? raw.split("").map((c) => c + c).join("") : raw;
+  return [
+    parseInt(full.slice(0, 2), 16),
+    parseInt(full.slice(2, 4), 16),
+    parseInt(full.slice(4, 6), 16),
+  ];
+}
+
+function rgbToHex(r: number, g: number, b: number): string {
+  const clamp = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+  return `#${clamp(r).toString(16).padStart(2, "0")}${clamp(g).toString(16).padStart(2, "0")}${clamp(b).toString(16).padStart(2, "0")}`;
+}
+
+function srgbRelLuminance([r, g, b]: [number, number, number]): number {
+  const toLin = (v: number) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+}
+
+function contrastRatio(lumA: number, lumB: number): number {
+  const light = Math.max(lumA, lumB);
+  const dark = Math.min(lumA, lumB);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/** Pick #111827 or #ffffff foreground with highest WCAG AA contrast on bgHex. */
+export function getContrastTextOnBg(bgHex: string): string {
+  const rgb = parseHexRgb(bgHex);
+  if (!rgb) return "#ffffff";
+  const lum = srgbRelLuminance(rgb);
+  const onWhite = contrastRatio(lum, 1.0);
+  const onDark = contrastRatio(lum, srgbRelLuminance([17, 24, 39]));
+  return onDark >= onWhite ? "#111827" : "#ffffff";
+}
+
+/** Darken (light mode) or lighten (dark mode) a club accent color until it meets >=4.5:1 against surface. */
+export function getAccessibleAccentText(accentHex: string, theme: "light" | "dark"): string {
+  const rgb = parseHexRgb(accentHex);
+  if (!rgb) return "var(--brand-text)";
+  // Check against worst-case surface in each theme (#f7f7f8 light, #201a1c dark elevated)
+  const bgRgb: [number, number, number] = theme === "dark" ? [32, 26, 28] : [247, 247, 248];
+  const bgLum = srgbRelLuminance(bgRgb);
+  let cur: [number, number, number] = [...rgb];
+  if (contrastRatio(srgbRelLuminance(cur), bgLum) >= 4.7) {
+    return rgbToHex(cur[0], cur[1], cur[2]);
+  }
+  const target: [number, number, number] = theme === "dark" ? [255, 255, 255] : [0, 0, 0];
+  for (let step = 1; step <= 20; step += 1) {
+    const f = step / 20;
+    const candidate: [number, number, number] = [
+      rgb[0] + (target[0] - rgb[0]) * f,
+      rgb[1] + (target[1] - rgb[1]) * f,
+      rgb[2] + (target[2] - rgb[2]) * f,
+    ];
+    cur = candidate;
+    if (contrastRatio(srgbRelLuminance(candidate), bgLum) >= 4.7) {
+      return rgbToHex(candidate[0], candidate[1], candidate[2]);
+    }
+  }
+  return theme === "dark" ? "#f5f2f2" : "#111827";
+}
+
 function ClubCrest({
   logo,
   name,
@@ -128,7 +196,7 @@ function ClubCrest({
       >
         <img
           src={logo}
-          alt={name}
+          alt=""
           width={56}
           height={56}
           onError={() => setFailed(true)}
@@ -140,8 +208,8 @@ function ClubCrest({
 
   return (
     <div
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-bold text-white shadow-xs sm:h-[72px] sm:w-[72px]"
-      style={{ backgroundColor: accent }}
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-bold shadow-xs sm:h-[72px] sm:w-[72px]"
+      style={{ backgroundColor: accent, color: getContrastTextOnBg(accent) }}
     >
       {(shortName || name.slice(0, 3)).toUpperCase()}
     </div>
@@ -158,6 +226,19 @@ export function ClubShell({ slug, children }: ClubShellProps) {
   const router = useRouter();
   const lang = useAppStore((s) => s.lang);
   const theme = useAppStore((s) => s.theme);
+  const [domTheme, setDomTheme] = useState<"light" | "dark">(theme);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const sync = () => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      setDomTheme(attr === "dark" ? "dark" : "light");
+    };
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, [theme]);
 
   const [dossier, setDossier] = useState<ClubDossierData | null>(null);
   const [clubs, setClubs] = useState<ClubInfo[]>([]);
@@ -251,7 +332,17 @@ export function ClubShell({ slug, children }: ClubShellProps) {
     return clubs.find((c) => c.slug === slug) ?? null;
   }, [clubs, dossier?.club, slug]);
 
-  const accent = getClubAccent(clubInfo, theme);
+  const accent = getClubAccent(clubInfo, domTheme);
+  const accentText = useMemo(() => getAccessibleAccentText(accent, domTheme), [accent, domTheme]);
+  const accentPillFg = useMemo(() => getContrastTextOnBg(accent), [accent]);
+  const xgSourceLabel = useMemo(() => {
+    const src = manifest?.sources;
+    if (src && typeof src === "object" && !Array.isArray(src)) {
+      const xg = (src as Record<string, unknown>).xg;
+      if (typeof xg === "string" && xg.trim()) return xg.trim();
+    }
+    return "FotMob (Understat fallback)";
+  }, [manifest?.sources]);
 
   const oldestClubSeason = useMemo(() => {
     const avail = dossier?.availableSeasons || [];
@@ -327,8 +418,10 @@ export function ClubShell({ slug, children }: ClubShellProps) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.09em]"
-                    style={{ color: accent }}
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${
+                      lang === "en" ? "uppercase tracking-[0.09em]" : ""
+                    }`}
+                    style={{ color: accentText }}
                   >
                     <Activity size={12} />
                     {tr(
@@ -339,10 +432,12 @@ export function ClubShell({ slug, children }: ClubShellProps) {
                   </span>
                   {clubInfo && !clubInfo.inCurrentSeason && (
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        lang === "en" ? "uppercase tracking-wide" : ""
+                      }`}
                       style={{
                         backgroundColor: "var(--bg-secondary)",
-                        color: "var(--text-muted)",
+                        color: "var(--text-secondary)",
                       }}
                     >
                       {tr(lang, "Historical", "สโมสรในอดีต")}
@@ -354,7 +449,7 @@ export function ClubShell({ slug, children }: ClubShellProps) {
                   {clubDisplayName}
                 </h1>
 
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)]">
+                <div className="mt-1.5 flex min-h-[20px] flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)]">
                   {clubInfo?.stadium && (
                     <span className="inline-flex items-center gap-1">
                       <MapPin size={12} className="text-[var(--text-muted)]" />
@@ -384,7 +479,7 @@ export function ClubShell({ slug, children }: ClubShellProps) {
                   aria-label={tr(lang, "Switch club", "เปลี่ยนสโมสร")}
                   value={slug}
                   onChange={(e) => handleSwitchClub(e.target.value)}
-                  className="h-10 appearance-none rounded-xl border pl-3.5 pr-9 text-xs font-semibold transition-colors focus:border-[var(--brand)] focus:outline-none cursor-pointer"
+                  className="h-10 appearance-none rounded-xl border pl-3.5 pr-9 text-xs font-semibold transition-colors focus:border-[var(--brand)] cursor-pointer"
                   style={{
                     backgroundColor: "var(--bg-secondary)",
                     borderColor: "var(--border)",
@@ -421,66 +516,87 @@ export function ClubShell({ slug, children }: ClubShellProps) {
             </div>
           </div>
 
-          {/* 9 Pill Sub-Tabs */}
-          <nav
-            aria-label={tr(lang, "Club dossier sections", "หมวดหมู่ข้อมูลสโมสร")}
-            className="mt-5 flex items-center gap-1.5 overflow-x-auto border-t pt-4 pb-1"
-            style={{ borderColor: "var(--border-light)" }}
-          >
-            {CLUB_SUBTABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeSubTab.id === tab.id;
-              const href = `/${slug}${tab.suffix}/`;
-              return (
-                <Link
-                  key={tab.id}
-                  href={href}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all"
-                  style={
-                    isActive
-                      ? {
-                          backgroundColor: accent,
-                          color: "#ffffff",
-                          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.16)",
-                        }
-                      : {
-                          backgroundColor: "var(--bg-secondary)",
-                          color: "var(--text-secondary)",
-                        }
-                  }
-                >
-                  <Icon size={13} />
-                  <span>{lang === "th" ? tab.labelTh : tab.labelEn}</span>
-                </Link>
-              );
-            })}
-          </nav>
+          {/* 9 Pill Sub-Tabs with right-edge scroll fade cue */}
+          <div className="relative mt-5 border-t pt-4" style={{ borderColor: "var(--border-light)" }}>
+            <nav
+              aria-label={tr(lang, "Club dossier sections", "หมวดหมู่ข้อมูลสโมสร")}
+              className="flex items-center gap-1.5 overflow-x-auto pb-1 pr-8 lg:pr-0"
+            >
+              {CLUB_SUBTABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeSubTab.id === tab.id;
+                const href = `/${slug}${tab.suffix}/`;
+                return (
+                  <Link
+                    key={tab.id}
+                    href={href}
+                    aria-current={isActive ? "page" : undefined}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all"
+                    style={
+                      isActive
+                        ? {
+                            backgroundColor: accent,
+                            color: accentPillFg,
+                            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.16)",
+                          }
+                        : {
+                            backgroundColor: "var(--bg-secondary)",
+                            color: "var(--text-secondary)",
+                          }
+                    }
+                  >
+                    <Icon size={13} />
+                    <span>{lang === "th" ? tab.labelTh : tab.labelEn}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 right-0 top-4 w-10 lg:hidden"
+              style={{
+                background: "linear-gradient(to left, var(--surface) 20%, transparent)",
+              }}
+            />
+          </div>
 
           {/* Shared Competition Tabs Row */}
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-3.5 flex min-h-[38px] flex-wrap items-center justify-between gap-3">
             <CompetitionTabs
               value={compGroup}
               onChange={setCompGroup}
               counts={compCounts}
             />
-            {manifest?.updatedAt && (
-              <span className="text-[11px] text-[var(--text-muted)]">
-                {t(lang, "common.updated")}: {manifest.updatedAt.slice(0, 10)}
-              </span>
-            )}
+            <span className="min-h-[16px] text-[11px] text-[var(--text-muted)]">
+              {manifest?.updatedAt
+                ? `${t(lang, "common.updated")}: ${manifest.updatedAt.slice(0, 10)}`
+                : ""}
+            </span>
           </div>
         </section>
 
-        {/* Loading / Error / Page Content */}
+        {/* Loading / Error / Page Content (dimension-matched skeleton prevents CLS) */}
         {loading ? (
-          <div className="card-surface flex min-h-[280px] flex-col items-center justify-center gap-3 p-8 text-center">
-            <div
-              className="h-8 w-8 animate-spin rounded-full border-2 border-t-transparent"
-              style={{ borderColor: accent, borderTopColor: "transparent" }}
-            />
-            <p className="text-sm font-medium text-[var(--text-secondary)]">
-              {t(lang, "common.loading")}
-            </p>
+          <div
+            className="min-h-[1400px] space-y-5"
+            aria-busy="true"
+            aria-label={t(lang, "common.loading")}
+          >
+            <div className="card-surface h-[212px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div
+                  key={`club-kpi-sk-${i}`}
+                  className="card-surface h-[108px] animate-pulse p-4"
+                  style={{ backgroundColor: "var(--surface)" }}
+                />
+              ))}
+            </div>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              <div className="card-surface h-[380px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+              <div className="card-surface h-[380px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+            </div>
+            <div className="card-surface h-[460px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
           </div>
         ) : error || !dossier ? (
           <div className="card-surface flex min-h-[260px] flex-col items-center justify-center gap-3 p-8 text-center">
@@ -499,7 +615,7 @@ export function ClubShell({ slug, children }: ClubShellProps) {
               type="button"
               onClick={reload}
               className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer"
-              style={{ backgroundColor: "var(--brand)" }}
+              style={{ backgroundColor: "var(--brand-fill)" }}
             >
               <RefreshCw size={13} />
               <span>{t(lang, "common.retry")}</span>
@@ -513,8 +629,8 @@ export function ClubShell({ slug, children }: ClubShellProps) {
         <p className="pt-2 text-center text-[11px] text-[var(--text-muted)]">
           {tr(
             lang,
-            `Data: fbref.com · xG from Understat (La Liga only, from ${formatSeasonStartYear(coverageFrom)})`,
-            `ข้อมูล: fbref.com · ค่า xG จาก Understat (เฉพาะลาลีกา ตั้งแต่ฤดูกาล ${formatSeasonStartYear(coverageFrom)})`
+            `Data: fbref.com · xG: ${xgSourceLabel} (La Liga only, from ${formatSeasonStartYear(coverageFrom)})`,
+            `ข้อมูล: fbref.com · ค่า xG: ${xgSourceLabel} (เฉพาะลาลีกา ตั้งแต่ฤดูกาล ${formatSeasonStartYear(coverageFrom)})`
           )}
         </p>
       </div>

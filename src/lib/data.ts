@@ -11,21 +11,39 @@ import type {
 } from "./types";
 
 const cache = new Map<string, Promise<unknown>>();
+const DEFAULT_FETCH_TIMEOUT_MS = 15_000;
 
-async function fetchJsonCached<T>(url: string): Promise<T> {
+async function fetchJsonCached<T>(
+  url: string,
+  timeoutMs = DEFAULT_FETCH_TIMEOUT_MS
+): Promise<T> {
   const existing = cache.get(url);
   if (existing) {
     return existing as Promise<T>;
   }
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
   const promise = fetch(url, {
     headers: { Accept: "application/json" },
-  }).then(async (res) => {
-    if (!res.ok) {
-      throw new Error(`Failed to fetch ${url} (HTTP ${res.status})`);
-    }
-    return (await res.json()) as T;
-  });
+    signal: controller.signal,
+  })
+    .then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`Failed to fetch ${url} (HTTP ${res.status})`);
+      }
+      return (await res.json()) as T;
+    })
+    .catch((err) => {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s: ${url}`);
+      }
+      throw err;
+    })
+    .finally(() => {
+      clearTimeout(timer);
+    });
 
   cache.set(url, promise);
 

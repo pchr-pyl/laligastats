@@ -62,6 +62,32 @@ export default function AdminDashboardPage() {
   const [busyId, setBusyId] = useState<number | null>(null);
   const [noteDrafts, setNoteDrafts] = useState<Record<number, string>>({});
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const lightboxCloseRef = React.useRef<HTMLButtonElement | null>(null);
+  const lightboxTriggerRef = React.useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!lightboxSrc) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const timer = window.setTimeout(() => {
+      lightboxCloseRef.current?.focus();
+    }, 0);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setLightboxSrc(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      lightboxTriggerRef.current?.focus?.();
+    };
+  }, [lightboxSrc]);
 
   const fetchOverview = useCallback(
     async (token: string, filter: StatusFilter = "all", fromSession = false) => {
@@ -194,6 +220,7 @@ export default function AdminDashboardPage() {
     setAuthError(null);
     setActionError(null);
     setLightboxSrc(null);
+    setConfirmDeleteId(null);
   };
 
   const handleFilterChange = (nextFilter: StatusFilter) => {
@@ -254,13 +281,7 @@ export default function AdminDashboardPage() {
 
   const handleDeleteFeedback = async (id: number) => {
     if (!activeToken) return;
-    const confirmed = window.confirm(
-      lang === "th"
-        ? `ยืนยันการลบข้อเสนอแนะ #${id} ถาวรหรือไม่?`
-        : `Permanently delete feedback #${id}?`
-    );
-    if (!confirmed) return;
-
+    setConfirmDeleteId(null);
     setBusyId(id);
     setActionError(null);
     try {
@@ -312,17 +333,17 @@ export default function AdminDashboardPage() {
   // ==================== LOCKED / AUTH SCREEN ====================
   if (!verified || !overview) {
     return (
-      <section className="mx-auto flex min-h-[70vh] max-w-lg flex-col justify-center py-8">
+      <section className="mx-auto flex min-h-[70dvh] max-w-lg flex-col justify-center py-8">
         <div className="card-elevated p-6 sm:p-8 space-y-6">
           <div className="flex items-start gap-3.5">
             <div
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
               style={{
                 backgroundColor: "var(--brand-soft)",
-                color: "var(--brand)",
+                color: "var(--brand-text)",
               }}
             >
-              <Lock size={22} />
+              <Lock size={22} aria-hidden="true" />
             </div>
             <div>
               <h1 className="font-display text-2xl font-bold tracking-tight">
@@ -345,7 +366,7 @@ export default function AdminDashboardPage() {
               color: "var(--text-secondary)",
             }}
           >
-            <ShieldCheck size={15} className="shrink-0" style={{ color: "var(--success)" }} />
+            <ShieldCheck size={15} className="shrink-0" style={{ color: "var(--success-text)" }} aria-hidden="true" />
             <span>
               {lang === "th"
                 ? "โทเค็นจะเก็บไว้ใน sessionStorage เท่านั้น และถูกล้างเมื่อปิดแท็บหรือออกจากระบบ"
@@ -364,21 +385,18 @@ export default function AdminDashboardPage() {
                 color: "var(--text)",
               }}
             >
-              <div className="flex items-center gap-2 font-bold" style={{ color: "var(--warning)" }}>
-                <ShieldAlert size={16} />
+              <div className="flex items-center gap-2 font-bold" style={{ color: "var(--warning-text)" }}>
+                <ShieldAlert size={16} aria-hidden="true" />
                 <span>
                   {lang === "th"
-                    ? "HTTP 503 — ระบบป้องกันแบบ Fail-Closed กำลังทำงาน"
-                    : "HTTP 503 — Fail-Closed Protection Active"}
+                    ? "HTTP 503 — ระบบปิดการเข้าถึงชั่วคราว"
+                    : "HTTP 503 — Console Temporarily Unavailable"}
                 </span>
               </div>
               <p className="leading-relaxed">
                 {lang === "th"
-                  ? "ยังไม่ได้ตั้งค่า ADMIN_TOKEN บน Cloudflare Pages — ระบบปิดการเข้าถึงอัตโนมัติเพื่อความปลอดภัย"
-                  : "Admin token is not configured on Cloudflare Pages — fail-closed protection active."}
-              </p>
-              <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-                wrangler pages secret put ADMIN_TOKEN
+                  ? "บริการผู้ดูแลระบบยังไม่ได้เปิดใช้งานในสภาพแวดล้อมนี้ ระบบจะปิดการเข้าถึงโดยอัตโนมัติเพื่อความปลอดภัย"
+                  : "Operator access is not enabled in this environment. Access remains closed by default for security."}
               </p>
             </div>
           )}
@@ -390,18 +408,18 @@ export default function AdminDashboardPage() {
               style={{
                 backgroundColor: "var(--danger-soft)",
                 borderColor: "var(--danger)",
-                color: "var(--danger)",
+                color: "var(--danger-text)",
               }}
             >
-              <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+              <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <div className="font-bold">
-                  {lang === "th" ? "โทเค็นผู้ดูแลระบบไม่ถูกต้อง (HTTP 401)" : "Invalid admin token (HTTP 401)"}
+                  {lang === "th" ? "ข้อมูลรับรองผู้ดูแลระบบไม่ถูกต้อง (HTTP 401)" : "Invalid credentials (HTTP 401)"}
                 </div>
-                <p className="mt-0.5 opacity-90">
+                <p className="mt-0.5">
                   {lang === "th"
-                    ? "กรุณาตรวจสอบค่า ADMIN_TOKEN แล้วลองใหม่อีกครั้ง"
-                    : "Please verify your ADMIN_TOKEN secret and try again."}
+                    ? "กรุณาตรวจสอบโทเค็นแล้วลองใหม่อีกครั้ง"
+                    : "Please verify your operator token and try again."}
                 </p>
               </div>
             </div>
@@ -417,17 +435,17 @@ export default function AdminDashboardPage() {
                 color: "var(--text)",
               }}
             >
-              <FileWarning size={16} className="mt-0.5 shrink-0" style={{ color: "var(--info)" }} />
+              <FileWarning size={16} className="mt-0.5 shrink-0" style={{ color: "var(--info-text)" }} aria-hidden="true" />
               <div className="space-y-1">
-                <div className="font-bold" style={{ color: "var(--info)" }}>
+                <div className="font-bold" style={{ color: "var(--info-text)" }}>
                   {lang === "th"
-                    ? "ไม่พบปลายทาง API ผู้ดูแลระบบ (โหมดพรีวิวแบบ Static)"
-                    : "Admin API endpoint unavailable (Static Preview)"}
+                    ? "ไม่สามารถเชื่อมต่อบริการผู้ดูแลระบบได้"
+                    : "Admin service unavailable"}
                 </div>
                 <p className="text-[var(--text-secondary)] leading-relaxed">
                   {lang === "th"
-                    ? "หน้านี้ต้องเชื่อมต่อกับ Cloudflare Pages Functions (/api/admin/overview) และฐานข้อมูล D1 จึงจะปลดล็อกได้ — ระบบยังคงล็อกแบบ Fail-Closed"
-                    : "This console requires the Cloudflare Pages Functions runtime (/api/admin/overview) with D1 binding. Access remains strictly fail-closed in static preview."}
+                    ? "หน้านี้ต้องเชื่อมต่อกับบริการฝั่งเซิร์ฟเวอร์จึงจะปลดล็อกได้ ระบบยังคงล็อกไว้เพื่อความปลอดภัย"
+                    : "This console requires the live server runtime to authenticate. Access remains closed in preview mode."}
                 </p>
               </div>
             </div>
@@ -461,7 +479,7 @@ export default function AdminDashboardPage() {
                     placeholder={
                       lang === "th" ? "วาง ADMIN_TOKEN ที่นี่..." : "Enter ADMIN_TOKEN..."
                     }
-                    className="h-10 w-full rounded-xl border pl-9 pr-3 text-sm outline-none focus:border-[var(--brand)]"
+                    className="h-10 w-full rounded-xl border pl-9 pr-3 text-sm focus:border-[var(--brand-text)]"
                     style={{
                       backgroundColor: "var(--bg-secondary)",
                       borderColor: "var(--border)",
@@ -475,7 +493,7 @@ export default function AdminDashboardPage() {
                 type="submit"
                 disabled={loading || !tokenInput.trim()}
                 className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-white transition-opacity disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
-                style={{ backgroundColor: "var(--brand)" }}
+                style={{ backgroundColor: "var(--brand-fill)" }}
               >
                 <Lock size={15} />
                 <span>
@@ -511,7 +529,7 @@ export default function AdminDashboardPage() {
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
               style={{
                 backgroundColor: dbBound ? "var(--success-soft)" : "var(--warning-soft)",
-                color: dbBound ? "var(--success)" : "var(--warning)",
+                color: dbBound ? "var(--success-text)" : "var(--warning-text)",
               }}
             >
               <Database size={12} />
@@ -572,17 +590,17 @@ export default function AdminDashboardPage() {
             borderColor: "var(--warning)",
           }}
         >
-          <AlertTriangle size={16} className="mt-0.5 shrink-0" style={{ color: "var(--warning)" }} />
+          <AlertTriangle size={16} className="mt-0.5 shrink-0" style={{ color: "var(--warning-text)" }} aria-hidden="true" />
           <div>
             <span className="font-bold">
               {lang === "th"
-                ? "ยังไม่ได้เชื่อมต่อฐานข้อมูล Cloudflare D1 (DB)"
-                : "Cloudflare D1 binding (DB) is not configured"}
+                ? "ยังไม่ได้เชื่อมต่อฐานข้อมูล"
+                : "Database storage is not connected"}
             </span>
             <p className="mt-0.5 text-[var(--text-secondary)]">
               {lang === "th"
-                ? "ยืนยันตัวตนสำเร็จแล้ว แต่ต้องผูก D1 database ใน Cloudflare Pages และรัน migrations/0001_init.sql เพื่อบันทึกยอดเข้าชมและข้อเสนอแนะ"
-                : "Authentication succeeded, but you must bind D1 (`DB`) in Cloudflare Pages settings and apply migrations/0001_init.sql."}
+                ? "ยืนยันตัวตนสำเร็จแล้ว กรุณาตรวจสอบการตั้งค่าฐานข้อมูลในระบบโฮสติ้งเพื่อบันทึกยอดเข้าชมและข้อเสนอแนะ"
+                : "Authentication succeeded. Configure the database binding in your hosting settings to store pageviews and feedback."}
             </p>
           </div>
         </div>
@@ -595,12 +613,17 @@ export default function AdminDashboardPage() {
           style={{
             backgroundColor: "var(--danger-soft)",
             borderColor: "var(--danger)",
-            color: "var(--danger)",
+            color: "var(--danger-text)",
           }}
         >
           <span>{actionError}</span>
-          <button type="button" onClick={() => setActionError(null)} className="cursor-pointer">
-            <X size={14} />
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            aria-label={lang === "th" ? "ปิดข้อความแจ้งเตือน" : "Dismiss error"}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md cursor-pointer"
+          >
+            <X size={14} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -653,7 +676,7 @@ export default function AdminDashboardPage() {
           </div>
           <div
             className="mt-2 font-display text-2xl font-bold tabular-nums"
-            style={{ color: countsByStatus.open > 0 ? "var(--brand)" : "var(--text)" }}
+            style={{ color: countsByStatus.open > 0 ? "var(--brand-text)" : "var(--text)" }}
           >
             {formatInt(countsByStatus.open)}
           </div>
@@ -669,7 +692,7 @@ export default function AdminDashboardPage() {
           </div>
           <div
             className="mt-2 font-display text-2xl font-bold tabular-nums"
-            style={{ color: "var(--success)" }}
+            style={{ color: "var(--success-text)" }}
           >
             {formatPercent(resolutionRatePct)}
           </div>
@@ -821,17 +844,17 @@ export default function AdminDashboardPage() {
                   className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
                   style={
                     active
-                      ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                      ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
                       : { color: "var(--text-secondary)" }
                   }
                 >
                   <span>{lang === "th" ? pill.th : pill.en}</span>
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
+                    className="rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums"
                     style={
                       active
-                        ? { backgroundColor: "rgba(255,255,255,0.22)", color: "#ffffff" }
-                        : { backgroundColor: "var(--surface)", color: "var(--text-muted)" }
+                        ? { backgroundColor: "rgba(255,255,255,0.2)", color: "#ffffff" }
+                        : { backgroundColor: "var(--surface)", color: "var(--text-secondary)" }
                     }
                   >
                     {formatInt(pill.count)}
@@ -858,17 +881,17 @@ export default function AdminDashboardPage() {
 
               const catStyle =
                 item.category === "bug"
-                  ? { bg: "var(--danger-soft)", fg: "var(--danger)" }
+                  ? { bg: "var(--danger-soft)", fg: "var(--danger-text)" }
                   : item.category === "suggestion"
-                  ? { bg: "var(--info-soft)", fg: "var(--info)" }
-                  : { bg: "var(--bg-secondary)", fg: "var(--text-secondary)" };
+                  ? { bg: "var(--info-soft)", fg: "var(--info-text)" }
+                  : { bg: "var(--surface)", fg: "var(--text-secondary)" };
 
               const statusStyle =
                 item.status === "resolved"
-                  ? { bg: "var(--success-soft)", fg: "var(--success)" }
+                  ? { bg: "var(--success-soft)", fg: "var(--success-text)" }
                   : item.status === "archived"
-                  ? { bg: "var(--bg-secondary)", fg: "var(--text-muted)" }
-                  : { bg: "var(--warning-soft)", fg: "var(--warning)" };
+                  ? { bg: "var(--surface)", fg: "var(--text-secondary)" }
+                  : { bg: "var(--warning-soft)", fg: "var(--warning-text)" };
 
               return (
                 <article
@@ -920,7 +943,10 @@ export default function AdminDashboardPage() {
                     {item.screenshotDataUrl && (
                       <button
                         type="button"
-                        onClick={() => setLightboxSrc(item.screenshotDataUrl)}
+                        onClick={(e) => {
+                          lightboxTriggerRef.current = e.currentTarget;
+                          setLightboxSrc(item.screenshotDataUrl);
+                        }}
                         className="group relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border cursor-pointer"
                         style={{ borderColor: "var(--border)" }}
                         title={lang === "th" ? "คลิกเพื่อขยายภาพหน้าจอ" : "Click to preview screenshot"}
@@ -941,6 +967,11 @@ export default function AdminDashboardPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3" style={{ borderColor: "var(--border)" }}>
                     <input
                       type="text"
+                      aria-label={
+                        lang === "th"
+                          ? `หมายเหตุผู้ดูแลสำหรับ #${item.id}`
+                          : `Admin note for feedback #${item.id}`
+                      }
                       value={noteVal}
                       onChange={(e) =>
                         setNoteDrafts((prev) => ({ ...prev, [item.id]: e.target.value }))
@@ -948,7 +979,7 @@ export default function AdminDashboardPage() {
                       placeholder={
                         lang === "th" ? "บันทึกหมายเหตุผู้ดูแล..." : "Optional admin note..."
                       }
-                      className="h-8 min-w-[200px] flex-1 rounded-lg border px-2.5 text-xs outline-none"
+                      className="h-8 min-w-[200px] flex-1 rounded-lg border px-2.5 text-xs"
                       style={{
                         backgroundColor: "var(--surface)",
                         borderColor: "var(--border)",
@@ -963,9 +994,9 @@ export default function AdminDashboardPage() {
                           disabled={isBusy}
                           onClick={() => handleUpdateFeedback(item, "resolved")}
                           className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
-                          style={{ backgroundColor: "var(--success)" }}
+                          style={{ backgroundColor: "var(--success-fill)" }}
                         >
-                          <CheckCircle2 size={13} />
+                          <CheckCircle2 size={13} aria-hidden="true" />
                           <span>{lang === "th" ? "แก้ไขแล้ว" : "Resolve"}</span>
                         </button>
                       )}
@@ -1002,19 +1033,47 @@ export default function AdminDashboardPage() {
                         </button>
                       )}
 
-                      <button
-                        type="button"
-                        disabled={isBusy}
-                        onClick={() => handleDeleteFeedback(item.id)}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)] disabled:opacity-50 cursor-pointer"
-                        style={{
-                          backgroundColor: "var(--surface)",
-                          borderColor: "var(--border)",
-                        }}
-                      >
-                        <Trash2 size={13} />
-                        <span>{lang === "th" ? "ลบ" : "Delete"}</span>
-                      </button>
+                      {confirmDeleteId === item.id ? (
+                        <div className="inline-flex items-center gap-1.5" role="group" aria-label={lang === "th" ? "ยืนยันการลบ" : "Confirm delete"}>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => handleDeleteFeedback(item.id)}
+                            className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+                            style={{ backgroundColor: "var(--danger-fill)" }}
+                          >
+                            <Trash2 size={13} aria-hidden="true" />
+                            <span>{lang === "th" ? "ยืนยันลบ" : "Confirm Delete"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="inline-flex h-8 items-center rounded-lg border px-2.5 text-xs font-semibold cursor-pointer"
+                            style={{
+                              backgroundColor: "var(--surface)",
+                              borderColor: "var(--border)",
+                              color: "var(--text-secondary)",
+                            }}
+                          >
+                            {lang === "th" ? "ยกเลิก" : "Cancel"}
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => setConfirmDeleteId(item.id)}
+                          className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors hover:border-[var(--danger-text)] hover:text-[var(--danger-text)] disabled:opacity-50 cursor-pointer"
+                          style={{
+                            backgroundColor: "var(--surface)",
+                            borderColor: "var(--border)",
+                          }}
+                        >
+                          <Trash2 size={13} aria-hidden="true" />
+                          <span>{lang === "th" ? "ลบ" : "Delete"}</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -1027,26 +1086,30 @@ export default function AdminDashboardPage() {
       {/* ==================== SCREENSHOT LIGHTBOX PREVIEW ==================== */}
       {lightboxSrc && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lang === "th" ? "ภาพหน้าจอข้อเสนอแนะ" : "Feedback screenshot preview"}
           className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
           onClick={() => setLightboxSrc(null)}
         >
           <div
-            className="relative max-h-[90vh] max-w-5xl overflow-hidden rounded-2xl border bg-black shadow-2xl"
+            className="relative max-h-[90dvh] max-w-5xl overflow-hidden rounded-2xl border bg-black shadow-2xl"
             style={{ borderColor: "var(--border)" }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={lightboxCloseRef}
               type="button"
               onClick={() => setLightboxSrc(null)}
-              aria-label="Close screenshot preview"
-              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black cursor-pointer"
+              aria-label={lang === "th" ? "ปิดภาพหน้าจอ" : "Close screenshot preview"}
+              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white hover:bg-black cursor-pointer"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
             <img
               src={lightboxSrc}
-              alt="Feedback screenshot preview"
-              className="max-h-[88vh] max-w-full object-contain"
+              alt={lang === "th" ? "ภาพหน้าจอข้อเสนอแนะ" : "Feedback screenshot preview"}
+              className="max-h-[88dvh] max-w-full object-contain"
             />
           </div>
         </div>

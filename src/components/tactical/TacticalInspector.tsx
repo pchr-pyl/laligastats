@@ -274,8 +274,8 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
               className="flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all cursor-pointer"
               style={
                 active
-                  ? { backgroundColor: "var(--tb-accent)", color: "#ffffff" }
-                  : { color: "var(--text-muted)" }
+                  ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
+                  : { color: "var(--text-secondary)" }
               }
             >
               <Icon size={13} />
@@ -343,19 +343,21 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
             {/* La Liga Club Selector */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <label htmlFor="tactical-club-select" className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {lang === "th" ? "เลือกสโมสรลาลีกา" : "La Liga Club"}
                 </label>
                 {loadingSlug === activeTeam.clubSlug && (
-                  <span className="text-[10px] text-[var(--tb-info)]">
+                  <span className="text-[11px] text-[var(--info-text)]">
                     {lang === "th" ? "กำลังโหลดรายชื่อ..." : "Loading squad..."}
                   </span>
                 )}
               </div>
               <select
+                id="tactical-club-select"
+                aria-label={lang === "th" ? "เลือกสโมสรลาลีกา" : "Select La Liga club"}
                 value={activeTeam.clubSlug}
                 onChange={(e) => handleSelectClub(e.target.value)}
-                className="w-full rounded-lg border px-2.5 py-2 text-xs font-medium outline-none cursor-pointer"
+                className="w-full rounded-lg border px-2.5 py-2 text-xs font-medium cursor-pointer"
                 style={{
                   backgroundColor: "var(--tb-input)",
                   borderColor: "var(--tb-border)",
@@ -392,6 +394,7 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                   <div className="flex items-center gap-1.5">
                     <input
                       type="color"
+                      aria-label={lang === "th" ? c.labelTh : `${c.labelEn} color`}
                       value={activeTeam[c.key]}
                       onChange={(e) => updateTeamColors(activeSide, { [c.key]: e.target.value })}
                       className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
@@ -411,10 +414,11 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                   />
                   <input
                     type="text"
+                    aria-label={lang === "th" ? "ค้นหานักเตะ" : "Search player"}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={lang === "th" ? "ค้นหานักเตะ..." : "Search player..."}
-                    className="w-full rounded-lg border py-1.5 pl-8 pr-2.5 text-xs outline-none"
+                    className="w-full rounded-lg border py-1.5 pl-8 pr-2.5 text-xs"
                     style={{
                       backgroundColor: "var(--tb-input)",
                       borderColor: "var(--tb-border)",
@@ -427,8 +431,8 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                   onClick={() => setShowAddForm((v) => !v)}
                   className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: showAddForm ? "var(--tb-accent)" : "var(--tb-card)",
-                    borderColor: showAddForm ? "var(--tb-accent)" : "var(--tb-border)",
+                    backgroundColor: showAddForm ? "var(--brand-fill)" : "var(--tb-card)",
+                    borderColor: showAddForm ? "var(--brand-fill)" : "var(--tb-border)",
                     color: showAddForm ? "#ffffff" : "var(--tb-text)",
                   }}
                 >
@@ -452,10 +456,11 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                   <input
                     type="text"
                     required
+                    aria-label={lang === "th" ? "ชื่อนักเตะ" : "Custom player name"}
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
                     placeholder={lang === "th" ? "ชื่อนักเตะ" : "Player name"}
-                    className="w-full rounded border px-2 py-1 text-xs outline-none"
+                    className="w-full rounded border px-2 py-1 text-xs"
                     style={{
                       backgroundColor: "var(--tb-input)",
                       borderColor: "var(--tb-border)",
@@ -467,10 +472,11 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                       type="number"
                       min={1}
                       max={99}
+                      aria-label={lang === "th" ? "หมายเลขเสื้อ" : "Shirt number"}
                       value={customNum}
                       onChange={(e) => setCustomNum(e.target.value)}
                       placeholder="#"
-                      className="w-16 rounded border px-2 py-1 text-xs tabular-nums outline-none"
+                      className="w-16 rounded border px-2 py-1 text-xs tabular-nums"
                       style={{
                         backgroundColor: "var(--tb-input)",
                         borderColor: "var(--tb-border)",
@@ -478,9 +484,10 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                       }}
                     />
                     <select
+                      aria-label={lang === "th" ? "ตำแหน่งนักเตะ" : "Player position"}
                       value={customPos}
                       onChange={(e) => setCustomPos(e.target.value as PositionGroup)}
-                      className="flex-1 rounded border px-2 py-1 text-xs outline-none"
+                      className="flex-1 rounded border px-2 py-1 text-xs"
                       style={{
                         backgroundColor: "var(--tb-input)",
                         borderColor: "var(--tb-border)",
@@ -514,8 +521,8 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                     style={
                       posFilter === pos
                         ? {
-                            backgroundColor: "var(--tb-accent)",
-                            borderColor: "var(--tb-accent)",
+                            backgroundColor: "var(--brand-fill)",
+                            borderColor: "var(--brand-fill)",
                             color: "#ffffff",
                           }
                         : {
@@ -551,6 +558,119 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                   : "Select an On Pitch player, then click a Bench player to swap"}
               </span>
             </div>
+
+            {/* Selected Player / Ball Numeric Position Controls (Keyboard & Non-Drag alternative) */}
+            {(() => {
+              const activeSceneNow = scenes[activeSceneIndex] ?? scenes[0];
+              const movePlayerPos = useTacticalStore.getState().movePlayer;
+              const moveBallPos = useTacticalStore.getState().moveBall;
+              const selTok = selectedPitchTokenId
+                ? (activeSide === "home" ? activeSceneNow?.homePlayers : activeSceneNow?.awayPlayers)?.find(
+                    (p) => p.id === selectedPitchTokenId
+                  )
+                : null;
+              if (selTok) {
+                return (
+                  <div
+                    className="space-y-1.5 rounded-lg border p-2.5"
+                    style={{ backgroundColor: "var(--tb-card)", borderColor: "var(--tb-border)" }}
+                  >
+                    <div className="text-[11px] font-semibold text-[var(--tb-text)]">
+                      {lang === "th" ? `พิกัด: ${selTok.name}` : `Position: ${selTok.name}`}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <label className="flex flex-col gap-0.5 text-[11px] text-[var(--text-muted)]">
+                        <span>X (0–100)</span>
+                        <input
+                          type="number"
+                          min={2}
+                          max={98}
+                          step={0.5}
+                          aria-label={`${selTok.name} X coordinate`}
+                          value={Number(selTok.x.toFixed(1))}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            if (Number.isFinite(v)) {
+                              movePlayerPos(activeSide, selTok.id, Math.max(2, Math.min(98, v)), selTok.y);
+                            }
+                          }}
+                          className="h-8 rounded border px-2 text-xs tabular-nums"
+                          style={{ backgroundColor: "var(--tb-input)", borderColor: "var(--tb-border)", color: "var(--tb-text)" }}
+                        />
+                      </label>
+                      <label className="flex flex-col gap-0.5 text-[11px] text-[var(--text-muted)]">
+                        <span>Y (0–100)</span>
+                        <input
+                          type="number"
+                          min={2}
+                          max={98}
+                          step={0.5}
+                          aria-label={`${selTok.name} Y coordinate`}
+                          value={Number(selTok.y.toFixed(1))}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            if (Number.isFinite(v)) {
+                              movePlayerPos(activeSide, selTok.id, selTok.x, Math.max(2, Math.min(98, v)));
+                            }
+                          }}
+                          className="h-8 rounded border px-2 text-xs tabular-nums"
+                          style={{ backgroundColor: "var(--tb-input)", borderColor: "var(--tb-border)", color: "var(--tb-text)" }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                );
+              }
+              if (activeSceneNow?.ball) {
+                return (
+                  <div
+                    className="space-y-1.5 rounded-lg border p-2.5"
+                    style={{ backgroundColor: "var(--tb-card)", borderColor: "var(--tb-border)" }}
+                  >
+                    <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+                      {lang === "th" ? "พิกัดลูกบอล (คีย์บอร์ด)" : "Ball Position"}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <label className="flex flex-col gap-0.5 text-[11px] text-[var(--text-muted)]">
+                        <span>X</span>
+                        <input
+                          type="number"
+                          min={2}
+                          max={98}
+                          step={0.5}
+                          aria-label="Ball X coordinate"
+                          value={Number(activeSceneNow.ball.x.toFixed(1))}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            if (Number.isFinite(v)) moveBallPos(Math.max(2, Math.min(98, v)), activeSceneNow.ball.y, true);
+                          }}
+                          className="h-8 rounded border px-2 text-xs tabular-nums"
+                          style={{ backgroundColor: "var(--tb-input)", borderColor: "var(--tb-border)", color: "var(--tb-text)" }}
+                        />
+                      </label>
+                      <label className="flex flex-col gap-0.5 text-[11px] text-[var(--text-muted)]">
+                        <span>Y</span>
+                        <input
+                          type="number"
+                          min={2}
+                          max={98}
+                          step={0.5}
+                          aria-label="Ball Y coordinate"
+                          value={Number(activeSceneNow.ball.y.toFixed(1))}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            if (Number.isFinite(v)) moveBallPos(activeSceneNow.ball.x, Math.max(2, Math.min(98, v)), true);
+                          }}
+                          className="h-8 rounded border px-2 text-xs tabular-nums"
+                          style={{ backgroundColor: "var(--tb-input)", borderColor: "var(--tb-border)", color: "var(--tb-text)" }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            })()}
 
             {/* On Pitch (11) */}
             <div className="space-y-1.5">
@@ -773,7 +893,7 @@ export function TacticalInspector({ lang }: TacticalInspectorProps) {
                         type="button"
                         onClick={() => deleteCustomFormation(cf.id)}
                         aria-label="Delete custom formation"
-                        className="text-[var(--text-muted)] hover:text-[var(--danger)] cursor-pointer"
+                        className="text-[var(--text-muted)] hover:text-[var(--danger-text)] cursor-pointer"
                       >
                         <Trash2 size={13} />
                       </button>

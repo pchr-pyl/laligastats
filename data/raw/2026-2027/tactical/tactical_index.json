@@ -3,17 +3,17 @@
   "league": "La Liga",
   "whoscoredTournamentId": 4,
   "fotmobLeagueId": 87,
-  "fetchedAt": "2026-12-13T22:39:15.963888+00:00",
+  "fetchedAt": "2026-12-22T09:41:34.457885+00:00",
   "sourceMode": "auto",
-  "playedMatches": 161,
-  "mappedMatches": 161,
+  "playedMatches": 172,
+  "mappedMatches": 172,
   "whoscoredAvailable": false,
-  "whoscoredReason": "http_403",
+  "whoscoredReason": "no_whoscored_fixture_overlap(links=0)",
   "fotmobAvailable": false,
   "fotmobReason": "http_404",
   "sourceBreakdown": {
     "whoscored+fotmob": 0,
-    "fotmob": 10,
+    "fotmob": 21,
     "whoscored": 0,
     "none": 151
   },
@@ -1892,43 +1892,153 @@
     },
     "20262027-mw16-atm-val-158": {
       "matchId": "20262027-mw16-atm-val-158",
+      "matchKey": "2026-12-13|atletico-madrid|valencia",
       "date": "2026-12-13",
       "homeSlug": "atletico-madrid",
       "awaySlug": "valencia",
-      "matchKey": "2026-12-13|atletico-madrid|valencia",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868161"
+      "fotmobId": "5868161",
+      "source": "fotmob"
     },
     "20262027-mw16-dep-ath-159": {
       "matchId": "20262027-mw16-dep-ath-159",
+      "matchKey": "2026-12-13|deportivo-la-coruna|athletic-club",
       "date": "2026-12-13",
       "homeSlug": "deportivo-la-coruna",
       "awaySlug": "athletic-club",
-      "matchKey": "2026-12-13|deportivo-la-coruna|athletic-club",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868163"
-    },
-    "20262027-mw16-rma-osa-161": {
-      "matchId": "20262027-mw16-rma-osa-161",
-      "date": "2026-12-13",
-      "homeSlug": "real-madrid",
-      "awaySlug": "osasuna",
-      "matchKey": "2026-12-13|real-madrid|osasuna",
-      "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868168"
+      "fotmobId": "5868163",
+      "source": "fotmob"
     },
     "20262027-mw16-rso-get-160": {
       "matchId": "20262027-mw16-rso-get-160",
+      "matchKey": "2026-12-13|real-sociedad|getafe",
       "date": "2026-12-13",
       "homeSlug": "real-sociedad",
       "awaySlug": "getafe",
-      "matchKey": "2026-12-13|real-sociedad|getafe",
       "whoscoredId": null,
-      "source": "fotmob",
-      "fotmobId": "5868169"
+      "fotmobId": "5868169",
+      "source": "fotmob"
+    },
+    "20262027-mw16-rma-osa-161": {
+      "matchId": "20262027-mw16-rma-osa-161",
+      "matchKey": "2026-12-13|real-madrid|osasuna",
+      "date": "2026-12-13",
+      "homeSlug": "real-madrid",
+      "awaySlug": "osasuna",
+      "whoscoredId": null,
+      "fotmobId": "5868168",
+      "source": "fotmob"
+    },
+    "20262027-mw16-esp-cel-162": {
+      "matchId": "20262027-mw16-esp-cel-162",
+      "matchKey": "2026-12-14|espanyol|celta-vigo",
+      "date": "2026-12-14",
+      "homeSlug": "espanyol",
+      "awaySlug": "celta-vigo",
+      "whoscoredId": null,
+      "fotmobId": "5868165",
+      "source": "fotmob"
+    },
+    "20262027-mw17-sev-rac-163": {
+      "matchId": "20262027-mw17-sev-rac-163",
+      "matchKey": "2026-12-19|sevilla|racing-santander",
+      "date": "2026-12-19",
+      "homeSlug": "sevilla",
+      "awaySlug": "racing-santander",
+      "whoscoredId": null,
+      "fotmobId": "5868179",
+      "source": "fotmob"
+    },
+    "20262027-mw17-val-esp-164": {
+      "matchId": "20262027-mw17-val-esp-164",
+      "matchKey": "2026-12-19|valencia|espanyol",
+      "date": "2026-12-19",
+      "homeSlug": "valencia",
+      "awaySlug": "espanyol",
+      "whoscoredId": null,
+      "fotmobId": "5868180",
+      "source": "fotmob"
+    },
+    "20262027-mw17-osa-vil-165": {
+      "matchId": "20262027-mw17-osa-vil-165",
+      "matchKey": "2026-12-19|osasuna|villarreal",
+      "date": "2026-12-19",
+      "homeSlug": "osasuna",
+      "awaySlug": "villarreal",
+      "whoscoredId": null,
+      "fotmobId": "5868177",
+      "source": "fotmob"
+    },
+    "20262027-mw17-bar-rso-166": {
+      "matchId": "20262027-mw17-bar-rso-166",
+      "matchKey": "2026-12-19|barcelona|real-sociedad",
+      "date": "2026-12-19",
+      "homeSlug": "barcelona",
+      "awaySlug": "real-sociedad",
+      "whoscoredId": null,
+      "fotmobId": "5868175",
+      "source": "fotmob"
+    },
+    "20262027-mw17-ray-mal-167": {
+      "matchId": "20262027-mw17-ray-mal-167",
+      "matchKey": "2026-12-20|rayo-vallecano|malaga",
+      "date": "2026-12-20",
+      "homeSlug": "rayo-vallecano",
+      "awaySlug": "malaga",
+      "whoscoredId": null,
+      "fotmobId": "5868178",
+      "source": "fotmob"
+    },
+    "20262027-mw17-cel-atm-168": {
+      "matchId": "20262027-mw17-cel-atm-168",
+      "matchKey": "2026-12-20|celta-vigo|atletico-madrid",
+      "date": "2026-12-20",
+      "homeSlug": "celta-vigo",
+      "awaySlug": "atletico-madrid",
+      "whoscoredId": null,
+      "fotmobId": "5868173",
+      "source": "fotmob"
+    },
+    "20262027-mw17-get-lev-169": {
+      "matchId": "20262027-mw17-get-lev-169",
+      "matchKey": "2026-12-20|getafe|levante",
+      "date": "2026-12-20",
+      "homeSlug": "getafe",
+      "awaySlug": "levante",
+      "whoscoredId": null,
+      "fotmobId": "5868176",
+      "source": "fotmob"
+    },
+    "20262027-mw17-ala-elc-170": {
+      "matchId": "20262027-mw17-ala-elc-170",
+      "matchKey": "2026-12-20|alaves|elche",
+      "date": "2026-12-20",
+      "homeSlug": "alaves",
+      "awaySlug": "elche",
+      "whoscoredId": null,
+      "fotmobId": "5868171",
+      "source": "fotmob"
+    },
+    "20262027-mw17-dep-rma-171": {
+      "matchId": "20262027-mw17-dep-rma-171",
+      "matchKey": "2026-12-20|deportivo-la-coruna|real-madrid",
+      "date": "2026-12-20",
+      "homeSlug": "deportivo-la-coruna",
+      "awaySlug": "real-madrid",
+      "whoscoredId": null,
+      "fotmobId": "5868174",
+      "source": "fotmob"
+    },
+    "20262027-mw17-ath-bet-172": {
+      "matchId": "20262027-mw17-ath-bet-172",
+      "matchKey": "2026-12-21|athletic-club|real-betis",
+      "date": "2026-12-21",
+      "homeSlug": "athletic-club",
+      "awaySlug": "real-betis",
+      "whoscoredId": null,
+      "fotmobId": "5868172",
+      "source": "fotmob"
     }
   }
 }

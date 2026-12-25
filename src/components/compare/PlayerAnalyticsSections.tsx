@@ -309,7 +309,7 @@ export function PlayerAnalyticsSections({
       {/* Where the Matchup is Won (Automated Scouting Summary) */}
       <section className="card-surface p-5">
         <div className="mb-3 flex items-center gap-2">
-          <Sparkles size={16} className="text-[var(--brand)]" />
+          <Sparkles size={16} className="text-[var(--brand-text)]" />
           <h2 className="font-display text-xl font-bold text-[var(--text)]">
             {lang === "th"
               ? "จุดชี้ขาดของคู่นี้ (Where the Matchup is Won)"
@@ -389,7 +389,7 @@ export function PlayerAnalyticsSections({
               borderTop: "3px solid var(--success)",
             }}
           >
-            <div className="text-xs font-bold text-[var(--success)]">
+            <div className="text-xs font-bold text-[var(--success-text)]">
               {lang === "th" ? "บทสรุปแมวมอง (Scouting Verdict)" : "Scouting Verdict"}
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -527,7 +527,7 @@ export function PlayerAnalyticsSections({
                     style={
                       scatterView === v.id
                         ? {
-                            backgroundColor: "var(--brand)",
+                            backgroundColor: "var(--brand-fill)",
                             borderColor: "var(--brand)",
                             color: "#ffffff",
                           }
@@ -671,7 +671,7 @@ export function PlayerAnalyticsSections({
                 style={
                   tugCategory === cat.id
                     ? {
-                        backgroundColor: "var(--brand)",
+                        backgroundColor: "var(--brand-fill)",
                         borderColor: "var(--brand)",
                         color: "#ffffff",
                       }
@@ -862,7 +862,7 @@ export function PlayerAnalyticsSections({
                     {profile.player.clubLogo && (
                       <img
                         src={profile.player.clubLogo}
-                        alt={profile.player.clubName}
+                        alt=""
                         className="h-5 w-5 shrink-0 object-contain"
                       />
                     )}
@@ -879,7 +879,7 @@ export function PlayerAnalyticsSections({
                   <button
                     type="button"
                     onClick={() => onCompareTwin(profile.player.id)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)] cursor-pointer"
                     style={{
                       backgroundColor: "var(--surface)",
                       borderColor: "var(--border)",

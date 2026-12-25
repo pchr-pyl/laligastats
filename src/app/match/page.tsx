@@ -27,7 +27,7 @@ function MatchPageContent() {
           <Link
             href="/"
             className="mt-2 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white"
-            style={{ backgroundColor: "var(--brand)" }}
+            style={{ backgroundColor: "var(--brand-fill)" }}
           >
             <ArrowLeft size={14} />
             <span>{t(lang, "match.backHome")}</span>
@@ -39,6 +39,9 @@ function MatchPageContent() {
 
   return (
     <div className="py-2">
+      <h1 className="sr-only">
+        {lang === "th" ? "รายงานการแข่งขันลาลีกา" : "La Liga Match Report"}
+      </h1>
       <MatchDetailModal
         matchId={matchId.trim()}
         standalone
@@ -52,8 +55,8 @@ export default function MatchStandalonePage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-[1060px] py-8">
-          <div className="card-surface h-96 animate-pulse" />
+        <div className="mx-auto max-w-[1060px] py-8" aria-busy="true">
+          <div className="card-surface h-[680px] animate-pulse" />
         </div>
       }
     >

@@ -1,11 +1,13 @@
 "use client";
 
+import { t } from "@/lib/i18n";
 import React, { useMemo } from "react";
 import { Calendar, Clock, Sparkles } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import {
   formatBkkDate,
   formatBkkTime,
+  formatDecimal,
   formatInt,
   resolveKickoffDate,
 } from "@/lib/format";
@@ -122,7 +124,7 @@ function MatchRowCard({
         {homeLogo && (
           <img
             src={homeLogo}
-            alt={homeName}
+            alt=""
             width={20}
             height={20}
             className="h-5 w-5 shrink-0 object-contain"
@@ -154,13 +156,13 @@ function MatchRowCard({
             {bkkTimeLabel || "TBD"}
           </span>
         )}
-        <div className="mt-0.5 flex items-center gap-1 text-[10px] text-[var(--text-muted)] whitespace-nowrap">
+        <div className="mt-0.5 flex items-center gap-1 text-[11px] text-[var(--text-muted)] whitespace-nowrap">
           {showMwBadge && (
             <span
-              className="rounded px-1 py-px text-[9px] font-bold"
+              className="rounded px-1 py-px text-[10px] font-bold"
               style={{
                 backgroundColor: "var(--brand-soft)",
-                color: "var(--brand)",
+                color: "var(--brand-text)",
               }}
             >
               MW{match.matchweek}
@@ -173,7 +175,7 @@ function MatchRowCard({
           {match.hasTactical && (
             <span
               title={lang === "th" ? "มีข้อมูลแท็กติก" : "Tactical data available"}
-              className="inline-flex items-center text-[var(--brand)]"
+              className="inline-flex items-center text-[var(--brand-text)]"
             >
               <Sparkles size={10} />
             </span>
@@ -181,12 +183,18 @@ function MatchRowCard({
         </div>
       </div>
 
+      {isPlayed && match.fotmobXg && (
+        <span className="col-span-3 row-start-2 text-center text-[11px] tabular-nums text-[var(--text-secondary)]">
+          {t(lang, "match.fotmobXg")} {formatDecimal(match.fotmobXg.home)} – {formatDecimal(match.fotmobXg.away)}
+        </span>
+      )}
+
       {/* Away Side */}
       <div className="flex min-w-0 items-center justify-start gap-1.5 sm:gap-2">
         {awayLogo && (
           <img
             src={awayLogo}
-            alt={awayName}
+            alt=""
             width={20}
             height={20}
             className="h-5 w-5 shrink-0 object-contain"
@@ -322,7 +330,7 @@ export function RoundMatches({
           className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
           style={{
             backgroundColor: "var(--brand-soft)",
-            color: "var(--brand)",
+            color: "var(--brand-text)",
           }}
         >
           {formatInt(totalGoals)} {lang === "th" ? "ประตู" : "goals"}

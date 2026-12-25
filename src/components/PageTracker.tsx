@@ -30,6 +30,20 @@ export function PageTracker() {
 
   useEffect(() => {
     if (!pathname || lastTrackedRef.current === pathname) return;
+    if (typeof window === "undefined") return;
+
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1" || host === "::1") {
+      return;
+    }
+    if (
+      typeof navigator !== "undefined" &&
+      (navigator.doNotTrack === "1" ||
+        (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true)
+    ) {
+      return;
+    }
+
     lastTrackedRef.current = pathname;
 
     const payload = JSON.stringify({

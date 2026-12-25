@@ -197,7 +197,7 @@ export function PlayerRadarChart({
               className="rounded-md px-2 py-1 cursor-pointer"
               style={
                 peerScope === "samePos"
-                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                   : { color: "var(--text-muted)" }
               }
             >
@@ -209,7 +209,7 @@ export function PlayerRadarChart({
               className="rounded-md px-2 py-1 cursor-pointer"
               style={
                 peerScope === "allOutfield"
-                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                   : { color: "var(--text-muted)" }
               }
             >
@@ -231,7 +231,7 @@ export function PlayerRadarChart({
               className="rounded-md px-2 py-1 cursor-pointer"
               style={
                 chartMode === "overlay"
-                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                   : { color: "var(--text-muted)" }
               }
             >
@@ -243,7 +243,7 @@ export function PlayerRadarChart({
               className="rounded-md px-2 py-1 cursor-pointer"
               style={
                 chartMode === "pizza"
-                  ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                  ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                   : { color: "var(--text-muted)" }
               }
             >
@@ -378,7 +378,7 @@ export function PlayerRadarChart({
                 style={
                   active
                     ? {
-                        backgroundColor: "var(--brand)",
+                        backgroundColor: "var(--brand-fill)",
                         borderColor: "var(--brand)",
                         color: "#ffffff",
                       }

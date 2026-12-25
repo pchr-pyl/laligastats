@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { Download, Maximize2, Minimize2, Shrink, X } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { t } from "@/lib/i18n";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
 
 export interface ChartFrameProps {
   title: string;
@@ -14,6 +15,7 @@ export interface ChartFrameProps {
   minHeight?: number;
   fitHeight?: number;
   className?: string;
+  headingLevel?: "h2" | "h3";
 }
 
 function slugifyFilename(name: string): string {
@@ -34,34 +36,39 @@ export function ChartFrame({
   minHeight = 320,
   fitHeight = 260,
   className = "",
+  headingLevel = "h2",
 }: ChartFrameProps) {
   const lang = useAppStore((s) => s.lang);
   const [fitMode, setFitMode] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const inlineBodyRef = useRef<HTMLDivElement>(null);
   const modalBodyRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!fullscreen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFullscreen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [fullscreen]);
+  const closeFullscreen = useCallback(() => setFullscreen(false), []);
+  const dialogRef = useDialogA11y<HTMLDivElement>({
+    open: fullscreen,
+    onClose: closeFullscreen,
+  });
 
   const handleExportPng = useCallback(async () => {
     const container = fullscreen ? modalBodyRef.current : inlineBodyRef.current;
     if (!container || exporting) return;
 
     setExporting(true);
+    setExportError(null);
     try {
+      if (typeof document !== "undefined" && document.fonts?.ready) {
+        await document.fonts.ready;
+      }
       const styles = getComputedStyle(document.documentElement);
       const bgColor = styles.getPropertyValue("--surface").trim() || "#ffffff";
       const textColor = styles.getPropertyValue("--text").trim() || "#18181b";
-      const mutedColor = styles.getPropertyValue("--text-muted").trim() || "#71717a";
+      const mutedColor = styles.getPropertyValue("--text-muted").trim() || "#5c5c66";
+      const displayFont = styles.getPropertyValue("--font-display").trim() || "Trirong";
+      const bodyFont = styles.getPropertyValue("--font-body").trim() || "IBM Plex Sans Thai Looped";
 
       const existingCanvas = container.querySelector("canvas");
       const svg =
@@ -127,12 +134,12 @@ export function ChartFrame({
 
           // Title & Subtitle
           ctx.fillStyle = textColor;
-          ctx.font = '700 18px Georgia, "Times New Roman", serif';
+          ctx.font = `700 18px ${displayFont}, Georgia, "Times New Roman", serif`;
           ctx.fillText(title, padding, padding + 18);
 
           if (subtitle) {
             ctx.fillStyle = mutedColor;
-            ctx.font = "400 12px system-ui, sans-serif";
+            ctx.font = `400 12px ${bodyFont}, system-ui, sans-serif`;
             ctx.fillText(subtitle, padding, padding + 36);
           }
 
@@ -140,7 +147,7 @@ export function ChartFrame({
 
           // Watermark
           ctx.fillStyle = mutedColor;
-          ctx.font = "500 11px system-ui, sans-serif";
+          ctx.font = `500 11px ${bodyFont}, system-ui, sans-serif`;
           ctx.fillText("La Liga Stats • laligastats.pages.dev", padding, totalH - 12);
 
           const link = document.createElement("a");
@@ -156,10 +163,16 @@ export function ChartFrame({
         link.href = existingCanvas.toDataURL("image/png");
         link.click();
       }
+    } catch {
+      setExportError(
+        lang === "th"
+          ? "ไม่สามารถส่งออกภาพ PNG ได้ในขณะนี้ กรุณาลองอีกครั้ง"
+          : "Could not export PNG chart. Please try again."
+      );
     } finally {
       setExporting(false);
     }
-  }, [exportName, exporting, fullscreen, subtitle, title]);
+  }, [exportName, exporting, fullscreen, lang, subtitle, title]);
 
   const toolbarButtons = (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -167,6 +180,7 @@ export function ChartFrame({
       {!fullscreen && (
         <button
           type="button"
+          aria-pressed={fitMode}
           onClick={() => setFitMode((v) => !v)}
           title={t(lang, "common.fit")}
           className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
@@ -175,7 +189,7 @@ export function ChartFrame({
               ? {
                   backgroundColor: "var(--brand-soft)",
                   borderColor: "var(--brand)",
-                  color: "var(--brand)",
+                  color: "var(--brand-text)",
                 }
               : {
                   backgroundColor: "var(--bg-secondary)",
@@ -222,20 +236,32 @@ export function ChartFrame({
     </div>
   );
 
+  const HeadingTag = headingLevel;
+
   return (
     <>
       <section className={`card-surface flex flex-col p-4 sm:p-5 ${className}`}>
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="font-display text-lg font-bold leading-snug text-[var(--text)]">
+            <HeadingTag className="font-display text-lg font-bold leading-snug text-[var(--text)]">
               {title}
-            </h3>
+            </HeadingTag>
             {subtitle && (
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">{subtitle}</p>
             )}
           </div>
           {toolbarButtons}
         </div>
+
+        {exportError && (
+          <div
+            role="alert"
+            className="mb-3 rounded-lg px-3 py-2 text-xs font-medium"
+            style={{ backgroundColor: "var(--danger-soft)", color: "var(--danger)" }}
+          >
+            {exportError}
+          </div>
+        )}
 
         <div
           ref={inlineBodyRef}
@@ -251,6 +277,7 @@ export function ChartFrame({
 
       {fullscreen && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -260,7 +287,7 @@ export function ChartFrame({
           }}
         >
           <div
-            className="flex h-[88vh] w-full max-w-[1320px] flex-col rounded-2xl border p-5 sm:p-6"
+            className="flex h-[88dvh] w-full max-w-[1320px] flex-col rounded-2xl border p-5 sm:p-6"
             style={{
               backgroundColor: "var(--surface)",
               borderColor: "var(--border)",
@@ -269,9 +296,9 @@ export function ChartFrame({
           >
             <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b pb-3">
               <div>
-                <h3 className="font-display text-xl font-bold text-[var(--text)]">
+                <h2 className="font-display text-xl font-bold text-[var(--text)]">
                   {title}
-                </h3>
+                </h2>
                 {subtitle && (
                   <p className="mt-0.5 text-xs text-[var(--text-muted)]">{subtitle}</p>
                 )}
@@ -288,6 +315,16 @@ export function ChartFrame({
                 </button>
               </div>
             </div>
+
+            {exportError && (
+              <div
+                role="alert"
+                className="mb-3 rounded-lg px-3 py-2 text-xs font-medium"
+                style={{ backgroundColor: "var(--danger-soft)", color: "var(--danger)" }}
+              >
+                {exportError}
+              </div>
+            )}
 
             <div
               ref={modalBodyRef}

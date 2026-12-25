@@ -695,7 +695,7 @@ export const useTacticalStore = create<TacticalState>()(
       orientation: "horizontal",
       surface: "emerald",
       zoneGrid: "off",
-      sidebarOpen: true,
+      sidebarOpen: false,
 
       homeTeam: initialTeams.homeTeam,
       awayTeam: initialTeams.awayTeam,

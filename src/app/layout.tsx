@@ -1,10 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai_Looped, Sarabun, Trirong } from "next/font/google";
 import "./globals.css";
 import { ThemeSync } from "@/components/ThemeSync";
 import { PageTracker } from "@/components/PageTracker";
-import { Navbar } from "@/components/Navbar";
+import { Navbar, SisterLeagueFooterLink } from "@/components/Navbar";
 import { FeedbackModal } from "@/components/FeedbackModal";
+import {
+  BASE_OG,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  buildWebsiteJsonLd,
+} from "@/lib/seo";
 
 const trirong = Trirong({
   subsets: ["latin", "thai"],
@@ -27,18 +36,24 @@ const sarabun = Sarabun({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0a0b" },
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://laligastats.pages.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "La Liga Stats — Spanish La Liga Club Analytics",
+    default: DEFAULT_TITLE,
     template: "%s | La Liga Stats",
   },
-  description:
-    "Editorial bilingual (EN/TH) analytics platform for Spanish La Liga clubs: 13-season matchweek time-travel standings, expected goals (xG), tactical match reports, club dossiers, European campaigns, player & club comparisons, and tactical board studio.",
-  applicationName: "La Liga Stats",
-  alternates: {
-    canonical: "/",
-  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -61,20 +76,17 @@ export const metadata: Metadata = {
     "Tactical Board",
   ],
   openGraph: {
-    url: "https://laligastats.pages.dev",
-    title: "La Liga Stats — Spanish La Liga Club Analytics",
+    ...BASE_OG,
+    title: DEFAULT_TITLE,
     description:
       "13-season matchweek time-travel standings, xG analytics, tactical match reports, club dossiers, player comparisons, and interactive tactical studio for Spanish La Liga.",
-    type: "website",
-    siteName: "La Liga Stats",
-    locale: "en_US",
-    alternateLocale: ["th_TH"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "La Liga Stats — Spanish La Liga Club Analytics",
+    title: DEFAULT_TITLE,
     description:
       "Bilingual (EN/TH) Spanish La Liga club analytics, time-travel standings, tactical match reports, and interactive tactical board.",
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -100,6 +112,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const websiteJsonLd = JSON.stringify(buildWebsiteJsonLd());
+
   return (
     <html
       lang="en"
@@ -108,26 +122,45 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: websiteJsonLd }}
+        />
       </head>
-      <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] antialiased">
+      <body className="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--text)] antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeSync />
         <PageTracker />
         <Navbar />
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6"
+        >
           {children}
         </main>
         <footer
+          role="contentinfo"
           className="mt-12 border-t py-6 text-center text-xs text-[var(--text-muted)]"
           style={{
             backgroundColor: "var(--surface)",
             borderColor: "var(--border)",
+            paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))",
           }}
         >
-          <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 pr-16 sm:flex-row sm:px-6 sm:pr-20">
             <span className="font-display font-semibold text-[var(--text-secondary)]">
               La Liga Stats — Spanish La Liga Club Analytics
             </span>
-            <span>Static Export • Cloudflare Pages &amp; D1 • EN / ไทย</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <SisterLeagueFooterLink />
+              <span aria-hidden="true" className="hidden sm:inline">
+                •
+              </span>
+              <span>EN / ไทย • Spanish Football Analytics Archive</span>
+            </div>
           </div>
         </footer>
         <FeedbackModal />

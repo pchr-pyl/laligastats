@@ -416,10 +416,10 @@ export function MiscClient() {
                     <td className="px-3 py-2.5 font-semibold text-[var(--text)]">
                       {lang === "th" && m.opponentNameTh ? m.opponentNameTh : m.opponentName}
                     </td>
-                    <td className="px-2 py-2.5 text-right text-[var(--warning)]">
+                    <td className="px-2 py-2.5 text-right text-[var(--warning-text)]">
                       {formatInt(m.crdY ?? m.yellowCards)}
                     </td>
-                    <td className="px-2 py-2.5 text-right text-[var(--danger)]">
+                    <td className="px-2 py-2.5 text-right text-[var(--danger-text)]">
                       {formatInt(m.crdR ?? m.redCards)}
                     </td>
                     <td className="px-2 py-2.5 text-right">

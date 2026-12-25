@@ -78,7 +78,7 @@ function SplitCard({
       style={{ borderTopWidth: "3px", borderTopColor: accent }}
     >
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-display text-lg font-bold text-[var(--text)]">{title}</h3>
+        <h2 className="font-display text-lg font-bold text-[var(--text)]">{title}</h2>
         <span className="font-display text-xl font-bold tabular-nums text-[var(--text)]">
           {formatDecimal(split.ppg)}{" "}
           <span className="text-xs font-normal text-[var(--text-muted)]">PPG</span>
@@ -86,9 +86,9 @@ function SplitCard({
       </div>
 
       <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
-        <div style={{ width: `${winW}%`, backgroundColor: "var(--success)" }} />
-        <div style={{ width: `${drawW}%`, backgroundColor: "var(--warning)" }} />
-        <div style={{ width: `${lossW}%`, backgroundColor: "var(--danger)" }} />
+        <div style={{ width: `${winW}%`, backgroundColor: "var(--success-fill)" }} />
+        <div style={{ width: `${drawW}%`, backgroundColor: "var(--warning-fill)" }} />
+        <div style={{ width: `${lossW}%`, backgroundColor: "var(--danger-fill)" }} />
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-3 text-xs tabular-nums sm:grid-cols-6">
@@ -294,7 +294,7 @@ export function SeasonClient() {
             {seasonRow?.rank !== null && seasonRow?.rank !== undefined && (
               <span
                 className="rounded-full px-3 py-1 font-bold tabular-nums"
-                style={{ backgroundColor: "var(--brand-soft)", color: "var(--brand)" }}
+                style={{ backgroundColor: "var(--brand-soft)", color: "var(--brand-text)" }}
               >
                 {tr(lang, `Finish #${seasonRow.rank}`, `อันดับ #${seasonRow.rank}`)}
               </span>

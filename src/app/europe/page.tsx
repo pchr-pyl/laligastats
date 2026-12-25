@@ -74,6 +74,12 @@ export default function EuropePage() {
 
   const coverageFrom = manifest?.coverageFrom || data?.coverageFrom || "2014-2015";
   const latestSeason = data?.season || manifest?.latestSeason || "2026-2027";
+  const shortSeason = (s: string) => {
+    const p = s.split("-");
+    return p.length === 2 && p[0].length === 4 && p[1].length === 4 ? `${p[0]}/${p[1].slice(2)}` : s;
+  };
+  const coverageStartLabel = shortSeason(coverageFrom);
+  const latestShortLabel = shortSeason(latestSeason).slice(2);
 
   // 4 Hero KPIs
   const heroKpis = useMemo(() => {
@@ -124,34 +130,36 @@ export default function EuropePage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
       {/* Hero Banner */}
       <section className="card-surface mb-6 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                lang === "en" ? "uppercase tracking-wider" : ""
+              }`}
               style={{
                 backgroundColor: "var(--info-soft)",
-                color: "var(--info)",
+                color: "var(--info-text)",
               }}
             >
               <Globe size={13} />
               <span>
                 {lang === "th"
-                  ? `ฟุตบอลยุโรป · ${coverageFrom}–${latestSeason}`
-                  : `UEFA Tracker · ${coverageFrom}–${latestSeason}`}
+                  ? `ฟุตบอลยุโรป · ${coverageStartLabel}–${latestShortLabel}`
+                  : `UEFA Tracker · ${coverageStartLabel}–${latestShortLabel}`}
               </span>
             </div>
             <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
               {lang === "th"
-                ? "สโมสรสเปนในเวทียุโรป (Spanish Clubs in Europe)"
+                ? "สโมสรสเปนในเวทียุโรป"
                 : "Spanish Clubs in Europe"}
             </h1>
             <p className="mt-1 max-w-3xl text-sm text-[var(--text-secondary)]">
               {lang === "th"
-                ? "ติดตามผลงานตัวแทนลาลีกาใน UEFA Champions League, Europa League, Conference League และ Super Cup ตั้งแต่ฤดูกาล 2014/15"
-                : "Track La Liga clubs across the UEFA Champions League, Europa League, Conference League & Super Cup."}
+                ? `ติดตามผลงานตัวแทนลาลีกาใน UEFA Champions League, Europa League, Conference League และ Super Cup ตั้งแต่ฤดูกาล ${coverageStartLabel}`
+                : `Track La Liga clubs across the UEFA Champions League, Europa League, Conference League & Super Cup since ${coverageStartLabel}.`}
             </p>
           </div>
 
@@ -278,6 +286,6 @@ export default function EuropePage() {
           />
         </div>
       )}
-    </main>
+    </div>
   );
 }

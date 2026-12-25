@@ -30,8 +30,10 @@ import {
   formatDecimal,
   formatInt,
   formatPercent,
+  isSafeExternalUrl,
 } from "@/lib/format";
 import { useAppStore } from "@/store/useAppStore";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
 import type {
   MatchDetailData,
   MatchLineupPlayer,
@@ -344,11 +346,11 @@ function TacticalSourcePill({
             ? "ข้อมูลจากผู้ให้บริการภายนอก"
             : "Live external tracking feed"
       }
-      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
       style={{
-        backgroundColor: isModel ? "var(--bg-secondary)" : "var(--info-soft)",
+        backgroundColor: "var(--bg-secondary)",
         borderColor: "var(--border)",
-        color: isModel ? "var(--text-muted)" : "var(--info)",
+        color: "var(--text-secondary)",
       }}
     >
       <span
@@ -684,10 +686,25 @@ export function MatchDetailModal({
     };
   }, [matchId]);
 
+  const dialogRef = useDialogA11y<HTMLDivElement>({
+    open: Boolean(matchId),
+    onClose,
+  });
+
   useEffect(() => {
     if (!matchId) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        target?.isContentEditable ||
+        target?.getAttribute("role") === "tab"
+      ) {
+        return;
+      }
       if (e.key === "ArrowLeft" && prevMatchId && onSelectMatch) {
         onSelectMatch(prevMatchId);
       }
@@ -697,7 +714,7 @@ export function MatchDetailModal({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [matchId, onClose, prevMatchId, nextMatchId, onSelectMatch]);
+  }, [matchId, prevMatchId, nextMatchId, onSelectMatch]);
 
   if (!matchId) return null;
 
@@ -799,6 +816,7 @@ export function MatchDetailModal({
     ? [
         { url: data.sources.uefaMatchCentre, label: lang === "th" ? "รายงานแมตช์ UEFA" : "UEFA match report" },
         { url: data.sources.attendanceContext, label: t(lang, "match.rcCeltaReport") },
+        { url: data.sources.opta, label: t(lang, "match.optaCrosses") },
         { url: data.sources.fotmob, label: lang === "th" ? "สถิติ FotMob" : "FotMob statistics" },
         { url: data.sources.fbref, label: lang === "th" ? "รายงานแมตช์ FBref" : "FBref match report" },
       ]
@@ -848,7 +866,7 @@ export function MatchDetailModal({
   const modalCard = (
       <div
         className={`flex w-full max-w-[1060px] flex-col overflow-hidden rounded-2xl border ${
-          standalone ? "mx-auto" : "max-h-[92vh]"
+          standalone ? "mx-auto" : "max-h-[92dvh]"
         }`}
         style={{
           backgroundColor: "var(--surface)",
@@ -1007,7 +1025,7 @@ export function MatchDetailModal({
                   )}
                   {(data.home.xg !== null && data.home.xg !== undefined) ||
                   (data.away.xg !== null && data.away.xg !== undefined) ? (
-                    <div className="mt-1 text-[11px] tabular-nums text-white/70">
+                    <div className="mt-1 text-[11px] tabular-nums text-white/85">
                       xG {formatDecimal(data.home.xg)} – {formatDecimal(data.away.xg)}
                     </div>
                   ) : null}
@@ -1017,7 +1035,7 @@ export function MatchDetailModal({
               </div>
 
               {/* Venue / Attendance / Referee strip */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-white/70">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-white/85">
                 {data.venue && (
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={12} /> {data.venue}
@@ -1043,26 +1061,33 @@ export function MatchDetailModal({
           )}
         </div>
 
-        {/* 7 Tabs Navigation */}
+        {/* 7 Tabs Navigation with right-edge scroll fade cue */}
         {data && (
           <div
-            className="flex items-center gap-1 overflow-x-auto border-b px-4 py-2 sm:px-6"
+            className="relative border-b"
             style={{
               backgroundColor: "var(--bg-secondary)",
               borderColor: "var(--border)",
             }}
+          >
+            <div
+              role="tablist"
+              aria-label={lang === "th" ? "แท็บข้อมูลแมตช์" : "Match detail tabs"}
+              className="flex items-center gap-1 overflow-x-auto px-4 py-2 pr-10 sm:px-6 sm:pr-6"
           >
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  role="tab"
+                  aria-selected={active}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer"
                   style={
                     active
-                      ? { backgroundColor: "var(--brand)", color: "#ffffff" }
+                      ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
                       : { color: "var(--text-secondary)" }
                   }
                 >
@@ -1071,6 +1096,14 @@ export function MatchDetailModal({
                 </button>
               );
             })}
+          </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:hidden"
+              style={{
+                background: "linear-gradient(to left, var(--bg-secondary) 20%, transparent)",
+              }}
+            />
           </div>
         )}
 
@@ -1108,7 +1141,7 @@ export function MatchDetailModal({
                             className="rounded-full px-2.5 py-1 transition-colors cursor-pointer"
                             style={
                               eventFilter === id
-                                ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                                ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                                 : { color: "var(--text-muted)" }
                             }
                           >
@@ -1527,7 +1560,7 @@ export function MatchDetailModal({
                                     {p.yellowCard && <span>🟨</span>}
                                     {p.redCard && <span>🟥</span>}
                                     {p.subbedOutMin && (
-                                      <span className="text-[var(--danger)]">↓{p.subbedOutMin}&apos;</span>
+                                      <span className="text-[var(--danger-text)]">↓{p.subbedOutMin}&apos;</span>
                                     )}
                                     {typeof p.rating === "number" && (
                                       <span
@@ -1714,14 +1747,16 @@ export function MatchDetailModal({
                           <h3 className="font-display font-bold text-[var(--text)]">
                             {t(lang, "match.passNetwork")}
                           </h3>
-                          <a
-                            className="text-xs font-semibold text-[var(--info)] underline underline-offset-2"
-                            href={tactical.passNetwork.sourceUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {t(lang, tactical.passNetwork.source === "opta" ? "match.passingOptaSource" : "match.passingUefaSource")}
-                          </a>
+                          {isSafeExternalUrl(tactical.passNetwork.sourceUrl) && (
+                            <a
+                              className="text-xs font-semibold text-[var(--info-text)] underline underline-offset-2"
+                              href={tactical.passNetwork.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {t(lang, tactical.passNetwork.source === "opta" ? "match.passingOptaSource" : "match.passingUefaSource")}
+                            </a>
+                          )}
                         </div>
                         <p className="text-xs text-[var(--text-muted)]">
                           {t(lang, "match.passingDistributionHelp")}
@@ -1762,7 +1797,7 @@ export function MatchDetailModal({
                                 className="rounded-full px-3 py-1 transition-colors cursor-pointer"
                                 style={
                                   tacticalOverlay === mode
-                                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
+                                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
                                     : { color: "var(--text-muted)" }
                                 }
                               >
@@ -2569,13 +2604,13 @@ export function MatchDetailModal({
             }}
           >
             <div className="flex flex-wrap gap-x-3 gap-y-1">
-              {sourceLinks.map(({ url, label }) => url && (
+              {sourceLinks.map(({ url, label }) => isSafeExternalUrl(url) && (
                 <a
                   key={url}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--brand)] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--brand-text)] hover:underline"
                 >
                   <span>{label}</span>
                   <ExternalLink size={13} />
@@ -2585,7 +2620,7 @@ export function MatchDetailModal({
             {standalone ? (
               <Link
                 href="/"
-                className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
                 style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
               >
                 {t(lang, "match.backHome")}
@@ -2594,7 +2629,7 @@ export function MatchDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
+                className="rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand-text)] cursor-pointer"
                 style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
               >
                 {lang === "th" ? "ปิดหน้าต่าง" : "Close"}
@@ -2611,6 +2646,7 @@ export function MatchDetailModal({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={lang === "th" ? "รายละเอียดแมตช์" : "Match Details"}

@@ -3,6 +3,7 @@
 import React from "react";
 import { FilePlus2, FolderOpen, Save, Trash2, X } from "lucide-react";
 import { formatDateShort } from "@/lib/format";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
 import type { Lang } from "@/store/useAppStore";
 import { useTacticalStore } from "@/store/useTacticalStore";
 
@@ -20,11 +21,16 @@ export function ProjectsModal({ open, lang, onClose }: ProjectsModalProps) {
   const loadProject = useTacticalStore((s) => s.loadProject);
   const createNewProject = useTacticalStore((s) => s.createNewProject);
   const deleteProject = useTacticalStore((s) => s.deleteProject);
+  const dialogRef = useDialogA11y<HTMLDivElement>({ open, onClose });
 
   if (!open) return null;
 
   return (
     <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projects-modal-title"
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -47,14 +53,14 @@ export function ProjectsModal({ open, lang, onClose }: ProjectsModalProps) {
         >
           <div className="flex items-center gap-2">
             <FolderOpen size={17} style={{ color: "var(--tb-accent)" }} />
-            <h2 className="font-display text-base font-bold">
+            <h2 id="projects-modal-title" className="font-display text-base font-bold">
               {lang === "th" ? "โปรเจกต์แท็กติกที่บันทึกไว้" : "Saved Tactical Projects"}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={lang === "th" ? "ปิดหน้าต่าง" : "Close modal"}
             className="rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--tb-hover)] cursor-pointer"
           >
             <X size={16} />
@@ -72,7 +78,7 @@ export function ProjectsModal({ open, lang, onClose }: ProjectsModalProps) {
               type="button"
               onClick={() => saveCurrentProject()}
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
-              style={{ backgroundColor: "var(--tb-accent)" }}
+              style={{ backgroundColor: "var(--brand-fill)" }}
             >
               <Save size={13} />
               <span>{lang === "th" ? "บันทึกโปรเจกต์นี้" : "Save Current"}</span>
@@ -154,8 +160,8 @@ export function ProjectsModal({ open, lang, onClose }: ProjectsModalProps) {
                     <button
                       type="button"
                       onClick={() => deleteProject(proj.id)}
-                      aria-label="Delete project"
-                      className="rounded-lg border p-1.5 text-[var(--text-muted)] hover:border-[var(--danger)] hover:text-[var(--danger)] cursor-pointer"
+                      aria-label={lang === "th" ? "ลบโปรเจกต์" : "Delete project"}
+                      className="rounded-lg border p-1.5 text-[var(--text-muted)] hover:border-[var(--danger)] hover:text-[var(--danger-text)] cursor-pointer"
                       style={{
                         backgroundColor: "var(--tb-input)",
                         borderColor: "var(--tb-border)",

@@ -128,6 +128,13 @@ export default function TacticalBoardPage() {
 
   const activeScene = scenes[activeSceneIndex] ?? scenes[0];
 
+  // Close inspector drawer by default on narrow viewports so the pitch is visible first
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      useTacticalStore.setState({ sidebarOpen: false });
+    }
+  }, []);
+
   // Track Fullscreen API state
   useEffect(() => {
     const onFsChange = () => {
@@ -369,14 +376,18 @@ export default function TacticalBoardPage() {
   return (
     <div
       ref={studioRef}
-      className="fixed inset-0 z-50 flex h-screen w-screen flex-col overflow-hidden"
+      className="fixed inset-0 z-50 flex h-dvh w-screen flex-col overflow-hidden"
       style={{
         backgroundColor: "var(--tb-canvas)",
         color: "var(--tb-text)",
       }}
     >
+      <h1 className="sr-only">
+        {lang === "th" ? "กระดานแท็กติกลาลีกา" : "La Liga Tactical Board Studio"}
+      </h1>
       {/* ==================== TOP STUDIO BAR ==================== */}
       <header
+        aria-label={lang === "th" ? "แถบเครื่องมือกระดานแท็กติก" : "Tactical studio toolbar"}
         className="flex h-12 shrink-0 items-center justify-between gap-2 border-b px-2.5 overflow-x-auto"
         style={{
           backgroundColor: "var(--tb-bar)",
@@ -406,7 +417,7 @@ export default function TacticalBoardPage() {
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
             aria-label="Project name"
-            className="h-8 w-44 sm:w-52 rounded-lg border px-2.5 text-xs font-bold outline-none focus:border-[var(--tb-accent)]"
+            className="h-8 w-28 sm:w-44 md:w-52 rounded-lg border px-2.5 text-xs font-bold focus:border-[var(--brand-fill)]"
             style={{
               backgroundColor: "var(--tb-input)",
               borderColor: "var(--tb-border)",
@@ -453,23 +464,31 @@ export default function TacticalBoardPage() {
           >
             {(
               [
-                { id: "full", en: "Full Pitch", th: "เต็มสนาม" },
-                { id: "left", en: "Left Half", th: "ครึ่งซ้าย" },
-                { id: "right", en: "Right Half", th: "ครึ่งขวา" },
-              ] as Array<{ id: PitchView; en: string; th: string }>
+                { id: "full", en: "Full Pitch", shortEn: "Full", th: "เต็มสนาม" },
+                { id: "left", en: "Left Half", shortEn: "Left", th: "ครึ่งซ้าย" },
+                { id: "right", en: "Right Half", shortEn: "Right", th: "ครึ่งขวา" },
+              ] as Array<{ id: PitchView; en: string; shortEn: string; th: string }>
             ).map((v) => (
               <button
                 key={v.id}
                 type="button"
+                aria-pressed={pitchView === v.id}
                 onClick={() => setPitchView(v.id)}
                 className="rounded-md px-2 py-1 transition-colors cursor-pointer whitespace-nowrap"
                 style={
                   pitchView === v.id
-                    ? { backgroundColor: "var(--tb-accent)", color: "#ffffff" }
-                    : { color: "var(--text-muted)" }
+                    ? { backgroundColor: "var(--brand-fill)", color: "#ffffff" }
+                    : { color: "var(--text-secondary)" }
                 }
               >
-                {lang === "th" ? v.th : v.en}
+                {lang === "th" ? (
+                  v.th
+                ) : (
+                  <>
+                    <span className="hidden sm:inline">{v.en}</span>
+                    <span className="sm:hidden">{v.shortEn}</span>
+                  </>
+                )}
               </button>
             ))}
           </div>
@@ -530,8 +549,8 @@ export default function TacticalBoardPage() {
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
             style={{
               backgroundColor: "var(--brand-soft)",
-              borderColor: "var(--tb-accent)",
-              color: "var(--tb-accent)",
+              borderColor: "var(--brand-fill)",
+              color: "var(--brand-text)",
             }}
             title={
               lang === "th"
@@ -622,7 +641,7 @@ export default function TacticalBoardPage() {
             onClick={handleExportPng}
             disabled={exporting}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-bold text-white transition-opacity disabled:opacity-50 cursor-pointer whitespace-nowrap"
-            style={{ backgroundColor: "var(--tb-accent)" }}
+            style={{ backgroundColor: "var(--brand-fill)" }}
           >
             <Download size={13} />
             <span>{exporting ? "..." : "PNG"}</span>
@@ -673,7 +692,7 @@ export default function TacticalBoardPage() {
         />
 
         {/* Center Interactive SVG Pitch */}
-        <main className="relative flex-1 min-w-0 min-h-0 overflow-hidden">
+        <div className="relative flex-1 min-w-0 min-h-0 overflow-hidden">
           <TacticalPitchSvg
             lang={lang}
             svgRef={svgRef}
@@ -706,10 +725,21 @@ export default function TacticalBoardPage() {
             onSelectDrawing={setSelectedDrawingId}
             onDeleteDrawing={deleteDrawing}
           />
-        </main>
+        </div>
 
-        {/* Right Collapsible Inspector Sidebar */}
-        {sidebarOpen && <TacticalInspector lang={lang} />}
+        {/* Right Collapsible Inspector Sidebar (slide-over drawer on mobile <1024px) */}
+        {sidebarOpen && (
+          <>
+            <div
+              aria-hidden="true"
+              onClick={toggleSidebar}
+              className="fixed inset-0 z-30 bg-black/45 lg:hidden"
+            />
+            <div className="fixed bottom-0 right-0 top-12 z-40 flex max-w-[92vw] shadow-2xl lg:relative lg:inset-auto lg:z-auto lg:shadow-none">
+              <TacticalInspector lang={lang} />
+            </div>
+          </>
+        )}
       </div>
 
       {/* ==================== BOTTOM SCENE TIMELINE ==================== */}

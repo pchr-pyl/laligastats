@@ -43,10 +43,11 @@ export const onRequestPost: PagesFunction = async (context) => {
 
     return jsonResponse({ ok: true, stored: true }, 200);
   } catch (err) {
+    console.error("POST /api/track error:", err);
     return jsonResponse(
       {
         ok: false,
-        error: err instanceof Error ? err.message : "Failed to store pageview",
+        error: "Failed to store pageview",
       },
       500
     );

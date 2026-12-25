@@ -36,6 +36,7 @@ from la_liga_config import (
 TACTICAL_FIELDS = (
     "passNetwork",
     "shots",
+    "xg",
     "xgFlow",
     "momentum",
     "defensiveActions",
@@ -211,6 +212,16 @@ def _extract_tactical_payload(raw_tact: dict[str, Any]) -> tuple[dict[str, Any] 
     return merged, source
 
 
+def sync_fotmob_xg(row, pair):
+    """Display-only team totals. Never feed these into season aggregates."""
+    if pair is None:
+        return row.pop("fotmobXg", None) is not None
+    if row.get("fotmobXg") == pair:
+        return False
+    row["fotmobXg"] = pair
+    return True
+
+
 def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
     tactical_dir = RAW_DIR / season / "tactical"
     match_dir = PUBLIC_DATA_DIR / "match"
@@ -275,6 +286,11 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
 
         if isinstance(match_data.get("provenance"), dict):
             match_data["provenance"]["tactical"] = source
+            if source == "fotmob" and isinstance(tactical.get("xg"), dict):
+                match_data["provenance"]["xg"] = "fotmob"
+                source_url = raw_tact.get("sourceUrl")
+                if source_url:
+                    match_data.setdefault("sources", {})["fotmob"] = source_url
 
         # Enrich match.stats with real bilingual tactical split bars when present
         stats = match_data.get("stats") if isinstance(match_data.get("stats"), list) else []
@@ -296,7 +312,15 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
                 _upsert_stat(stats, "ppda", h_def.get("ppda"), a_def.get("ppda"))
         match_data["stats"] = sanitize_numbers(stats)
 
-        # Populate top-level headline xG from real fetched xG flow if currently null
+        # Use the provider's aggregate xG for headlines; rounded shot xG can sum
+        # to a different hundredth than FotMob's own full-precision aggregate.
+        xg_total = tactical.get("xg")
+        if isinstance(xg_total, dict):
+            for side in ("home", "away"):
+                if xg_total.get(side) is not None:
+                    match_data[side]["xg"] = round2(float(xg_total[side]))
+
+        # Fall back to the last real xG-flow point when no provider aggregate exists.
         xg_flow = tactical.get("xgFlow")
         if isinstance(xg_flow, list) and xg_flow:
             last_pt = xg_flow[-1]
@@ -308,7 +332,7 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
         write_json(target, match_data)
         merged_count += 1
         source_counts[source] = source_counts.get(source, 0) + 1
-        if match_data.get("compGroup") == "europe":
+        if match_data.get("compGroup") in ("europe", "copa_del_rey"):
             for side in ("home", "away"):
                 slug = match_data[side]["slug"]
                 europe_tactical_by_club.setdefault(slug, set()).add(mid)
@@ -330,18 +354,43 @@ def merge_tactical(season: str = LATEST_SEASON) -> dict[str, Any]:
     league_path = PUBLIC_DATA_DIR / "league-mw" / f"{season}.json"
     if league_path.exists():
         league = json.loads(league_path.read_text(encoding="utf-8"))
-        tactical_ids = {
-            f["id"] for f in league.get("fixtures", [])
-            if f.get("hasDetail") and (report := match_dir / f"{f['id']}.json").exists()
-            and _is_real_source(
-                (json.loads(report.read_text(encoding="utf-8")).get("tactical") or {}).get("source")
-            )
-        }
+        tactical_ids = set()
+        totals = {}
+        clubs = set()
+        for f in league.get("fixtures", []):
+            mid = f["id"]
+            report = match_dir / f"{mid}.json"
+            clubs.update((f["homeSlug"], f["awaySlug"]))
+            if not f.get("hasDetail") or not report.exists():
+                continue
+            data = json.loads(report.read_text(encoding="utf-8"))
+            if _is_real_source((data.get("tactical") or {}).get("source")):
+                tactical_ids.add(mid)
+            if (f.get("status") == "played"
+                    and (data.get("provenance") or {}).get("xg") == "fotmob"
+                    and (data.get("sources") or {}).get("fotmob")):
+                pair = {side: data[side].get("xg") for side in ("home", "away")}
+                if all(type(v) in (float, int) and v >= 0 for v in pair.values()):
+                    totals[mid] = pair
+
+        for slug in clubs:
+            path = PUBLIC_DATA_DIR / "club" / f"{slug}.json"
+            if not path.exists():
+                continue
+            dossier = json.loads(path.read_text(encoding="utf-8"))
+            changed = False
+            for row in dossier["matches"]:
+                if row.get("season") == season and row.get("compGroup") == "laliga":
+                    changed |= sync_fotmob_xg(row, totals.get(row["id"]))
+            if changed:
+                write_json(path, dossier)
+
         fixture_views = [league.get("fixtures", [])]
         fixture_views.extend(week.get("matches", []) for week in league.get("matchweeks", {}).values())
         changed = False
         for fixtures in fixture_views:
             for fixture in fixtures:
+                changed |= sync_fotmob_xg(fixture, totals.get(fixture["id"]))
                 available = fixture.get("id") in tactical_ids
                 if fixture.get("hasTactical") != available:
                     fixture["hasTactical"] = available

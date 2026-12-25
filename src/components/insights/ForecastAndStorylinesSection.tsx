@@ -257,25 +257,25 @@ export function ForecastAndStorylinesSection({
             <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
               <span
                 className="rounded-full px-2 py-0.5"
-                style={{ backgroundColor: "var(--success-soft)", color: "var(--success)" }}
+                style={{ backgroundColor: "var(--success-soft)", color: "var(--success-text)" }}
               >
                 UCL (1–4)
               </span>
               <span
                 className="rounded-full px-2 py-0.5"
-                style={{ backgroundColor: "var(--info-soft)", color: "var(--info)" }}
+                style={{ backgroundColor: "var(--info-soft)", color: "var(--info-text)" }}
               >
                 UEL (5)
               </span>
               <span
                 className="rounded-full px-2 py-0.5"
-                style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning)" }}
+                style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning-text)" }}
               >
                 UECL (6)
               </span>
               <span
                 className="rounded-full px-2 py-0.5"
-                style={{ backgroundColor: "var(--danger-soft)", color: "var(--danger)" }}
+                style={{ backgroundColor: "var(--danger-soft)", color: "var(--danger-text)" }}
               >
                 {lang === "th" ? "ตกชั้น (18–20)" : "REL (18–20)"}
               </span>
@@ -310,10 +310,10 @@ export function ForecastAndStorylinesSection({
                     <td className="py-2 font-semibold text-[var(--text)]">
                       <Link
                         href={`/${row.slug}/`}
-                        className="inline-flex items-center gap-2 hover:text-[var(--brand)]"
+                        className="inline-flex items-center gap-2 hover:text-[var(--brand-text)]"
                       >
                         {row.logo && (
-                          <img src={row.logo} alt={row.name} className="h-4 w-4 object-contain" />
+                          <img src={row.logo} alt="" className="h-4 w-4 object-contain" />
                         )}
                         <span>{lang === "th" && row.nameTh ? row.nameTh : row.name}</span>
                       </Link>
@@ -322,28 +322,28 @@ export function ForecastAndStorylinesSection({
                       {row.zone === "ucl" ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                          style={{ backgroundColor: "var(--success-soft)", color: "var(--success)" }}
+                          style={{ backgroundColor: "var(--success-soft)", color: "var(--success-text)" }}
                         >
                           UCL
                         </span>
                       ) : row.zone === "uel" ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                          style={{ backgroundColor: "var(--info-soft)", color: "var(--info)" }}
+                          style={{ backgroundColor: "var(--info-soft)", color: "var(--info-text)" }}
                         >
                           UEL
                         </span>
                       ) : row.zone === "uecl" ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                          style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning)" }}
+                          style={{ backgroundColor: "var(--warning-soft)", color: "var(--warning-text)" }}
                         >
                           UECL
                         </span>
                       ) : row.zone === "relegation" ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                          style={{ backgroundColor: "var(--danger-soft)", color: "var(--danger)" }}
+                          style={{ backgroundColor: "var(--danger-soft)", color: "var(--danger-text)" }}
                         >
                           {lang === "th" ? "ตกชั้น" : "REL"}
                         </span>
@@ -358,13 +358,13 @@ export function ForecastAndStorylinesSection({
                     <td className="py-2 text-right font-display text-sm font-bold tabular-nums text-[var(--text)]">
                       {formatDecimal(row.projectedPts)}
                     </td>
-                    <td className="py-2 text-right tabular-nums font-semibold text-[var(--brand)]">
+                    <td className="py-2 text-right tabular-nums font-semibold text-[var(--brand-text)]">
                       {formatPercent(row.titlePct)}
                     </td>
-                    <td className="py-2 text-right tabular-nums text-[var(--success)]">
+                    <td className="py-2 text-right tabular-nums text-[var(--success-text)]">
                       {formatPercent(row.uclPct)}
                     </td>
-                    <td className="py-2 text-right tabular-nums text-[var(--danger)]">
+                    <td className="py-2 text-right tabular-nums text-[var(--danger-text)]">
                       {formatPercent(row.relegationPct)}
                     </td>
                   </tr>
@@ -385,7 +385,7 @@ export function ForecastAndStorylinesSection({
           </h3>
           <Link
             href="/players-compare/"
-            className="text-xs font-semibold text-[var(--brand)] hover:underline"
+            className="text-xs font-semibold text-[var(--brand-text)] hover:underline"
           >
             {lang === "th" ? "เปรียบเทียบนักเตะแบบเจาะลึก →" : "Compare players head-to-head →"}
           </Link>
@@ -394,9 +394,9 @@ export function ForecastAndStorylinesSection({
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Top Scorers (Pichichi) */}
           <div className="card-surface p-4" style={{ borderTop: "3px solid var(--brand)" }}>
-            <h4 className="mb-3 font-display text-base font-bold text-[var(--text)]">
+            <h3 className="mb-3 font-display text-base font-bold text-[var(--text)]">
               {lang === "th" ? "⚽ ดาวซัลโวลาลีกา (Pichichi)" : "⚽ Top Scorers (Pichichi)"}
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               {(insights.playerLeaders?.scorers ?? []).slice(0, 8).map((p, idx) => (
                 <div key={p.playerId} className="flex items-center justify-between gap-2">
@@ -405,12 +405,12 @@ export function ForecastAndStorylinesSection({
                       {formatInt(idx + 1)}
                     </span>
                     {p.clubLogo && (
-                      <img src={p.clubLogo} alt={p.clubName} className="h-4 w-4 object-contain" />
+                      <img src={p.clubLogo} alt="" className="h-4 w-4 object-contain" />
                     )}
                     <div className="min-w-0">
                       <Link
                         href={`/players-compare/?a=${encodeURIComponent(p.playerId)}`}
-                        className="block truncate font-semibold text-[var(--text)] hover:text-[var(--brand)]"
+                        className="block truncate font-semibold text-[var(--text)] hover:text-[var(--brand-text)]"
                       >
                         {p.name}
                       </Link>
@@ -418,7 +418,7 @@ export function ForecastAndStorylinesSection({
                     </div>
                   </div>
                   <div className="text-right tabular-nums">
-                    <div className="font-display text-sm font-bold text-[var(--brand)]">
+                    <div className="font-display text-sm font-bold text-[var(--brand-text)]">
                       {formatInt(p.value)}
                     </div>
                     {p.per90 != null && (
@@ -434,9 +434,9 @@ export function ForecastAndStorylinesSection({
 
           {/* Top Assisters */}
           <div className="card-surface p-4" style={{ borderTop: "3px solid var(--info)" }}>
-            <h4 className="mb-3 font-display text-base font-bold text-[var(--text)]">
+            <h3 className="mb-3 font-display text-base font-bold text-[var(--text)]">
               {lang === "th" ? "🎯 ผู้นำแอสซิสต์ (Playmakers)" : "🎯 Top Assisters"}
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               {(insights.playerLeaders?.assists ?? []).slice(0, 8).map((p, idx) => (
                 <div key={p.playerId} className="flex items-center justify-between gap-2">
@@ -445,12 +445,12 @@ export function ForecastAndStorylinesSection({
                       {formatInt(idx + 1)}
                     </span>
                     {p.clubLogo && (
-                      <img src={p.clubLogo} alt={p.clubName} className="h-4 w-4 object-contain" />
+                      <img src={p.clubLogo} alt="" className="h-4 w-4 object-contain" />
                     )}
                     <div className="min-w-0">
                       <Link
                         href={`/players-compare/?a=${encodeURIComponent(p.playerId)}`}
-                        className="block truncate font-semibold text-[var(--text)] hover:text-[var(--info)]"
+                        className="block truncate font-semibold text-[var(--text)] hover:text-[var(--info-text)]"
                       >
                         {p.name}
                       </Link>
@@ -458,7 +458,7 @@ export function ForecastAndStorylinesSection({
                     </div>
                   </div>
                   <div className="text-right tabular-nums">
-                    <div className="font-display text-sm font-bold text-[var(--info)]">
+                    <div className="font-display text-sm font-bold text-[var(--info-text)]">
                       {formatInt(p.value)}
                     </div>
                     {p.per90 != null && (
@@ -474,9 +474,9 @@ export function ForecastAndStorylinesSection({
 
           {/* Best G+A / 90 */}
           <div className="card-surface p-4" style={{ borderTop: "3px solid var(--success)" }}>
-            <h4 className="mb-3 font-display text-base font-bold text-[var(--text)]">
+            <h3 className="mb-3 font-display text-base font-bold text-[var(--text)]">
               {lang === "th" ? "⚡ ประสิทธิภาพสูงสุด (G+A / 90)" : "⚡ Best G+A / 90"}
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               {efficiencyLeaders.map((p, idx) => (
                 <div key={p.playerId} className="flex items-center justify-between gap-2">
@@ -485,12 +485,12 @@ export function ForecastAndStorylinesSection({
                       {formatInt(idx + 1)}
                     </span>
                     {p.clubLogo && (
-                      <img src={p.clubLogo} alt={p.clubName} className="h-4 w-4 object-contain" />
+                      <img src={p.clubLogo} alt="" className="h-4 w-4 object-contain" />
                     )}
                     <div className="min-w-0">
                       <Link
                         href={`/players-compare/?a=${encodeURIComponent(p.playerId)}`}
-                        className="block truncate font-semibold text-[var(--text)] hover:text-[var(--success)]"
+                        className="block truncate font-semibold text-[var(--text)] hover:text-[var(--success-text)]"
                       >
                         {p.name}
                       </Link>
@@ -500,7 +500,7 @@ export function ForecastAndStorylinesSection({
                     </div>
                   </div>
                   <div className="text-right tabular-nums">
-                    <div className="font-display text-sm font-bold text-[var(--success)]">
+                    <div className="font-display text-sm font-bold text-[var(--success-text)]">
                       {formatDecimal(p.gaPer90)}
                     </div>
                     <div className="text-[10px] text-[var(--text-muted)]">G+A/90</div>
@@ -517,7 +517,7 @@ export function ForecastAndStorylinesSection({
         <div className="card-surface p-5">
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" style={{ backgroundColor: "var(--brand-soft)", color: "var(--brand)" }}>
+              <div className="inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" style={{ backgroundColor: "var(--brand-soft)", color: "var(--brand-text)" }}>
                 <Share2 size={12} />
                 <span>{lang === "th" ? "แคปชันพร้อมโพสต์ Facebook" : "Facebook Thai Storylines"}</span>
               </div>
@@ -552,7 +552,7 @@ export function ForecastAndStorylinesSection({
                         className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
                         style={{
                           backgroundColor: "var(--surface)",
-                          color: "var(--brand)",
+                          color: "var(--brand-text)",
                         }}
                       >
                         {item.category}
@@ -564,9 +564,9 @@ export function ForecastAndStorylinesSection({
                         </span>
                       )}
                     </div>
-                    <h4 className="font-display text-base font-bold text-[var(--text)]">
+                    <h3 className="font-display text-base font-bold text-[var(--text)]">
                       {lang === "th" ? item.titleTh : item.titleEn}
-                    </h4>
+                    </h3>
                     <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       {lang === "th" ? item.summaryTh : item.summaryEn}
                     </p>
@@ -594,7 +594,7 @@ export function ForecastAndStorylinesSection({
                       onClick={() => handleCopyCaption(item.id, item.captionTh)}
                       className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer"
                       style={{
-                        backgroundColor: isCopied ? "var(--success)" : "var(--brand)",
+                        backgroundColor: isCopied ? "var(--success-fill)" : "var(--brand-fill)",
                       }}
                     >
                       {isCopied ? <Check size={13} /> : <Copy size={13} />}

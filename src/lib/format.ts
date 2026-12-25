@@ -263,3 +263,12 @@ export function formatDateShort(
     return dateStr;
   }
 }
+
+/**
+ * Validates that an external URL uses an explicit http:// or https:// scheme.
+ */
+export function isSafeExternalUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed);
+}

@@ -59,6 +59,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retryTick, setRetryTick] = useState(0);
+  const [urlSeasonChecked, setUrlSeasonChecked] = useState(false);
 
   const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
   const [modalMatchIds, setModalMatchIds] = useState<string[]>([]);
@@ -101,6 +102,38 @@ export default function HomePage() {
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [setSeason]);
+
+  // Validate ?season= strictly against manifest.availableSeasons before persisting to store
+  useEffect(() => {
+    if (urlSeasonChecked || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const urlSeason = params.get("season");
+    if (!urlSeason) {
+      setUrlSeasonChecked(true);
+      return;
+    }
+    let cancelled = false;
+    fetchManifest()
+      .then((m) => {
+        if (cancelled) return;
+        const valid =
+          m.availableSeasons && m.availableSeasons.length > 0
+            ? m.availableSeasons
+            : m.seasons || [];
+        if (valid.includes(urlSeason)) {
+          setSeason(urlSeason);
+        } else if (m.latestSeason && !valid.includes(season)) {
+          setSeason(m.latestSeason);
+        }
+        setUrlSeasonChecked(true);
+      })
+      .catch(() => {
+        if (!cancelled) setUrlSeasonChecked(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [season, setSeason, urlSeasonChecked]);
 
   useEffect(() => {
     let cancelled = false;
@@ -426,11 +459,9 @@ export default function HomePage() {
     ];
   }, [activeStandings, clubsMap, insightsData, lang, leagueData, manifest?.latestSeason, season]);
 
-  const coverageStartYear = manifest?.coverageFrom
-    ? manifest.coverageFrom.split("-")[0]
-    : "2014";
+  const coverageFrom = manifest?.coverageFrom || "2014-2015";
   const latestSeason = manifest?.latestSeason || "2026-2027";
-  const latestEndYear = latestSeason.split("-")[1] || "2027";
+  const coverageBadgeRange = `${shortSeasonCode(coverageFrom)}–${shortSeasonCode(latestSeason)}`;
   const seasonShort = shortSeasonCode(season);
   const availableSeasons =
     manifest?.availableSeasons && manifest.availableSeasons.length > 0
@@ -444,6 +475,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-5 sm:space-y-7">
+      <link rel="canonical" href="https://laligastats.pages.dev/" />
       {/* Compact Editorial Hero Section */}
       <section
         className="card-surface relative overflow-hidden p-4 sm:p-6"
@@ -455,26 +487,28 @@ export default function HomePage() {
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-1.5 sm:space-y-2">
             <div
-              className="inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase sm:px-3 sm:py-1 sm:text-[11px]"
+              className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-[11px] font-bold sm:px-3 sm:py-1 ${
+                lang === "en" ? "tracking-[0.08em] uppercase" : ""
+              }`}
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--border)",
-                color: isSeasonInProgress ? "var(--brand)" : "var(--success)",
+                color: isSeasonInProgress ? "var(--brand-text)" : "var(--success-text)",
               }}
             >
               <span
                 className="h-2 w-2 rounded-full"
                 style={{
-                  backgroundColor: isSeasonInProgress ? "var(--brand)" : "var(--success)",
+                  backgroundColor: isSeasonInProgress ? "var(--brand-fill)" : "var(--success-fill)",
                 }}
               />
               {isSeasonInProgress
                 ? lang === "th"
-                  ? `LA LIGA · ${manifest?.coverageFrom || coverageStartYear}–${latestEndYear} · กำลังแข่งขัน`
-                  : `LA LIGA · ${manifest?.coverageFrom || coverageStartYear}–${latestEndYear} · IN PROGRESS`
+                  ? `ลาลีกา · ${coverageBadgeRange} · กำลังแข่งขัน`
+                  : `LA LIGA · ${coverageBadgeRange} · IN PROGRESS`
                 : lang === "th"
-                  ? `LA LIGA · ${season} · จบฤดูกาล`
-                  : `LA LIGA · ${season} · COMPLETED`}
+                  ? `ลาลีกา · ${seasonShort} · จบฤดูกาล`
+                  : `LA LIGA · ${seasonShort} · COMPLETED`}
             </div>
 
             <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
@@ -495,7 +529,7 @@ export default function HomePage() {
                 aria-label={lang === "th" ? "เลือกฤดูกาล" : "Select season"}
                 value={season}
                 onChange={(e) => setSeason(e.target.value)}
-                className="h-9 appearance-none rounded-full border pl-3.5 pr-8 text-xs font-bold outline-none sm:h-10 sm:pl-4 sm:pr-9 cursor-pointer"
+                className="h-9 appearance-none rounded-full border pl-3.5 pr-8 text-xs font-bold sm:h-10 sm:pl-4 sm:pr-9 cursor-pointer"
                 style={{
                   backgroundColor: "var(--surface)",
                   borderColor: "var(--border)",
@@ -517,7 +551,7 @@ export default function HomePage() {
             <Link
               href="/insights/"
               className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:h-10 sm:px-4"
-              style={{ backgroundColor: "var(--brand)" }}
+              style={{ backgroundColor: "var(--brand-fill)" }}
             >
               <BarChart2 size={14} />
               <span>{lang === "th" ? "เจาะลึกประจำสัปดาห์" : "Weekly Insights"}</span>
@@ -526,7 +560,7 @@ export default function HomePage() {
 
             <Link
               href="/clubs-compare/"
-              className="hidden h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] sm:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-full border px-4 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)] sm:inline-flex"
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--border)",
@@ -546,7 +580,7 @@ export default function HomePage() {
         >
           <a
             href="#latest-results"
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
             style={{
               backgroundColor: "var(--surface)",
               borderColor: "var(--border)",
@@ -557,7 +591,7 @@ export default function HomePage() {
           </a>
           <a
             href="#standings"
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
             style={{
               backgroundColor: "var(--surface)",
               borderColor: "var(--border)",
@@ -568,7 +602,7 @@ export default function HomePage() {
           </a>
           <a
             href="#fixtures"
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
             style={{
               backgroundColor: "var(--surface)",
               borderColor: "var(--border)",
@@ -580,18 +614,27 @@ export default function HomePage() {
         </nav>
       </section>
 
-      {/* Loading / Error States */}
+      {/* Loading / Error States (dimension-matched skeleton prevents CLS) */}
       {loading ? (
-        <div className="space-y-5">
+        <div className="space-y-5" aria-busy="true" aria-label={lang === "th" ? "กำลังโหลดข้อมูล" : "Loading"}>
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
             <div
-              className="card-surface h-80 animate-pulse xl:col-span-7"
+              className="card-surface h-[680px] animate-pulse xl:col-span-7"
               style={{ backgroundColor: "var(--surface)" }}
             />
             <div
-              className="card-surface h-80 animate-pulse xl:col-span-5"
+              className="card-surface h-[680px] animate-pulse xl:col-span-5"
               style={{ backgroundColor: "var(--surface)" }}
             />
+          </div>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={`home-kpi-sk-${i}`}
+                className="card-surface h-[108px] animate-pulse p-4"
+                style={{ backgroundColor: "var(--surface)" }}
+              />
+            ))}
           </div>
         </div>
       ) : error || !leagueData ? (
@@ -604,7 +647,7 @@ export default function HomePage() {
             type="button"
             onClick={() => setRetryTick((x) => x + 1)}
             className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white cursor-pointer"
-            style={{ backgroundColor: "var(--brand)" }}
+            style={{ backgroundColor: "var(--brand-fill)" }}
           >
             <RefreshCw size={13} />
             {lang === "th" ? "ลองใหม่อีกครั้ง" : "Retry"}

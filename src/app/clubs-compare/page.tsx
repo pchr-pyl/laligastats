@@ -245,10 +245,10 @@ export default function ClubsComparePage() {
   }, [selectedClubs, perMatch]);
 
   const leaderCellClass =
-    "font-bold rounded-md px-1.5 py-0.5 bg-[var(--success-soft)] text-[var(--success)]";
+    "font-bold rounded-md px-1.5 py-0.5 bg-[var(--success-soft)] text-[var(--success-text)]";
 
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
       {/* Header & Controls Card */}
       <section className="card-surface mb-6 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -297,8 +297,8 @@ export default function ClubsComparePage() {
                 className="rounded-md px-3 py-1 cursor-pointer"
                 style={
                   !perMatch
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
-                    : { color: "var(--text-muted)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
+                    : { color: "var(--text-secondary)" }
                 }
               >
                 {lang === "th" ? "รวมทั้งหมด" : "Totals"}
@@ -309,8 +309,8 @@ export default function ClubsComparePage() {
                 className="rounded-md px-3 py-1 cursor-pointer"
                 style={
                   perMatch
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand)" }
-                    : { color: "var(--text-muted)" }
+                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
+                    : { color: "var(--text-secondary)" }
                 }
               >
                 {lang === "th" ? "ต่อนัด" : "Per match"}
@@ -384,7 +384,7 @@ export default function ClubsComparePage() {
                 style={{ backgroundColor: club.color || "var(--brand)" }}
               />
               {club.logo && (
-                <img src={club.logo} alt={club.name} className="h-4 w-4 object-contain" />
+                <img src={club.logo} alt="" className="h-4 w-4 object-contain" />
               )}
               <span>{lang === "th" && club.nameTh ? club.nameTh : club.name}</span>
               <button
@@ -440,9 +440,14 @@ export default function ClubsComparePage() {
       </section>
 
       {loading && (
-        <div className="card-surface flex min-h-[240px] items-center justify-center p-10 text-sm text-[var(--text-muted)]">
-          <RefreshCw size={18} className="mr-2 animate-spin text-[var(--brand)]" />
-          <span>{lang === "th" ? "กำลังโหลดข้อมูลเปรียบเทียบสโมสร..." : "Loading club comparison..."}</span>
+        <div className="space-y-6" aria-busy="true" aria-label={lang === "th" ? "กำลังโหลดข้อมูลเปรียบเทียบสโมสร" : "Loading club comparison"}>
+          <div className="card-surface h-[140px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={`cc-sk-${i}`} className="card-surface h-[360px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+            ))}
+          </div>
+          <div className="card-surface h-[320px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
         </div>
       )}
 
@@ -494,7 +499,7 @@ export default function ClubsComparePage() {
                       </div>
                     </div>
                     {a.logo && (
-                      <img src={a.logo} alt={a.name} className="h-12 w-12 object-contain shrink-0" />
+                      <img src={a.logo} alt="" className="h-12 w-12 object-contain shrink-0" />
                     )}
                   </div>
 
@@ -519,7 +524,7 @@ export default function ClubsComparePage() {
                   {/* Club B */}
                   <div className="flex items-center gap-3">
                     {b.logo && (
-                      <img src={b.logo} alt={b.name} className="h-12 w-12 object-contain shrink-0" />
+                      <img src={b.logo} alt="" className="h-12 w-12 object-contain shrink-0" />
                     )}
                     <div>
                       <Link
@@ -608,7 +613,7 @@ export default function ClubsComparePage() {
                             className="inline-flex items-center gap-2 hover:text-[var(--brand)]"
                           >
                             {c.logo && (
-                              <img src={c.logo} alt={c.name} className="h-4 w-4 object-contain" />
+                              <img src={c.logo} alt="" className="h-4 w-4 object-contain" />
                             )}
                             <span>{lang === "th" && c.nameTh ? c.nameTh : c.name}</span>
                           </Link>
@@ -682,6 +687,6 @@ export default function ClubsComparePage() {
           />
         </div>
       )}
-    </main>
+    </div>
   );
 }

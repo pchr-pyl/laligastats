@@ -380,9 +380,9 @@ export function DefenseClient() {
       <section className="card-surface p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
               {tr(lang, "Defensive Season Pace", "เทียบสปีดเกมรับรายฤดูกาล")}
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {tr(
                 lang,
@@ -442,7 +442,7 @@ export function DefenseClient() {
             <div className="border-b px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]" style={{ backgroundColor: "var(--bg-secondary)", borderColor: "var(--border)" }}>
               {tr(lang, `Start Ranking (After ${paceN} Games)`, `อันดับเกมรับหลัง ${paceN} นัด`)}
             </div>
-            <div className="max-h-[300px] overflow-auto">
+            <div className="max-h-[300px] overflow-auto" tabIndex={0} role="region" aria-label={tr(lang, "Defense start ranking table", "ตารางอันดับเกมรับ")}>
               <table className="w-full border-collapse text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b text-[11px] text-[var(--text-muted)]" style={{ borderColor: "var(--border-light)" }}>
@@ -477,7 +477,7 @@ export function DefenseClient() {
                         <td className="px-2 py-2 text-right">{formatDecimal(row.xga)}</td>
                         <td className="px-2 py-2 text-right">{formatInt(row.shotsAgainst)}</td>
                         <td className="px-2 py-2 text-right">{formatInt(row.sotAgainst)}</td>
-                        <td className="px-3 py-2 text-right font-semibold text-[var(--info)]">
+                        <td className="px-3 py-2 text-right font-semibold text-[var(--info-text)]">
                           {formatInt(row.cs)}
                         </td>
                       </tr>
@@ -497,7 +497,7 @@ export function DefenseClient() {
                 `เทียบคู่แข่งและสนามเดียวกัน (${selectedSeason} vs ${prevSeason || "—"})`
               )}
             </div>
-            <div className="max-h-[300px] overflow-auto">
+            <div className="max-h-[300px] overflow-auto" tabIndex={0} role="region" aria-label={tr(lang, "Defense like-for-like fixtures table", "ตารางเทียบคู่แข่งเกมรับ")}>
               <table className="w-full border-collapse text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b text-[11px] text-[var(--text-muted)]" style={{ borderColor: "var(--border-light)" }}>
@@ -668,9 +668,9 @@ export function DefenseClient() {
       {/* Goalkeeper Comparison Cards */}
       <section className="card-surface p-5">
         <div className="mb-4">
-          <h3 className="font-display text-lg font-bold text-[var(--text)]">
+          <h2 className="font-display text-lg font-bold text-[var(--text)]">
             {tr(lang, "Goalkeeper Comparison", "เปรียบเทียบผู้รักษาประตูในทีม")}
-          </h3>
+          </h2>
           <p className="text-xs text-[var(--text-muted)]">
             {selectedSeason} · {tr(lang, "Squad goalkeepers ordered by minutes played", "ผู้รักษาประตูเรียงตามนาทีที่ลงสนาม")}
           </p>
@@ -703,7 +703,7 @@ export function DefenseClient() {
                   </div>
                   <span
                     className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                    style={{ backgroundColor: "var(--info-soft)", color: "var(--info)" }}
+                    style={{ backgroundColor: "var(--info-soft)", color: "var(--info-text)" }}
                   >
                     GK
                   </span>
@@ -732,9 +732,9 @@ export function DefenseClient() {
       {/* Goalkeeper Matchlog Browser */}
       <section className="card-surface overflow-hidden">
         <div className="border-b px-5 py-4" style={{ borderColor: "var(--border-light)" }}>
-          <h3 className="font-display text-lg font-bold text-[var(--text)]">
+          <h2 className="font-display text-lg font-bold text-[var(--text)]">
             {tr(lang, "Goalkeeper Matchlog Browser", "บันทึกเกมรับและผู้รักษาประตูรายนัด")}
-          </h3>
+          </h2>
           <p className="text-xs text-[var(--text-muted)]">
             {selectedSeason} · {tr(lang, "Click any row to open Match Center", "คลิกที่แถวเพื่อเปิดศูนย์ข้อมูลแมตช์")}
           </p>
@@ -822,7 +822,7 @@ export function DefenseClient() {
                       {isCs ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                          style={{ backgroundColor: "var(--info-soft)", color: "var(--info)" }}
+                          style={{ backgroundColor: "var(--info-soft)", color: "var(--info-text)" }}
                         >
                           CS
                         </span>
