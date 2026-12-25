@@ -392,12 +392,14 @@ export default function TacticalBoardPage() {
         style={{
           backgroundColor: "var(--tb-bar)",
           borderColor: "var(--tb-border)",
+          borderTop: "3px solid var(--brand-fill)",
         }}
       >
         {/* Left: Back + Editable Project Name + Saved Pill + Projects Button */}
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/"
+            prefetch={false}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors hover:border-[var(--tb-accent)] hover:text-[var(--tb-accent)]"
             style={{
               backgroundColor: "var(--tb-input)",

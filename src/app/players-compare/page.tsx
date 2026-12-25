@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeftRight, Check, RefreshCw, Share2 } from "lucide-react";
+import { ArrowLeftRight, Check, Link2 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { fetchPlayersCompare } from "@/lib/data";
 import { formatDecimal, formatInt, formatPercent } from "@/lib/format";
+import { clubVars } from "@/lib/dx/theme";
+import { Crest, Notice, Tabs } from "@/components/dx/bits";
+import { Duel, Skeleton, type DuelRow } from "@/components/dx/kit";
 import {
   RADAR_AXES,
   computePercentiles,
@@ -39,6 +42,7 @@ export default function PlayersComparePage() {
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
   const initializedFromUrl = useRef(false);
 
   // Read initial URL params once on mount
@@ -107,7 +111,7 @@ export default function PlayersComparePage() {
     return () => {
       cancelled = true;
     };
-  }, [seasonA, seasonB]);
+  }, [seasonA, seasonB, retryTick]);
 
   const playersA = useMemo(() => dataA?.players ?? [], [dataA]);
   const playersB = useMemo(() => dataB?.players ?? [], [dataB]);
@@ -134,7 +138,6 @@ export default function PlayersComparePage() {
     [playersB, posFilter]
   );
 
-  // Featured La Liga Presets from active Season A pool
   const featuredPresets = useMemo(() => {
     if (dataA?.featuredMatchups?.length) {
       return dataA.featuredMatchups.filter(
@@ -194,7 +197,6 @@ export default function PlayersComparePage() {
     [profilesB, playerBId]
   );
 
-  // Each player's percentile is ranked against their own season's La Liga peer pool!
   const pctA = useMemo(
     () => (profileA ? computePercentiles(profileA, profilesA, peerScope) : null),
     [profileA, profilesA, peerScope]
@@ -204,7 +206,6 @@ export default function PlayersComparePage() {
     [profileB, profilesB, peerScope]
   );
 
-  // Combined peer pool for league scatter & twins (ensure Player B is present when cross-season)
   const scatterPool = useMemo(() => {
     if (seasonA === seasonB) return profilesA;
     if (!profileB) return profilesA;
@@ -257,6 +258,55 @@ export default function PlayersComparePage() {
 
   const isCrossSeason = seasonA !== seasonB;
 
+  const duelRows = useMemo<DuelRow[]>(() => {
+    if (!profileA || !profileB) return [];
+    const raw: DuelRow[] = [
+      {
+        k: "goals",
+        l: lang === "th" ? (per90Mode ? "ประตู / 90" : "ประตู") : per90Mode ? "Goals / 90" : "Goals",
+        a: per90Mode ? profileA.player.per90.goals : profileA.player.goals,
+        b: per90Mode ? profileB.player.per90.goals : profileB.player.goals,
+        show: (v) => (per90Mode ? formatDecimal(v) : formatInt(v)),
+      },
+      {
+        k: "assists",
+        l: lang === "th" ? (per90Mode ? "แอสซิสต์ / 90" : "แอสซิสต์") : per90Mode ? "Assists / 90" : "Assists",
+        a: per90Mode ? profileA.player.per90.assists : profileA.player.assists,
+        b: per90Mode ? profileB.player.per90.assists : profileB.player.assists,
+        show: (v) => (per90Mode ? formatDecimal(v) : formatInt(v)),
+      },
+      {
+        k: "ga",
+        l: lang === "th" ? (per90Mode ? "G+A / 90" : "G+A รวม") : per90Mode ? "G+A / 90" : "G+A",
+        a: per90Mode ? profileA.gaPer90 : profileA.ga,
+        b: per90Mode ? profileB.gaPer90 : profileB.ga,
+        show: (v) => (per90Mode ? formatDecimal(v) : formatInt(v)),
+      },
+      {
+        k: "xg",
+        l: lang === "th" ? (per90Mode ? "xG / 90" : "xG รวม") : per90Mode ? "xG / 90" : "xG",
+        a: per90Mode ? (profileA.player.per90.xg ?? null) : (profileA.player.xg ?? null),
+        b: per90Mode ? (profileB.player.per90.xg ?? null) : (profileB.player.xg ?? null),
+        show: (v) => formatDecimal(v),
+      },
+      {
+        k: "shots",
+        l: lang === "th" ? (per90Mode ? "ยิง / 90" : "ยิงรวม") : per90Mode ? "Shots / 90" : "Shots",
+        a: per90Mode ? profileA.player.per90.shots : profileA.shotsTotal,
+        b: per90Mode ? profileB.player.per90.shots : profileB.shotsTotal,
+        show: (v) => (per90Mode ? formatDecimal(v) : formatInt(v)),
+      },
+      {
+        k: "kp",
+        l: lang === "th" ? "คีย์พาส / 90" : "Key Passes / 90",
+        a: profileA.player.per90.keyPasses,
+        b: profileB.player.per90.keyPasses,
+        show: (v) => formatDecimal(v),
+      },
+    ];
+    return raw.filter((r) => !(r.a == null && r.b == null));
+  }, [profileA, profileB, per90Mode, lang]);
+
   const renderPlayerCard = (
     profile: NonNullable<typeof profileA>,
     color: string,
@@ -265,181 +315,63 @@ export default function PlayersComparePage() {
   ) => {
     const p: PlayerCompareRow = profile.player;
     return (
-      <div
-        className="card-surface p-4 sm:p-5"
-        style={{ borderTop: `4px solid ${color}` }}
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color }}>
-              <span>{sideLabel} · {p.position}</span>
-              <span
-                className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  color: "var(--text)",
-                }}
-              >
-                {playerSeason}
-              </span>
-            </div>
-            <h2 className="mt-0.5 truncate font-display text-xl font-bold text-[var(--text)]">
-              {p.name}
-            </h2>
-            <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-              {p.clubLogo && (
-                <img src={p.clubLogo} alt="" className="h-4 w-4 object-contain" />
-              )}
+      <article className="dx-pcard" style={clubVars(color)}>
+        <div className="dx-pcard-head">
+          <div className="dx-pcard-id">
+            <span className="dx-pcard-eyebrow">
+              {sideLabel} · {p.position} · {playerSeason}
+            </span>
+            <h2>{p.name}</h2>
+            <p className="dx-pcard-club">
+              <Crest slug={p.clubSlug} src={p.clubLogo} size={20} />
               <span>{lang === "th" && p.clubNameTh ? p.clubNameTh : p.clubName}</span>
-            </div>
+            </p>
           </div>
-          <div className="text-right text-xs tabular-nums text-[var(--text-muted)]">
+          <dl className="dx-pcard-meta">
             <div>
-              {lang === "th" ? "อายุ" : "Age"}:{" "}
-              <strong className="text-[var(--text)]">{formatInt(p.age)}</strong>
+              <dt>{lang === "th" ? "อายุ" : "Age"}</dt>
+              <dd>{formatInt(p.age)}</dd>
             </div>
             <div>
-              {lang === "th" ? "ตัวจริง" : "Starts"}:{" "}
-              <strong className="text-[var(--text)]">{formatInt(profile.starts)}</strong>/
-              {formatInt(p.appearances)}
+              <dt>{lang === "th" ? "ตัวจริง" : "Starts"}</dt>
+              <dd>
+                {formatInt(profile.starts)}/{formatInt(p.appearances)}
+              </dd>
             </div>
             <div>
-              {lang === "th" ? "นาที" : "Mins"}:{" "}
-              <strong className="text-[var(--text)]">
-                {formatPercent(profile.minutesPct)}
-              </strong>
+              <dt>{lang === "th" ? "นาที" : "Mins"}</dt>
+              <dd>{formatPercent(profile.minutesPct)}</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        {/* Style Role Pills */}
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-            style={{
-              backgroundColor: "var(--bg-secondary)",
-              color,
-            }}
-          >
+        <div className="dx-pcard-tags">
+          <span className="dx-badge dx-badge-acc">
             {lang === "th" && p.roleTh ? p.roleTh : p.role}
           </span>
-          <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-            style={{
-              backgroundColor: "var(--bg-secondary)",
-              color: "var(--text-secondary)",
-            }}
-          >
+          <span className="dx-badge">
             {formatInt(p.minutes)} {lang === "th" ? "นาที" : "mins"}
           </span>
-          {p.nationality && (
-            <span
-              className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                color: "var(--text-secondary)",
-              }}
-            >
-              {p.nationality}
-            </span>
-          )}
+          {p.nationality && <span className="dx-badge">{p.nationality}</span>}
         </div>
-      </div>
+      </article>
     );
   };
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
-      {/* Controls Header */}
-      <section className="card-surface mb-6 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
-              {lang === "th" ? "เปรียบเทียบนักเตะลาลีกา" : "Compare La Liga Players"}
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+    <div className="dx">
+      <section className="dx-pagehead">
+        <div className="dx-wrap dx-pagehead-in">
+          <div className="dx-sechead">
+            <p className="dx-hero-badge">
+              <i aria-hidden data-live />
               {lang === "th"
-                ? "เรดาร์เปอร์เซ็นไทล์ 10 มิติ สถิติต่อ 90 นาที กรวยโอกาสยิง เทียบข้ามฤดูกาลได้ (2024–2027) และหานักเตะฝาแฝดทางสถิติ"
-                : "10-axis percentile radar & pizza charts, cross-season matchups (2024–2027), shot funnels, peer scatter, and statistical twins."}
+                ? "เปรียบเทียบนักเตะ · เรดาร์ 10 มิติ"
+                : "PLAYER COMPARISON · 10-AXIS RADAR"}
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Quick Season Switcher */}
-            <div
-              className="inline-flex h-9 items-center rounded-lg border p-0.5 text-xs font-semibold"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-              }}
-            >
-              {PLAYER_SEASONS.map((s) => {
-                const active = seasonA === s && seasonB === s;
-                return (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => handleSetBothSeasons(s)}
-                    className="rounded-md px-2.5 py-1 cursor-pointer tabular-nums"
-                    style={
-                      active
-                        ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
-                        : { color: "var(--text-secondary)" }
-                    }
-                  >
-                    {s.slice(2, 4)}/{s.slice(7, 9)}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Per 90 / Season Totals */}
-            <div
-              className="inline-flex h-9 items-center rounded-lg border p-0.5 text-xs font-semibold"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setPer90Mode(true)}
-                className="rounded-md px-3 py-1 cursor-pointer"
-                style={
-                  per90Mode
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
-                    : { color: "var(--text-secondary)" }
-                }
-              >
-                {lang === "th" ? "ต่อ 90 นาที" : "Per 90"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPer90Mode(false)}
-                className="rounded-md px-3 py-1 cursor-pointer"
-                style={
-                  !per90Mode
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
-                    : { color: "var(--text-secondary)" }
-                }
-              >
-                {lang === "th" ? "รวมทั้งฤดูกาล" : "Season Totals"}
-              </button>
-            </div>
-
-            {/* Share matchup */}
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
-            >
-              {copiedUrl ? <Check size={14} className="text-[var(--success)]" /> : <Share2 size={14} />}
-              <span>
+            <button type="button" className="dx-btn" onClick={handleShare}>
+              {copiedUrl ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
+              <span aria-live="polite">
                 {copiedUrl
                   ? lang === "th"
                     ? "คัดลอกแล้ว!"
@@ -450,52 +382,83 @@ export default function PlayersComparePage() {
               </span>
             </button>
           </div>
-        </div>
 
-        {/* Featured La Liga Presets */}
-        {featuredPresets.length > 0 && (
-          <div
-            className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4"
-            style={{ borderColor: "var(--border-light)" }}
-          >
-            <span className="text-xs font-semibold text-[var(--text-muted)]">
-              {lang === "th" ? "คู่เทียบไฮไลต์ลาลีกา:" : "Featured La Liga Matchups:"}
-            </span>
-            {featuredPresets.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => {
-                  setSeasonB(seasonA);
-                  setPlayerAId(m.playerIds[0]);
-                  setPlayerBId(m.playerIds[1]);
-                }}
-                className="rounded-full border px-3 py-1 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                  color: "var(--text)",
-                }}
-              >
-                {lang === "th" ? m.titleTh : m.titleEn}
-              </button>
-            ))}
+          <h1>
+            {lang === "th" ? "เปรียบเทียบนักเตะลาลีกา" : "Compare La Liga Players"}
+          </h1>
+          <p>
+            {lang === "th"
+              ? "เรดาร์เปอร์เซ็นไทล์ 10 มิติ สถิติต่อ 90 นาที กรวยโอกาสยิง เทียบข้ามฤดูกาลได้ (2024–2027) และหานักเตะฝาแฝดทางสถิติ"
+              : "10-axis percentile radar & pizza charts, cross-season matchups (2024–2027), shot funnels, peer scatter, and statistical twins."}
+          </p>
+
+          <div className="dx-ctrls">
+            <Tabs
+              label={lang === "th" ? "ฤดูกาล" : "Season"}
+              value={seasonA === seasonB ? seasonA : "custom"}
+              onChange={(v) => {
+                if (isValidPlayerSeason(v)) handleSetBothSeasons(v);
+              }}
+              options={PLAYER_SEASONS.map((s) => ({
+                v: s,
+                label: `${s.slice(2, 4)}/${s.slice(7, 9)}`,
+              }))}
+            />
+
+            <Tabs
+              label={lang === "th" ? "โหมดตัวเลข" : "Metric mode"}
+              value={per90Mode ? "per90" : "totals"}
+              onChange={(v) => setPer90Mode(v === "per90")}
+              options={[
+                { v: "per90", label: lang === "th" ? "ต่อ 90 นาที" : "Per 90" },
+                { v: "totals", label: lang === "th" ? "รวมทั้งฤดูกาล" : "Season Totals" },
+              ]}
+            />
           </div>
-        )}
+        </div>
+      </section>
 
-        {/* Position filter + Player A (with Season A) & Player B (with Season B) Selectors + Swap */}
-        <div className="mt-4 grid grid-cols-1 items-center gap-3 lg:grid-cols-12">
-          <div className="lg:col-span-2">
+      {/* Presets & Player Selectors Bar */}
+      <section className="dx-compbar">
+        <div className="dx-wrap dx-compare-tray">
+          {featuredPresets.length > 0 && (
+            <div className="dx-presets">
+              <span className="dx-presets-lbl">
+                {lang === "th" ? "คู่เทียบไฮไลต์" : "Featured"}
+              </span>
+              <div
+                className="dx-pills"
+                role="group"
+                aria-label={lang === "th" ? "คู่เทียบไฮไลต์ลาลีกา" : "Featured La Liga Matchups"}
+              >
+                {featuredPresets.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={
+                      seasonA === seasonB &&
+                      playerAId === m.playerIds[0] &&
+                      playerBId === m.playerIds[1]
+                    }
+                    onClick={() => {
+                      setSeasonB(seasonA);
+                      setPlayerAId(m.playerIds[0]);
+                      setPlayerBId(m.playerIds[1]);
+                    }}
+                  >
+                    {lang === "th" ? m.titleTh : m.titleEn}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="dx-pcomp-bar">
             <select
               aria-label="Filter by position"
               value={posFilter}
               onChange={(e) => setPosFilter(e.target.value)}
-              className="h-10 w-full rounded-xl border px-3 text-xs font-semibold outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
+              className="dx-select dx-select-sm"
             >
               <option value="ALL">{lang === "th" ? "ทุกตำแหน่ง" : "All Positions"}</option>
               <option value="FW">FW</option>
@@ -503,276 +466,174 @@ export default function PlayersComparePage() {
               <option value="DF">DF</option>
               <option value="GK">GK</option>
             </select>
-          </div>
 
-          {/* Player A + Season A */}
-          <div className="flex gap-2 lg:col-span-4">
-            <select
-              aria-label="Season for Player A"
-              value={seasonA}
-              onChange={(e) => setSeasonA(e.target.value as PlayerSeason)}
-              className="h-10 w-[92px] shrink-0 rounded-xl border-2 px-2 text-xs font-bold tabular-nums outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: COLOR_A,
-                color: "var(--text)",
-              }}
-            >
-              {PLAYER_SEASONS.map((s) => (
-                <option key={s} value={s}>
-                  {s.slice(2, 4)}/{s.slice(7, 9)}
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="Select Player A"
-              value={playerAId}
-              onChange={(e) => setPlayerAId(e.target.value)}
-              className="h-10 min-w-0 flex-1 rounded-xl border-2 px-3 text-xs font-bold outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: COLOR_A,
-                color: "var(--text)",
-              }}
-            >
-              {filteredPlayersA.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} — {p.clubName} ({p.position})
-                </option>
-              ))}
-            </select>
-          </div>
+            <div className="dx-pcomp-side" style={clubVars(COLOR_A)}>
+              <select
+                aria-label="Season for Player A"
+                value={seasonA}
+                onChange={(e) => setSeasonA(e.target.value as PlayerSeason)}
+                className="dx-select dx-select-sm dx-pcomp-s"
+              >
+                {PLAYER_SEASONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s.slice(2, 4)}/{s.slice(7, 9)}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Select Player A"
+                value={playerAId}
+                onChange={(e) => setPlayerAId(e.target.value)}
+                className="dx-select dx-select-sm dx-pcomp-p"
+              >
+                {filteredPlayersA.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} — {p.clubName} ({p.position})
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="flex justify-center lg:col-span-2">
             <button
               type="button"
               onClick={handleSwap}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border px-4 text-xs font-bold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
+              className="dx-btn dx-btn-sm dx-pcomp-swap"
             >
-              <ArrowLeftRight size={14} />
-              <span>{lang === "th" ? "สลับฝั่ง" : "Swap players"}</span>
+              <ArrowLeftRight size={14} aria-hidden />
+              <span>{lang === "th" ? "สลับฝั่ง" : "Swap"}</span>
             </button>
+
+            <div className="dx-pcomp-side" style={clubVars(COLOR_B)}>
+              <select
+                aria-label="Season for Player B"
+                value={seasonB}
+                onChange={(e) => setSeasonB(e.target.value as PlayerSeason)}
+                className="dx-select dx-select-sm dx-pcomp-s"
+              >
+                {PLAYER_SEASONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s.slice(2, 4)}/{s.slice(7, 9)}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Select Player B"
+                value={playerBId}
+                onChange={(e) => setPlayerBId(e.target.value)}
+                className="dx-select dx-select-sm dx-pcomp-p"
+              >
+                {filteredPlayersB.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} — {p.clubName} ({p.position})
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          {/* Player B + Season B */}
-          <div className="flex gap-2 lg:col-span-4">
-            <select
-              aria-label="Season for Player B"
-              value={seasonB}
-              onChange={(e) => setSeasonB(e.target.value as PlayerSeason)}
-              className="h-10 w-[92px] shrink-0 rounded-xl border-2 px-2 text-xs font-bold tabular-nums outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: COLOR_B,
-                color: "var(--text)",
-              }}
-            >
-              {PLAYER_SEASONS.map((s) => (
-                <option key={s} value={s}>
-                  {s.slice(2, 4)}/{s.slice(7, 9)}
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="Select Player B"
-              value={playerBId}
-              onChange={(e) => setPlayerBId(e.target.value)}
-              className="h-10 min-w-0 flex-1 rounded-xl border-2 px-3 text-xs font-bold outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: COLOR_B,
-                color: "var(--text)",
-              }}
-            >
-              {filteredPlayersB.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} — {p.clubName} ({p.position})
-                </option>
-              ))}
-            </select>
-          </div>
+          {isCrossSeason && (
+            <p className="dx-notice-inline">
+              {lang === "th"
+                ? `โหมดเทียบข้ามฤดูกาล: นักเตะ A (${seasonA}) vs นักเตะ B (${seasonB}) — เปอร์เซ็นไทล์ของแต่ละคนคำนวณเทียบกับนักเตะในฤดูกาลของตัวเอง`
+                : `Cross-season matchup active: Player A (${seasonA}) vs Player B (${seasonB}) — each player's percentiles are ranked against their own season's peer pool.`}
+            </p>
+          )}
         </div>
-
-        {isCrossSeason && (
-          <div
-            className="mt-3 rounded-lg border px-3 py-1.5 text-[11px] font-semibold"
-            style={{
-              backgroundColor: "var(--info-soft)",
-              borderColor: "var(--info)",
-              color: "var(--info-text)",
-            }}
-          >
-            {lang === "th"
-              ? `โหมดเทียบข้ามฤดูกาล: นักเตะ A (${seasonA}) vs นักเตะ B (${seasonB}) — เปอร์เซ็นไทล์ของแต่ละคนคำนวณเทียบกับนักเตะในฤดูกาลของตัวเอง`
-              : `Cross-season matchup active: Player A (${seasonA}) vs Player B (${seasonB}) — each player's percentiles are ranked against their own season's peer pool.`}
-          </div>
-        )}
       </section>
 
-      {loading && (
-        <div className="card-surface flex min-h-[240px] items-center justify-center p-10 text-sm text-[var(--text-muted)]">
-          <RefreshCw size={18} className="mr-2 animate-spin text-[var(--brand)]" />
-          <span>{lang === "th" ? "กำลังโหลดข้อมูลเปรียบเทียบนักเตะ..." : "Loading player comparison..."}</span>
+      {loading ? (
+        <div className="dx-wrap py-6">
+          <Skeleton
+            h={560}
+            label={lang === "th" ? "กำลังโหลดข้อมูลเปรียบเทียบนักเตะ..." : "Loading player comparison..."}
+          />
         </div>
-      )}
-
-      {!loading && error && (
-        <div className="card-surface p-8 text-center text-sm font-semibold text-[var(--danger)]">
-          {error}
+      ) : error ? (
+        <div className="dx-wrap py-6">
+          <Notice
+            title={lang === "th" ? "โหลดข้อมูลเปรียบเทียบนักเตะไม่สำเร็จ" : "Could not load player comparison"}
+            body={error}
+            action={
+              <button
+                type="button"
+                className="dx-btn dx-btn-solid"
+                onClick={() => setRetryTick((x) => x + 1)}
+              >
+                {lang === "th" ? "ลองใหม่" : "Retry"}
+              </button>
+            }
+          />
         </div>
-      )}
-
-      {!loading && !error && profileA && profileB && pctA && pctB && edgeStats && (
-        <div className="space-y-6">
+      ) : profileA && profileB && pctA && pctB && edgeStats ? (
+        <div className="dx-wrap dx-stack">
           {/* Player Cards A & B + Center Profile Edge & Style Overlap */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              {renderPlayerCard(profileA, COLOR_A, lang === "th" ? "นักเตะ A" : "Player A", seasonA)}
-            </div>
+          <section className="dx-pcomp-cards">
+            {renderPlayerCard(profileA, COLOR_A, lang === "th" ? "นักเตะ A" : "Player A", seasonA)}
 
-            {/* Profile Edge Bar + Style Overlap % */}
-            <div className="lg:col-span-4 card-surface flex flex-col justify-between p-4 sm:p-5">
+            <div className="dx-edgebox">
               <div>
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span style={{ color: "var(--brand-text)" }}>
-                    {formatInt(edgeStats.winsA)} {lang === "th" ? "แกน" : edgeStats.winsA === 1 ? "axis" : "axes"}
-                  </span>
-                  <span className="uppercase tracking-wider text-[var(--text-muted)]">
-                    {lang === "th" ? "ความได้เปรียบโปรไฟล์" : "Profile Edge"}
-                  </span>
-                  <span style={{ color: "var(--info-text)" }}>
-                    {formatInt(edgeStats.winsB)} {lang === "th" ? "แกน" : edgeStats.winsB === 1 ? "axis" : "axes"}
-                  </span>
+                <div className="dx-edgebox-top">
+                  <b style={{ color: "var(--accent)" }}>
+                    {formatInt(edgeStats.winsA)}{" "}
+                    {lang === "th" ? "แกน" : edgeStats.winsA === 1 ? "axis" : "axes"}
+                  </b>
+                  <span>{lang === "th" ? "ความได้เปรียบโปรไฟล์" : "Profile Edge"}</span>
+                  <b style={{ color: "#2563eb" }}>
+                    {formatInt(edgeStats.winsB)}{" "}
+                    {lang === "th" ? "แกน" : edgeStats.winsB === 1 ? "axis" : "axes"}
+                  </b>
                 </div>
-                <div className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]">
-                  <div
+                <div className="dx-edgebox-bar" aria-hidden>
+                  <i
                     style={{
                       width: `${(edgeStats.winsA / RADAR_AXES.length) * 100}%`,
-                      backgroundColor: COLOR_A,
+                      background: COLOR_A,
                     }}
                   />
-                  <div
+                  <i
                     style={{
                       width: `${(edgeStats.ties / RADAR_AXES.length) * 100}%`,
-                      backgroundColor: "var(--chart-neutral)",
+                      background: "var(--line)",
                     }}
                   />
-                  <div
+                  <i
                     style={{
                       width: `${(edgeStats.winsB / RADAR_AXES.length) * 100}%`,
-                      backgroundColor: COLOR_B,
+                      background: COLOR_B,
                     }}
                   />
                 </div>
               </div>
 
-              <div
-                className="mt-4 flex items-center justify-between rounded-xl border px-3.5 py-2.5"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                }}
-              >
-                <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                  {lang === "th" ? "ความคล้ายคลึงสไตล์การเล่น" : "Style Overlap"}
-                </span>
-                <span className="font-display text-xl font-bold tabular-nums text-[var(--text)]">
-                  {formatPercent(edgeStats.overlap)}
-                </span>
+              <div className="dx-edgebox-ov">
+                <span>{lang === "th" ? "ความคล้ายคลึงสไตล์การเล่น" : "Style Overlap"}</span>
+                <strong>{formatPercent(edgeStats.overlap)}</strong>
               </div>
             </div>
 
-            <div className="lg:col-span-4">
-              {renderPlayerCard(profileB, COLOR_B, lang === "th" ? "นักเตะ B" : "Player B", seasonB)}
-            </div>
-          </div>
+            {renderPlayerCard(profileB, COLOR_B, lang === "th" ? "นักเตะ B" : "Player B", seasonB)}
+          </section>
 
-          {/* Headline Comparisons (hide cards where both sides are missing '—') */}
-          {(() => {
-            const items = [
-              {
-                labelEn: per90Mode ? "Goals / 90" : "Goals",
-                labelTh: per90Mode ? "ประตู / 90" : "ประตู",
-                a: per90Mode ? formatDecimal(profileA.player.per90.goals) : formatInt(profileA.player.goals),
-                b: per90Mode ? formatDecimal(profileB.player.per90.goals) : formatInt(profileB.player.goals),
-                aBetter: (per90Mode ? profileA.player.per90.goals : profileA.player.goals) >
-                  (per90Mode ? profileB.player.per90.goals : profileB.player.goals),
-              },
-              {
-                labelEn: per90Mode ? "Assists / 90" : "Assists",
-                labelTh: per90Mode ? "แอสซิสต์ / 90" : "แอสซิสต์",
-                a: per90Mode ? formatDecimal(profileA.player.per90.assists) : formatInt(profileA.player.assists),
-                b: per90Mode ? formatDecimal(profileB.player.per90.assists) : formatInt(profileB.player.assists),
-                aBetter: (per90Mode ? profileA.player.per90.assists : profileA.player.assists) >
-                  (per90Mode ? profileB.player.per90.assists : profileB.player.assists),
-              },
-              {
-                labelEn: per90Mode ? "G+A / 90" : "G+A",
-                labelTh: per90Mode ? "G+A / 90" : "G+A รวม",
-                a: per90Mode ? formatDecimal(profileA.gaPer90) : formatInt(profileA.ga),
-                b: per90Mode ? formatDecimal(profileB.gaPer90) : formatInt(profileB.ga),
-                aBetter: (per90Mode ? profileA.gaPer90 : profileA.ga) >
-                  (per90Mode ? profileB.gaPer90 : profileB.ga),
-              },
-              {
-                labelEn: per90Mode ? "xG / 90" : "xG",
-                labelTh: per90Mode ? "xG / 90" : "xG รวม",
-                a: formatDecimal(per90Mode ? profileA.player.per90.xg : profileA.player.xg),
-                b: formatDecimal(per90Mode ? profileB.player.per90.xg : profileB.player.xg),
-                aBetter: (per90Mode ? (profileA.player.per90.xg ?? 0) : (profileA.player.xg ?? 0)) >
-                  (per90Mode ? (profileB.player.per90.xg ?? 0) : (profileB.player.xg ?? 0)),
-              },
-              {
-                labelEn: per90Mode ? "Shots / 90" : "Shots",
-                labelTh: per90Mode ? "ยิง / 90" : "ยิงรวม",
-                a: per90Mode ? formatDecimal(profileA.player.per90.shots) : formatInt(profileA.shotsTotal),
-                b: per90Mode ? formatDecimal(profileB.player.per90.shots) : formatInt(profileB.shotsTotal),
-                aBetter: (per90Mode ? profileA.player.per90.shots : profileA.shotsTotal) >
-                  (per90Mode ? profileB.player.per90.shots : profileB.shotsTotal),
-              },
-              {
-                labelEn: "Key Passes / 90",
-                labelTh: "คีย์พาส / 90",
-                a: formatDecimal(profileA.player.per90.keyPasses),
-                b: formatDecimal(profileB.player.per90.keyPasses),
-                aBetter: profileA.player.per90.keyPasses > profileB.player.per90.keyPasses,
-              },
-            ].filter((item) => !(item.a === "—" && item.b === "—"));
-            if (items.length === 0) return null;
-            const gridCols =
-              items.length <= 3
-                ? "grid-cols-1 sm:grid-cols-3"
-                : items.length === 4
-                  ? "grid-cols-2 lg:grid-cols-4"
-                  : items.length === 5
-                    ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-                    : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
-            return (
-              <div className={`grid gap-3 ${gridCols}`}>
-                {items.map((item) => (
-                  <div key={item.labelEn} className="card-surface p-3.5 text-center">
-                    <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-                      {lang === "th" ? item.labelTh : item.labelEn}
-                    </div>
-                    <div className="mt-2 flex items-baseline justify-center gap-2 font-display text-lg font-bold tabular-nums">
-                      <span style={{ color: "var(--brand-text)", opacity: item.aBetter ? 1 : 0.72 }}>
-                        {item.a}
-                      </span>
-                      <span className="text-xs font-normal text-[var(--text-muted)]">vs</span>
-                      <span style={{ color: "var(--info-text)", opacity: item.aBetter ? 0.72 : 1 }}>
-                        {item.b}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            );
-          })()}
+          {/* Headline Duel Comparison */}
+          {duelRows.length > 0 && (
+            <section>
+              <h2>
+                {lang === "th"
+                  ? per90Mode
+                    ? "สถิติเด่นต่อ 90 นาที"
+                    : "สถิติเด่นรวมทั้งฤดูกาล"
+                  : per90Mode
+                    ? "Headline Comparison (Per 90)"
+                    : "Headline Comparison (Totals)"}
+              </h2>
+              <Duel
+                rows={duelRows}
+                a={profileA.player.name}
+                b={profileB.player.name}
+                colors={[COLOR_A, COLOR_B]}
+              />
+            </section>
+          )}
 
           {/* 10-Axis Radar / Dual Pizza Chart */}
           <PlayerRadarChart
@@ -800,7 +661,7 @@ export default function PlayersComparePage() {
             }}
           />
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

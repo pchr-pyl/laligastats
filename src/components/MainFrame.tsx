@@ -8,11 +8,6 @@ import { usePathname } from "next/navigation";
  * the old centred container until they are redesigned: remove a path here when it is.
  */
 const LEGACY_CONTAINED = [
-  "/europe",
-  "/insights",
-  "/clubs-compare",
-  "/players-compare",
-  "/tactical-board",
   "/admin",
 ];
 

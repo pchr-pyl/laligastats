@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, Plus, RefreshCw, Share2, Trash2, X } from "lucide-react";
+import { Check, Link2, Trash2, X } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { fetchClubsCompare, fetchClubDossier, fetchManifest } from "@/lib/data";
 import {
@@ -12,6 +12,9 @@ import {
   formatSignedDecimal,
   formatSignedInt,
 } from "@/lib/format";
+import { clubVars, matchHex } from "@/lib/dx/theme";
+import { Crest, Notice, Tabs } from "@/components/dx/bits";
+import { DataTable, Skeleton, type Col } from "@/components/dx/kit";
 import { ClubCompareCharts } from "@/components/compare/ClubCompareCharts";
 import { ClubWageEfficiency } from "@/components/compare/ClubWageEfficiency";
 import type {
@@ -73,6 +76,7 @@ export default function ClubsComparePage() {
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,11 +90,12 @@ export default function ClubsComparePage() {
         setManifest(man);
         if (cmp.season) setSelectedSeason(cmp.season);
 
-        // Read URL query params if present
         if (typeof window !== "undefined") {
           const params = new URLSearchParams(window.location.search);
           const clubsParam = params.get("clubs");
+          const seasonParam = params.get("season");
           const modeParam = params.get("mode");
+          if (seasonParam) setSelectedSeason(seasonParam);
           if (modeParam === "per90" || modeParam === "perMatch") {
             setPerMatch(true);
           }
@@ -108,7 +113,6 @@ export default function ClubsComparePage() {
           }
         }
 
-        // Ensure default slugs exist in dataset
         const validSet = new Set(cmp.clubs.map((c) => c.slug));
         const fallback = ["barcelona", "real-madrid"].filter((s) => validSet.has(s));
         if (fallback.length > 0) {
@@ -128,7 +132,7 @@ export default function ClubsComparePage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryTick]);
 
   const clubs = useMemo(() => data?.clubs ?? [], [data]);
 
@@ -225,111 +229,148 @@ export default function ClubsComparePage() {
     }
   };
 
-  // Compute leader values for 15-col table green highlights
-  const tableLeaders = useMemo(() => {
-    if (selectedClubs.length < 2) return null;
-    const vals = selectedClubs;
-    return {
-      rank: Math.min(...vals.map((c) => c.rank)),
-      w: Math.max(...vals.map((c) => c.w)),
-      gf: Math.max(...vals.map((c) => (perMatch ? c.gf / Math.max(c.mp, 1) : c.gf))),
-      ga: Math.min(...vals.map((c) => (perMatch ? c.ga / Math.max(c.mp, 1) : c.ga))),
-      gd: Math.max(...vals.map((c) => (perMatch ? c.gd / Math.max(c.mp, 1) : c.gd))),
-      pts: Math.max(...vals.map((c) => c.pts)),
-      ppg: Math.max(...vals.map((c) => c.ppg)),
-      xg: Math.max(...vals.map((c) => c.xg ?? -999)),
-      xga: Math.min(...vals.map((c) => c.xga ?? 999)),
-      xgd: Math.max(...vals.map((c) => c.xgd ?? -999)),
-      poss: Math.max(...vals.map((c) => c.possession ?? -999)),
-    };
-  }, [selectedClubs, perMatch]);
+  const tableCols = useMemo<Col<ClubCompareEntry>[]>(() => [
+    {
+      k: "rank",
+      h: "#",
+      full: lang === "th" ? "อันดับ" : "Position",
+      v: (c) => c.rank,
+      f: (c) => formatInt(c.rank),
+      low: true,
+      best: true,
+    },
+    {
+      k: "mp",
+      h: "MP",
+      full: lang === "th" ? "นัดที่แข่ง" : "Matches played",
+      v: (c) => c.mp,
+      f: (c) => formatInt(c.mp),
+    },
+    {
+      k: "w",
+      h: "W",
+      full: lang === "th" ? "ชนะ" : "Wins",
+      v: (c) => c.w,
+      f: (c) => formatInt(c.w),
+      best: true,
+    },
+    {
+      k: "d",
+      h: "D",
+      full: lang === "th" ? "เสมอ" : "Draws",
+      v: (c) => c.d,
+      f: (c) => formatInt(c.d),
+    },
+    {
+      k: "l",
+      h: "L",
+      full: lang === "th" ? "แพ้" : "Losses",
+      v: (c) => c.l,
+      f: (c) => formatInt(c.l),
+      low: true,
+    },
+    {
+      k: "gf",
+      h: perMatch ? "GF/M" : "GF",
+      full: perMatch
+        ? lang === "th" ? "ประตูได้ต่อนัด" : "Goals for per match"
+        : lang === "th" ? "ประตูได้" : "Goals for",
+      v: (c) => (perMatch ? c.gf / Math.max(c.mp, 1) : c.gf),
+      f: (c) => (perMatch ? formatDecimal(c.gf / Math.max(c.mp, 1)) : formatInt(c.gf)),
+      best: true,
+    },
+    {
+      k: "ga",
+      h: perMatch ? "GA/M" : "GA",
+      full: perMatch
+        ? lang === "th" ? "ประตูเสียต่อนัด" : "Goals against per match"
+        : lang === "th" ? "ประตูเสีย" : "Goals against",
+      v: (c) => (perMatch ? c.ga / Math.max(c.mp, 1) : c.ga),
+      f: (c) => (perMatch ? formatDecimal(c.ga / Math.max(c.mp, 1)) : formatInt(c.ga)),
+      low: true,
+      best: true,
+    },
+    {
+      k: "gd",
+      h: perMatch ? "GD/M" : "GD",
+      full: perMatch
+        ? lang === "th" ? "ผลต่างประตูต่อนัด" : "Goal difference per match"
+        : lang === "th" ? "ผลต่างประตู" : "Goal difference",
+      v: (c) => (perMatch ? c.gd / Math.max(c.mp, 1) : c.gd),
+      f: (c) =>
+        perMatch ? formatSignedDecimal(c.gd / Math.max(c.mp, 1)) : formatSignedInt(c.gd),
+      best: true,
+    },
+    {
+      k: "pts",
+      h: "Pts",
+      full: lang === "th" ? "คะแนน" : "Points",
+      v: (c) => c.pts,
+      f: (c) => formatInt(c.pts),
+      best: true,
+    },
+    {
+      k: "ppg",
+      h: "PPG",
+      full: lang === "th" ? "คะแนนต่อนัด" : "Points per game",
+      v: (c) => c.ppg,
+      f: (c) => formatDecimal(c.ppg),
+      best: true,
+    },
+    {
+      k: "xg",
+      h: "xG",
+      full: "Expected Goals",
+      v: (c) => c.xg ?? null,
+      f: (c) => formatDecimal(c.xg),
+      best: true,
+    },
+    {
+      k: "xga",
+      h: "xGA",
+      full: "Expected Goals Against",
+      v: (c) => c.xga ?? null,
+      f: (c) => formatDecimal(c.xga),
+      low: true,
+      best: true,
+    },
+    {
+      k: "xgd",
+      h: "xGD",
+      full: "Expected Goal Difference",
+      v: (c) => c.xgd ?? null,
+      f: (c) => formatSignedDecimal(c.xgd),
+      best: true,
+    },
+    {
+      k: "poss",
+      h: lang === "th" ? "ครองบอล %" : "Poss %",
+      full: lang === "th" ? "เปอร์เซ็นต์ครองบอล" : "Possession %",
+      v: (c) => c.possession ?? null,
+      f: (c) => formatPercent(c.possession),
+      best: true,
+    },
+  ], [lang, perMatch]);
 
-  const leaderCellClass =
-    "font-bold rounded-md px-1.5 py-0.5 bg-[var(--success-soft)] text-[var(--success-text)]";
+  const activePresetId = useMemo(() => {
+    const key = selectedSlugs.join(",");
+    return presets.find((p) => p.slugs.join(",") === key)?.id ?? null;
+  }, [presets, selectedSlugs]);
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
-      {/* Header & Controls Card */}
-      <section className="card-surface mb-6 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
-              {lang === "th" ? "เปรียบเทียบสโมสรลาลีกา" : "Compare La Liga Clubs"}
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+    <div className="dx">
+      <section className="dx-pagehead">
+        <div className="dx-wrap dx-pagehead-in">
+          <div className="dx-sechead">
+            <p className="dx-hero-badge">
+              <i aria-hidden data-live />
               {lang === "th"
-                ? "เปรียบเทียบได้สูงสุด 8 สโมสร ครอบคลุม 8 กราฟหลายฤดูกาล ตารางเทียบ 15 ช่อง และความคุ้มค่าค่าเหนื่อย"
-                : "Compare up to 8 clubs side-by-side across 8 multi-season charts, 15-column league table, and wage efficiency."}
+                ? `เปรียบเทียบสโมสร · สูงสุด ${MAX_CLUBS} ทีม`
+                : `CLUB COMPARISON · UP TO ${MAX_CLUBS} CLUBS`}
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Season Dropdown */}
-            <select
-              aria-label="Season"
-              value={selectedSeason}
-              onChange={(e) => setSelectedSeason(e.target.value)}
-              className="h-9 rounded-lg border px-3 text-xs font-semibold outline-none cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
-            >
-              {[...availableSeasons].reverse().map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-
-            {/* Totals / Per Match Toggle */}
-            <div
-              className="inline-flex h-9 items-center rounded-lg border p-0.5 text-xs font-semibold"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setPerMatch(false)}
-                className="rounded-md px-3 py-1 cursor-pointer"
-                style={
-                  !perMatch
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
-                    : { color: "var(--text-secondary)" }
-                }
-              >
-                {lang === "th" ? "รวมทั้งหมด" : "Totals"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPerMatch(true)}
-                className="rounded-md px-3 py-1 cursor-pointer"
-                style={
-                  perMatch
-                    ? { backgroundColor: "var(--surface)", color: "var(--brand-text)" }
-                    : { color: "var(--text-secondary)" }
-                }
-              >
-                {lang === "th" ? "ต่อนัด" : "Per match"}
-              </button>
-            </div>
-
-            {/* Share URL Button */}
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
-            >
-              {copiedUrl ? <Check size={14} className="text-[var(--success)]" /> : <Share2 size={14} />}
-              <span>
+            <button type="button" className="dx-btn" onClick={handleShare}>
+              {copiedUrl ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
+              <span aria-live="polite">
                 {copiedUrl
                   ? lang === "th"
                     ? "คัดลอกลิงก์แล้ว!"
@@ -340,76 +381,93 @@ export default function ClubsComparePage() {
               </span>
             </button>
           </div>
-        </div>
+          <h1>
+            {lang === "th" ? "เปรียบเทียบสโมสรลาลีกา" : "Compare La Liga Clubs"}
+          </h1>
+          <p>
+            {lang === "th"
+              ? "เปรียบเทียบได้สูงสุด 8 สโมสร ครอบคลุม 8 กราฟหลายฤดูกาล ตารางเทียบ 15 ช่อง และความคุ้มค่าค่าเหนื่อย"
+              : "Compare up to 8 clubs side-by-side across 8 multi-season charts, 15-column league table, and wage efficiency."}
+          </p>
 
-        {/* La Liga Presets */}
-        <div
-          className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4"
-          style={{ borderColor: "var(--border-light)" }}
-        >
-          <span className="text-xs font-semibold text-[var(--text-muted)]">
-            {lang === "th" ? "ชุดเทียบยอดนิยม:" : "Presets:"}
-          </span>
-          {presets.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => setSelectedSlugs(preset.slugs)}
-              className="rounded-full border px-3 py-1 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-                color: "var(--text)",
-              }}
-            >
-              {lang === "th" ? preset.labelTh : preset.labelEn}
-            </button>
-          ))}
-        </div>
-
-        {/* Multi-club selector (up to 8 clubs + Clear) */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {selectedClubs.map((club) => (
-            <span
-              key={club.slug}
-              className="inline-flex items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-2 text-xs font-semibold"
-              style={{
-                backgroundColor: "var(--surface)",
-                borderColor: club.color || "var(--border)",
-                color: "var(--text)",
-              }}
-            >
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: club.color || "var(--brand)" }}
-              />
-              {club.logo && (
-                <img src={club.logo} alt="" className="h-4 w-4 object-contain" />
-              )}
-              <span>{lang === "th" && club.nameTh ? club.nameTh : club.name}</span>
-              <button
-                type="button"
-                onClick={() => handleRemoveClub(club.slug)}
-                aria-label={`Remove ${club.name}`}
-                className="rounded-full p-0.5 text-[var(--text-muted)] hover:bg-[var(--bg-secondary)] hover:text-[var(--danger)] cursor-pointer"
+          <div className="dx-ctrls">
+            <label className="dx-field-l">
+              <span>{lang === "th" ? "ฤดูกาล" : "Season"}</span>
+              <select
+                aria-label="Season"
+                value={selectedSeason}
+                onChange={(e) => setSelectedSeason(e.target.value)}
+                className="dx-select"
               >
-                <X size={12} />
-              </button>
-            </span>
-          ))}
+                {[...availableSeasons].reverse().map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          {selectedSlugs.length < MAX_CLUBS && unselectedClubs.length > 0 && (
-            <div className="inline-flex items-center gap-1">
+            <Tabs
+              label={lang === "th" ? "โหมดตัวเลข" : "Metric mode"}
+              value={perMatch ? "perMatch" : "totals"}
+              onChange={(v) => setPerMatch(v === "perMatch")}
+              options={[
+                { v: "totals", label: lang === "th" ? "รวมทั้งหมด" : "Totals" },
+                { v: "perMatch", label: lang === "th" ? "ต่อนัด" : "Per match" },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Presets & Selected Clubs Bar */}
+      <section className="dx-compbar">
+        <div className="dx-wrap dx-compare-tray">
+          <div className="dx-presets">
+            <span className="dx-presets-lbl">
+              {lang === "th" ? "ชุดเทียบยอดนิยม" : "Presets"}
+            </span>
+            <div className="dx-pills" role="group" aria-label={lang === "th" ? "ชุดเทียบยอดนิยม" : "La Liga presets"}>
+              {presets.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  aria-pressed={activePresetId === preset.id}
+                  onClick={() => setSelectedSlugs(preset.slugs)}
+                >
+                  {lang === "th" ? preset.labelTh : preset.labelEn}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="dx-presets">
+            {selectedClubs.map((club) => (
+              <span
+                key={club.slug}
+                className="dx-chip"
+                style={clubVars(club.color)}
+              >
+                <i aria-hidden />
+                <Crest slug={club.slug} src={club.logo} size={20} />
+                <span>{lang === "th" && club.nameTh ? club.nameTh : club.name}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveClub(club.slug)}
+                  aria-label={`Remove ${club.name}`}
+                  className="dx-chip-x"
+                >
+                  <X size={13} aria-hidden />
+                </button>
+              </span>
+            ))}
+
+            {selectedSlugs.length < MAX_CLUBS && unselectedClubs.length > 0 && (
               <select
                 aria-label="Add club to comparison"
                 value={addDropdown}
                 onChange={(e) => handleAddClub(e.target.value)}
-                className="h-8 rounded-full border px-3 text-xs font-semibold outline-none cursor-pointer"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                  color: "var(--text)",
-                }}
+                className="dx-select dx-select-sm"
               >
                 <option value="">
                   {lang === "th"
@@ -422,122 +480,107 @@ export default function ClubsComparePage() {
                   </option>
                 ))}
               </select>
-              <Plus size={14} className="hidden text-[var(--text-muted)]" />
-            </div>
-          )}
+            )}
 
-          {selectedSlugs.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedSlugs([])}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--danger)] cursor-pointer"
-            >
-              <Trash2 size={12} />
-              <span>{lang === "th" ? "ล้างทั้งหมด" : "Clear"}</span>
-            </button>
-          )}
+            {selectedSlugs.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedSlugs([])}
+                className="dx-btn dx-btn-sm"
+              >
+                <Trash2 size={13} aria-hidden />
+                <span>{lang === "th" ? "ล้างทั้งหมด" : "Clear"}</span>
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
-      {loading && (
-        <div className="space-y-6" aria-busy="true" aria-label={lang === "th" ? "กำลังโหลดข้อมูลเปรียบเทียบสโมสร" : "Loading club comparison"}>
-          <div className="card-surface h-[140px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={`cc-sk-${i}`} className="card-surface h-[360px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
-            ))}
-          </div>
-          <div className="card-surface h-[320px] animate-pulse" style={{ backgroundColor: "var(--surface)" }} />
+      {loading ? (
+        <div className="dx-wrap py-6">
+          <Skeleton
+            h={540}
+            label={lang === "th" ? "กำลังโหลดข้อมูลเปรียบเทียบสโมสร..." : "Loading club comparison..."}
+          />
         </div>
-      )}
-
-      {!loading && error && (
-        <div className="card-surface p-8 text-center text-sm font-semibold text-[var(--danger)]">
-          {error}
+      ) : error ? (
+        <div className="dx-wrap py-6">
+          <Notice
+            title={lang === "th" ? "โหลดข้อมูลเปรียบเทียบสโมสรไม่สำเร็จ" : "Could not load club comparison"}
+            body={error}
+            action={
+              <button
+                type="button"
+                className="dx-btn dx-btn-solid"
+                onClick={() => setRetryTick((x) => x + 1)}
+              >
+                {lang === "th" ? "ลองใหม่" : "Retry"}
+              </button>
+            }
+          />
         </div>
-      )}
-
-      {!loading && !error && selectedClubs.length === 0 && (
-        <div className="card-surface p-10 text-center text-sm text-[var(--text-muted)]">
-          {lang === "th"
-            ? "เลือกอย่างน้อย 1 สโมสรหรือกดชุดเปรียบเทียบด้านบนเพื่อเริ่มวิเคราะห์"
-            : "Select at least one club or pick a La Liga preset above to compare."}
+      ) : selectedClubs.length === 0 ? (
+        <div className="dx-wrap py-8">
+          <Notice
+            title={lang === "th" ? "ยังไม่ได้เลือกสโมสร" : "No clubs selected"}
+            body={
+              lang === "th"
+                ? "เลือกอย่างน้อย 1 สโมสรหรือกดชุดเปรียบเทียบด้านบนเพื่อเริ่มวิเคราะห์"
+                : "Select at least one club or pick a La Liga preset above to compare."
+            }
+          />
         </div>
-      )}
-
-      {!loading && !error && selectedClubs.length > 0 && (
-        <div className="space-y-6">
-          {/* H2H Summary Banner when exactly 2 clubs selected */}
+      ) : (
+        <div className="dx-wrap dx-stack">
+          {/* H2H Split Banner when exactly 2 clubs selected */}
           {selectedClubs.length === 2 && (() => {
             const [a, b] = selectedClubs;
+            const { home: hexA, away: hexB } = matchHex(a, b);
             const ptsDiff = a.pts - b.pts;
             const ppgDiff = a.ppg - b.ppg;
             return (
-              <section
-                className="card-surface overflow-hidden p-5"
-                style={{
-                  background: `linear-gradient(120deg, color-mix(in srgb, ${a.color || "var(--brand)"} 10%, var(--surface)) 0%, var(--surface) 50%, color-mix(in srgb, ${b.color || "var(--info)"} 10%, var(--surface)) 100%)`,
-                }}
-              >
-                <div className="mb-2 text-center text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-                  {lang === "th"
-                    ? `เปรียบเทียบตัวต่อตัว (Head-to-Head · ${selectedSeason})`
-                    : `Head-to-Head Snapshot · ${selectedSeason}`}
+              <section className="dx-h2h-split" aria-label={lang === "th" ? "เปรียบเทียบตัวต่อตัว" : "Head-to-Head Snapshot"}>
+                <div className="dx-h2h-half" style={clubVars(hexA)}>
+                  <Crest slug={a.slug} src={a.logo} size={56} />
+                  <div className="dx-h2h-txt">
+                    <Link prefetch={false} href={`/${a.slug}/`} className="dx-h2h-name">
+                      {lang === "th" && a.nameTh ? a.nameTh : a.name}
+                    </Link>
+                    <p className="dx-h2h-sub">
+                      #{formatInt(a.rank)} · {formatInt(a.pts)} pts · {formatDecimal(a.ppg)} PPG
+                    </p>
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3">
-                  {/* Club A */}
-                  <div className="flex items-center gap-3 md:justify-end md:text-right">
-                    <div>
-                      <Link
-                        href={`/${a.slug}/`}
-                        className="font-display text-lg font-bold text-[var(--text)] hover:text-[var(--brand)]"
-                      >
-                        {lang === "th" && a.nameTh ? a.nameTh : a.name}
-                      </Link>
-                      <div className="text-xs text-[var(--text-secondary)] tabular-nums">
-                        #{formatInt(a.rank)} · {formatInt(a.pts)} pts · {formatDecimal(a.ppg)} PPG
-                      </div>
-                    </div>
-                    {a.logo && (
-                      <img src={a.logo} alt="" className="h-12 w-12 object-contain shrink-0" />
-                    )}
-                  </div>
 
-                  {/* Center Delta Pill */}
-                  <div className="flex flex-col items-center justify-center gap-1.5 text-center">
-                    <span
-                      className="rounded-full px-3 py-1 text-xs font-bold tabular-nums"
-                      style={{
-                        backgroundColor: "var(--bg-secondary)",
-                        color: "var(--text)",
-                      }}
-                    >
-                      {lang === "th" ? "ส่วนต่างคะแนน" : "Pts Gap"}: {formatSignedInt(ptsDiff)} ({formatSignedDecimal(ppgDiff)} PPG)
-                    </span>
-                    <div className="flex items-center gap-4 text-[11px] text-[var(--text-muted)] tabular-nums">
-                      <span>GF: {formatInt(a.gf)} vs {formatInt(b.gf)}</span>
-                      <span>GA: {formatInt(a.ga)} vs {formatInt(b.ga)}</span>
-                      <span>xGD: {formatSignedDecimal(a.xgd)} vs {formatSignedDecimal(b.xgd)}</span>
-                    </div>
+                <div className="dx-h2h-mid">
+                  <span className="dx-h2h-eyebrow">
+                    {lang === "th"
+                      ? `ตัวต่อตัว · ${selectedSeason}`
+                      : `Head-to-Head · ${selectedSeason}`}
+                  </span>
+                  <strong className="dx-h2h-gap">
+                    {formatSignedInt(ptsDiff)} pts
+                  </strong>
+                  <span className="dx-h2h-delta">
+                    {formatSignedDecimal(ppgDiff)} PPG
+                  </span>
+                  <div className="dx-h2h-mini">
+                    <span>GF {formatInt(a.gf)}–{formatInt(b.gf)}</span>
+                    <span>GA {formatInt(a.ga)}–{formatInt(b.ga)}</span>
+                    <span>xGD {formatSignedDecimal(a.xgd)} / {formatSignedDecimal(b.xgd)}</span>
                   </div>
+                </div>
 
-                  {/* Club B */}
-                  <div className="flex items-center gap-3">
-                    {b.logo && (
-                      <img src={b.logo} alt="" className="h-12 w-12 object-contain shrink-0" />
-                    )}
-                    <div>
-                      <Link
-                        href={`/${b.slug}/`}
-                        className="font-display text-lg font-bold text-[var(--text)] hover:text-[var(--brand)]"
-                      >
-                        {lang === "th" && b.nameTh ? b.nameTh : b.name}
-                      </Link>
-                      <div className="text-xs text-[var(--text-secondary)] tabular-nums">
-                        #{formatInt(b.rank)} · {formatInt(b.pts)} pts · {formatDecimal(b.ppg)} PPG
-                      </div>
-                    </div>
+                <div className="dx-h2h-half dx-h2h-half-r" style={clubVars(hexB)}>
+                  <div className="dx-h2h-txt">
+                    <Link prefetch={false} href={`/${b.slug}/`} className="dx-h2h-name">
+                      {lang === "th" && b.nameTh ? b.nameTh : b.name}
+                    </Link>
+                    <p className="dx-h2h-sub">
+                      #{formatInt(b.rank)} · {formatInt(b.pts)} pts · {formatDecimal(b.ppg)} PPG
+                    </p>
                   </div>
+                  <Crest slug={b.slug} src={b.logo} size={56} />
                 </div>
               </section>
             );
@@ -553,130 +596,35 @@ export default function ClubsComparePage() {
           />
 
           {/* 15-Column Comparison League Table */}
-          <section className="card-surface p-4 sm:p-5">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-display text-xl font-bold text-[var(--text)]">
-                  {lang === "th"
-                    ? "ตารางเปรียบเทียบสถิติ 15 ช่อง"
-                    : "15-Column Comparison League Table"}
-                </h2>
-                <p className="text-xs text-[var(--text-muted)]">
-                  {lang === "th"
-                    ? "ไฮไลต์สีเขียวแสดงทีมที่เป็นผู้นำในแต่ละตัวชี้วัด"
-                    : "Green badges highlight the leading club in each statistical category"}
-                </p>
-              </div>
+          <section>
+            <div className="dx-sechead">
+              <h2>
+                {lang === "th"
+                  ? "ตารางเปรียบเทียบสถิติ 15 ช่อง"
+                  : "15-Column Comparison League Table"}
+              </h2>
             </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs">
-                <thead>
-                  <tr className="border-b text-[11px] text-[var(--text-muted)]">
-                    <th className="py-2 text-left">#</th>
-                    <th className="py-2 text-left">{lang === "th" ? "สโมสร" : "Club"}</th>
-                    <th className="py-2 text-right">MP</th>
-                    <th className="py-2 text-right">W</th>
-                    <th className="py-2 text-right">D</th>
-                    <th className="py-2 text-right">L</th>
-                    <th className="py-2 text-right">{perMatch ? "GF/M" : "GF"}</th>
-                    <th className="py-2 text-right">{perMatch ? "GA/M" : "GA"}</th>
-                    <th className="py-2 text-right">{perMatch ? "GD/M" : "GD"}</th>
-                    <th className="py-2 text-right">Pts</th>
-                    <th className="py-2 text-right">PPG</th>
-                    <th className="py-2 text-right">xG</th>
-                    <th className="py-2 text-right">xGA</th>
-                    <th className="py-2 text-right">xGD</th>
-                    <th className="py-2 text-right">{lang === "th" ? "ครองบอล %" : "Poss %"}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {selectedClubs.map((c) => {
-                    const mp = Math.max(c.mp, 1);
-                    const gfVal = perMatch ? c.gf / mp : c.gf;
-                    const gaVal = perMatch ? c.ga / mp : c.ga;
-                    const gdVal = perMatch ? c.gd / mp : c.gd;
-                    return (
-                      <tr
-                        key={c.slug}
-                        className="border-b last:border-b-0 hover:bg-[var(--bg-secondary)]"
-                        style={{ borderColor: "var(--border-light)" }}
-                      >
-                        <td className="py-2.5 tabular-nums">
-                          <span className={tableLeaders?.rank === c.rank ? leaderCellClass : "font-bold text-[var(--text-muted)]"}>
-                            {formatInt(c.rank)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 font-semibold text-[var(--text)] whitespace-nowrap">
-                          <Link
-                            href={`/${c.slug}/`}
-                            className="inline-flex items-center gap-2 hover:text-[var(--brand)]"
-                          >
-                            {c.logo && (
-                              <img src={c.logo} alt="" className="h-4 w-4 object-contain" />
-                            )}
-                            <span>{lang === "th" && c.nameTh ? c.nameTh : c.name}</span>
-                          </Link>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">{formatInt(c.mp)}</td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders?.w === c.w ? leaderCellClass : ""}>
-                            {formatInt(c.w)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">{formatInt(c.d)}</td>
-                        <td className="py-2.5 text-right tabular-nums">{formatInt(c.l)}</td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && Math.abs(tableLeaders.gf - gfVal) < 0.001 ? leaderCellClass : ""}>
-                            {perMatch ? formatDecimal(gfVal) : formatInt(c.gf)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && Math.abs(tableLeaders.ga - gaVal) < 0.001 ? leaderCellClass : ""}>
-                            {perMatch ? formatDecimal(gaVal) : formatInt(c.ga)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && Math.abs(tableLeaders.gd - gdVal) < 0.001 ? leaderCellClass : ""}>
-                            {perMatch ? formatSignedDecimal(gdVal) : formatSignedInt(c.gd)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums font-bold">
-                          <span className={tableLeaders?.pts === c.pts ? leaderCellClass : ""}>
-                            {formatInt(c.pts)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders?.ppg === c.ppg ? leaderCellClass : ""}>
-                            {formatDecimal(c.ppg)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && c.xg != null && tableLeaders.xg === c.xg ? leaderCellClass : ""}>
-                            {formatDecimal(c.xg)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && c.xga != null && tableLeaders.xga === c.xga ? leaderCellClass : ""}>
-                            {formatDecimal(c.xga)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && c.xgd != null && tableLeaders.xgd === c.xgd ? leaderCellClass : ""}>
-                            {formatSignedDecimal(c.xgd)}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-right tabular-nums">
-                          <span className={tableLeaders && c.possession != null && tableLeaders.poss === c.possession ? leaderCellClass : ""}>
-                            {formatPercent(c.possession)}
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <p className="dx-lede">
+              {lang === "th"
+                ? "ขีดเส้นใต้สีเขียวแสดงสโมสรที่เป็นผู้นำในแต่ละตัวชี้วัด · คลิกหัวตารางเพื่อเรียงลำดับ"
+                : "Green underlines highlight the leading club in each statistical category. Click any column header to sort."}
+            </p>
+            <DataTable
+              rows={selectedClubs}
+              cols={tableCols}
+              id={(c) => c.slug}
+              head={lang === "th" ? "สโมสร" : "Club"}
+              name={(c) => (
+                <Link
+                  prefetch={false}
+                  href={`/${c.slug}/`}
+                  className="dx-clublabel"
+                >
+                  <Crest slug={c.slug} src={c.logo} size={22} />
+                  <span>{lang === "th" && c.nameTh ? c.nameTh : c.name}</span>
+                </Link>
+              )}
+            />
           </section>
 
           {/* Squad Structure & Wage Efficiency */}

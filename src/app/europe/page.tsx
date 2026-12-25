@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, Globe, Link2, RefreshCw } from "lucide-react";
+import { Check, Link2 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { fetchEurope, fetchManifest } from "@/lib/data";
 import { formatInt, formatPercent } from "@/lib/format";
-import { KpiCard } from "@/components/KpiCard";
+import { Notice } from "@/components/dx/bits";
+import { Figures, Skeleton } from "@/components/dx/kit";
 import { EuropeSpotlight } from "@/components/europe/EuropeSpotlight";
 import { EuropeMatrixAndTrophies } from "@/components/europe/EuropeMatrixAndTrophies";
 import type { EuropeData, ManifestData } from "@/lib/types";
@@ -25,6 +26,7 @@ export default function EuropePage() {
   const [copiedLink, setCopiedLink] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -48,7 +50,7 @@ export default function EuropePage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryTick]);
 
   const allCampaigns = useMemo(() => {
     if (!data) return [];
@@ -81,7 +83,6 @@ export default function EuropePage() {
   const coverageStartLabel = shortSeason(coverageFrom);
   const latestShortLabel = shortSeason(latestSeason).slice(2);
 
-  // 4 Hero KPIs
   const heroKpis = useMemo(() => {
     const trophies = (data?.trophiesAndFinals ?? []).filter((t) => !t.isRunnerUp);
     let ucl = 0;
@@ -130,146 +131,112 @@ export default function EuropePage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
-      {/* Hero Banner */}
-      <section className="card-surface mb-6 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
-                lang === "en" ? "uppercase tracking-wider" : ""
-              }`}
-              style={{
-                backgroundColor: "var(--info-soft)",
-                color: "var(--info-text)",
-              }}
-            >
-              <Globe size={13} />
-              <span>
-                {lang === "th"
-                  ? `ฟุตบอลยุโรป · ${coverageStartLabel}–${latestShortLabel}`
-                  : `UEFA Tracker · ${coverageStartLabel}–${latestShortLabel}`}
-              </span>
-            </div>
-            <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+    <div className="dx">
+      <section className="dx-pagehead">
+        <div className="dx-wrap dx-pagehead-in">
+          <div className="dx-sechead">
+            <p className="dx-hero-badge">
+              <i aria-hidden data-live />
               {lang === "th"
-                ? "สโมสรสเปนในเวทียุโรป"
-                : "Spanish Clubs in Europe"}
-            </h1>
-            <p className="mt-1 max-w-3xl text-sm text-[var(--text-secondary)]">
-              {lang === "th"
-                ? `ติดตามผลงานตัวแทนลาลีกาใน UEFA Champions League, Europa League, Conference League และ Super Cup ตั้งแต่ฤดูกาล ${coverageStartLabel}`
-                : `Track La Liga clubs across the UEFA Champions League, Europa League, Conference League & Super Cup since ${coverageStartLabel}.`}
+                ? `ฟุตบอลยุโรป · ${coverageStartLabel}–${latestShortLabel}`
+                : `UEFA TRACKER · ${coverageStartLabel}–${latestShortLabel}`}
             </p>
+            <button type="button" className="dx-btn" onClick={handleCopyLink}>
+              {copiedLink ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
+              <span aria-live="polite">
+                {copiedLink
+                  ? lang === "th"
+                    ? "คัดลอกลิงก์แล้ว!"
+                    : "Link copied!"
+                  : lang === "th"
+                    ? "คัดลอกลิงก์"
+                    : "Copy link"}
+              </span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer"
-            style={{
-              backgroundColor: "var(--surface)",
-              borderColor: "var(--border)",
-              color: "var(--text)",
-            }}
-          >
-            {copiedLink ? <Check size={14} className="text-[var(--success)]" /> : <Link2 size={14} />}
-            <span>
-              {copiedLink
-                ? lang === "th"
-                  ? "คัดลอกลิงก์แล้ว!"
-                  : "Link copied!"
-                : lang === "th"
-                  ? "คัดลอกลิงก์"
-                  : "Copy link"}
-            </span>
-          </button>
+          <h1>
+            {lang === "th" ? "สโมสรสเปนในเวทียุโรป" : "Spanish Clubs in Europe"}
+          </h1>
+          <p>
+            {lang === "th"
+              ? `ติดตามผลงานตัวแทนลาลีกาใน UEFA Champions League, Europa League, Conference League และ Super Cup ตั้งแต่ฤดูกาล ${coverageStartLabel}`
+              : `Track La Liga clubs across the UEFA Champions League, Europa League, Conference League & Super Cup since ${coverageStartLabel}.`}
+          </p>
         </div>
+      </section>
 
-        {/* 4 KPI Cards */}
-        {!loading && data && (
-          <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label={lang === "th" ? "แชมป์ฟุตบอลยุโรป" : "European Trophies"}
-              title={lang === "th" ? "สโมสรสเปนครองความยิ่งใหญ่" : "Spanish UEFA Titles"}
-              value={formatInt(heroKpis.totalTrophies)}
-              subtitle={heroKpis.breakdown}
-              accentColor="var(--warning)"
-            />
-            <KpiCard
-              label={lang === "th" ? "สโมสรสเปนในยุโรป" : "Spanish Clubs in Europe"}
-              title={lang === "th" ? `ตั้งแต่ ${coverageFrom}` : `Since ${coverageFrom}`}
-              value={formatInt(heroKpis.uniqueClubs)}
-              subtitle={
-                lang === "th"
-                  ? `รวม ${formatInt(allCampaigns.length)} แคมเปญยุโรป`
-                  : `${formatInt(allCampaigns.length)} total campaigns tracked`
-              }
-              accentColor="var(--info)"
-            />
-            <KpiCard
-              label={lang === "th" ? "อัตราชนะรวม" : "Combined Win Rate"}
-              title={lang === "th" ? "ผลงานทุกถ้วยยุโรป" : "All UEFA Competitions"}
-              value={formatPercent(heroKpis.combinedWinRate)}
-              subtitle={
-                lang === "th"
-                  ? `จากทั้งหมด ${formatInt(heroKpis.totalMp)} นัด`
-                  : `Across ${formatInt(heroKpis.totalMp)} European matches`
-              }
-              accentColor="var(--success)"
-            />
-            <KpiCard
-              label={lang === "th" ? "ตัวแทนฤดูกาล 26/27" : "Active 26/27"}
-              title={lang === "th" ? "ทีมที่ยังอยู่ในเส้นทาง" : "Clubs Still Alive"}
-              value={`${formatInt(heroKpis.activeCount)}/${formatInt(heroKpis.totalCurrent)}`}
-              subtitle={
-                lang === "th"
-                  ? `ฤดูกาล ${latestSeason}`
-                  : `${latestSeason} UEFA season`
-              }
-              accentColor="var(--brand)"
-            />
-          </div>
-        )}
-
-        {/* Quick-Jump Pills */}
-        <nav
-          aria-label="Europe sections"
-          className="mt-4 flex flex-wrap gap-1.5 border-t pt-4"
-          style={{ borderColor: "var(--border-light)" }}
-        >
+      <nav className="dx-subnav" aria-label={lang === "th" ? "หัวข้อฟุตบอลยุโรป" : "Europe sections"}>
+        <div>
           {QUICK_JUMP_PILLS.map((pill) => (
-            <a
-              key={pill.id}
-              href={`#${pill.id}`}
-              className="rounded-full border px-3 py-1 text-xs font-semibold transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
-              style={{
-                backgroundColor: "var(--bg-secondary)",
-                borderColor: "var(--border)",
-                color: "var(--text-secondary)",
-              }}
-            >
+            <a key={pill.id} href={`#${pill.id}`}>
               {lang === "th" ? pill.th : pill.en}
             </a>
           ))}
-        </nav>
-      </section>
-
-      {loading && (
-        <div className="card-surface flex min-h-[240px] items-center justify-center p-10 text-sm text-[var(--text-muted)]">
-          <RefreshCw size={18} className="mr-2 animate-spin text-[var(--brand)]" />
-          <span>{lang === "th" ? "กำลังโหลดข้อมูลฟุตบอลยุโรป..." : "Loading European campaigns..."}</span>
         </div>
-      )}
+      </nav>
 
-      {!loading && error && (
-        <div className="card-surface p-8 text-center text-sm font-semibold text-[var(--danger)]">
-          {error}
+      {loading ? (
+        <div className="dx-wrap py-6">
+          <Skeleton
+            h={560}
+            label={lang === "th" ? "กำลังโหลดข้อมูลฟุตบอลยุโรป..." : "Loading European campaigns..."}
+          />
         </div>
-      )}
+      ) : error || !data ? (
+        <div className="dx-wrap py-6">
+          <Notice
+            title={lang === "th" ? "โหลดข้อมูลฟุตบอลยุโรปไม่สำเร็จ" : "Could not load European data"}
+            body={error ?? undefined}
+            action={
+              <button
+                type="button"
+                className="dx-btn dx-btn-solid"
+                onClick={() => setRetryTick((x) => x + 1)}
+              >
+                {lang === "th" ? "ลองใหม่" : "Retry"}
+              </button>
+            }
+          />
+        </div>
+      ) : (
+        <div className="dx-wrap dx-stack">
+          <section>
+            <h2>{lang === "th" ? "ภาพรวมผลงานยุโรป" : "European Summary"}</h2>
+            <Figures
+              items={[
+                {
+                  l: lang === "th" ? "แชมป์ฟุตบอลยุโรป" : "European Trophies",
+                  v: formatInt(heroKpis.totalTrophies),
+                  sub: heroKpis.breakdown,
+                },
+                {
+                  l: lang === "th" ? "สโมสรสเปนในยุโรป" : "Spanish Clubs in Europe",
+                  v: formatInt(heroKpis.uniqueClubs),
+                  sub:
+                    lang === "th"
+                      ? `รวม ${formatInt(allCampaigns.length)} แคมเปญ (ตั้งแต่ ${coverageFrom})`
+                      : `${formatInt(allCampaigns.length)} campaigns since ${coverageFrom}`,
+                },
+                {
+                  l: lang === "th" ? "อัตราชนะรวม" : "Combined Win Rate",
+                  v: formatPercent(heroKpis.combinedWinRate),
+                  sub:
+                    lang === "th"
+                      ? `จากทั้งหมด ${formatInt(heroKpis.totalMp)} นัด`
+                      : `Across ${formatInt(heroKpis.totalMp)} European matches`,
+                },
+                {
+                  l: lang === "th" ? "ตัวแทนฤดูกาล 26/27" : "Active 26/27",
+                  v: `${formatInt(heroKpis.activeCount)}/${formatInt(heroKpis.totalCurrent)}`,
+                  sub:
+                    lang === "th"
+                      ? `ทีมที่ยังอยู่ในเส้นทาง · ${latestSeason}`
+                      : `Clubs still alive · ${latestSeason}`,
+                },
+              ]}
+            />
+          </section>
 
-      {!loading && !error && data && (
-        <div className="space-y-6">
           <EuropeSpotlight
             lang={lang}
             allCampaigns={allCampaigns}
