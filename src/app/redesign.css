@@ -1118,3 +1118,7 @@ button.dx-fix { width: 100%; text-align: left; }
   .dx-pcomp-bar { grid-template-columns: minmax(0, 1fr); }
   .dx-pcomp-cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Manager identity and required photo attribution on match lineups. */
+.dx-manager { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; }
+.dx-manager > div { min-width: 0; overflow-wrap: anywhere; }

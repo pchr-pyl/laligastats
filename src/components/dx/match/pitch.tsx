@@ -7,6 +7,7 @@ import { formatDecimal, formatInt, formatPercent, isSafeExternalUrl } from "@/li
 import { useMedia, useT } from "@/lib/dx/client";
 import type { MatchLineupPlayer, MatchShotEvent, PassDistributionTeam, PassNetworkEdge, PassNetworkNode } from "@/lib/types";
 import { Tabs } from "../bits";
+import { ManagerPortrait } from "@/components/ManagerPortrait";
 import { Key, Versus, type Ctx } from "./parts";
 import { placeLineup, surname, type MatchPlayer, type Side } from "./model";
 
@@ -33,7 +34,7 @@ const at = (x: number, y: number, portrait: boolean) => {
 /* ---------- line-ups ---------- */
 
 export function Lineups({ m, colors, names }: Ctx) {
-  const { t } = useT();
+  const { lang, t } = useT();
   const portrait = useMedia("(max-width: 700px)");
   const none = !m.home.lineup?.length && !m.away.lineup?.length;
   const badges = (p: MatchLineupPlayer) => (
@@ -67,7 +68,12 @@ export function Lineups({ m, colors, names }: Ctx) {
         {SIDES.map((s) => (
           <div key={s} style={colors[s]} className="dx-team">
             <h3><Key style={colors[s]}>{names[s]}</Key></h3>
-            <p className="dx-note">{[m[s].formation, m[s].manager && `${t("Manager", "โค้ช")} ${m[s].manager}`].filter(Boolean).join(" · ")}</p>
+            {m[s].manager ? (
+              <div className="dx-manager">
+                <ManagerPortrait name={m[s].manager} lang={lang} />
+                <div><p className="dx-note">{t("Manager", "โค้ช")}</p><strong>{m[s].manager}</strong>{m[s].formation && <p className="dx-note">{m[s].formation}</p>}</div>
+              </div>
+            ) : m[s].formation ? <p className="dx-note">{m[s].formation}</p> : null}
             {!m[s].lineup?.length && !m[s].bench?.length ? (
               <p className="dx-none">{t("Lineup details unavailable.", "ยังไม่มีรายชื่อผู้เล่น")}</p>
             ) : (

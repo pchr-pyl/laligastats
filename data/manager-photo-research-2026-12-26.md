@@ -1,0 +1,55 @@
+# Manager photo research - 2026-12-26
+
+This review continued the previously recorded research from 52 missing name strings. Five identities were added after source and identity checks: Enzo Maresca, Marco Rose, Marko Nikolic, Martin O'Neill and Oscar Garcia Junyent. Their attribution and licence links are in `public/data/manager-photos.json`; club sources confirmed the relevant managerial roles.
+
+The remaining names were screened against the [Football Scale photo credit index](https://footballscale.com/en/credits) as an additional lead, alongside the earlier Commons and Wikipedia screening documented in `HANDOFF.md`. Matches in a secondary index are leads, not proof of image rights. [RutaMister's credits](https://rutamister.com/en/creditos-fotografias) explicitly marks its official-club photos for Corberan, Giraldez and Funes as copyrighted with permission pending. The Farioli candidate has contradictory licence timing, and the Anselmi candidate requires licence review. Searches do not prove that no other reusable image exists.
+
+The following 47 name strings remain without a portrait. Some are variants and do not necessarily represent distinct people; identity groupings remain provisional.
+
+- **Abraham Paz**: The identified image is marked retouched; an unaltered reusable photograph has not yet been verified.
+- **Aday**: The short name needs identity confirmation before a photo can be selected.
+- **Alessio Lisci**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Bruno Génésio**: A Commons video still asserts CC BY-SA 4.0, but its linked YouTube source does not independently establish those terms; no verified photograph has been found.
+- **Carlos Corberán**: Club press images found, but the independent credits index identifies them as copyrighted and says permission is pending; the candidate video still has not been verified for reuse.
+- **Carlos Martínez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Claudio Giráldez**: Club press images found, but the independent credits index identifies them as copyrighted and says permission is pending; no reuse-licensed photograph has been verified.
+- **Diego Martínez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Eder Sarabia**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Edu Albácar**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Felip Ortiz**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Filipe Coelho**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Fran Escribá**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Francesco Farioli**: The identified video still has a 2025-09-19 date but cites a YouTube licence template for material licensed before 2025-08-01; the correct licence has not been verified.
+- **Francisco Bravo**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Francisco Rodríguez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Gaizka Garitano**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Gonzalo Fernández**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Hans Erik Ødegaard**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Iñigo Vélez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Joao Nuno**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Jon López**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Jorge Maciel**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **José Alberto López**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **José Alberto López Menéndez**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **José Antonio Contreras González**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Juan Francisco Funes Arjona**: An official club image was identified, but an independent credits index says permission is pending; no reuse-licensed photograph has been verified.
+- **Juan Funes**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Julián Calero**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Levan Korgalidze**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Luis Blanco**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Luís Castro**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Luís Manuel Ferreira de Castro**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Manolo González**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Martín Anselmi**: The Commons video still is marked as needing licence review; an independently confirmed reuse licence has not been found.
+- **Mattia Croci-Torti**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Miguel Ramos**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Pablo Machín**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Paco Jémez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Saša Ilić**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Sergio Francisco**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Sergio Pellicer**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Thomas Frank**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Víctor Sánchez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Álvaro Cervera**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Óscar Cano**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Óscar Sánchez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
