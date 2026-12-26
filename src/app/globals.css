@@ -343,3 +343,6 @@ input[type="range"]::-moz-range-thumb {
 .manager-portrait__credit a { text-decoration: underline; }
 .manager-portrait-row { display: flex; align-items: flex-start; gap: 16px; }
 .manager-portrait-row { justify-content: flex-start; }
+.manager-portrait-comparison { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 20px 0; }
+.manager-portrait-comparison > div { width: 140px; }
+.manager-portrait-comparison b { display: block; margin-top: 6px; font-size: 13px; }

@@ -341,6 +341,10 @@ export function ManagersClient() {
               options={managers.map((m) => ({ v: eraKey(m), label: `${m.name} (${formatInt(m.mp)} MP)` }))}
             />
           </div>
+          <div className="manager-portrait-comparison">
+            <div><ManagerPortrait name={mgrA.name} lang={lang} /><b>{mgrA.name}</b></div>
+            <div><ManagerPortrait name={mgrB.name} lang={lang} /><b>{mgrB.name}</b></div>
+          </div>
           <Duel
             a={mgrA.name}
             b={mgrB.name}
