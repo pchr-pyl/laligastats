@@ -2,16 +2,17 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from 'next/link';
-import { Fragment, useId, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { useT } from '@/lib/dx/client';
 import { clubName, clubVars } from '@/lib/dx/theme';
 import type { ClubInfo } from '@/lib/types';
 
-/** `slug` picks the club's own crest file; `src` wins for clubs outside La Liga. */
+/** `slug` picks the club's own crest file; `src` wins for clubs outside La Liga. A crest that fails to load falls back to the neutral placeholder. */
 export function Crest({ slug, src, size = 24, className = '' }: { slug?: string | null; src?: string | null; size?: number; className?: string }) {
   const url = src || (slug ? `/logos/${slug}.svg` : null);
-  if (!url) return <span className={`dx-nocrest ${className}`} style={{ width: size, height: size }} aria-hidden />;
-  return <img src={url} width={size} height={size} alt="" aria-hidden className={`dx-crest ${className}`} style={{ width: size, height: size }} />;
+  const [failed, setFailed] = useState<string | null>(null);
+  if (!url || failed === url) return <span className={`dx-nocrest ${className}`} style={{ width: size, height: size }} aria-hidden />;
+  return <img src={url} width={size} height={size} alt="" aria-hidden onError={() => setFailed(url)} className={`dx-crest ${className}`} style={{ width: size, height: size }} />;
 }
 
 /** Breaks only between words; Thai would otherwise wrap inside a club name. */
