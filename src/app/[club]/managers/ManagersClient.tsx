@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useClubDossier } from "@/components/ClubShell";
+import { ManagerPortrait } from "@/components/ManagerPortrait";
 import { Tabs } from "@/components/dx/bits";
 import { LineChart } from "@/components/dx/charts";
 import { DataTable, Duel, Figure, Figures, Missing, Select, type Col } from "@/components/dx/kit";
@@ -231,7 +232,8 @@ export function ManagersClient() {
 
             {selectedManager && (
               <div className="dx-spell">
-                <div className="dx-sechead">
+                <div className="dx-sechead manager-portrait-row">
+                  <ManagerPortrait name={selectedManager.name} lang={lang} />
                   <div>
                     <p className="dx-bigname">{selectedManager.name}</p>
                     <p className="dx-lede">

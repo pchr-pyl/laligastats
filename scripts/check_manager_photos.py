@@ -68,7 +68,11 @@ for name in sorted(names - covered):
     errors.append(f'Unaccounted manager: {name}')
 for name in sorted(covered - names):
     errors.append(f'Name no longer in data: {name}')
-print(f'{len(names)} name strings, {len(manifest["photos"])} photos, {len(manifest["missing"])} missing entries; {len(errors)} errors')
+inventory = json.loads((ROOT / 'data' / 'manager-photo-inventory.json').read_text(encoding='utf-8'))
+inventory_names = [name for group in inventory for name in group['names']]
+if len(inventory_names) != len(set(inventory_names)) or set(inventory_names) != names:
+    errors.append('Inventory names are duplicated or do not match data')
+print(f'{len(names)} name strings, {len(inventory)} provisional identity groups, {len(manifest["photos"])} photos, {len(manifest["missing"])} missing entries; {len(errors)} errors')
 for error in errors:
     print(error)
 raise SystemExit(bool(errors))
