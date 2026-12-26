@@ -1002,6 +1002,10 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
     # 5. Build multi-season club dossiers: public/data/club/<slug>.json for ALL 33 clubs
     club_dossiers_built: dict[str, dict[str, Any]] = {}
     real_eu_campaigns_2627: dict[tuple[str, str], dict[str, Any]] = {}
+    # Verified crests for opponents outside the club registry, keyed by opponentSlug.
+    opponent_logos: dict[str, dict[str, Any]] = json.loads(
+        (DATA_DIR / "opponent_logos.json").read_text(encoding="utf-8")
+    )
     europe_reports: dict[tuple[str, str, str], dict[str, Any]] = {}
     for path in sorted((RAW_DIR / LATEST_SEASON / "europe-matches").glob("*.json")):
         entry = json.loads(path.read_text(encoding="utf-8"))
@@ -1075,7 +1079,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
                         "opponentSlug": opp_slug,
                         "opponentName": opp_c["name"] if opp_c else opp_name,
                         "opponentNameTh": opp_c["nameTh"] if opp_c else opp_name,
-                        "opponentLogo": opp_c["logo"] if opp_c else None,
+                        "opponentLogo": opp_c["logo"] if opp_c else opponent_logos.get(opp_slug, {}).get("logo"),
                         "gf": gf,
                         "ga": ga,
                         "result": res,

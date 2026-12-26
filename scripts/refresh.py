@@ -180,6 +180,10 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
             errors.append(f"Missing club dossier: public/data/club/{slug}.json")
         else:
             stats["clubDossiersChecked"] += 1
+            for m in parsed_cache[dossier_path].get("matches", []):
+                opp_logo = m.get("opponentLogo") or ""
+                if opp_logo.startswith("/") and not (PUBLIC_DIR / opp_logo.lstrip("/")).exists():
+                    errors.append(f"Missing opponent logo in {slug} match {m.get('id')}: {opp_logo}")
 
         logo_rel = str(c.get("logo", "")).lstrip("/")
         logo_path = PUBLIC_DIR / logo_rel
