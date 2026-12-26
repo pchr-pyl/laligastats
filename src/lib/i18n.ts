@@ -1,6 +1,9 @@
 import type { Lang } from "@/store/useAppStore";
 
 export const DICT = {
+  "manager.photoMissing": { en: "Photo unavailable", th: "ไม่มีภาพ" },
+  "manager.photoMissingNamed": { en: "No photo available for {name}", th: "ไม่มีภาพ {name}" },
+  "manager.photoChanged": { en: "cropped and resized", th: "ตัดและปรับขนาด" },
   "demo.homeGoals": { en: "Home goals", th: "ประตูทีมเหย้า" },
   "demo.awayGoals": { en: "Away goals", th: "ประตูทีมเยือน" },
   "demo.overview": { en: "Overview", th: "ภาพรวม" },
