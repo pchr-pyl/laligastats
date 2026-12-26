@@ -29,6 +29,7 @@ with MANIFEST.open(encoding='utf-8') as f:
 errors = []
 covered = set()
 paths = set()
+photo_by_name = {}
 for photo in manifest['photos']:
     for field in ('path', 'source', 'author', 'license', 'licenseUrl', 'changes'):
         if not isinstance(photo.get(field), str) or not photo[field].strip():
@@ -40,6 +41,7 @@ for photo in manifest['photos']:
         if name in covered:
             errors.append(f'Duplicate name: {name}')
         covered.add(name)
+        photo_by_name[name] = photo.get('path')
     if not photo.get('names'):
         errors.append(f'No names: {photo}')
     rel = photo.get('path', '')
@@ -72,6 +74,12 @@ inventory = json.loads((ROOT / 'data' / 'manager-photo-inventory.json').read_tex
 inventory_names = [name for group in inventory for name in group['names']]
 if len(inventory_names) != len(set(inventory_names)) or set(inventory_names) != names:
     errors.append('Inventory names are duplicated or do not match data')
+for group in inventory:
+    photo_paths = {photo_by_name[name] for name in group['names'] if name in photo_by_name}
+    if len(photo_paths) > 1:
+        errors.append(f"Multiple photos for one identity: {group['names']}")
+    if photo_paths and any(name not in photo_by_name for name in group['names']):
+        errors.append(f"Photo missing an inventoried alias: {group['names']}")
 print(f'{len(names)} name strings, {len(inventory)} provisional identity groups, {len(manifest["photos"])} photos, {len(manifest["missing"])} missing entries; {len(errors)} errors')
 for error in errors:
     print(error)
