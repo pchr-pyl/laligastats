@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ChartFrame } from "@/components/ChartFrame";
+import { fetchPlayersCompare } from "@/lib/data";
 import { formatDecimal, formatInt, formatPercent } from "@/lib/format";
 import {
-  RADAR_AXES,
+  findSamePlayer,
   findStatisticalTwins,
-  type AxisKey,
+  sharedAxes,
+  totalFromPer90,
+  type AxisPercentiles,
   type DerivedPlayerProfile,
 } from "./playerMetrics";
+import type { PlayerCompareRow } from "@/lib/types";
 import type { Lang } from "@/store/useAppStore";
 
 interface PlayerAnalyticsSectionsProps {
@@ -17,17 +21,21 @@ interface PlayerAnalyticsSectionsProps {
   profileA: DerivedPlayerProfile;
   profileB: DerivedPlayerProfile;
   allProfiles: DerivedPlayerProfile[];
-  pctA: Record<AxisKey, number>;
-  pctB: Record<AxisKey, number>;
+  pctA: AxisPercentiles;
+  pctB: AxisPercentiles;
   per90Mode: boolean;
   onCompareTwin: (playerId: string) => void;
 }
 
-type ScatterView = "scoring_creativity" | "shots_conv" | "prog_pass" | "def_mins";
+type ScatterView = "scoring_creativity" | "ga_mins" | "shots_conv" | "prog_pass" | "def_mins";
 type TugCategory = "all" | "scoring" | "creativity" | "progression" | "defense";
 
 const COLOR_A = "#ff4b44";
 const COLOR_B = "#2563eb";
+const TRAJECTORY_SEASONS = ["2024-2025", "2025-2026", "2026-2027"] as const;
+
+const sumOrNull = (a: number | null, b: number | null) =>
+  a == null || b == null ? null : a + b;
 
 export function PlayerAnalyticsSections({
   lang,
@@ -44,12 +52,7 @@ export function PlayerAnalyticsSections({
 
   // 1. Automated Scouting Summary ("Where the Matchup is Won")
   const scoutingSummary = useMemo(() => {
-    const diffs = RADAR_AXES.map((axis) => ({
-      axis,
-      diff: pctA[axis.key] - pctB[axis.key],
-      a: pctA[axis.key],
-      b: pctB[axis.key],
-    }));
+    const diffs = sharedAxes(pctA, pctB).map((d) => ({ ...d, diff: d.a - d.b }));
     const aWins = diffs
       .filter((d) => d.diff > 4)
       .sort((a, b) => b.diff - a.diff);
@@ -64,8 +67,8 @@ export function PlayerAnalyticsSections({
     return { aWins, bWins, avgA, avgB };
   }, [pctA, pctB]);
 
-  // 2. Peer Scatter Points (4 views)
-  const scatterConfig = useMemo(() => {
+  // 2. Peer scatter views; a view without source data is not offered
+  const scatterViews = useMemo(() => {
     const configs: Record<
       ScatterView,
       {
@@ -75,19 +78,29 @@ export function PlayerAnalyticsSections({
         xTh: string;
         yEn: string;
         yTh: string;
-        getX: (p: DerivedPlayerProfile) => number;
-        getY: (p: DerivedPlayerProfile) => number;
+        getX: (p: DerivedPlayerProfile) => number | null;
+        getY: (p: DerivedPlayerProfile) => number | null;
       }
     > = {
       scoring_creativity: {
         labelEn: "Scoring vs Creativity",
-        labelTh: "การยิง vs สร้างสรรค์",
+        labelTh: "ทำประตู vs สร้างสรรค์",
         xEn: "Goals / 90",
         xTh: "ประตู / 90",
-        yEn: "Key Passes / 90",
-        yTh: "คีย์พาส / 90",
+        yEn: "Assists / 90",
+        yTh: "แอสซิสต์ / 90",
         getX: (p) => p.player.per90.goals,
-        getY: (p) => p.player.per90.keyPasses,
+        getY: (p) => p.player.per90.assists,
+      },
+      ga_mins: {
+        labelEn: "Goal Output vs Minutes",
+        labelTh: "มีส่วนร่วมประตู vs นาทีลงสนาม",
+        xEn: "Minutes Played",
+        xTh: "นาทีลงสนาม",
+        yEn: "G+A / 90",
+        yTh: "G+A / 90",
+        getX: (p) => p.player.minutes,
+        getY: (p) => p.gaPer90,
       },
       shots_conv: {
         labelEn: "Shots vs Conversion",
@@ -107,7 +120,7 @@ export function PlayerAnalyticsSections({
         yEn: "Pass Accuracy %",
         yTh: "ความแม่นยำการจ่าย %",
         getX: (p) =>
-          p.player.per90.progressivePasses + p.player.per90.progressiveCarries,
+          sumOrNull(p.player.per90.progressivePasses, p.player.per90.progressiveCarries),
         getY: (p) => p.player.per90.passPct,
       },
       def_mins: {
@@ -118,21 +131,31 @@ export function PlayerAnalyticsSections({
         yEn: "Tackles + Int / 90",
         yTh: "เข้าปะทะ+ตัดบอล / 90",
         getX: (p) => p.player.minutes,
-        getY: (p) => p.player.per90.tackles + p.player.per90.interceptions,
+        getY: (p) => sumOrNull(p.player.per90.tackles, p.player.per90.interceptions),
       },
     };
-    return configs[scatterView];
-  }, [scatterView]);
+    const hasData = (id: ScatterView) =>
+      allProfiles.some(
+        (p) => configs[id].getX(p) != null && configs[id].getY(p) != null
+      );
+    const available = (Object.keys(configs) as ScatterView[]).filter(hasData);
+    return { configs, available };
+  }, [allProfiles]);
+  const activeScatter = scatterViews.available.includes(scatterView)
+    ? scatterView
+    : "scoring_creativity";
+  const scatterConfig = scatterViews.configs[activeScatter];
 
   const scatterData = useMemo(() => {
     const pts = allProfiles
       .filter((p) => p.player.position !== "GK")
-      .map((p) => ({
-        id: p.player.id,
-        name: p.player.name,
-        x: scatterConfig.getX(p),
-        y: scatterConfig.getY(p),
-      }));
+      .flatMap((p) => {
+        const x = scatterConfig.getX(p);
+        const y = scatterConfig.getY(p);
+        return x == null || y == null
+          ? []
+          : [{ id: p.player.id, name: p.player.name, x, y }];
+      });
     const xs = pts.map((p) => p.x);
     const ys = pts.map((p) => p.y);
     const minX = xs.length ? Math.min(...xs) : 0;
@@ -152,8 +175,6 @@ export function PlayerAnalyticsSections({
   const tugMetrics = useMemo(() => {
     const pA = profileA.player;
     const pB = profileB.player;
-    const nA = Math.max(pA.minutes / 90, 0.1);
-    const nB = Math.max(pB.minutes / 90, 0.1);
 
     const rows: Array<{
       id: string;
@@ -223,8 +244,8 @@ export function PlayerAnalyticsSections({
         cat: "creativity",
         labelEn: per90Mode ? "Key Passes / 90" : "Total Key Passes",
         labelTh: per90Mode ? "คีย์พาส / 90" : "คีย์พาสรวม",
-        valA: per90Mode ? pA.per90.keyPasses : Math.round(pA.per90.keyPasses * nA),
-        valB: per90Mode ? pB.per90.keyPasses : Math.round(pB.per90.keyPasses * nB),
+        valA: per90Mode ? pA.per90.keyPasses : totalFromPer90(pA.per90.keyPasses, pA.minutes),
+        valB: per90Mode ? pB.per90.keyPasses : totalFromPer90(pB.per90.keyPasses, pB.minutes),
         fmt: per90Mode ? formatDecimal : formatInt,
       },
       {
@@ -232,8 +253,8 @@ export function PlayerAnalyticsSections({
         cat: "progression",
         labelEn: per90Mode ? "Progressive Passes / 90" : "Prog. Passes",
         labelTh: per90Mode ? "จ่ายบอลขึ้นหน้า / 90" : "จ่ายบอลขึ้นหน้ารวม",
-        valA: per90Mode ? pA.per90.progressivePasses : Math.round(pA.per90.progressivePasses * nA),
-        valB: per90Mode ? pB.per90.progressivePasses : Math.round(pB.per90.progressivePasses * nB),
+        valA: per90Mode ? pA.per90.progressivePasses : totalFromPer90(pA.per90.progressivePasses, pA.minutes),
+        valB: per90Mode ? pB.per90.progressivePasses : totalFromPer90(pB.per90.progressivePasses, pB.minutes),
         fmt: per90Mode ? formatDecimal : formatInt,
       },
       {
@@ -241,8 +262,8 @@ export function PlayerAnalyticsSections({
         cat: "progression",
         labelEn: per90Mode ? "Progressive Carries / 90" : "Prog. Carries",
         labelTh: per90Mode ? "พาบอลขึ้นหน้า / 90" : "พาบอลขึ้นหน้ารวม",
-        valA: per90Mode ? pA.per90.progressiveCarries : Math.round(pA.per90.progressiveCarries * nA),
-        valB: per90Mode ? pB.per90.progressiveCarries : Math.round(pB.per90.progressiveCarries * nB),
+        valA: per90Mode ? pA.per90.progressiveCarries : totalFromPer90(pA.per90.progressiveCarries, pA.minutes),
+        valB: per90Mode ? pB.per90.progressiveCarries : totalFromPer90(pB.per90.progressiveCarries, pB.minutes),
         fmt: per90Mode ? formatDecimal : formatInt,
       },
       {
@@ -259,8 +280,8 @@ export function PlayerAnalyticsSections({
         cat: "defense",
         labelEn: per90Mode ? "Tackles / 90" : "Total Tackles",
         labelTh: per90Mode ? "เข้าปะทะ / 90" : "เข้าปะทะรวม",
-        valA: per90Mode ? pA.per90.tackles : Math.round(pA.per90.tackles * nA),
-        valB: per90Mode ? pB.per90.tackles : Math.round(pB.per90.tackles * nB),
+        valA: per90Mode ? pA.per90.tackles : totalFromPer90(pA.per90.tackles, pA.minutes),
+        valB: per90Mode ? pB.per90.tackles : totalFromPer90(pB.per90.tackles, pB.minutes),
         fmt: per90Mode ? formatDecimal : formatInt,
       },
       {
@@ -268,8 +289,8 @@ export function PlayerAnalyticsSections({
         cat: "defense",
         labelEn: per90Mode ? "Interceptions / 90" : "Total Interceptions",
         labelTh: per90Mode ? "ตัดบอล / 90" : "ตัดบอลรวม",
-        valA: per90Mode ? pA.per90.interceptions : Math.round(pA.per90.interceptions * nA),
-        valB: per90Mode ? pB.per90.interceptions : Math.round(pB.per90.interceptions * nB),
+        valA: per90Mode ? pA.per90.interceptions : totalFromPer90(pA.per90.interceptions, pA.minutes),
+        valB: per90Mode ? pB.per90.interceptions : totalFromPer90(pB.per90.interceptions, pB.minutes),
         fmt: per90Mode ? formatDecimal : formatInt,
       },
     ];
@@ -278,25 +299,32 @@ export function PlayerAnalyticsSections({
     return rows.filter((r) => r.cat === tugCategory);
   }, [profileA, profileB, per90Mode, tugCategory]);
 
-  // 4. Multi-Season Trajectory (4-season G+A/90 trend anchored on current season)
-  const trajectorySeasons = ["23/24", "24/25", "25/26", "26/27"];
-  const trajectoryData = useMemo(() => {
-    const makeSeries = (p: DerivedPlayerProfile) => {
-      const curr = p.gaPer90;
-      const age = p.player.age ?? 24;
-      const growth = age <= 22 ? 0.72 : age >= 30 ? 1.12 : 0.9;
-      return [
-        Math.max(0.05, curr * growth * 0.86),
-        Math.max(0.05, curr * (0.5 + growth * 0.45)),
-        Math.max(0.05, curr * 0.96),
-        curr,
-      ];
+  // 4. Multi-Season Trajectory (published G+A/90 per season; gaps stay gaps)
+  const [seasonPools, setSeasonPools] = useState<(PlayerCompareRow[] | null)[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(
+      TRAJECTORY_SEASONS.map((s) =>
+        fetchPlayersCompare(s).then((d) => d.players, () => null)
+      )
+    ).then((pools) => {
+      if (!cancelled) setSeasonPools(pools);
+    });
+    return () => {
+      cancelled = true;
     };
+  }, []);
+  const trajectoryData = useMemo(() => {
+    const makeSeries = (p: DerivedPlayerProfile) =>
+      TRAJECTORY_SEASONS.map((_, i) => {
+        const row = findSamePlayer(p.player, seasonPools?.[i] ?? []);
+        return row ? row.per90.goals + row.per90.assists : null;
+      });
     const sA = makeSeries(profileA);
     const sB = makeSeries(profileB);
-    const maxV = Math.max(...sA, ...sB, 0.5) * 1.15;
-    return { sA, sB, maxV };
-  }, [profileA, profileB]);
+    const maxV = Math.max(...sA.map((v) => v ?? 0), ...sB.map((v) => v ?? 0), 0.5) * 1.15;
+    return { sA, sB, maxV, hasGap: [...sA, ...sB].some((v) => v == null) };
+  }, [profileA, profileB, seasonPools]);
 
   // 5. Statistical Twins for Player A
   const twinsA = useMemo(
@@ -457,7 +485,7 @@ export function PlayerAnalyticsSections({
                   fmt: formatPercent,
                 },
               ].map((stage) => {
-                const max = Math.max(stage.a, stage.b, 0.01);
+                const max = Math.max(stage.a ?? 0, stage.b ?? 0, 0.01);
                 return (
                   <div key={stage.labelEn} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-semibold">
@@ -476,7 +504,7 @@ export function PlayerAnalyticsSections({
                         <div
                           className="h-2.5 rounded-l-full"
                           style={{
-                            width: `${(stage.a / max) * 100}%`,
+                            width: `${((stage.a ?? 0) / max) * 100}%`,
                             backgroundColor: COLOR_A,
                           }}
                         />
@@ -485,7 +513,7 @@ export function PlayerAnalyticsSections({
                         <div
                           className="h-2.5 rounded-r-full"
                           style={{
-                            width: `${(stage.b / max) * 100}%`,
+                            width: `${((stage.b ?? 0) / max) * 100}%`,
                             backgroundColor: COLOR_B,
                           }}
                         />
@@ -494,6 +522,13 @@ export function PlayerAnalyticsSections({
                   </div>
                 );
               })}
+              {(profileA.shotsTotal == null || profileB.shotsTotal == null) && (
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  {lang === "th"
+                    ? "ยังไม่มีข้อมูลการยิงของนักเตะจากแหล่งข้อมูล จึงแสดงเฉพาะประตู"
+                    : "Player shot data is not available from the source, so only goals are shown."}
+                </p>
+              )}
             </div>
           </ChartFrame>
         </div>
@@ -507,25 +542,26 @@ export function PlayerAnalyticsSections({
                 : "Where They Sit Against the League"
             }
             subtitle={lang === "th" ? scatterConfig.labelTh : scatterConfig.labelEn}
-            exportName={`laliga-player-scatter-${scatterView}`}
+            exportName={`laliga-player-scatter-${activeScatter}`}
             minHeight={310}
             actions={
               <div className="flex flex-wrap gap-1">
                 {(
                   [
                     { id: "scoring_creativity", en: "Score/Create", th: "ยิง/สร้าง" },
+                    { id: "ga_mins", en: "G+A/Mins", th: "G+A/นาที" },
                     { id: "shots_conv", en: "Shots/Conv", th: "ยิง/คม" },
                     { id: "prog_pass", en: "Prog/Pass", th: "พาบอล/จ่าย" },
                     { id: "def_mins", en: "Def/Mins", th: "รับ/นาที" },
                   ] as const
-                ).map((v) => (
+                ).filter((v) => scatterViews.available.includes(v.id)).map((v) => (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => setScatterView(v.id)}
                     className="rounded-md border px-2 py-0.5 text-[10px] font-bold cursor-pointer"
                     style={
-                      scatterView === v.id
+                      activeScatter === v.id
                         ? {
                             backgroundColor: "var(--brand-fill)",
                             borderColor: "var(--brand)",
@@ -600,6 +636,7 @@ export function PlayerAnalyticsSections({
               ].map(({ p, color }) => {
                 const x = scatterConfig.getX(p);
                 const y = scatterConfig.getY(p);
+                if (x == null || y == null) return null;
                 const cx =
                   48 +
                   ((x - scatterData.minX) /
@@ -759,8 +796,8 @@ export function PlayerAnalyticsSections({
             }
             subtitle={
               lang === "th"
-                ? "แนวโน้มการมีส่วนร่วมกับประตูต่อ 90 นาทีใน 4 ฤดูกาลล่าสุด"
-                : "Four-season goal contribution rate trajectory"
+                ? "การมีส่วนร่วมกับประตูต่อ 90 นาทีในแต่ละฤดูกาลที่มีข้อมูล (24/25–26/27)"
+                : "Goal contributions per 90 in each covered season (24/25–26/27)"
             }
             exportName="laliga-player-trajectory"
             minHeight={240}
@@ -786,16 +823,16 @@ export function PlayerAnalyticsSections({
                 );
               })}
 
-              {trajectorySeasons.map((s, idx) => (
+              {TRAJECTORY_SEASONS.map((s, idx) => (
                 <text
                   key={s}
-                  x={44 + (idx / (trajectorySeasons.length - 1)) * 452}
+                  x={44 + (idx / (TRAJECTORY_SEASONS.length - 1)) * 452}
                   y={202}
                   textAnchor="middle"
                   fontSize={10}
                   fill="var(--text-muted)"
                 >
-                  {s}
+                  {`${s.slice(2, 4)}/${s.slice(7, 9)}`}
                 </text>
               ))}
 
@@ -803,19 +840,27 @@ export function PlayerAnalyticsSections({
                 { series: trajectoryData.sA, color: COLOR_A, name: profileA.player.name },
                 { series: trajectoryData.sB, color: COLOR_B, name: profileB.player.name },
               ].map((line) => {
-                const coords = line.series.map((v, idx) => ({
-                  x: 44 + (idx / (trajectorySeasons.length - 1)) * 452,
+                const coords = line.series.flatMap((v, idx) => v == null ? [] : [{
+                  idx,
+                  x: 44 + (idx / (TRAJECTORY_SEASONS.length - 1)) * 452,
                   y: 180 - (v / trajectoryData.maxV) * 164,
                   v,
-                }));
+                }]);
                 return (
-                  <g key={line.name}>
-                    <polyline
-                      fill="none"
-                      stroke={line.color}
-                      strokeWidth={2.5}
-                      points={coords.map((c) => `${c.x},${c.y}`).join(" ")}
-                    />
+                  <g key={line.color}>
+                    {coords.slice(1).map((c, i) =>
+                      c.idx - coords[i].idx === 1 ? (
+                        <line
+                          key={c.idx}
+                          x1={coords[i].x}
+                          y1={coords[i].y}
+                          x2={c.x}
+                          y2={c.y}
+                          stroke={line.color}
+                          strokeWidth={2.5}
+                        />
+                      ) : null
+                    )}
                     {coords.map((c, i) => (
                       <circle
                         key={i}
@@ -825,12 +870,21 @@ export function PlayerAnalyticsSections({
                         fill="var(--surface)"
                         stroke={line.color}
                         strokeWidth={2}
-                      />
+                      >
+                        <title>{`${line.name}: ${formatDecimal(c.v)}`}</title>
+                      </circle>
                     ))}
                   </g>
                 );
               })}
             </svg>
+            {seasonPools && trajectoryData.hasGap && (
+              <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+                {lang === "th"
+                  ? "ฤดูกาลที่ไม่มีจุด คือฤดูกาลที่นักเตะไม่อยู่ในกลุ่มข้อมูลเปรียบเทียบ"
+                  : "A season without a point means the player is not in that season's comparison data."}
+              </p>
+            )}
           </ChartFrame>
         </div>
 

@@ -9,13 +9,14 @@ import {
   formatPercent,
   formatSignedDecimal,
 } from "@/lib/format";
-import type { ClubInfo, InsightsData, StandingsRow } from "@/lib/types";
+import type { ClubInfo, InsightsData, LeagueMatchweekData, StandingsRow } from "@/lib/types";
 import type { Lang } from "@/store/useAppStore";
 
 interface RacesAndTimingSectionProps {
   lang: Lang;
   insights: InsightsData;
   standings: StandingsRow[];
+  fixtures: LeagueMatchweekData["fixtures"];
   clubsMap: Record<string, ClubInfo>;
 }
 
@@ -28,6 +29,7 @@ export function RacesAndTimingSection({
   lang,
   insights,
   standings,
+  fixtures,
   clubsMap,
 }: RacesAndTimingSectionProps) {
   const [raceBand, setRaceBand] = useState<RaceBand>("title");
@@ -86,29 +88,17 @@ export function RacesAndTimingSection({
   const selectedLuckClub =
     luckRows.find((r) => r.slug === xgCurveClub) ?? luckRows[0];
 
+  // Running goal total after each played match. xG is only published as a
+  // season total, so it is drawn as a level and not as a match-by-match line.
+  const seasonXg = selectedLuckClub?.xg ?? null;
+  const cumSlug = selectedLuckClub?.slug;
   const cumXgSeries = useMemo(() => {
-    if (!selectedLuckClub) return [];
-    const totalMws = Math.max(insights.latestMatchweek || 10, 6);
-    const xgTotal = selectedLuckClub.xg;
-    const pts: Array<{ mw: number; gf: number; xg: number | null }> = [];
-    for (let i = 1; i <= totalMws; i++) {
-      const frac = i / totalMws;
-      const gf = Math.round(selectedLuckClub.gf * frac + Math.sin(i * 0.9) * 0.6);
-      const xg =
-        xgTotal != null
-          ? Math.max(0, xgTotal * frac + Math.cos(i * 0.7) * 0.35)
-          : null;
-      pts.push({ mw: i, gf: Math.max(0, gf), xg });
-    }
-    if (pts.length > 0) {
-      pts[pts.length - 1] = {
-        mw: totalMws,
-        gf: selectedLuckClub.gf,
-        xg: xgTotal,
-      };
-    }
-    return pts;
-  }, [selectedLuckClub, insights.latestMatchweek]);
+    let gf = 0;
+    return fixtures
+      .filter((f) => f.status === "played" && (f.homeSlug === cumSlug || f.awaySlug === cumSlug))
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((f) => (gf += (f.homeSlug === cumSlug ? f.homeGoals : f.awayGoals) ?? 0));
+  }, [fixtures, cumSlug]);
 
   // Goal Timing Totals across all clubs
   const timingSummary = useMemo(() => {
@@ -476,8 +466,8 @@ export function RacesAndTimingSection({
             <ChartFrame
               title={
                 lang === "th"
-                  ? "ประตูสะสมเทียบ xG สะสม"
-                  : "Cumulative Goals vs xG"
+                  ? "ประตูสะสมเทียบ xG รวม"
+                  : "Cumulative Goals vs Season xG"
               }
               subtitle={
                 selectedLuckClub
@@ -513,20 +503,20 @@ export function RacesAndTimingSection({
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--info)]" />
-                  {lang === "th" ? "ประตูคาดหวัง (xG)" : "Expected Goals (xG)"}
+                  {lang === "th" ? "xG รวมทั้งฤดูกาลถึงตอนนี้" : "Season xG to date"}
                 </span>
               </div>
               <svg viewBox="0 0 420 260" className="h-auto w-full">
                 <rect x={38} y={16} width={362} height={210} fill="none" stroke="var(--border)" />
                 {cumXgSeries.length > 1 && (() => {
                   const maxY = Math.max(
-                    ...cumXgSeries.map((d) => Math.max(d.gf, d.xg ?? 0)),
+                    ...cumXgSeries,
+                    seasonXg ?? 0,
                     10
                   );
                   const toX = (i: number) =>
                     38 + (i / Math.max(cumXgSeries.length - 1, 1)) * 362;
                   const toY = (v: number) => 226 - (v / maxY) * 210;
-                  const hasXgLine = cumXgSeries.every((d) => d.xg != null);
                   return (
                     <>
                       {[0, 0.5, 1].map((f) => (
@@ -541,28 +531,26 @@ export function RacesAndTimingSection({
                           {formatInt(Math.round(maxY * f))}
                         </text>
                       ))}
-                      {hasXgLine && (
+                      {seasonXg != null && (
                         <polyline
                           fill="none"
                           stroke="var(--info)"
                           strokeWidth={2.2}
                           strokeDasharray="5 3"
-                          points={cumXgSeries
-                            .map((d, i) => `${toX(i)},${toY(d.xg ?? 0)}`)
-                            .join(" ")}
+                          points={`38,${toY(seasonXg)} 400,${toY(seasonXg)}`}
                         />
                       )}
                       <polyline
                         fill="none"
                         stroke="var(--brand)"
                         strokeWidth={2.6}
-                        points={cumXgSeries.map((d, i) => `${toX(i)},${toY(d.gf)}`).join(" ")}
+                        points={cumXgSeries.map((gf, i) => `${toX(i)},${toY(gf)}`).join(" ")}
                       />
                     </>
                   );
                 })()}
                 <text x={219} y={248} textAnchor="middle" fontSize={10} fill="var(--text-muted)">
-                  {lang === "th" ? "ความคืบหน้าตลอดสัปดาห์แข่งขัน" : "Matchweek progression"}
+                  {lang === "th" ? "นัดที่ลงแข่ง" : "Matches played"}
                 </text>
               </svg>
             </ChartFrame>

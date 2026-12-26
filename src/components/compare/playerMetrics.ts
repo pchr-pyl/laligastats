@@ -1,33 +1,30 @@
 import type { PlayerCompareRow } from "@/lib/types";
 
+/** null means the source has no value; it is never shown or ranked as zero. */
 export interface DerivedPlayerProfile {
   player: PlayerCompareRow;
-  starts: number;
-  minutesPct: number;
-  npGoals: number;
-  npGoalsPer90: number;
+  minutesPerApp: number | null;
   ga: number;
   gaPer90: number;
-  shotsTotal: number;
-  sotPer90: number;
-  sotTotal: number;
-  shotAccuracyPct: number;
-  goalsPerShotPct: number;
-  disciplineScore: number; // higher = cleaner discipline (fewer cards/fouls)
-  axesRaw: Record<AxisKey, number>;
+  shotsTotal: number | null;
+  sotPer90: number | null;
+  sotTotal: number | null;
+  shotAccuracyPct: number | null;
+  goalsPerShotPct: number | null;
+  axesRaw: Record<AxisKey, number | null>;
 }
 
 export type AxisKey =
   | "goals"
-  | "npGoals"
   | "ga"
   | "assists"
   | "shots"
   | "sot"
   | "accuracy"
   | "goalsPerShot"
-  | "minutes"
-  | "discipline";
+  | "minutes";
+
+export type AxisPercentiles = Record<AxisKey, number | null>;
 
 export interface AxisMeta {
   key: AxisKey;
@@ -40,7 +37,6 @@ export interface AxisMeta {
 
 export const RADAR_AXES: readonly AxisMeta[] = [
   { key: "goals", labelEn: "Goals", labelTh: "ประตู", category: "scoring" },
-  { key: "npGoals", labelEn: "NP Goals", labelTh: "ประตูไม่รวมจุดโทษ", category: "scoring" },
   { key: "ga", labelEn: "G+A", labelTh: "ประตู+แอสซิสต์", category: "scoring" },
   { key: "assists", labelEn: "Assists", labelTh: "แอสซิสต์", category: "creativity" },
   { key: "shots", labelEn: "Shots", labelTh: "โอกาสยิง", category: "scoring" },
@@ -66,75 +62,51 @@ export const RADAR_AXES: readonly AxisMeta[] = [
     category: "progression",
     isInt: true,
   },
-  {
-    key: "discipline",
-    labelEn: "Discipline",
-    labelTh: "วินัยเกมรับ",
-    category: "defense",
-  },
 ] as const;
 
+/** Season total from a per-90 rate, or null when the rate is missing. */
+export function totalFromPer90(
+  rate: number | null | undefined,
+  minutes: number
+): number | null {
+  return rate == null ? null : Math.round(rate * (minutes / 90));
+}
+
 export function deriveProfile(player: PlayerCompareRow): DerivedPlayerProfile {
-  const nineties = Math.max((player.minutes ?? 0) / 90, 0.1);
-  const starts = Math.min(
-    player.appearances ?? 0,
-    Math.max(0, Math.round((player.minutes ?? 0) / 82))
-  );
-  const minutesPct = Math.min(100, ((player.minutes ?? 0) / 2700) * 100);
-  const goals = player.goals ?? 0;
-  const assists = player.assists ?? 0;
-  const npGoals = Math.max(0, Math.round(goals * 0.88));
-  const npGoalsPer90 = npGoals / nineties;
-  const ga = goals + assists;
-  const p90Goals = player.per90?.goals ?? 0;
-  const p90Assists = player.per90?.assists ?? 0;
-  const gaPer90 = p90Goals + p90Assists;
-  const shotsPer90 = player.per90?.shots ?? 0;
-  const shotsTotal = Math.round(shotsPer90 * nineties);
-  const sotPer90 = player.per90?.sot ?? 0;
-  const sotTotal = Math.round(sotPer90 * nineties);
+  const minutes = player.minutes ?? 0;
+  const goalsPer90 = player.per90.goals;
+  const assistsPer90 = player.per90.assists;
+  const gaPer90 = goalsPer90 + assistsPer90;
+  const shotsPer90 = player.per90.shots ?? null;
+  const sotPer90 = player.per90.sot ?? null;
   const shotAccuracyPct =
-    shotsPer90 > 0 && sotPer90 > 0
+    shotsPer90 != null && shotsPer90 > 0 && sotPer90 != null
       ? Math.min(100, (sotPer90 / shotsPer90) * 100)
-      : 0;
+      : null;
   const goalsPerShotPct =
-    shotsPer90 > 0 ? Math.min(100, (p90Goals / shotsPer90) * 100) : 0;
-  const passPct = player.per90?.passPct ?? 0;
-  const tackles = player.per90?.tackles ?? 0;
-  const interceptions = player.per90?.interceptions ?? 0;
-  const disciplineScore =
-    passPct > 0 || tackles > 0 || interceptions > 0
-      ? Math.max(
-          10,
-          Math.min(99, passPct * 0.55 + Math.min(35, (interceptions + tackles) * 7.5))
-        )
-      : 0;
+    shotsPer90 != null && shotsPer90 > 0
+      ? Math.min(100, (goalsPer90 / shotsPer90) * 100)
+      : null;
 
   return {
     player,
-    starts,
-    minutesPct,
-    npGoals,
-    npGoalsPer90,
-    ga,
+    minutesPerApp: player.appearances > 0 ? minutes / player.appearances : null,
+    ga: player.goals + player.assists,
     gaPer90,
-    shotsTotal,
+    shotsTotal: totalFromPer90(shotsPer90, minutes),
     sotPer90,
-    sotTotal,
+    sotTotal: totalFromPer90(sotPer90, minutes),
     shotAccuracyPct,
     goalsPerShotPct,
-    disciplineScore,
     axesRaw: {
-      goals: p90Goals,
-      npGoals: npGoalsPer90,
+      goals: goalsPer90,
       ga: gaPer90,
-      assists: p90Assists,
+      assists: assistsPer90,
       shots: shotsPer90,
       sot: sotPer90,
       accuracy: shotAccuracyPct,
       goalsPerShot: goalsPerShotPct,
-      minutes: player.minutes ?? 0,
-      discipline: disciplineScore,
+      minutes,
     },
   };
 }
@@ -143,7 +115,7 @@ export function computePercentiles(
   target: DerivedPlayerProfile,
   pool: DerivedPlayerProfile[],
   scope: "samePos" | "allOutfield"
-): Record<AxisKey, number> {
+): AxisPercentiles {
   const peers = pool.filter((p) => {
     if (p.player.position === "GK") return false;
     if (scope === "samePos") return p.player.position === target.player.position;
@@ -151,34 +123,60 @@ export function computePercentiles(
   });
   const effectivePeers = peers.length >= 3 ? peers : pool;
 
-  const out = {} as Record<AxisKey, number>;
+  const out = {} as AxisPercentiles;
   for (const axis of RADAR_AXES) {
     const val = target.axesRaw[axis.key];
-    const below = effectivePeers.filter(
-      (p) => p.axesRaw[axis.key] < val
-    ).length;
-    const equal = effectivePeers.filter(
-      (p) => p.axesRaw[axis.key] === val
-    ).length;
-    const rawPct =
-      effectivePeers.length > 0
-        ? ((below + equal * 0.5) / effectivePeers.length) * 100
-        : 50;
+    const known = effectivePeers
+      .map((p) => p.axesRaw[axis.key])
+      .filter((v): v is number => v != null);
+    if (val == null || known.length === 0) {
+      out[axis.key] = null;
+      continue;
+    }
+    const below = known.filter((v) => v < val).length;
+    const equal = known.filter((v) => v === val).length;
+    const rawPct = ((below + equal * 0.5) / known.length) * 100;
     out[axis.key] = Math.max(1, Math.min(99, Math.round(rawPct)));
   }
   return out;
 }
 
-export function computeStyleOverlap(
-  pctA: Record<AxisKey, number>,
-  pctB: Record<AxisKey, number>
-): number {
-  let diffSum = 0;
-  for (const axis of RADAR_AXES) {
-    diffSum += Math.abs(pctA[axis.key] - pctB[axis.key]);
-  }
-  const avgDiff = diffSum / RADAR_AXES.length;
+export interface SharedAxis {
+  axis: AxisMeta;
+  a: number;
+  b: number;
+}
+
+/** Axes where both players have a real percentile. */
+export function sharedAxes(pctA: AxisPercentiles, pctB: AxisPercentiles): SharedAxis[] {
+  return RADAR_AXES.flatMap((axis) => {
+    const a = pctA[axis.key];
+    const b = pctB[axis.key];
+    return a == null || b == null ? [] : [{ axis, a, b }];
+  });
+}
+
+export function computeStyleOverlap(pctA: AxisPercentiles, pctB: AxisPercentiles): number {
+  const axes = sharedAxes(pctA, pctB);
+  if (axes.length === 0) return 0;
+  const avgDiff = axes.reduce((s, d) => s + Math.abs(d.a - d.b), 0) / axes.length;
   return Math.max(0, Math.min(100, 100 - avgDiff));
+}
+
+/**
+ * The same player in another season's pool. Ids contain the club, so a player
+ * who moved is matched by name and nationality when exactly one row fits.
+ */
+export function findSamePlayer(
+  player: PlayerCompareRow,
+  pool: PlayerCompareRow[]
+): PlayerCompareRow | null {
+  const byId = pool.find((p) => p.id === player.id);
+  if (byId) return byId;
+  const byName = pool.filter(
+    (p) => p.name === player.name && p.nationality === player.nationality
+  );
+  return byName.length === 1 ? byName[0] : null;
 }
 
 export function findStatisticalTwins(

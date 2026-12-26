@@ -175,7 +175,7 @@ export function MatchesClient() {
             {
               l: tr(lang, "Record", "สถิติ ชนะ-เสมอ-แพ้"),
               v: `${formatInt(summary.w)}–${formatInt(summary.d)}–${formatInt(summary.l)}`,
-              sub: `${formatPercent(summary.winPct)} ${tr(lang, "Win%", "ชนะ%")} · ${formatInt(summary.cleanSheets)} ${tr(lang, "CS", "คลีนชีต")}`,
+              sub: `${formatPercent(summary.winPct)} ${tr(lang, "Win%", "ชนะ%")} · ${formatInt(summary.cleanSheets)} ${tr(lang, "CS", "คลีนชีต")} (${summary.mp > 0 ? formatPercent((summary.cleanSheets / summary.mp) * 100) : "—"})`,
             },
             {
               l: tr(lang, "Goals & GD", "ประตู & ผลต่าง"),
@@ -282,6 +282,12 @@ export function MatchesClient() {
                     <span className="dx-games-x">
                       {typeof m.xg === "number" && typeof m.xga === "number" && (
                         <small>xG {formatDecimal(m.xg)}–{formatDecimal(m.xga)}</small>
+                      )}
+                      {isPlayed && m.fotmobXg && (
+                        <small>
+                          {trKey(lang, "match.fotmobXg")}{" "}
+                          {formatDecimal(m.venue === "A" ? m.fotmobXg.away : m.fotmobXg.home)}–{formatDecimal(m.venue === "A" ? m.fotmobXg.home : m.fotmobXg.away)}
+                        </small>
                       )}
                       {typeof m.possession === "number" && (
                         <small>{formatPercent(m.possession)}</small>

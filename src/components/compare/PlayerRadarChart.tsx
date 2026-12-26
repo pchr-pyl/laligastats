@@ -5,7 +5,9 @@ import { ChartFrame } from "@/components/ChartFrame";
 import { formatDecimal, formatInt, formatPercent } from "@/lib/format";
 import {
   RADAR_AXES,
+  sharedAxes,
   type AxisKey,
+  type AxisPercentiles,
   type DerivedPlayerProfile,
 } from "./playerMetrics";
 import type { Lang } from "@/store/useAppStore";
@@ -14,8 +16,8 @@ interface PlayerRadarChartProps {
   lang: Lang;
   profileA: DerivedPlayerProfile;
   profileB: DerivedPlayerProfile;
-  pctA: Record<AxisKey, number>;
-  pctB: Record<AxisKey, number>;
+  pctA: AxisPercentiles;
+  pctB: AxisPercentiles;
   peerScope: "samePos" | "allOutfield";
   onPeerScopeChange: (scope: "samePos" | "allOutfield") => void;
 }
@@ -56,8 +58,9 @@ export function PlayerRadarChart({
   const [chartMode, setChartMode] = useState<"overlay" | "pizza">("overlay");
   const [selectedAxis, setSelectedAxis] = useState<AxisKey>("goals");
 
-  const activeAxisMeta =
-    RADAR_AXES.find((a) => a.key === selectedAxis) ?? RADAR_AXES[0];
+  // Only axes with source data for both players are drawn.
+  const axes = sharedAxes(pctA, pctB).map((s) => s.axis);
+  const activeAxisMeta = axes.find((a) => a.key === selectedAxis) ?? axes[0] ?? RADAR_AXES[0];
 
   const formatRawAxis = (profile: DerivedPlayerProfile, key: AxisKey) => {
     const meta = RADAR_AXES.find((a) => a.key === key);
@@ -69,13 +72,13 @@ export function PlayerRadarChart({
 
   const renderPizzaSvg = (
     profile: DerivedPlayerProfile,
-    pct: Record<AxisKey, number>,
+    pct: AxisPercentiles,
     color: string
   ) => {
     const cx = 190;
     const cy = 185;
     const maxR = 122;
-    const step = 360 / RADAR_AXES.length;
+    const step = 360 / axes.length;
 
     return (
       <div className="flex flex-col items-center">
@@ -96,11 +99,11 @@ export function PlayerRadarChart({
               strokeDasharray={ring === 100 ? undefined : "3 3"}
             />
           ))}
-          {RADAR_AXES.map((axis, idx) => {
+          {axes.map((axis, idx) => {
             const startDeg = idx * step;
             const endDeg = (idx + 1) * step;
             const midDeg = startDeg + step / 2;
-            const r = (pct[axis.key] / 100) * maxR;
+            const r = ((pct[axis.key] ?? 0) / 100) * maxR;
             const isSel = axis.key === selectedAxis;
             const lblPos = polarToCartesian(cx, cy, maxR + 28, midDeg);
             const valPos = polarToCartesian(cx, cy, Math.max(r - 16, 22), midDeg);
@@ -155,11 +158,11 @@ export function PlayerRadarChart({
   const cx = 250;
   const cy = 205;
   const maxR = 140;
-  const step = 360 / RADAR_AXES.length;
+  const step = 360 / axes.length;
 
-  const polygonPoints = (pct: Record<AxisKey, number>) =>
-    RADAR_AXES.map((axis, idx) => {
-      const p = polarToCartesian(cx, cy, (pct[axis.key] / 100) * maxR, idx * step);
+  const polygonPoints = (pct: AxisPercentiles) =>
+    axes.map((axis, idx) => {
+      const p = polarToCartesian(cx, cy, ((pct[axis.key] ?? 0) / 100) * maxR, idx * step);
       return `${p.x},${p.y}`;
     }).join(" ");
 
@@ -167,8 +170,8 @@ export function PlayerRadarChart({
     <ChartFrame
       title={
         lang === "th"
-          ? "เรดาร์เปอร์เซ็นไทล์ 10 มิติ (1–99)"
-          : "10-Axis Percentile Radar & Pizza (1–99)"
+          ? `เรดาร์เปอร์เซ็นไทล์ ${axes.length} มิติ (1–99)`
+          : `${axes.length}-Axis Percentile Radar & Pizza (1–99)`
       }
       subtitle={
         peerScope === "samePos"
@@ -270,7 +273,7 @@ export function PlayerRadarChart({
             {[20, 40, 60, 80, 100].map((ring) => (
               <g key={ring}>
                 <polygon
-                  points={RADAR_AXES.map((_, idx) => {
+                  points={axes.map((_, idx) => {
                     const p = polarToCartesian(cx, cy, (ring / 100) * maxR, idx * step);
                     return `${p.x},${p.y}`;
                   }).join(" ")}
@@ -290,7 +293,7 @@ export function PlayerRadarChart({
             ))}
 
             {/* Spokes & Clickable Axis Labels */}
-            {RADAR_AXES.map((axis, idx) => {
+            {axes.map((axis, idx) => {
               const deg = idx * step;
               const edge = polarToCartesian(cx, cy, maxR, deg);
               const lbl = polarToCartesian(cx, cy, maxR + 28, deg);
@@ -340,10 +343,10 @@ export function PlayerRadarChart({
             />
 
             {/* Vertices */}
-            {RADAR_AXES.map((axis, idx) => {
+            {axes.map((axis, idx) => {
               const deg = idx * step;
-              const pA = polarToCartesian(cx, cy, (pctA[axis.key] / 100) * maxR, deg);
-              const pB = polarToCartesian(cx, cy, (pctB[axis.key] / 100) * maxR, deg);
+              const pA = polarToCartesian(cx, cy, ((pctA[axis.key] ?? 0) / 100) * maxR, deg);
+              const pB = polarToCartesian(cx, cy, ((pctB[axis.key] ?? 0) / 100) * maxR, deg);
               return (
                 <g
                   key={axis.key}
@@ -367,7 +370,7 @@ export function PlayerRadarChart({
       {/* Clickable Axis Selector Strip & Selected Axis Callout */}
       <div className="mt-4 space-y-3 border-t pt-4" style={{ borderColor: "var(--border-light)" }}>
         <div className="flex flex-wrap gap-1.5">
-          {RADAR_AXES.map((axis) => {
+          {axes.map((axis) => {
             const active = axis.key === selectedAxis;
             return (
               <button

@@ -6,7 +6,7 @@ import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { ResultMark } from "@/components/dx/bits";
 import { DataTable, Figures, Missing, Pills, Select, type Col } from "@/components/dx/kit";
 import { getCompLabel } from "@/lib/competitions";
-import { formatBkkDate, formatDecimal, formatInt } from "@/lib/format";
+import { formatBkkDate, formatBkkTime, formatDecimal, formatInt } from "@/lib/format";
 import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
 import { useAppStore } from "@/store/useAppStore";
 import {
@@ -160,8 +160,10 @@ export function MiscClient() {
 
   const cols = useMemo<Col<ExtendedClubMatchRow>[]>(
     () => [
-      { k: "day", h: tr(lang, "Day", "วัน"), v: (m) => getDayOfWeekShort(m.date, lang) },
+      { k: "time", h: tr(lang, "Time", "เวลา"), v: (m) => formatBkkTime(m.timeBkk) },
+      { k: "day", h: tr(lang, "Day", "วัน"), v: (m) => m.day || getDayOfWeekShort(m.date, lang, m.timeUtc, m.timeBkk) },
       { k: "comp", h: tr(lang, "Comp", "รายการ"), left: true, v: (m) => getCompLabel(getMatchComp(m), lang, true) },
+      { k: "rd", h: tr(lang, "Round", "รอบ"), left: true, v: (m) => m.round || (m.matchweek ? `MW ${formatInt(m.matchweek)}` : null) },
       { k: "venue", h: "V", v: (m) => m.venue },
       { k: "opp", h: tr(lang, "Opponent", "คู่แข่ง"), left: true, v: (m) => (lang === "th" && m.opponentNameTh ? m.opponentNameTh : m.opponentName) },
       {
@@ -173,16 +175,30 @@ export function MiscClient() {
           return r ? <ResultMark r={r} /> : "—";
         },
       },
+      { k: "gf", h: "GF", v: (m) => m.gf, f: (m) => formatInt(m.gf) },
+      { k: "ga", h: "GA", low: true, v: (m) => m.ga, f: (m) => formatInt(m.ga) },
       { k: "yc", h: "CrdY", low: true, v: (m) => m.crdY ?? m.yellowCards, f: (m) => formatInt(m.crdY ?? m.yellowCards) },
       { k: "rc", h: "CrdR", low: true, v: (m) => m.crdR ?? m.redCards, f: (m) => formatInt(m.crdR ?? m.redCards) },
+      { k: "yc2", h: "2CrdY", low: true, v: (m) => m.twoCrdY ?? m.secondYellow, f: (m) => formatInt(m.twoCrdY ?? m.secondYellow) },
       { k: "fls", h: "Fls", low: true, v: (m) => m.fls ?? m.fouls, f: (m) => formatInt(m.fls ?? m.fouls) },
+      { k: "fld", h: "Fld", v: (m) => m.fld ?? m.fouled, f: (m) => formatInt(m.fld ?? m.fouled) },
       { k: "off", h: "Off", low: true, v: (m) => m.off ?? m.offsides, f: (m) => formatInt(m.off ?? m.offsides) },
       { k: "crs", h: "Crs", v: (m) => m.crs ?? m.crosses, f: (m) => formatInt(m.crs ?? m.crosses) },
       { k: "int", h: "Int", v: (m) => m.int ?? m.interceptions, f: (m) => formatInt(m.int ?? m.interceptions) },
       { k: "tkl", h: "TklW", v: (m) => m.tklW ?? m.tacklesWon, f: (m) => formatInt(m.tklW ?? m.tacklesWon) },
+      { k: "pkw", h: "PKwon", v: (m) => m.pkWon, f: (m) => formatInt(m.pkWon) },
+      { k: "pkc", h: "PKcon", low: true, v: (m) => m.pkCon, f: (m) => formatInt(m.pkCon) },
+      { k: "og", h: "OG", low: true, v: (m) => m.og ?? m.ownGoals, f: (m) => formatInt(m.og ?? m.ownGoals) },
     ],
     [lang]
   );
+
+  const kpiMatches =
+    venueFilter === "all" && resultFilter === "all"
+      ? seasonRow?.mp ?? seasonMatches.length
+      : filteredMatches.length;
+  const perMp = (n: number | null) =>
+    n != null && kpiMatches > 0 ? `${formatDecimal(n / kpiMatches)} / ${tr(lang, "MP", "นัด")}` : "—";
 
   if (!dossier || seasons.length === 0) {
     return (
@@ -235,8 +251,8 @@ export function MiscClient() {
 
         <Figures
           items={[
-            { l: tr(lang, "Yellow Cards", "ใบเหลือง"), v: formatInt(kpis.yellowCards) },
-            { l: tr(lang, "Red Cards", "ใบแดง"), v: formatInt(kpis.redCards) },
+            { l: tr(lang, "Yellow Cards", "ใบเหลือง"), v: formatInt(kpis.yellowCards), sub: perMp(kpis.yellowCards) },
+            { l: tr(lang, "Red Cards", "ใบแดง"), v: formatInt(kpis.redCards), sub: perMp(kpis.redCards) },
             {
               l: tr(lang, "Fouls Committed", "ทำฟาวล์"),
               v: formatInt(kpis.foulsTotal),

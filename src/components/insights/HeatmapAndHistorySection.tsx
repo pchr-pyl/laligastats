@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChartFrame } from "@/components/ChartFrame";
 import {
@@ -10,7 +10,8 @@ import {
   formatSignedDecimal,
   formatSignedInt,
 } from "@/lib/format";
-import type { ClubInfo, InsightsData, StandingsRow } from "@/lib/types";
+import { fetchClubDossier } from "@/lib/data";
+import type { ClubInfo, InsightsData, ManagerEra, StandingsRow } from "@/lib/types";
 import type { Lang } from "@/store/useAppStore";
 
 interface HeatmapAndHistorySectionProps {
@@ -161,26 +162,25 @@ export function HeatmapAndHistorySection({
   const activeManager =
     managerRows.find((m) => m.clubSlug === selectedManagerClub) ?? managerRows[0];
 
-  // Build synthetic/cumulative progression curve for selected manager
-  const managerCurve = useMemo(() => {
-    if (!activeManager) return [];
-    const steps = Math.max(Math.min(activeManager.mp, 16), 4);
-    const pts: Array<{ match: number; ppg: number; cumPts: number }> = [];
-    for (let i = 1; i <= steps; i++) {
-      const m = Math.round((i / steps) * activeManager.mp);
-      const wave = Math.sin(i * 1.15) * 0.14 * (1 - i / (steps + 2));
-      const ppg = Math.max(0.4, Math.min(3.0, activeManager.ppg + wave));
-      pts.push({ match: Math.max(1, m), ppg, cumPts: Math.round(ppg * m) });
-    }
-    if (pts.length > 0) {
-      pts[pts.length - 1] = {
-        match: activeManager.mp,
-        ppg: activeManager.ppg,
-        cumPts: Math.round(activeManager.ppg * activeManager.mp),
-      };
-    }
-    return pts;
-  }, [activeManager]);
+  // Published rolling 10-match PPG for the selected manager
+  const [managerCurve, setManagerCurve] = useState<NonNullable<ManagerEra["rolling10Ppg"]>>([]);
+  const curveClub = activeManager?.clubSlug;
+  const curveManager = activeManager?.manager;
+  useEffect(() => {
+    if (!curveClub) return;
+    let cancelled = false;
+    setManagerCurve([]);
+    fetchClubDossier(curveClub)
+      .then((club) => {
+        if (cancelled) return;
+        const spell = club.managers?.find((m) => m.isCurrent && m.name === curveManager);
+        setManagerCurve(spell?.rolling10Ppg ?? []);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [curveClub, curveManager]);
 
   const activeHistoryRow = startHistorySorted.find((r) => r.slug === selectedHistoryClub);
 
@@ -782,7 +782,7 @@ export function HeatmapAndHistorySection({
                         })
                         .join(" ")}
                     />
-                    {managerCurve.map((pt, idx) => {
+                    {managerCurve.length <= 40 && managerCurve.map((pt, idx) => {
                       const x =
                         40 + (idx / Math.max(managerCurve.length - 1, 1)) * 362;
                       const y = 176 - (pt.ppg / 3.0) * 160;
@@ -808,8 +808,8 @@ export function HeatmapAndHistorySection({
                   fill="var(--text-muted)"
                 >
                   {lang === "th"
-                    ? "ความต่อเนื่องค่าเฉลี่ยคะแนน (PPG) ตลอดการคุมทีม"
-                    : "Cumulative PPG trend over matches managed"}
+                    ? "ค่าเฉลี่ยคะแนน (PPG) ใน 10 นัดล่าสุดของแต่ละช่วงการคุมทีม"
+                    : "Rolling 10-match PPG over matches managed"}
                 </text>
               </svg>
             </div>

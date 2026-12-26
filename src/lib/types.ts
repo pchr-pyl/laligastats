@@ -873,14 +873,15 @@ export interface PlayerCompareRow {
     assists: number;
     xg: number | null;
     xa: number | null;
-    shots: number;
-    sot?: number;
-    keyPasses: number;
-    progressivePasses: number;
-    progressiveCarries: number;
-    tackles: number;
-    interceptions: number;
-    passPct: number;
+    /** Shot, pass and defensive rates are null when the source has no such data. */
+    shots: number | null;
+    sot?: number | null;
+    keyPasses: number | null;
+    progressivePasses: number | null;
+    progressiveCarries: number | null;
+    tackles: number | null;
+    interceptions: number | null;
+    passPct: number | null;
   };
   percentiles: {
     scoring: number;

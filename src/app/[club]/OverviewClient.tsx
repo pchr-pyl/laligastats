@@ -245,6 +245,11 @@ export function OverviewClient() {
               { l: tr(lang, "Expected Goals (xG)", "ค่า xG เกมรุก"), v: formatDecimal(latestRow.xg), sub: deltaDecSub(latestRow.xg, prevRow?.xg, eraAvgs.xg) },
               { l: tr(lang, "Expected GA (xGA)", "ค่า xGA เกมรับ"), v: formatDecimal(latestRow.xga), sub: deltaDecSub(latestRow.xga, prevRow?.xga, eraAvgs.xga) },
               { l: `${tr(lang, "Clean Sheets", "คลีนชีต")} (${formatPercent(latestCsPct)})`, v: formatInt(latestCs), sub: deltaIntSub(latestCs, prevRow?.cleanSheets, eraAvgs.cs) },
+              {
+                l: tr(lang, "Goals / Match", "ประตูต่อนัด"),
+                v: latestRow.mp > 0 ? formatDecimal(latestRow.gf / latestRow.mp) : "—",
+                sub: `${tr(lang, "Conceded", "เสีย")} ${latestRow.mp > 0 ? formatDecimal(latestRow.ga / latestRow.mp) : "—"}`,
+              },
             ]}
           />
         )}

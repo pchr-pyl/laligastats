@@ -457,6 +457,7 @@ export default function InsightsPage() {
             lang={lang}
             insights={insights}
             standings={standings}
+            fixtures={leagueMw?.fixtures ?? []}
             clubsMap={clubsMap}
           />
 

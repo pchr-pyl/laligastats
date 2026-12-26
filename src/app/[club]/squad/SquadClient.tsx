@@ -272,7 +272,7 @@ export function SquadClient() {
         f: (p) => (
           <Link
             prefetch={false}
-            href={`/players-compare/?sa=${encodeURIComponent(selectedSeason)}&sb=${encodeURIComponent(selectedSeason)}`}
+            href={`/players-compare/?player=${encodeURIComponent(p.id)}&name=${encodeURIComponent(p.name)}&sa=${encodeURIComponent(selectedSeason)}&sb=${encodeURIComponent(selectedSeason)}`}
             className="dx-link"
             title={tr(lang, `Compare ${p.name}`, `เปรียบเทียบ ${p.name}`)}
           >
@@ -300,8 +300,9 @@ export function SquadClient() {
             : "—",
       },
       { k: "contract", h: tr(lang, "Contract", "สัญญา"), v: (p) => p.contractUntil ?? "—" },
+      { k: "src", h: tr(lang, "Source", "แหล่งข้อมูล"), left: true, v: (p) => p.wageSource || dossier?.wages?.source || null },
     ],
-    [lang, totalAnnualWage]
+    [dossier?.wages?.source, lang, totalAnnualWage]
   );
 
   if (!dossier || players.length === 0) {
@@ -338,12 +339,12 @@ export function SquadClient() {
             {
               l: tr(lang, "Top Scorer", "ดาวซัลโวทีม"),
               v: kpis.topScorer ? `${formatInt(kpis.topScorer.goals)}G` : "—",
-              sub: kpis.topScorer?.name || "—",
+              sub: kpis.topScorer ? `${kpis.topScorer.name} · ${formatDecimal(per90Val(kpis.topScorer.goals, kpis.topScorer.minutes))} / 90` : "—",
             },
             {
               l: tr(lang, "Top Assister", "จอมแอสซิสต์"),
               v: kpis.topAssister ? `${formatInt(kpis.topAssister.assists)}A` : "—",
-              sub: kpis.topAssister?.name || "—",
+              sub: kpis.topAssister ? `${kpis.topAssister.name} · ${formatDecimal(per90Val(kpis.topAssister.assists, kpis.topAssister.minutes))} / 90` : "—",
             },
             {
               l: tr(lang, "Annual Wage Bill", "งบค่าเหนื่อยรายปี"),

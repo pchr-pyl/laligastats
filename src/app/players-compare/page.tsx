@@ -9,10 +9,10 @@ import { clubVars } from "@/lib/dx/theme";
 import { Crest, Notice, Tabs } from "@/components/dx/bits";
 import { Duel, Skeleton, type DuelRow } from "@/components/dx/kit";
 import {
-  RADAR_AXES,
   computePercentiles,
   computeStyleOverlap,
   deriveProfile,
+  sharedAxes,
 } from "@/components/compare/playerMetrics";
 import { PlayerRadarChart } from "@/components/compare/PlayerRadarChart";
 import { PlayerAnalyticsSections } from "@/components/compare/PlayerAnalyticsSections";
@@ -43,6 +43,7 @@ export default function PlayersComparePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retryTick, setRetryTick] = useState(0);
+  const [missingPlayer, setMissingPlayer] = useState<string | null>(null);
   const initializedFromUrl = useRef(false);
 
   // Read initial URL params once on mount
@@ -80,7 +81,11 @@ export default function PlayersComparePage() {
           typeof window !== "undefined"
             ? new URLSearchParams(window.location.search)
             : null;
-        const qA = urlParams?.get("a") || "";
+        // ?player= comes from the squad pages; treat it as side A.
+        const qPlayer = urlParams?.get("a") ? "" : urlParams?.get("player") || "";
+        const qA = urlParams?.get("a") || qPlayer;
+        const hasPlayer = !qPlayer || listA.some((p) => p.id === qPlayer);
+        setMissingPlayer(hasPlayer ? null : urlParams?.get("name") || qPlayer);
         const qB = urlParams?.get("b") || "";
 
         setPlayerAId((prevA) => {
@@ -92,8 +97,9 @@ export default function PlayersComparePage() {
         setPlayerBId((prevB) => {
           if (prevB && listB.some((p) => p.id === prevB)) return prevB;
           if (qB && listB.some((p) => p.id === qB)) return qB;
+          const featured = resB.featuredMatchups?.[0]?.playerIds;
           const candidate =
-            resB.featuredMatchups?.[0]?.playerIds?.[1] ||
+            featured?.find((id, i) => id !== qA && (i > 0 || featured[1] === qA)) ||
             listB[1]?.id ||
             listB[0]?.id ||
             "";
@@ -218,13 +224,14 @@ export default function PlayersComparePage() {
     let winsA = 0;
     let winsB = 0;
     let ties = 0;
-    for (const axis of RADAR_AXES) {
-      if (pctA[axis.key] > pctB[axis.key]) winsA += 1;
-      else if (pctB[axis.key] > pctA[axis.key]) winsB += 1;
+    const axes = sharedAxes(pctA, pctB);
+    for (const { a, b } of axes) {
+      if (a > b) winsA += 1;
+      else if (b > a) winsB += 1;
       else ties += 1;
     }
     const overlap = computeStyleOverlap(pctA, pctB);
-    return { winsA, winsB, ties, overlap };
+    return { winsA, winsB, ties, overlap, axes: Math.max(axes.length, 1) };
   }, [pctA, pctB]);
 
   const handleSetBothSeasons = (s: PlayerSeason) => {
@@ -242,6 +249,8 @@ export default function PlayersComparePage() {
   const handleShare = async () => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
+    url.searchParams.delete("player");
+    url.searchParams.delete("name");
     url.searchParams.set("a", playerAId);
     url.searchParams.set("sa", seasonA);
     url.searchParams.set("b", playerBId);
@@ -333,14 +342,14 @@ export default function PlayersComparePage() {
               <dd>{formatInt(p.age)}</dd>
             </div>
             <div>
-              <dt>{lang === "th" ? "ตัวจริง" : "Starts"}</dt>
+              <dt>{lang === "th" ? "ลงสนาม" : "Apps"}</dt>
               <dd>
-                {formatInt(profile.starts)}/{formatInt(p.appearances)}
+                {formatInt(p.appearances)}
               </dd>
             </div>
             <div>
-              <dt>{lang === "th" ? "นาที" : "Mins"}</dt>
-              <dd>{formatPercent(profile.minutesPct)}</dd>
+              <dt>{lang === "th" ? "นาที/นัด" : "Mins/app"}</dt>
+              <dd>{formatDecimal(profile.minutesPerApp)}</dd>
             </div>
           </dl>
         </div>
@@ -366,8 +375,8 @@ export default function PlayersComparePage() {
             <p className="dx-hero-badge">
               <i aria-hidden data-live />
               {lang === "th"
-                ? "เปรียบเทียบนักเตะ · เรดาร์ 10 มิติ"
-                : "PLAYER COMPARISON · 10-AXIS RADAR"}
+                ? "เปรียบเทียบนักเตะ · เรดาร์เปอร์เซ็นไทล์"
+                : "PLAYER COMPARISON · PERCENTILE RADAR"}
             </p>
             <button type="button" className="dx-btn" onClick={handleShare}>
               {copiedUrl ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
@@ -388,8 +397,8 @@ export default function PlayersComparePage() {
           </h1>
           <p>
             {lang === "th"
-              ? "เรดาร์เปอร์เซ็นไทล์ 10 มิติ สถิติต่อ 90 นาที กรวยโอกาสยิง เทียบข้ามฤดูกาลได้ (2024–2027) และหานักเตะฝาแฝดทางสถิติ"
-              : "10-axis percentile radar & pizza charts, cross-season matchups (2024–2027), shot funnels, peer scatter, and statistical twins."}
+              ? "เรดาร์เปอร์เซ็นไทล์ สถิติต่อ 90 นาที กรวยโอกาสยิง เทียบข้ามฤดูกาลได้ (2024–2027) และหานักเตะฝาแฝดทางสถิติ"
+              : "Percentile radar & pizza charts, cross-season matchups (2024–2027), shot funnels, peer scatter, and statistical twins."}
           </p>
 
           <div className="dx-ctrls">
@@ -541,6 +550,16 @@ export default function PlayersComparePage() {
         </div>
       </section>
 
+      {!loading && !error && missingPlayer && (
+        <div className="dx-wrap pt-6">
+          <p className="dx-none" role="status">
+            {lang === "th"
+              ? `${missingPlayer} ไม่อยู่ในกลุ่มนักเตะที่เปรียบเทียบได้ของฤดูกาล ${seasonA} จึงแสดงคู่แนะนำแทน`
+              : `${missingPlayer} is not in the ${seasonA} comparison pool, so the featured matchup is shown instead.`}
+          </p>
+        </div>
+      )}
+
       {loading ? (
         <div className="dx-wrap py-6">
           <Skeleton
@@ -586,19 +605,19 @@ export default function PlayersComparePage() {
                 <div className="dx-edgebox-bar" aria-hidden>
                   <i
                     style={{
-                      width: `${(edgeStats.winsA / RADAR_AXES.length) * 100}%`,
+                      width: `${(edgeStats.winsA / edgeStats.axes) * 100}%`,
                       background: COLOR_A,
                     }}
                   />
                   <i
                     style={{
-                      width: `${(edgeStats.ties / RADAR_AXES.length) * 100}%`,
+                      width: `${(edgeStats.ties / edgeStats.axes) * 100}%`,
                       background: "var(--line)",
                     }}
                   />
                   <i
                     style={{
-                      width: `${(edgeStats.winsB / RADAR_AXES.length) * 100}%`,
+                      width: `${(edgeStats.winsB / edgeStats.axes) * 100}%`,
                       background: COLOR_B,
                     }}
                   />
@@ -635,7 +654,7 @@ export default function PlayersComparePage() {
             </section>
           )}
 
-          {/* 10-Axis Radar / Dual Pizza Chart */}
+          {/* Percentile Radar / Dual Pizza Chart */}
           <PlayerRadarChart
             lang={lang}
             profileA={profileA}

@@ -12,6 +12,7 @@ import {
   formatDecimal,
   formatInt,
   formatPercent,
+  formatSignedDecimal,
   formatSignedInt,
 } from "@/lib/format";
 import { useMatchUrlSync } from "@/app/[club]/_lib/useMatchUrlSync";
@@ -116,6 +117,7 @@ export function SeasonClient() {
   const clubHex = dossier?.club?.color || "#cc2a1e";
   const hasXg = matchSeries.some((x) => x.xg !== null || x.xga !== null);
   const hasShots = matchSeries.some((x) => x.shots !== null || x.shotsAgainst !== null);
+  const hasSota = matchSeries.some((x) => x.sota !== null || x.saves !== null);
   const hasPoss = matchSeries.some((x) => x.poss !== null);
   const modalMatchIds = useMemo(
     () => seasonMatches.filter((m) => m.hasDetail).map((m) => m.id),
@@ -124,6 +126,7 @@ export function SeasonClient() {
 
   const matchCols = useMemo<Col<ExtendedClubMatchRow>[]>(
     () => [
+      { k: "rd", h: tr(lang, "MW/Rd", "นัด/รอบ"), left: true, v: (m) => m.round || (m.matchweek ? `MW ${formatInt(m.matchweek)}` : null) },
       { k: "comp", h: tr(lang, "Comp", "รายการ"), left: true, v: (m) => getCompLabel(getMatchComp(m), lang, true) },
       { k: "venue", h: "V", v: (m) => m.venue },
       {
@@ -147,6 +150,14 @@ export function SeasonClient() {
             "—"
           );
         },
+      },
+      { k: "gf", h: "GF", v: (m) => m.gf, f: (m) => formatInt(m.gf) },
+      { k: "ga", h: "GA", low: true, v: (m) => m.ga, f: (m) => formatInt(m.ga) },
+      {
+        k: "gd",
+        h: "GD",
+        v: (m) => (m.gf !== null && m.ga !== null ? m.gf - m.ga : null),
+        f: (m) => formatSignedInt(m.gf !== null && m.ga !== null ? m.gf - m.ga : null),
       },
       { k: "xg", h: "xG", dec: 2, v: (m) => m.xg },
       { k: "xga", h: "xGA", low: true, dec: 2, v: (m) => m.xga },
@@ -189,6 +200,10 @@ export function SeasonClient() {
             <p className="dx-lede">
               {seasonRow?.rank != null ? `${tr(lang, `Rank #${seasonRow.rank}`, `อันดับ #${seasonRow.rank}`)} · ` : ""}
               {formatInt(w)}W–{formatInt(d)}D–{formatInt(l)}L ({formatInt(mp)} {tr(lang, "MP", "นัด")})
+              {seasonRow?.manager ? ` · ${tr(lang, "Manager", "ผู้จัดการทีม")}: ${seasonRow.manager}` : ""}
+              {seasonRow?.topScorer
+                ? ` · ${tr(lang, "Top scorer", "ดาวซัลโว")}: ${seasonRow.topScorer}${typeof seasonRow.topScorerGoals === "number" ? ` (${formatInt(seasonRow.topScorerGoals)})` : ""}`
+                : ""}
             </p>
           </div>
           <Select
@@ -203,8 +218,8 @@ export function SeasonClient() {
           items={[
             { l: tr(lang, "Points", "คะแนน"), v: formatInt(pts), sub: `${formatDecimal(ppg)} PPG` },
             { l: tr(lang, "Record", "สถิติ"), v: `${formatInt(w)}–${formatInt(d)}–${formatInt(l)}`, sub: `${formatPercent(winPct)} ${tr(lang, "Win%", "ชนะ%")}` },
-            { l: tr(lang, "Goals", "ประตูได้:เสีย"), v: `${formatInt(gf)}:${formatInt(ga)}`, sub: `GD ${formatSignedInt(gd)}`, tone: gd > 0 ? "up" : gd < 0 ? "down" : undefined },
-            { l: "xG / xGA", v: `${formatDecimal(xg)} / ${formatDecimal(xga)}`, sub: xg != null && xga != null ? `xGD ${formatDecimal(xg - xga)}` : "—" },
+            { l: tr(lang, "Goals", "ประตูได้:เสีย"), v: `${formatInt(gf)}:${formatInt(ga)}`, sub: `GD ${formatSignedInt(gd)}${mp > 0 ? ` · ${formatDecimal(gf / mp)}:${formatDecimal(ga / mp)} ${tr(lang, "per match", "ต่อนัด")}` : ""}`, tone: gd > 0 ? "up" : gd < 0 ? "down" : undefined },
+            { l: "xG / xGA", v: `${formatDecimal(xg)} / ${formatDecimal(xga)}`, sub: xg != null && xga != null ? `xGD ${formatSignedDecimal(xg - xga)}` : "—" },
             { l: tr(lang, "Clean Sheets", "คลีนชีต"), v: formatInt(cs), sub: mp > 0 && cs != null ? formatPercent((cs / mp) * 100) : "—" },
           ]}
         />
@@ -335,38 +350,68 @@ export function SeasonClient() {
             </Figure>
           )}
 
-          {(hasShots || hasPoss) && (
+          {hasShots && (
             <Figure
-              title={hasShots ? tr(lang, "Shots For vs Against", "โอกาสยิงได้-เสียรายนัด") : tr(lang, "Possession % by Match", "เปอร์เซ็นต์ครองบอลรายนัด")}
-              file={`${slug}-${selectedSeason}-control`}
+              title={tr(lang, "Shots For vs Against", "โอกาสยิงได้-เสียรายนัด")}
+              file={`${slug}-${selectedSeason}-shots`}
               labels
             >
-              {(labels) =>
-                hasShots ? (
-                  <BarChart
-                    name={tr(lang, "Shots", "โอกาสยิง")}
-                    x={xLabels}
-                    xFull={(i) => matchSeries[i]?.full}
-                    labels={labels}
-                    series={[
-                      { k: "sh", name: tr(lang, "Shots", "ยิง"), color: clubHex, v: matchSeries.map((x) => x.shots) },
-                      { k: "sha", name: tr(lang, "Shots Ag.", "โดนยิง"), color: "var(--ink-2)", v: matchSeries.map((x) => x.shotsAgainst) },
-                    ]}
-                    show={(v) => formatInt(v)}
-                  />
-                ) : (
-                  <LineChart
-                    name={tr(lang, "Possession %", "ครองบอล %")}
-                    x={xLabels}
-                    xFull={(i) => matchSeries[i]?.full}
-                    labels={labels}
-                    min={0}
-                    max={100}
-                    series={[{ k: "poss", name: "Poss%", color: clubHex, v: matchSeries.map((x) => x.poss) }]}
-                    show={(v) => formatPercent(v)}
-                  />
-                )
-              }
+              {(labels) => (
+                <BarChart
+                  name={tr(lang, "Shots", "โอกาสยิง")}
+                  x={xLabels}
+                  xFull={(i) => matchSeries[i]?.full}
+                  labels={labels}
+                  series={[
+                    { k: "sh", name: tr(lang, "Shots", "ยิง"), color: clubHex, v: matchSeries.map((x) => x.shots) },
+                    { k: "sha", name: tr(lang, "Shots Ag.", "โดนยิง"), color: "var(--ink-2)", v: matchSeries.map((x) => x.shotsAgainst) },
+                  ]}
+                  show={(v) => formatInt(v)}
+                />
+              )}
+            </Figure>
+          )}
+
+          {hasSota && (
+            <Figure
+              title={tr(lang, "SoT Faced & Saves", "ลูกยิงตรงกรอบที่เจอ & การเซฟ")}
+              file={`${slug}-${selectedSeason}-sota-saves`}
+              labels
+            >
+              {(labels) => (
+                <BarChart
+                  name={tr(lang, "SoT Faced & Saves", "ลูกยิงตรงกรอบที่เจอ & การเซฟ")}
+                  x={xLabels}
+                  xFull={(i) => matchSeries[i]?.full}
+                  labels={labels}
+                  series={[
+                    { k: "sota", name: "SoTA", color: "var(--ink-2)", v: matchSeries.map((x) => x.sota) },
+                    { k: "saves", name: tr(lang, "Saves", "เซฟ"), color: clubHex, v: matchSeries.map((x) => x.saves) },
+                  ]}
+                  show={(v) => formatInt(v)}
+                />
+              )}
+            </Figure>
+          )}
+
+          {hasPoss && (
+            <Figure
+              title={tr(lang, "Possession % by Match", "เปอร์เซ็นต์ครองบอลรายนัด")}
+              file={`${slug}-${selectedSeason}-possession`}
+              labels
+            >
+              {(labels) => (
+                <LineChart
+                  name={tr(lang, "Possession %", "ครองบอล %")}
+                  x={xLabels}
+                  xFull={(i) => matchSeries[i]?.full}
+                  labels={labels}
+                  min={0}
+                  max={100}
+                  series={[{ k: "poss", name: "Poss%", color: clubHex, v: matchSeries.map((x) => x.poss) }]}
+                  show={(v) => formatPercent(v)}
+                />
+              )}
             </Figure>
           )}
         </section>

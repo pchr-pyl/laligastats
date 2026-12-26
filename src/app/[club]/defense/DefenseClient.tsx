@@ -222,6 +222,7 @@ export function DefenseClient() {
       { k: "xga", h: "xGA", low: true, dec: 2, v: (r) => r.xga },
       { k: "cs", h: "CS", best: true, v: (r) => r.cs, f: (r) => formatInt(r.cs) },
       { k: "sha", h: "ShA", low: true, v: (r) => r.shotsAgainst, f: (r) => formatInt(r.shotsAgainst) },
+      { k: "sota", h: "SoTA", low: true, v: (r) => r.sotAgainst, f: (r) => formatInt(r.sotAgainst) },
     ],
     []
   );
@@ -233,6 +234,7 @@ export function DefenseClient() {
       { k: "prev", h: prevSeason ? formatSeasonShort(prevSeason) : "—", v: (r) => (r.previous ? `${formatInt(r.previous.gf)}–${formatInt(r.previous.ga)}` : "—") },
       { k: "dpts", h: "ΔPts", v: (r) => r.ptsDelta, f: (r) => formatSignedInt(r.ptsDelta) },
       { k: "dga", h: "ΔGA", low: true, v: (r) => r.gaDelta, f: (r) => formatSignedInt(r.gaDelta) },
+      { k: "dxga", h: "ΔxGA", low: true, v: (r) => r.xgaDelta, f: (r) => formatSignedDecimal(r.xgaDelta) },
     ],
     [prevSeason, selectedSeason]
   );
@@ -281,9 +283,16 @@ export function DefenseClient() {
       },
       { k: "ga", h: "GA", low: true, v: (m) => m.ga, f: (m) => formatInt(m.ga) },
       { k: "xga", h: "xGA", low: true, dec: 2, v: (m) => m.xga },
+      {
+        k: "prev",
+        h: "xGA−GA",
+        v: (m) => (typeof m.xga === "number" && m.ga !== null ? m.xga - m.ga : null),
+        f: (m) => formatSignedDecimal(typeof m.xga === "number" && m.ga !== null ? m.xga - m.ga : null),
+      },
       { k: "sha", h: "ShA", low: true, v: (m) => m.shotsAgainst, f: (m) => formatInt(m.shotsAgainst) },
       { k: "sota", h: "SoTA", low: true, v: (m) => getMatchSota(m), f: (m) => formatInt(getMatchSota(m)) },
       { k: "saves", h: "Saves", v: (m) => getMatchSaves(m), f: (m) => formatInt(getMatchSaves(m)) },
+      { k: "cs", h: "CS", v: (m) => (m.ga === 0 ? 1 : 0), f: (m) => (m.ga === 0 ? "✓" : "—") },
     ],
     [lang]
   );
@@ -350,7 +359,7 @@ export function DefenseClient() {
             {
               l: tr(lang, "Shots Against", "โดนยิง"),
               v: per ? formatDecimal(stats.shaPer90) : formatInt(stats.totalSha),
-              sub: tr(lang, "Defensive volume", "ปริมาณการโดนยิง"),
+              sub: `SoTA/90: ${formatDecimal(defRow?.sotAgainstPer90)}`,
             },
             {
               l: tr(lang, "Save %", "อัตราเซฟ"),

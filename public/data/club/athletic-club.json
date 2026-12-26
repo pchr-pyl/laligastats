@@ -246,16 +246,16 @@
       "compGroup": "laliga",
       "competition": "La Liga",
       "rank": 4,
-      "mp": 37,
+      "mp": 38,
       "w": 19,
       "d": 13,
-      "l": 5,
+      "l": 6,
       "gf": 54,
-      "ga": 26,
-      "gd": 28,
+      "ga": 29,
+      "gd": 25,
       "pts": 70,
-      "ppg": 1.89,
-      "winPct": 51.35,
+      "ppg": 1.84,
+      "winPct": 50.0,
       "xg": null,
       "xga": null,
       "xgd": null,
@@ -264,7 +264,7 @@
       "shotsPer90": null,
       "sotPer90": null,
       "cleanSheets": 15,
-      "cleanSheetPct": 40.54,
+      "cleanSheetPct": 39.47,
       "yellowCards": null,
       "redCards": null,
       "manager": "Ernesto Valverde (II)",
@@ -276,16 +276,16 @@
       "compGroup": "all",
       "competition": "All Competitions",
       "rank": 4,
-      "mp": 37,
+      "mp": 38,
       "w": 19,
       "d": 13,
-      "l": 5,
+      "l": 6,
       "gf": 54,
-      "ga": 26,
-      "gd": 28,
+      "ga": 29,
+      "gd": 25,
       "pts": 70,
-      "ppg": 1.89,
-      "winPct": 51.35,
+      "ppg": 1.84,
+      "winPct": 50.0,
       "xg": null,
       "xga": null,
       "xgd": null,
@@ -294,7 +294,7 @@
       "shotsPer90": null,
       "sotPer90": null,
       "cleanSheets": 15,
-      "cleanSheetPct": 40.54,
+      "cleanSheetPct": 39.47,
       "yellowCards": null,
       "redCards": null,
       "manager": "Ernesto Valverde (II)",
@@ -3058,16 +3058,16 @@
       "opponentName": "Barcelona",
       "opponentNameTh": "บาร์เซโลนา",
       "opponentLogo": "/logos/barcelona.svg",
-      "gf": null,
-      "ga": null,
-      "result": null,
+      "gf": 0,
+      "ga": 3,
+      "result": "L",
       "xg": null,
       "xga": null,
       "possession": null,
       "shots": null,
       "shotsAgainst": null,
       "formation": null,
-      "status": "scheduled",
+      "status": "played",
       "hasTactical": false,
       "hasDetail": false
     },
@@ -14369,7 +14369,7 @@
     "2024-2025": {
       "season": "2024-2025",
       "gf": 54,
-      "gfPer90": 1.46,
+      "gfPer90": 1.42,
       "xg": null,
       "xgPer90": null,
       "xgDiff": null,
@@ -14591,13 +14591,13 @@
     },
     "2024-2025": {
       "season": "2024-2025",
-      "ga": 26,
-      "gaPer90": 0.7,
+      "ga": 29,
+      "gaPer90": 0.76,
       "xga": null,
       "xgaPer90": null,
       "xgaDiff": null,
       "cleanSheets": 15,
-      "cleanSheetPct": 40.54,
+      "cleanSheetPct": 39.47,
       "shotsAgainstPer90": null,
       "sotAgainstPer90": null,
       "savePct": null,
@@ -14817,7 +14817,7 @@
       "penaltiesWon": null,
       "penaltiesConceded": null,
       "avgAttendance": null,
-      "homePpg": 2.17,
+      "homePpg": 2.05,
       "awayPpg": 1.63
     },
     "2023-2024": {
@@ -16910,16 +16910,16 @@
         "2025-2026",
         "2026-2027"
       ],
-      "mp": 168,
+      "mp": 169,
       "w": 72,
       "d": 45,
-      "l": 51,
+      "l": 52,
       "gf": 233,
-      "ga": 182,
-      "gd": 51,
+      "ga": 185,
+      "gd": 48,
       "pts": 261,
-      "ppg": 1.55,
-      "winPct": 42.86,
+      "ppg": 1.54,
+      "winPct": 42.6,
       "trophies": [
         "Copa del Rey 2023-24"
       ],
@@ -17717,384 +17717,391 @@
         },
         {
           "matchIndex": 114,
-          "date": "2025-08-17",
-          "season": "2025-2026",
-          "ppg": 2.1,
-          "opponent": "Sevilla"
+          "date": "2025-05-25",
+          "season": "2024-2025",
+          "ppg": 1.8,
+          "opponent": "Barcelona"
         },
         {
           "matchIndex": 115,
-          "date": "2025-08-25",
+          "date": "2025-08-17",
           "season": "2025-2026",
-          "ppg": 2.3,
-          "opponent": "Rayo Vallecano"
+          "ppg": 2.0,
+          "opponent": "Sevilla"
         },
         {
           "matchIndex": 116,
-          "date": "2025-08-31",
+          "date": "2025-08-25",
           "season": "2025-2026",
-          "ppg": 2.5,
-          "opponent": "Real Betis"
+          "ppg": 2.2,
+          "opponent": "Rayo Vallecano"
         },
         {
           "matchIndex": 117,
+          "date": "2025-08-31",
+          "season": "2025-2026",
+          "ppg": 2.2,
+          "opponent": "Real Betis"
+        },
+        {
+          "matchIndex": 118,
           "date": "2025-09-13",
           "season": "2025-2026",
           "ppg": 2.2,
           "opponent": "Deportivo Alavés"
         },
         {
-          "matchIndex": 118,
+          "matchIndex": 119,
           "date": "2025-09-20",
           "season": "2025-2026",
-          "ppg": 2.2,
+          "ppg": 1.9,
           "opponent": "Valencia"
         },
         {
-          "matchIndex": 119,
+          "matchIndex": 120,
           "date": "2025-09-23",
           "season": "2025-2026",
-          "ppg": 2.0,
+          "ppg": 1.9,
           "opponent": "Girona"
         },
         {
-          "matchIndex": 120,
+          "matchIndex": 121,
           "date": "2025-09-27",
           "season": "2025-2026",
-          "ppg": 1.9,
+          "ppg": 1.6,
           "opponent": "Villarreal"
         },
         {
-          "matchIndex": 121,
+          "matchIndex": 122,
           "date": "2025-10-04",
           "season": "2025-2026",
-          "ppg": 1.9,
+          "ppg": 1.6,
           "opponent": "Mallorca"
         },
         {
-          "matchIndex": 122,
+          "matchIndex": 123,
           "date": "2025-10-19",
           "season": "2025-2026",
-          "ppg": 1.7,
+          "ppg": 1.4,
           "opponent": "Elche"
         },
         {
-          "matchIndex": 123,
+          "matchIndex": 124,
           "date": "2025-10-25",
           "season": "2025-2026",
           "ppg": 1.4,
           "opponent": "Getafe"
         },
         {
-          "matchIndex": 124,
+          "matchIndex": 125,
           "date": "2025-11-01",
           "season": "2025-2026",
           "ppg": 1.1,
           "opponent": "Real Sociedad"
         },
         {
-          "matchIndex": 125,
+          "matchIndex": 126,
           "date": "2025-11-09",
           "season": "2025-2026",
           "ppg": 1.1,
           "opponent": "Real Oviedo"
         },
         {
-          "matchIndex": 126,
+          "matchIndex": 127,
           "date": "2025-11-22",
           "season": "2025-2026",
           "ppg": 0.8,
           "opponent": "Barcelona"
         },
         {
-          "matchIndex": 127,
+          "matchIndex": 128,
           "date": "2025-11-29",
           "season": "2025-2026",
           "ppg": 1.1,
           "opponent": "Levante"
         },
         {
-          "matchIndex": 128,
+          "matchIndex": 129,
           "date": "2025-12-03",
           "season": "2025-2026",
           "ppg": 1.1,
           "opponent": "Real Madrid"
         },
         {
-          "matchIndex": 129,
+          "matchIndex": 130,
           "date": "2025-12-06",
           "season": "2025-2026",
           "ppg": 1.3,
           "opponent": "Atlético Madrid"
         },
         {
-          "matchIndex": 130,
+          "matchIndex": 131,
           "date": "2025-12-14",
           "season": "2025-2026",
           "ppg": 1.3,
           "opponent": "Celta Vigo"
         },
         {
-          "matchIndex": 131,
+          "matchIndex": 132,
           "date": "2025-12-22",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "Espanyol"
         },
         {
-          "matchIndex": 132,
+          "matchIndex": 133,
           "date": "2026-01-03",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "CA Osasuna"
         },
         {
-          "matchIndex": 133,
+          "matchIndex": 134,
           "date": "2026-01-17",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "Mallorca"
         },
         {
-          "matchIndex": 134,
+          "matchIndex": 135,
           "date": "2026-01-24",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "Sevilla"
         },
         {
-          "matchIndex": 135,
+          "matchIndex": 136,
           "date": "2026-02-01",
           "season": "2025-2026",
           "ppg": 0.8,
           "opponent": "Real Sociedad"
         },
         {
-          "matchIndex": 136,
+          "matchIndex": 137,
           "date": "2026-02-08",
           "season": "2025-2026",
           "ppg": 1.1,
           "opponent": "Levante"
         },
         {
-          "matchIndex": 137,
+          "matchIndex": 138,
           "date": "2026-02-15",
           "season": "2025-2026",
           "ppg": 1.1,
           "opponent": "Real Oviedo"
         },
         {
-          "matchIndex": 138,
+          "matchIndex": 139,
           "date": "2026-02-20",
           "season": "2025-2026",
           "ppg": 1.4,
           "opponent": "Elche"
         },
         {
-          "matchIndex": 139,
+          "matchIndex": 140,
           "date": "2026-02-28",
           "season": "2025-2026",
           "ppg": 1.2,
           "opponent": "Rayo Vallecano"
         },
         {
-          "matchIndex": 140,
+          "matchIndex": 141,
           "date": "2026-03-07",
           "season": "2025-2026",
           "ppg": 1.2,
           "opponent": "Barcelona"
         },
         {
-          "matchIndex": 141,
+          "matchIndex": 142,
           "date": "2026-03-14",
           "season": "2025-2026",
           "ppg": 1.2,
           "opponent": "Girona"
         },
         {
-          "matchIndex": 142,
+          "matchIndex": 143,
           "date": "2026-03-22",
           "season": "2025-2026",
           "ppg": 1.4,
           "opponent": "Real Betis"
         },
         {
-          "matchIndex": 143,
+          "matchIndex": 144,
           "date": "2026-04-05",
           "season": "2025-2026",
           "ppg": 1.4,
           "opponent": "Getafe"
         },
         {
-          "matchIndex": 144,
+          "matchIndex": 145,
           "date": "2026-04-12",
           "season": "2025-2026",
           "ppg": 1.4,
           "opponent": "Villarreal"
         },
         {
-          "matchIndex": 145,
+          "matchIndex": 146,
           "date": "2026-04-21",
           "season": "2025-2026",
           "ppg": 1.6,
           "opponent": "CA Osasuna"
         },
         {
-          "matchIndex": 146,
+          "matchIndex": 147,
           "date": "2026-04-25",
           "season": "2025-2026",
           "ppg": 1.3,
           "opponent": "Atlético Madrid"
         },
         {
-          "matchIndex": 147,
+          "matchIndex": 148,
           "date": "2026-05-02",
           "season": "2025-2026",
           "ppg": 1.3,
           "opponent": "Deportivo Alavés"
         },
         {
-          "matchIndex": 148,
+          "matchIndex": 149,
           "date": "2026-05-10",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "Valencia"
         },
         {
-          "matchIndex": 149,
+          "matchIndex": 150,
           "date": "2026-05-13",
           "season": "2025-2026",
           "ppg": 0.9,
           "opponent": "Espanyol"
         },
         {
-          "matchIndex": 150,
+          "matchIndex": 151,
           "date": "2026-05-17",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "Celta Vigo"
         },
         {
-          "matchIndex": 151,
+          "matchIndex": 152,
           "date": "2026-05-23",
           "season": "2025-2026",
           "ppg": 1.0,
           "opponent": "Real Madrid"
         },
         {
-          "matchIndex": 152,
+          "matchIndex": 153,
           "date": "2026-08-22",
           "season": "2026-2027",
           "ppg": 0.7,
           "opponent": "Sevilla"
         },
         {
-          "matchIndex": 153,
+          "matchIndex": 154,
           "date": "2026-08-27",
           "season": "2026-2027",
           "ppg": 0.7,
           "opponent": "Barcelona"
         },
         {
-          "matchIndex": 154,
+          "matchIndex": 155,
           "date": "2026-08-30",
           "season": "2026-2027",
           "ppg": 1.0,
           "opponent": "Celta Vigo"
         },
         {
-          "matchIndex": 155,
+          "matchIndex": 156,
           "date": "2026-09-05",
           "season": "2026-2027",
           "ppg": 1.0,
           "opponent": "Atlético Madrid"
         },
         {
-          "matchIndex": 156,
+          "matchIndex": 157,
           "date": "2026-09-12",
           "season": "2026-2027",
           "ppg": 1.1,
           "opponent": "Elche"
         },
         {
-          "matchIndex": 157,
+          "matchIndex": 158,
           "date": "2026-09-19",
           "season": "2026-2027",
           "ppg": 0.9,
           "opponent": "Deportivo Alavés"
         },
         {
-          "matchIndex": 158,
+          "matchIndex": 159,
           "date": "2026-10-17",
           "season": "2026-2027",
           "ppg": 1.0,
           "opponent": "Valencia"
         },
         {
-          "matchIndex": 159,
+          "matchIndex": 160,
           "date": "2026-10-21",
           "season": "2026-2027",
           "ppg": 1.0,
           "opponent": "Levante"
         },
         {
-          "matchIndex": 160,
+          "matchIndex": 161,
           "date": "2026-10-25",
           "season": "2026-2027",
           "ppg": 1.2,
           "opponent": "Getafe"
         },
         {
-          "matchIndex": 161,
+          "matchIndex": 162,
           "date": "2026-11-01",
           "season": "2026-2027",
           "ppg": 1.5,
           "opponent": "Real Sociedad"
         },
         {
-          "matchIndex": 162,
+          "matchIndex": 163,
           "date": "2026-11-07",
           "season": "2026-2027",
           "ppg": 1.6,
           "opponent": "CA Osasuna"
         },
         {
-          "matchIndex": 163,
+          "matchIndex": 164,
           "date": "2026-11-20",
           "season": "2026-2027",
           "ppg": 1.6,
           "opponent": "Espanyol"
         },
         {
-          "matchIndex": 164,
+          "matchIndex": 165,
           "date": "2026-11-28",
           "season": "2026-2027",
           "ppg": 1.6,
           "opponent": "Málaga"
         },
         {
-          "matchIndex": 165,
+          "matchIndex": 166,
           "date": "2026-12-06",
           "season": "2026-2027",
           "ppg": 1.4,
           "opponent": "Real Madrid"
         },
         {
-          "matchIndex": 166,
+          "matchIndex": 167,
           "date": "2026-12-09",
           "season": "2026-2027",
           "ppg": 1.6,
           "opponent": "Rayo Vallecano"
         },
         {
-          "matchIndex": 167,
+          "matchIndex": 168,
           "date": "2026-12-13",
           "season": "2026-2027",
           "ppg": 1.6,
           "opponent": "Deportivo La Coruña"
         },
         {
-          "matchIndex": 168,
+          "matchIndex": 169,
           "date": "2026-12-21",
           "season": "2026-2027",
           "ppg": 1.8,
@@ -20318,6 +20325,19 @@
       "ppg": 0.48
     },
     {
+      "opponentSlug": "barcelona",
+      "opponentName": "Barcelona",
+      "opponentNameTh": "บาร์เซโลนา",
+      "opponentLogo": "/logos/barcelona.svg",
+      "mp": 25,
+      "w": 1,
+      "d": 4,
+      "l": 20,
+      "gf": 9,
+      "ga": 52,
+      "ppg": 0.28
+    },
+    {
       "opponentSlug": "villarreal",
       "opponentName": "Villarreal",
       "opponentNameTh": "บียาร์เรอัล",
@@ -20329,19 +20349,6 @@
       "gf": 27,
       "ga": 29,
       "ppg": 1.38
-    },
-    {
-      "opponentSlug": "barcelona",
-      "opponentName": "Barcelona",
-      "opponentNameTh": "บาร์เซโลนา",
-      "opponentLogo": "/logos/barcelona.svg",
-      "mp": 24,
-      "w": 1,
-      "d": 4,
-      "l": 19,
-      "gf": 9,
-      "ga": 49,
-      "ppg": 0.29
     },
     {
       "opponentSlug": "real-betis",

@@ -95,7 +95,9 @@ export default function ClubsComparePage() {
           const clubsParam = params.get("clubs");
           const seasonParam = params.get("season");
           const modeParam = params.get("mode");
-          if (seasonParam) setSelectedSeason(seasonParam);
+          if (seasonParam && (!man?.seasons?.length || man.seasons.includes(seasonParam))) {
+            setSelectedSeason(seasonParam);
+          }
           if (modeParam === "per90" || modeParam === "perMatch") {
             setPerMatch(true);
           }
@@ -196,6 +198,50 @@ export default function ClubsComparePage() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedClubs]);
+
+  const isLatestSeason = !data?.season || selectedSeason === data.season;
+
+  /** The compared clubs with the selected season's league figures (null = not in La Liga that season). */
+  const seasonEntries = useMemo(() => {
+    return selectedClubs.map((club): { club: ClubCompareEntry; entry: ClubCompareEntry | null; ready: boolean } => {
+      if (isLatestSeason) return { club, entry: club, ready: true };
+      if (!(club.slug in dossiers)) return { club, entry: null, ready: false };
+      const row = dossiers[club.slug]?.seasons.find(
+        (r) => r.season === selectedSeason && r.compGroup === "laliga"
+      );
+      if (!row || row.rank == null) return { club, entry: null, ready: true };
+      return {
+        club,
+        ready: true,
+        entry: {
+          ...club,
+          rank: row.rank,
+          mp: row.mp,
+          w: row.w,
+          d: row.d,
+          l: row.l,
+          gf: row.gf,
+          ga: row.ga,
+          gd: row.gd,
+          pts: row.pts,
+          ppg: row.ppg,
+          xg: row.xg ?? null,
+          xga: row.xga ?? null,
+          xgd: row.xgd ?? null,
+          possession: row.possession ?? null,
+          shotsPer90: row.shotsPer90 ?? null,
+          cleanSheetPct: row.cleanSheetPct ?? null,
+          homePpg: null,
+          awayPpg: null,
+          annualWageBillEur: null,
+          eurPerPoint: null,
+        },
+      };
+    });
+  }, [dossiers, isLatestSeason, selectedClubs, selectedSeason]);
+  const seasonClubs = seasonEntries.flatMap((x) => (x.entry ? [x.entry] : []));
+  const seasonLoading = seasonEntries.some((x) => !x.ready);
+  const absentClubs = seasonEntries.filter((x) => x.ready && !x.entry).map((x) => x.club);
 
   const unselectedClubs = useMemo(() => {
     const set = new Set(selectedSlugs);
@@ -533,8 +579,8 @@ export default function ClubsComparePage() {
       ) : (
         <div className="dx-wrap dx-stack">
           {/* H2H Split Banner when exactly 2 clubs selected */}
-          {selectedClubs.length === 2 && (() => {
-            const [a, b] = selectedClubs;
+          {selectedClubs.length === 2 && seasonClubs.length === 2 && (() => {
+            const [a, b] = seasonClubs;
             const { home: hexA, away: hexB } = matchHex(a, b);
             const ptsDiff = a.pts - b.pts;
             const ppgDiff = a.ppg - b.ppg;
@@ -602,6 +648,7 @@ export default function ClubsComparePage() {
                 {lang === "th"
                   ? "ตารางเปรียบเทียบสถิติ 15 ช่อง"
                   : "15-Column Comparison League Table"}
+                {` · ${selectedSeason}`}
               </h2>
             </div>
             <p className="dx-lede">
@@ -609,8 +656,19 @@ export default function ClubsComparePage() {
                 ? "ขีดเส้นใต้สีเขียวแสดงสโมสรที่เป็นผู้นำในแต่ละตัวชี้วัด · คลิกหัวตารางเพื่อเรียงลำดับ"
                 : "Green underlines highlight the leading club in each statistical category. Click any column header to sort."}
             </p>
+            {absentClubs.length > 0 && (
+              <p className="dx-lede">
+                {lang === "th"
+                  ? `ไม่ได้เล่นในลาลีกาฤดูกาล ${selectedSeason}: `
+                  : `Not in La Liga in ${selectedSeason}: `}
+                {absentClubs.map((c) => (lang === "th" && c.nameTh ? c.nameTh : c.name)).join(", ")}
+              </p>
+            )}
+            {seasonLoading ? (
+              <Skeleton h={160} label={lang === "th" ? "กำลังโหลดข้อมูลฤดูกาล..." : "Loading season figures..."} />
+            ) : (
             <DataTable
-              rows={selectedClubs}
+              rows={seasonClubs}
               cols={tableCols}
               id={(c) => c.slug}
               head={lang === "th" ? "สโมสร" : "Club"}
@@ -625,6 +683,7 @@ export default function ClubsComparePage() {
                 </Link>
               )}
             />
+            )}
           </section>
 
           {/* Squad Structure & Wage Efficiency */}
