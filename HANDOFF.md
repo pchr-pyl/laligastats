@@ -659,7 +659,7 @@
 ## Worker update - 2026-12-27 (Luna, Niko Kovač PNG)
 
 - Done: replaced the Niko Kovač WEBP with a transparent PNG from Werner100359's own-work Commons photo, CC BY-SA 3.0; source and share-alike credit are in the manifest and research log.
-- Verified: checker reports 88 photos, 41 missing names, 85 PNG and 3 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and static build exports all 310 pages.
-- Pending: push the tested portrait, manifest and research updates to main, deploy the export, then verify the live manifest and assets. Chrome control timed out twice; other public source checks stopped after API 429 responses.
+- Verified: checker reports 88 photos, 41 missing names, 85 PNG and 3 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and the 310-page build passes. Production page and manifest return 200; all 88 image URLs return 200, and the Carlo and Niko PNGs match local SHA-256.
+- Pending: 41 names and three older WEBP files remain for future rights-cleared photo research. Chrome control timed out twice; the current source scan stopped after API rate-limit responses, and no deployment remains pending.
 - Research limit: Chrome control timed out twice; web search fallback found no other reuse-and-adaptation-cleared image, and previously rate-limited Commons/Openverse APIs were not queried again.
-- Next command: `git status --short`.
+- Next command: no further release action; production is `https://70ea8273.laligastats.pages.dev` (photo commit `9913b41`).
