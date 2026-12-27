@@ -631,3 +631,11 @@
 - Verified: manager-photo checker reports 88 photos / 41 missing names / 0 errors; refresh gate passes 297 JSONs; `npm run typecheck`, `npm run build` (310 static pages), `git diff --check`, and exported image byte comparisons pass.
 - Pending: commit the scoped photo and research updates, push non-force, deploy, and verify production.
 - Next command: `git add HANDOFF.md data/manager-photo-research-2026-12-26.md public/data/manager-photos.json public/images/managers/andoni-iraola.png public/images/managers/diego-martinez.png public/images/managers/giovanni-van-bronckhorst.png`
+
+
+## Worker update ? 2026-12-27 (Luna, production verified)
+
+- Done: pushed `d96b401` non-force to `origin/main` and deployed production at `https://fab8dc7b.laligastats.pages.dev`.
+- Verified: live manifest returns 200 (88 photos / 41 missing); all 88 unique referenced assets return HTTP 200; Andoni, Giovanni and Diego live PNG bytes match local SHA-256. Playwright confirmed the three photos render on Rayo match, Betis-Feyenoord match and Granada Managers pages at 390 px without overflow; browser console reports 0 errors.
+- Pending: 41 name strings remain unresolved with per-name reason entries in `data/manager-photo-research-2026-12-26.md`; four older WEBPs still need better subject masks and Carlo's alternate source failed quality review.
+- Next: no release step remains for this dispatch; continue with the unresolved names and WEBP candidates.
