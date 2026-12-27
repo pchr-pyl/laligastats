@@ -652,6 +652,6 @@
 ## Worker update - 2026-12-27 (Luna, non-Commons source pass)
 
 - Done: added a clean transparent Carlo Ancelotti square from a Flickr page crediting Mohan / Doha Stadium Plus Qatar and stating CC BY 2.0; documented source, credit, license and crop/cutout edits.
-- Verified: checker reports 88 photos, 41 missing names, 84 PNG and 4 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and static build exports all 310 pages.
-- Pending: push the passing photo, manifest and research changes to origin/main, deploy the export, and verify the live image and manifest. The 41 missing names and four legacy WEBPs remain for future research.
-- Next command: `python -X utf8 scripts/check_manager_photos.py`.
+- Verified: checker reports 88 photos, 41 missing names, 84 PNG and 4 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and the 310-page static build passes. Production manifest and all 88 image assets return HTTP 200; Playwright found zero failed images and zero console errors.
+- Pending: 41 names remain unresolved and four older WEBP files still need rights-cleared, visually clean replacements; Openverse rate limited the broader exact-name scan after eight names. No additional image release is pending.
+- Next command: no further release action; production is `https://c22f7d6d.laligastats.pages.dev` (commit `51b40f6`).
