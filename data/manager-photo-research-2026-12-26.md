@@ -63,3 +63,19 @@ Chrome search and Commons review found reusable candidate pages for previously m
 Chrome verification confirmed a reusable portrait for **Alessio Lisci** on Wikimedia Commons: [Wiki Lisci Levante.jpg](https://commons.wikimedia.org/wiki/File:Wiki_Lisci_Levante.jpg), credited to Adolfo Benet? / Levante UD under CC BY-SA 4.0. A transparent PNG derivative was created and added to the manifest with attribution and a note that the cutout has residual colored edge fringe; the source license requires share-alike treatment. The remaining missing identities still need individual source, identity, and license checks.
 
 The Commons file [Julian calero.png](https://commons.wikimedia.org/wiki/File:Julian_calero.png) identifies Julián Calero, credits the original work to Julicalero, and permits adaptations under CC BY-SA 4.0. Its low-resolution (250 ? 355) portrait is clear enough at the manager-card size; the transparent cutout was added with the remaining edge fringe disclosed in metadata.
+
+
+## Commons follow-up review ? 2026-12-27
+
+Additional targeted Commons checks were made for the remaining manager names, including Abraham Paz, Aday Ben?tez, Bruno G?n?sio, Carlos Mart?nez, Diego Mart?nez, Eder Sarabia, Filipe Coelho, Francisco Rodr?guez, Jorge Maciel, Juli?n Calero, Mart?n Anselmi, Paco J?mez and Thomas Frank. Two suitable portraits were added in this pass (Alessio Lisci and Juli?n Calero). The following surfaced candidates were deliberately left out:
+
+- [BrunoGenesio2020.png](https://commons.wikimedia.org/wiki/File:BrunoGenesio2020.png): CC BY-SA 4.0 is recorded, but the pictured interview frame is visibly soft and low detail.
+- [Eder Sarabia 2016 2.png](https://commons.wikimedia.org/wiki/File:Eder_Sarabia_2016_2.png): CC BY 3.0 is recorded, but its 163 ? 314 resolution is insufficient for a clean portrait.
+- [Francesco Farioli 2025.jpg](https://commons.wikimedia.org/wiki/File:Francesco_Farioli_2025.jpg): the page shows a YouTube license-history note that conflicts with the September 2025 source date; rights were not accepted without clarification.
+- [Francisco Javier Rodr?guez V?lchez - 01.jpg](https://commons.wikimedia.org/wiki/File:Francisco_Javier_Rodr%C3%ADguez_V%C3%ADlchez_-_01.jpg): identity and CC BY-SA 3.0 are documented, but the attempted background cutout retained visible remnants and was not published.
+- [RC Lens - Lille OSC (17-09-2021) 21.jpg](https://commons.wikimedia.org/wiki/File:RC_Lens_-_Lille_OSC_(17-09-2021)_21.jpg): CC0 and the depicted person are documented, but the source photo is visibly out of focus.
+- [Martin Anselmi.png](https://commons.wikimedia.org/wiki/File:Martin_Anselmi.png): the page explicitly flags the external source license for review, so it was not used.
+- [Thomas Frank.jpeg](https://commons.wikimedia.org/wiki/File:Thomas_Frank.jpeg): a CC BY 3.0 YouTube still is documented, but the source asset was not retrieved and quality was not verified.
+- [Paco J?mez at Tractor - 2023.jpg](https://commons.wikimedia.org/wiki/File:Paco_J%C3%A9mez_at_Tractor_-_2023.jpg): a 312 ? 509 CC BY 4.0 source is listed; resolution and detail did not meet the portrait review bar.
+
+The other currently missing names remain listed in `public/data/manager-photos.json` with individual current search-status reasons. No unverified or low-quality candidate was substituted to claim coverage.

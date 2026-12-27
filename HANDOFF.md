@@ -593,3 +593,10 @@
 - Verified: both new files are transparent RGBA PNGs; the manager-photo checker and the full refresh validation gate pass (86 photos, 44 missing, 0 errors). `npm run typecheck` and `npm run build` passed before the Calero-only content addition.
 - Pending: publish the corrected manifest/Calero file and verify the live web; search and source verification remain incomplete for 44 names, and older WEBP photos are not yet transparent PNGs.
 - Next command: `git status --short`
+
+## Worker update ? 2026-12-27 (Luna, publish verified)
+
+- Done: added and published transparent PNG portraits for Alessio Lisci and Julián Calero, corrected Lisci author encoding, and documented candidate source/license decisions and rejected low-quality or unclear-rights candidates.
+- Verified: refresh validation passed with 0 errors; the final production build passed; live deployment `https://be3bced6.laligastats.pages.dev` returned HTTP 200 for the manifest and both PNGs, with 86 photos and 44 missing names.
+- Pending: research/add/convert the remaining 44 missing identities and review existing opaque WEBP photos; many Commons search results were low quality or had unclear license-review status.
+- Next command: review `data/manager-photo-research-2026-12-26.md` for candidate notes.
