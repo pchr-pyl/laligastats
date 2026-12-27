@@ -61,3 +61,5 @@ Chrome search and Commons review found reusable candidate pages for previously m
 ## Follow-up: 2026-12-27
 
 Chrome verification confirmed a reusable portrait for **Alessio Lisci** on Wikimedia Commons: [Wiki Lisci Levante.jpg](https://commons.wikimedia.org/wiki/File:Wiki_Lisci_Levante.jpg), credited to Adolfo Benet? / Levante UD under CC BY-SA 4.0. A transparent PNG derivative was created and added to the manifest with attribution and a note that the cutout has residual colored edge fringe; the source license requires share-alike treatment. The remaining missing identities still need individual source, identity, and license checks.
+
+The Commons file [Julian calero.png](https://commons.wikimedia.org/wiki/File:Julian_calero.png) identifies Julián Calero, credits the original work to Julicalero, and permits adaptations under CC BY-SA 4.0. Its low-resolution (250 ? 355) portrait is clear enough at the manager-card size; the transparent cutout was added with the remaining edge fringe disclosed in metadata.

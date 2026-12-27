@@ -586,3 +586,10 @@
 - Verified: the PNG is RGBA with transparent pixels; `scripts/check_manager_photos.py` passes with 147 name strings, 85 photos, 45 missing entries, and 0 errors.
 - Pending: validate/build, inspect app output, publish if checks pass, and verify the live site; the remaining 45 names and existing opaque WEBP assets still need review/conversion.
 - Next command: `python -X utf8 scripts/refresh.py --validate-only`
+
+## Worker update ? 2026-12-27 (Luna, continued)
+
+- Done: added Alessio Lisci and Julián Calero after source identity and reuse-license checks; documented author/license links and image-edit notes, and corrected the Lisci attribution encoding.
+- Verified: both new files are transparent RGBA PNGs; the manager-photo checker and the full refresh validation gate pass (86 photos, 44 missing, 0 errors). `npm run typecheck` and `npm run build` passed before the Calero-only content addition.
+- Pending: publish the corrected manifest/Calero file and verify the live web; search and source verification remain incomplete for 44 names, and older WEBP photos are not yet transparent PNGs.
+- Next command: `git status --short`
