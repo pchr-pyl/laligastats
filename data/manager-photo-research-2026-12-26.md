@@ -138,3 +138,12 @@ The missing-name set was searched again in Commons and the existing independent 
 - **Álvaro Cervera**: A CC BY 3.0 press-conference image was found, but the cutout retains the event backdrop and foreground microphone/bottle; no clean portrait passed.
 - **Óscar Cano**: Only a video still has been identified; a reusable photograph has not yet been verified.
 - **Óscar Sánchez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+
+
+## Final follow-up - 2026-12-27 (remaining 41 names and five WEBP sources)
+
+Chrome review of the alternate [Carlo Ancelotti 2016 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Carlo_Ancelotti_2016_(cropped).jpg) confirmed identity, photographer Svetlana Beketova, and a Commons VRT-confirmed CC BY-SA 3.0 permission record for adaptation. The 641 x 760 image was segmented locally using `u2net_human_seg`; review showed the foreground bottle and microphone remain part of the cutout, so this candidate was rejected and the existing Carlo WEBP stayed unchanged.
+
+A targeted Commons search for Eduardo Berizzo, Iñigo Pérez and Niko Kovač returned no indexed file results. A broader Commons API pass over the live missing-name list reached rate limiting after 14 names; among results before the limit, Abraham Paz surfaced unrelated/non-portrait images, and Carlos Corberán surfaced [Carlos Corberán 2022.png](https://commons.wikimedia.org/wiki/File:Carlos_Corber%C3%A1n_2022.png), an identity-confirmed AFC Bournemouth YouTube still under CC BY 3.0 but only 161 x 292 pixels. The remaining queries were blocked by HTTP 429; this is a search limitation, not a claim that no reusable photo exists anywhere. The per-name manifest reasons remain the current status for all 41 names.
+
+The five current WEBP references (Carlo Ancelotti, Eduardo Berizzo, Luis García Plaza, Iñigo Pérez and Niko Kovač) remain intact because no replacement passed both identity/license and visual cutout review. No additional PNG was accepted, no photo manifest entry changed, and no new asset was published in this pass.

@@ -580,21 +580,21 @@
 - 2026-12-27 Orca worker task_4c2c25364465: Used Chrome and Commons sources to add Saša Ilić (Biser Todorov, CC BY 4.0) as a transparent PNG with attribution and source links; photo checker now validates PNG alpha and reports 84 photos / 46 missing with zero errors. Screened reusable candidates for Francisco Rodríguez and Luís Manuel Ferreira de Castro but did not add cutouts because visual drafts retained background artifacts; rejected Paco Jémez's distant image and left Francesco Farioli pending licence clarification. Refresh validation passed all 297 JSON files with zero errors; typecheck and the 310-page export passed. Next refetch origin, release only the four photo files, then verify production.
 - 2026-12-27 Orca worker task_4c2c25364465: Committed 5850185 and pushed non-force to origin/main after confirming 82770ad ancestry; deployed production as https://b469b609.laligastats.pages.dev. Live production returned Saša Ilić's 512?512 PNG with alt text and no console errors or horizontal overflow at 390/1440; manifest and image SHA-256 match local. Coverage is 84/147 name strings photographed, with 46 missing and reasons in data/manager-photo-research-2026-12-26.md; next research quality and rights for remaining names. The unrelated/pre-existing HANDOFF edits remain unstaged.
 
-## Worker update ? 2026-12-27 (Luna)
+## Worker update - 2026-12-27 (Luna)
 
 - Done: verified the Commons identity and CC BY-SA 4.0 source for Alessio Lisci in Chrome, created `public/images/managers/alessio-lisci.png`, added attribution and a residual-edge-fringe note, and updated the research log.
 - Verified: the PNG is RGBA with transparent pixels; `scripts/check_manager_photos.py` passes with 147 name strings, 85 photos, 45 missing entries, and 0 errors.
 - Pending: validate/build, inspect app output, publish if checks pass, and verify the live site; the remaining 45 names and existing opaque WEBP assets still need review/conversion.
 - Next command: `python -X utf8 scripts/refresh.py --validate-only`
 
-## Worker update ? 2026-12-27 (Luna, continued)
+## Worker update - 2026-12-27 (Luna, continued)
 
 - Done: added Alessio Lisci and Julián Calero after source identity and reuse-license checks; documented author/license links and image-edit notes, and corrected the Lisci attribution encoding.
 - Verified: both new files are transparent RGBA PNGs; the manager-photo checker and the full refresh validation gate pass (86 photos, 44 missing, 0 errors). `npm run typecheck` and `npm run build` passed before the Calero-only content addition.
 - Pending: publish the corrected manifest/Calero file and verify the live web; search and source verification remain incomplete for 44 names, and older WEBP photos are not yet transparent PNGs.
 - Next command: `git status --short`
 
-## Worker update ? 2026-12-27 (Luna, publish verified)
+## Worker update - 2026-12-27 (Luna, publish verified)
 
 - Done: added and published transparent PNG portraits for Alessio Lisci and Julián Calero, corrected Lisci author encoding, and documented candidate source/license decisions and rejected low-quality or unclear-rights candidates.
 - Verified: refresh validation passed with 0 errors; the final production build passed; live deployment `https://be3bced6.laligastats.pages.dev` returned HTTP 200 for the manifest and both PNGs, with 86 photos and 44 missing names.
@@ -602,7 +602,7 @@
 - Next command: review `data/manager-photo-research-2026-12-26.md` for candidate notes.
 
 
-## Worker update ? 2026-12-27 (Luna, transparent conversion)
+## Worker update - 2026-12-27 (Luna, transparent conversion)
 
 - Done: tested generative cutout and rejected it because it changed the portrait; used a local human segmentation alpha mask that retained exact source RGB/framing. Converted 76 licensed WEBPs to transparent PNG, added Jos? Alberto L?pez (both aliases) from a verified CC BY 3.0 Commons source, and documented additional external candidates/rejections.
 - Verified: 80 PNG and 7 WEBP references remain; all PNGs have alpha extrema 0?255. The 76 converted WEBPs retain exact source dimensions and RGB; checker and refresh validation passed, as did typecheck and production build.
@@ -610,7 +610,7 @@
 - Next command: inspect git status and publish the tested export.
 
 
-## Worker update ? 2026-12-27 (Luna, deployed conversion)
+## Worker update - 2026-12-27 (Luna, deployed conversion)
 
 - Done: published commit `a53e2ba` and deployed the PNG manifest/assets to `https://5bbcd96d.laligastats.pages.dev`.
 - Verified: live manifest returned 200 with 87 photos; all 87 referenced assets returned HTTP 200 with the expected image MIME types (80 PNG, 7 WEBP). Local alpha checker, exact RGB/dimension comparisons for 76 converted WEBPs, refresh validation, typecheck, and build all passed.
@@ -625,7 +625,7 @@
 - Next command: `python -X utf8 scripts/refresh.py --validate-only`
 
 
-## Worker update ? 2026-12-27 (Luna, checks complete)
+## Worker update - 2026-12-27 (Luna, checks complete)
 
 - Done: refreshed three verified portraits; added Diego Mart?nez Penas; kept Carlo Ancelotti and the other four failed WEBP cutouts on their original references.
 - Verified: manager-photo checker reports 88 photos / 41 missing names / 0 errors; refresh gate passes 297 JSONs; `npm run typecheck`, `npm run build` (310 static pages), `git diff --check`, and exported image byte comparisons pass.
@@ -633,9 +633,17 @@
 - Next command: `git add HANDOFF.md data/manager-photo-research-2026-12-26.md public/data/manager-photos.json public/images/managers/andoni-iraola.png public/images/managers/diego-martinez.png public/images/managers/giovanni-van-bronckhorst.png`
 
 
-## Worker update ? 2026-12-27 (Luna, production verified)
+## Worker update - 2026-12-27 (Luna, production verified)
 
 - Done: pushed `d96b401` non-force to `origin/main` and deployed production at `https://fab8dc7b.laligastats.pages.dev`.
 - Verified: live manifest returns 200 (88 photos / 41 missing); all 88 unique referenced assets return HTTP 200; Andoni, Giovanni and Diego live PNG bytes match local SHA-256. Playwright confirmed the three photos render on Rayo match, Betis-Feyenoord match and Granada Managers pages at 390 px without overflow; browser console reports 0 errors.
 - Pending: 41 name strings remain unresolved with per-name reason entries in `data/manager-photo-research-2026-12-26.md`; four older WEBPs still need better subject masks and Carlo's alternate source failed quality review.
 - Next: no release step remains for this dispatch; continue with the unresolved names and WEBP candidates.
+
+
+## Worker update - 2026-12-27 (Luna, final source and cutout pass)
+
+- Done: inspected the alternate Carlo Ancelotti 2016 Commons source (identity and VRT-confirmed CC BY-SA 3.0 adaptation rights); local segmentation retained the bottle and microphone, so I rejected it. Commons search surfaced no indexed image result for Eduardo Berizzo, Iñigo Pérez or Niko Kovač; a 161 x 292 CC BY 3.0 Carlos Corberán YouTube still was also rejected for insufficient resolution.
+- Verified: `python -X utf8 scripts/check_manager_photos.py` reports 88 photos, 41 missing names, 83 PNG and 5 WEBP references, zero errors; refresh validation passes 297 JSON files with zero errors; typecheck and static build pass (310 pages). Production fetch confirms all 88 image references return 200, and Playwright reports 0 failed page images and 0 console errors.
+- Pending: 41 manager names remain unresolved and the five WEBP files remain unchanged; Commons API rate limiting prevented completion of the broad name-by-name search in this pass. No new image asset passed, so no image deployment is pending.
+- Next command: none; prior photo release remains live at `https://fab8dc7b.laligastats.pages.dev`.
