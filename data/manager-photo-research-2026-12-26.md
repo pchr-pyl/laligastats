@@ -176,3 +176,10 @@ A fresh grouped web search checked alternative sources for the unresolved manage
 Search results for Inigo Velez and Hans Erik Odegaard confirmed identity through club/news biographies but surfaced editorial or club-published photos without an adaptation license. A Luis Castro image was also found on a public profile site with CC BY-SA 4.0 credit, but it resolves to the same rate-limited Commons source above. A Manolo Gonzalez profile lists a Valencia CF CC BY 3.0 image but does not provide a source-file page or evidence adequate to validate the specific file, so it was not used. No other identity- and adaptation-licensed source passed both source verification and quality review for the remaining names in this targeted pass.
 
 The three unresolved legacy WEBP references and 41 missing-name entries remain unchanged. This pass added no image asset, and no production deployment was made; the Luis Castro candidate is pending rate-limit expiry and a visual review, while all other missing names retain their individual reasons in the manifest.
+
+
+## Alternative-source follow-up - 2026-12-27 (independent photo-credit directories)
+
+A search of independent photo-credit directories surfaced a Gaizka Garitano file attribution to berriatb under CC BY 3.0 and linked the source filename `Gaizka_Garitano_2017.png`. The original Commons file page could not be inspected during this pass because Commons was still returning HTTP 429. A third-party profile thumbnail explicitly describes its visual as based on a photo and displays a line-drawn illustration rather than a photographic source; that derivative was not reused. The original file's identity, resolution, and visible detail therefore remain unverified, so Gaizka Garitano remains unresolved.
+
+Further grouped searches for the other unresolved names mostly surfaced club/news/editorial photos with no adaptation terms, unrelated same-name people (including Miguel Ramos), or already documented candidates. No additional source met the full identity, rights, and quality bar; the current 41-name manifest and all image files remain unchanged.

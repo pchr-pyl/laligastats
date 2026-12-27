@@ -671,3 +671,11 @@
 - Verified: photo checker reports 88 photos / 41 missing names / zero errors; refresh validation, typecheck, and the 310-page production build pass. Production manifest returns 200 with 88 photo records and 41 missing names; all 88 unique image URLs load successfully in browser.
 - Pending: 41 manager names remain unresolved and three legacy WEBPs remain; no new portrait passed full visual/license verification, so no asset deployment was made.
 - Next command: continue source review after Wikimedia rate limits clear.
+
+
+## Worker update - 2026-12-27 (Luna, independent credit-directory pass)
+
+- Done: screened additional independent photo-credit directories and grouped web search results; logged the Gaizka Garitano lead and rejection after comparing the cited licensed source attribution with an available third-party drawing thumbnail.
+- Verified: no image or manifest changes; 88 existing photos and 41 missing entries remain. New source-page inspection remains blocked by Wikimedia HTTP 429, and no new candidate met source, identity, license, and quality checks together.
+- Pending: run photo checker, refresh validation, typecheck and production build; then push the documentation-only research update and verify current live assets remain unaffected.
+- Next command: `python -X utf8 scripts/check_manager_photos.py`.
