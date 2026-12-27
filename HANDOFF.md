@@ -608,3 +608,11 @@
 - Verified: 80 PNG and 7 WEBP references remain; all PNGs have alpha extrema 0?255. The 76 converted WEBPs retain exact source dimensions and RGB; checker and refresh validation passed, as did typecheck and production build.
 - Pending: 7 WEBP cutouts fail subject/background quality review (Andoni Iraola, Carlo Ancelotti, Eduardo Berizzo, Giovanni van Bronckhorst, I?igo P?rez, Niko Kova?, Luis Garc?a Plaza); 42 manager names remain without a passed portrait.
 - Next command: inspect git status and publish the tested export.
+
+
+## Worker update ? 2026-12-27 (Luna, deployed conversion)
+
+- Done: published commit `a53e2ba` and deployed the PNG manifest/assets to `https://5bbcd96d.laligastats.pages.dev`.
+- Verified: live manifest returned 200 with 87 photos; all 87 referenced assets returned HTTP 200 with the expected image MIME types (80 PNG, 7 WEBP). Local alpha checker, exact RGB/dimension comparisons for 76 converted WEBPs, refresh validation, typecheck, and build all passed.
+- Pending: 7 WEBP cutouts failed background/subject quality review and 42 manager names still lack passed photos. Source search/cutout notes are in `data/manager-photo-research-2026-12-26.md`.
+- Next command: `git status --short`.
