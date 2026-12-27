@@ -606,7 +606,7 @@
 
 - Done: tested generative cutout and rejected it because it changed the portrait; used a local human segmentation alpha mask that retained exact source RGB/framing. Converted 76 licensed WEBPs to transparent PNG, added Jos? Alberto L?pez (both aliases) from a verified CC BY 3.0 Commons source, and documented additional external candidates/rejections.
 - Verified: 80 PNG and 7 WEBP references remain; all PNGs have alpha extrema 0-255. The 76 converted WEBPs retain exact source dimensions and RGB; checker and refresh validation passed, as did typecheck and production build.
-- Pending: 7 WEBP cutouts fail subject/background quality review (Andoni Iraola, Carlo Ancelotti, Eduardo Berizzo, Giovanni van Bronckhorst, I?igo P?rez, Niko Kova?, Luis Garc?a Plaza); 42 manager names remain without a passed portrait.
+- Pending: 7 WEBP cutouts fail subject/background quality review (Andoni Iraola, Carlo Ancelotti, Eduardo Berizzo, Giovanni van Bronckhorst, Inigo Perez, Niko Kova?, Luis Garc?a Plaza); 42 manager names remain without a passed portrait.
 - Next command: inspect git status and publish the tested export.
 
 
@@ -663,3 +663,11 @@
 - Pending: 41 names and three older WEBP files remain for future rights-cleared photo research. Chrome control timed out twice; the current source scan stopped after API rate-limit responses, and no deployment remains pending.
 - Research limit: Chrome control timed out twice; web search fallback found no other reuse-and-adaptation-cleared image, and previously rate-limited Commons/Openverse APIs were not queried again.
 - Next command: no further release action; production is `https://70ea8273.laligastats.pages.dev` (photo commit `9913b41`).
+
+## Worker update - 2026-12-27 (Luna, alternative source review)
+
+- Done: searched additional indexed sources for unresolved managers and legacy portraits; documented new Luis Castro and Inigo Perez candidates and source/license evidence, plus identity-only and unverified-source rejections.
+- Verified: Luis Castro's Commons page records VRT-confirmed CC BY-SA 4.0 adaptation permission; visual review was blocked by Wikimedia HTTP 429. The Inigo Perez file is 266 x 368 and needs source-image inspection, so neither image was changed or published.
+- Verified: photo checker reports 88 photos / 41 missing names / zero errors; refresh validation, typecheck, and the 310-page production build pass. Production manifest returns 200 with 88 photo records and 41 missing names; all 88 unique image URLs load successfully in browser.
+- Pending: 41 manager names remain unresolved and three legacy WEBPs remain; no new portrait passed full visual/license verification, so no asset deployment was made.
+- Next command: continue source review after Wikimedia rate limits clear.
