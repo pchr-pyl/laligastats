@@ -700,3 +700,10 @@
 - Verified: no image passed the full rights and source review; photo checker reports 88 photos / 41 missing / 0 errors, refresh validation passes 297 JSON files, typecheck passes, and the 310-page static build passes.
 - Pending: commit and push the documentation plus refined rejection reasons, deploy the validated build, and verify the live manifest and existing assets. No image is pending; prior Commons/Openverse 429 responses remain unqueried.
 - Next command: `git diff --check`
+
+## Worker update - 2026-12-27 (Luna, production verified)
+
+- Done: pushed source-specific rejection records and manifest reasons in `522ecfe`, then deployed the validated build to Cloudflare Pages.
+- Verified: production `https://87f5a813.laligastats.pages.dev` serves the updated manifest with 88 photos and 41 missing entries; all 88 referenced image URLs return HTTP 200, and Alaves and Barcelona manager routes return HTTP 200. The portrait checker, 297-file validation gate, typecheck, and 310-page build passed.
+- Pending: no image passed this source pass, so no PNG was added; 41 missing names remain with individual reasons. Commons and Openverse were not retried while rate-limited.
+- Next command: no deployment step remains for this pass.
