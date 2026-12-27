@@ -693,3 +693,10 @@
 - Verified: photo checker reports 88 photos and 41 missing names with 0 errors; refresh validation passes all 297 JSON files, typecheck and the 310-page static build pass. Production `https://6ae0f2bb.laligastats.pages.dev` serves the updated 88-photo/41-missing manifest, all 88 referenced assets return HTTP 200, and Alaves and Barcelona manager routes return HTTP 200.
 - Pending: no image passed cutout review in this pass, so no portrait asset was added; the 41 missing names remain unresolved with specific reasons in the manifest/research log. Prior Commons and Openverse rate limits remain and were not retried.
 - Next command: no asset release remains; continue source research only when permitted sources are available.
+
+## Worker update - 2026-12-27 (Luna, independent catalog review)
+
+- Done: reviewed Flickr, Europeana, and direct source pages without querying rate-limited Commons/Openverse; documented Manolo Gonzalez, Hans Erik Odegaard, Sergio Pellicer, Juan Francisco Funes Arjona, Pablo Machin and Thomas Frank source-specific rights, identity or origin blockers in the manifest/research log.
+- Verified: no image passed the full rights and source review; photo checker reports 88 photos / 41 missing / 0 errors, refresh validation passes 297 JSON files, typecheck passes, and the 310-page static build passes.
+- Pending: commit and push the documentation plus refined rejection reasons, deploy the validated build, and verify the live manifest and existing assets. No image is pending; prior Commons/Openverse 429 responses remain unqueried.
+- Next command: `git diff --check`
