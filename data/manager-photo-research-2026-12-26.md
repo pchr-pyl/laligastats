@@ -86,3 +86,55 @@ The other currently missing names remain listed in `public/data/manager-photos.j
 All 83 referenced WEBP photos had explicit licenses reviewed from the existing source metadata. The 81 standard CC BY / CC BY-SA / CC0 licenses permit derivatives; the two Quirinale ?Attribution? files for Gian Piero Gasperini and Massimiliano Allegri explicitly permit derivative works with attribution. A local `u2net_human_seg` mask was applied to each WEBP while retaining the source RGB and framing. Contact-sheet review and per-file checks accepted 76 conversions; seven stayed WEBP because segmentation quality failed: Andoni Iraola's mask dropped nearly the entire subject, while Carlo Ancelotti, Eduardo Berizzo, Giovanni van Bronckhorst, I?igo P?rez, Niko Kova? and Luis Garc?a Plaza retained other people or fragments. The generated image edit tested on Hansi Flick was rejected because it changed face scale/crop; the local alpha-mask method passed with unchanged source RGB.
 
 The search also checked the independent Football Scale credits index and the Commons file pages for candidates. Jos? Alberto L?pez / Jos? Alberto L?pez Men?ndez was added from [Jos? Alberto L?pez 2016.png](https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Alberto_L%C3%B3pez_2016.png), credited to Conexi?n Sporting under CC BY 3.0; its cutout passed at 393 ? 484 pixels. The Commons candidates for [?lvaro Cervera 2013](https://commons.wikimedia.org/wiki/File:%C3%81lvaro_Cervera_2013.png) and [Fran Escrib? 2013](https://commons.wikimedia.org/wiki/File:Fran_Escrib%C3%A1_2013.png), both credited to Mykel under CC BY 3.0, were rejected because the source frames are soft and retain press-backdrop details after segmentation. Remaining missing names keep their individual search-status reasons; candidates with unclear licensing or inadequate quality are not listed as usable.
+
+## Follow-up review — 2026-12-27 (transparent cutouts and remaining names)
+
+Reviewed the seven previously failing WEBP cutouts against alternate Commons sources and a second local human-segmentation model. Two replacements passed: Andoni Iraola from [AFC Bournemouth's 2023 interview image](https://commons.wikimedia.org/wiki/File:Andoni_Iraola_2023.jpg) (AFC Bournemouth, CC BY 3.0) and Giovanni van Bronckhorst from [ING Nederland's 2011 photo](https://commons.wikimedia.org/wiki/File:Giovanni_van_Bronckhorst_2011.jpg) (ING Nederland, CC BY-SA 2.0). Both new PNGs were checked on a light composite, retain exact source RGB and dimensions, and have alpha range 0–255; their original WEBP files remain on disk.
+
+Carlo Ancelotti's alternative [Christophe95 portrait](https://commons.wikimedia.org/wiki/File:Carlo_ancelotti.jpg) is CC BY-SA 3.0, but the source is soft and the cutout kept a visible background patch, so the original WEBP was retained. Eduardo Berizzo, Iñigo Pérez, Niko Kovač and Luis García Plaza still failed due to background fragments or incomplete subject masks; their original WEBPs remain unchanged.
+
+The missing-name set was searched again in Commons and the existing independent photo-credit index. A clean candidate passed for Diego Martínez Penas: [Partido Galicia - Panamá en Balaídos 148.jpg](https://commons.wikimedia.org/wiki/File:Partido_Galicia_-_Panam%C3%A1_en_Bala%C3%ADdos_148.jpg), by Estevoaei, CC BY-SA 4.0; identity is corroborated by the Commons person category, and the transparent crop excludes adjacent spectators. The current manifest has 41 unresolved name strings; the list below mirrors each live manifest reason. Names with no verified candidate remain unfilled because search results did not establish identity, image reuse rights, or sufficient crop quality.
+
+### Current unresolved names
+
+- **Abraham Paz**: The identified image is marked retouched; an unaltered reusable photograph has not yet been verified.
+- **Aday**: The short name needs identity confirmation before a photo can be selected.
+- **Bruno Génésio**: A CC BY-SA 4.0 Commons image was found, but the interview frame is visibly soft and low detail for this portrait size.
+- **Carlos Corberán**: Club press images found, but the independent credits index identifies them as copyrighted and says permission is pending; the candidate video still has not been verified for reuse.
+- **Carlos Martínez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Claudio Giráldez**: Club press images found, but the independent credits index identifies them as copyrighted and says permission is pending; no reuse-licensed photograph has been verified.
+- **Eder Sarabia**: A CC BY 3.0 video still was found at only 163 × 314 pixels, below the quality threshold for this portrait.
+- **Edu Albácar**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Felip Ortiz**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Filipe Coelho**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Fran Escribá**: A CC BY 3.0 2013 still was found, but the low-resolution press image remains soft and the cutout retains backdrop details.
+- **Francesco Farioli**: A Commons screenshot is listed under CC BY 3.0, but the page's YouTube license-history note conflicts with the September 2025 source date, so reuse authorization remains unclear.
+- **Francisco Bravo**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Francisco Rodríguez**: A reusable Commons photo is identified, but a clean transparent portrait crop still needs visual review.
+- **Gaizka Garitano**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Gonzalo Fernández**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Hans Erik Ødegaard**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Iñigo Vélez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Joao Nuno**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Jon López**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Jorge Maciel**: A CC0 Commons image identifies Jorge Maciel, but the source photograph is visibly out of focus.
+- **José Antonio Contreras González**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Juan Francisco Funes Arjona**: An official club image was identified, but an independent credits index says permission is pending; no reuse-licensed photograph has been verified.
+- **Juan Funes**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Levan Korgalidze**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Luis Blanco**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Luís Castro**: A reusable Commons photo is identified, but a clean transparent portrait crop still needs visual review.
+- **Luís Manuel Ferreira de Castro**: A reusable Commons photo is identified, but a clean transparent portrait crop still needs visual review.
+- **Manolo González**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Martín Anselmi**: The Commons video still is marked as needing licence review; an independently confirmed reuse licence has not been found.
+- **Mattia Croci-Torti**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Miguel Ramos**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Pablo Machín**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Paco Jémez**: A Commons image was verified under CC BY-SA 4.0, but the available photo is distant, obstructed, and too low resolution for a usable portrait.
+- **Sergio Francisco**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Sergio Pellicer**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Thomas Frank**: A CC BY 3.0 YouTube still is documented, but the source asset and identity/portrait quality have not been verified in this pass.
+- **Víctor Sánchez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+- **Álvaro Cervera**: A CC BY 3.0 press-conference image was found, but the cutout retains the event backdrop and foreground microphone/bottle; no clean portrait passed.
+- **Óscar Cano**: Only a video still has been identified; a reusable photograph has not yet been verified.
+- **Óscar Sánchez**: No identity-confirmed, reuse-licensed image has been found in the research so far.

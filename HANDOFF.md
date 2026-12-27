@@ -616,3 +616,18 @@
 - Verified: live manifest returned 200 with 87 photos; all 87 referenced assets returned HTTP 200 with the expected image MIME types (80 PNG, 7 WEBP). Local alpha checker, exact RGB/dimension comparisons for 76 converted WEBPs, refresh validation, typecheck, and build all passed.
 - Pending: 7 WEBP cutouts failed background/subject quality review and 42 manager names still lack passed photos. Source search/cutout notes are in `data/manager-photo-research-2026-12-26.md`.
 - Next command: `git status --short`.
+
+## Worker update — 2026-12-27 (Luna, transparent cutout review)
+
+- Done: replaced two of seven previously failing WEBP derivatives with cutouts from verified Commons sources (Andoni Iraola CC BY 3.0; Giovanni van Bronckhorst CC BY-SA 2.0), and added Diego Martínez Penas from a CC BY-SA 4.0 source after a clean tight crop. Rejected the alternate Carlo Ancelotti cutout because of softness and a residual background patch; kept all five other failing WEBPs intact.
+- Verified: checker reports 88 photos, 41 unresolved names, 83 PNG and 5 WEBP references, zero errors; all three added PNGs have transparent alpha and source RGB preserved. Research log now contains the 41 current missing names and specific reasons.
+- Pending: run the refresh validation gate, typecheck/build, then publish and verify production only after checks pass.
+- Next command: `python -X utf8 scripts/refresh.py --validate-only`
+
+
+## Worker update ? 2026-12-27 (Luna, checks complete)
+
+- Done: refreshed three verified portraits; added Diego Mart?nez Penas; kept Carlo Ancelotti and the other four failed WEBP cutouts on their original references.
+- Verified: manager-photo checker reports 88 photos / 41 missing names / 0 errors; refresh gate passes 297 JSONs; `npm run typecheck`, `npm run build` (310 static pages), `git diff --check`, and exported image byte comparisons pass.
+- Pending: commit the scoped photo and research updates, push non-force, deploy, and verify production.
+- Next command: `git add HANDOFF.md data/manager-photo-research-2026-12-26.md public/data/manager-photos.json public/images/managers/andoni-iraola.png public/images/managers/diego-martinez.png public/images/managers/giovanni-van-bronckhorst.png`
