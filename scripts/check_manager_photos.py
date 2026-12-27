@@ -60,8 +60,9 @@ for photo in manifest['photos']:
                 im.verify()
             if image_format == 'PNG':
                 with Image.open(image) as im:
-                    if im.mode not in {'RGBA', 'LA'} or im.getchannel('A').getextrema()[0] != 0:
-                        errors.append(f'PNG must retain transparent pixels: {rel}')
+                    alpha_extrema = im.getchannel('A').getextrema() if im.mode in {'RGBA', 'LA'} else None
+                    if alpha_extrema != (0, 255):
+                        errors.append(f'PNG must have transparent and fully opaque pixels: {rel}')
         except Exception as exc:
             errors.append(f'Unreadable image {rel}: {exc}')
 for entry in manifest['missing']:
@@ -85,7 +86,12 @@ for group in inventory:
         errors.append(f"Multiple photos for one identity: {group['names']}")
     if photo_paths and any(name not in photo_by_name for name in group['names']):
         errors.append(f"Photo missing an inventoried alias: {group['names']}")
-print(f'{len(names)} name strings, {len(inventory)} provisional identity groups, {len(manifest["photos"])} photos, {len(manifest["missing"])} missing entries; {len(errors)} errors')
+formats = {}
+for photo in manifest['photos']:
+    image = (ROOT / 'public' / photo['path'].lstrip('/'))
+    suffix = image.suffix.lower()
+    formats[suffix] = formats.get(suffix, 0) + 1
+print(f'{len(names)} name strings, {len(inventory)} provisional identity groups, {len(manifest["photos"])} photos, {len(manifest["missing"])} missing entries; {formats} formats; {len(errors)} errors')
 for error in errors:
     print(error)
 raise SystemExit(bool(errors))
