@@ -54,9 +54,14 @@ for photo in manifest['photos']:
         paths.add(rel)
         try:
             with Image.open(image) as im:
+                image_format = im.format
+                if image_format not in {'WEBP', 'PNG'}:
+                    errors.append(f'Unsupported image format: {rel}')
                 im.verify()
-                if im.format != 'WEBP':
-                    errors.append(f'Not WebP: {rel}')
+            if image_format == 'PNG':
+                with Image.open(image) as im:
+                    if im.mode not in {'RGBA', 'LA'} or im.getchannel('A').getextrema()[0] != 0:
+                        errors.append(f'PNG must retain transparent pixels: {rel}')
         except Exception as exc:
             errors.append(f'Unreadable image {rel}: {exc}')
 for entry in manifest['missing']:

@@ -53,3 +53,7 @@ The following 47 name strings remain without a portrait. Some are variants and d
 - **Álvaro Cervera**: Only a video still has been identified; a reusable photograph has not yet been verified.
 - **Óscar Cano**: Only a video still has been identified; a reusable photograph has not yet been verified.
 - **Óscar Sánchez**: No identity-confirmed, reuse-licensed image has been found in the research so far.
+
+## Follow-up research — 2026-12-27
+
+Chrome search and Commons review found reusable candidate pages for previously missing identities: [Saša Ilić](https://commons.wikimedia.org/wiki/File:Sa%C5%A1a_Ili%C4%87.jpg), [Francisco Javier Rodríguez Vílchez](https://commons.wikimedia.org/wiki/File:Francisco_Javier_Rodr%C3%ADguez_V%C3%ADlchez_-_01.jpg), and [Luís Manuel Ferreira de Castro](https://commons.wikimedia.org/wiki/File:Wiki_luis_castro_presentaci%C3%B3n_ciutat.webp). Saša Ilić is now covered with a transparent PNG crop, credited to Biser Todorov under CC BY 4.0. The other two source pages document CC BY-SA 3.0 and CC BY-SA 4.0 respectively, but their current cutout drafts had visible background remnants and are not included. The Paco Jémez Commons image (Alenitchev, CC BY-SA 4.0) is too distant and obstructed for the displayed portrait size. A new Francesco Farioli Commons candidate is sourced to a YouTube screenshot with an inconsistent licence-version/date note, so it remains excluded pending rights clarification. The three additional names remain in the manifest with these specific reasons.
