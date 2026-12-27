@@ -655,3 +655,11 @@
 - Verified: checker reports 88 photos, 41 missing names, 84 PNG and 4 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and the 310-page static build passes. Production manifest and all 88 image assets return HTTP 200; Playwright found zero failed images and zero console errors.
 - Pending: 41 names remain unresolved and four older WEBP files still need rights-cleared, visually clean replacements; Openverse rate limited the broader exact-name scan after eight names. No additional image release is pending.
 - Next command: no further release action; production is `https://c22f7d6d.laligastats.pages.dev` (commit `51b40f6`).
+
+## Worker update - 2026-12-27 (Luna, Niko Kovač PNG)
+
+- Done: replaced the Niko Kovač WEBP with a transparent PNG from Werner100359's own-work Commons photo, CC BY-SA 3.0; source and share-alike credit are in the manifest and research log.
+- Verified: checker reports 88 photos, 41 missing names, 85 PNG and 3 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and static build exports all 310 pages.
+- Pending: push the tested portrait, manifest and research updates to main, deploy the export, then verify the live manifest and assets. Chrome control timed out twice; other public source checks stopped after API 429 responses.
+- Research limit: Chrome control timed out twice; web search fallback found no other reuse-and-adaptation-cleared image, and previously rate-limited Commons/Openverse APIs were not queried again.
+- Next command: `git status --short`.

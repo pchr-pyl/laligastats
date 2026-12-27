@@ -156,3 +156,14 @@ Added Carlo Ancelotti from [Carlo Ancelotti, Doha Stadium Plus Qatar](https://ww
 Openverse was used as a non-Commons alternative with a commercial-use and derivative-compatible license filter. The first eight exact-name requests returned no usable non-Commons portrait; results for Aday and Carlos Martínez were false positives, and Openverse then returned HTTP 429 starting at Felip Ortiz, so remaining names were not retried. Flickr web results found Carlo photos with rights that prohibit edits or whose uploader/rights were unclear, and official-account photos for Luís Castro and Martín Anselmi that do not state an adaptation license; these were not used.
 
 After adding Carlo, the manifest has 88 photos, 41 missing names, 84 PNG references and four WEBP references (Eduardo Berizzo, Luis García Plaza, Iñigo Pérez and Niko Kovač). The 41 missing-name entries keep their individual reasons from the prior review. The alternative-source search was rate-limited, so the unresolved status is not a claim that no usable photo exists anywhere.
+
+
+## Alternative-source follow-up - 2026-12-27 (Niko Kovac and remaining records)
+
+Added Niko Kovač from [Niko Kovac2.JPG](https://commons.wikimedia.org/wiki/File:Niko_Kovac2.JPG), an own-work photograph by Werner100359 whose file page explicitly permits adaptations under CC BY-SA 3.0. The 1512 x 1823 source depicts Kovač as the Salzburg coach; a tight 850 x 850 crop was segmented, resized to 256 x 256 and reviewed on a checkerboard. The published PNG is RGBA with alpha extrema 0-255 and source RGB preserved within the crop; attribution and share-alike license are in the manifest.
+
+Alternative web results for Iñigo Pérez included an Alamy editorial-only stock image, not a source with adaptation rights suitable for this site. Luis García Plaza search results included the already-known Commons crop and an official gallery without an explicit reuse/adaptation license. The official Flickr results for Luís Castro and Martín Anselmi likewise did not state derivative permissions; none were used. The remaining 41 missing manager strings keep their individual reasons in `public/data/manager-photos.json`; no new identity- and rights-confirmed alternative passed in this pass.
+
+Chrome UI control timed out twice before returning tab state. Research continued through public web search results and direct file-page review; no additional Commons or Openverse API calls were made after their earlier HTTP 429 responses.
+
+The manifest now has 88 photos, 41 missing names, 85 PNG references and three WEBP references (Eduardo Berizzo, Luis García Plaza and Iñigo Pérez).
