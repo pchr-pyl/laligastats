@@ -679,3 +679,10 @@
 - Verified: no image or manifest changes; 88 existing photos and 41 missing entries remain. New source-page inspection remains blocked by Wikimedia HTTP 429, and no new candidate met source, identity, license, and quality checks together.
 - Pending: run photo checker, refresh validation, typecheck and production build; then push the documentation-only research update and verify current live assets remain unaffected.
 - Next command: `python -X utf8 scripts/check_manager_photos.py`.
+
+## Worker update - 2026-12-27 (Luna, alternative sources and cutout review)
+
+- Done: inspected direct Flickr originals for Paco Jemez and Inigo Perez; recorded creator, source-page identity evidence, license, and rejection details. Reviewed a grouped alternative-source search for Aday, Felip Ortiz, Filipe Coelho, Bruno Genesio, Carlos Corberan, Eder Sarabia and Fran Escriba; updated Paco's manifest reason to reflect the verified Flickr source and failed cutout.
+- Verified: Paco's Flickr page links CC BY-SA 2.0 and the source is 333 x 500; the test mask retained visible netting and was rejected. Inigo's Flickr page links CC BY-SA 2.0 but the original is an 11-player group image with no way to verify which person is Inigo. No image asset was added; no new rate limit was encountered.
+- Pending: run the photo checker, refresh validation, typecheck and build, then push the scoped documentation/reason update and verify production. Forty-one names remain unresolved; prior Commons and Openverse 429 limits remain and were not retried.
+- Next command: `python -X utf8 scripts/check_manager_photos.py`
