@@ -686,3 +686,10 @@
 - Verified: Paco's Flickr page links CC BY-SA 2.0 and the source is 333 x 500; the test mask retained visible netting and was rejected. Inigo's Flickr page links CC BY-SA 2.0 but the original is an 11-player group image with no way to verify which person is Inigo. No image asset was added; no new rate limit was encountered.
 - Pending: run the photo checker, refresh validation, typecheck and build, then push the scoped documentation/reason update and verify production. Forty-one names remain unresolved; prior Commons and Openverse 429 limits remain and were not retried.
 - Next command: `python -X utf8 scripts/check_manager_photos.py`
+
+## Worker update - 2026-12-27 (Luna, production verified)
+
+- Done: committed source/rejection notes and Paco's refined missing-name reason in `fd37a47`, pushed to `origin/main`, then deployed the validated static build to Cloudflare Pages.
+- Verified: photo checker reports 88 photos and 41 missing names with 0 errors; refresh validation passes all 297 JSON files, typecheck and the 310-page static build pass. Production `https://6ae0f2bb.laligastats.pages.dev` serves the updated 88-photo/41-missing manifest, all 88 referenced assets return HTTP 200, and Alaves and Barcelona manager routes return HTTP 200.
+- Pending: no image passed cutout review in this pass, so no portrait asset was added; the 41 missing names remain unresolved with specific reasons in the manifest/research log. Prior Commons and Openverse rate limits remain and were not retried.
+- Next command: no asset release remains; continue source research only when permitted sources are available.
