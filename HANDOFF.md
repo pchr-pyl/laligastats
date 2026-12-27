@@ -605,7 +605,7 @@
 ## Worker update - 2026-12-27 (Luna, transparent conversion)
 
 - Done: tested generative cutout and rejected it because it changed the portrait; used a local human segmentation alpha mask that retained exact source RGB/framing. Converted 76 licensed WEBPs to transparent PNG, added Jos? Alberto L?pez (both aliases) from a verified CC BY 3.0 Commons source, and documented additional external candidates/rejections.
-- Verified: 80 PNG and 7 WEBP references remain; all PNGs have alpha extrema 0?255. The 76 converted WEBPs retain exact source dimensions and RGB; checker and refresh validation passed, as did typecheck and production build.
+- Verified: 80 PNG and 7 WEBP references remain; all PNGs have alpha extrema 0-255. The 76 converted WEBPs retain exact source dimensions and RGB; checker and refresh validation passed, as did typecheck and production build.
 - Pending: 7 WEBP cutouts fail subject/background quality review (Andoni Iraola, Carlo Ancelotti, Eduardo Berizzo, Giovanni van Bronckhorst, I?igo P?rez, Niko Kova?, Luis Garc?a Plaza); 42 manager names remain without a passed portrait.
 - Next command: inspect git status and publish the tested export.
 
@@ -647,3 +647,11 @@
 - Verified: `python -X utf8 scripts/check_manager_photos.py` reports 88 photos, 41 missing names, 83 PNG and 5 WEBP references, zero errors; refresh validation passes 297 JSON files with zero errors; typecheck and static build pass (310 pages). Production fetch confirms all 88 image references return 200, and Playwright reports 0 failed page images and 0 console errors.
 - Pending: 41 manager names remain unresolved and the five WEBP files remain unchanged; Commons API rate limiting prevented completion of the broad name-by-name search in this pass. No new image asset passed, so no image deployment is pending.
 - Next command: none; prior photo release remains live at `https://fab8dc7b.laligastats.pages.dev`.
+
+
+## Worker update - 2026-12-27 (Luna, non-Commons source pass)
+
+- Done: added a clean transparent Carlo Ancelotti square from a Flickr page crediting Mohan / Doha Stadium Plus Qatar and stating CC BY 2.0; documented source, credit, license and crop/cutout edits.
+- Verified: checker reports 88 photos, 41 missing names, 84 PNG and 4 WEBP; refresh validation passes 297 JSON files with zero errors, typecheck passes, and static build exports all 310 pages.
+- Pending: push the passing photo, manifest and research changes to origin/main, deploy the export, and verify the live image and manifest. The 41 missing names and four legacy WEBPs remain for future research.
+- Next command: `python -X utf8 scripts/check_manager_photos.py`.
