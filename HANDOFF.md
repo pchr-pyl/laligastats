@@ -721,3 +721,10 @@
 - Verified: delayed-source and repeat-run simulations passed, including conflict blocking. Two real build/merge cycles retained all ten MW17 FT scores, FotMob xG provenance and detail links, both club match rows and MW18 scheduled state; each tactical merge processed 232 overlays (151 Sofascore, 81 FotMob), skipped/cleared zero. Validation passed 297 JSON checks (13 seasons, 33 dossiers, 172 details, 34 logos), and `npm.cmd run build` exported 310 pages after generated data was restored to baseline.
 - Pending: production HTTP proof, scoped commit/push, Wrangler deployment, live verification, and note to coordinator about inaccessible parent schedule prompt. No historical data or portraits are in scope.
 - Next command: verify current public production fixture/match/club payloads before deploy.
+
+
+## Worker update - 2026-12-28 (Luna, scheduled refresh deployed)
+- Done: committed pipeline and runbook fix as `df56e4a`, pushed it to `origin/main`, and deployed the validated 310-page export to `https://6267a823.laligastats.pages.dev`.
+- Verified: deployment URL and `https://laligastats.pages.dev` both serve MW17 10/10 confirmed scores, FotMob xG and source provenance, matching detail reports, matching home/away club rows, and scheduled MW18 fixtures. All 20 table rows and form reconcile to the 172 played fixtures. The 297-file validation gate and 310-page static build pass; delayed-source, fallback, conflict-block and repeat-run scenarios pass.
+- Pending: no code blocker. Worker-visible Orca automation access did not expose the parent-owned scheduled La Liga prompt (only an unrelated daily email task); cadence was left untouched. The existing prompt should invoke `python -X utf8 scripts/refresh.py --season 2026-2027` for each eligible pass, gate against the current kickoff instant in `Europe/Madrid`, and continue when details/xG are missing even if there is no new FT.
+- Next command: inspect the existing Orca prompt from the coordinator session and confirm it follows the runbook gate and command.
