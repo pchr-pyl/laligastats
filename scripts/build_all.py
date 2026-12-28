@@ -656,6 +656,8 @@ def _load_season_fixtures(
                 "awayLogo": a_club["logo"],
                 "homeGoals": hg,
                 "awayGoals": ag,
+                **({"resultSource": _result_source_label(m.get("resultSource") or source_name)}
+                   if played and season == LATEST_SEASON else {}),
                 "homeXg": None,
                 "awayXg": None,
                 "venue": m.get("venue") or h_club["stadium"],
@@ -667,6 +669,151 @@ def _load_season_fixtures(
         )
     fixtures.sort(key=lambda x: (x["matchweek"], x["date"], x["id"]))
     return fixtures, source_name
+
+
+def _fixture_identity(match: dict[str, Any], clubs_by_slug: dict[str, dict[str, Any]],
+                      clubs_by_fid: dict[str, dict[str, Any]]) -> tuple[int, str, str] | None:
+    """Return a stable fixture key even when a feed omits its generated match id."""
+    home = match.get("home") or {}
+    away = match.get("away") or {}
+    h_club = clubs_by_fid.get(home.get("fbrefId") or "") or clubs_by_slug.get(
+        home.get("slug") or norm_name(home.get("name", ""))
+    )
+    a_club = clubs_by_fid.get(away.get("fbrefId") or "") or clubs_by_slug.get(
+        away.get("slug") or norm_name(away.get("name", ""))
+    )
+    mw = _parse_int(match.get("matchweek"))
+    if not h_club or not a_club or mw is None:
+        return None
+    return mw, h_club["slug"], a_club["slug"]
+
+
+def _result_source_label(value: Any) -> str:
+    """Keep runtime score provenance compact when raw snapshots store source metadata."""
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("source") or value.get("sourceURL") or "verified_source"
+    if isinstance(value, list):
+        return "+".join(dict.fromkeys(_result_source_label(item) for item in value if item))
+    label = str(value or "").strip()
+    lowered = label.casefold()
+    for canonical in ("laliga", "fbref", "openfootball", "fotmob", "sofascore", "opta", "whoscored"):
+        if canonical in lowered.replace(" ", ""):
+            return canonical
+    return re.sub(r"[^a-z0-9]+", "_", lowered).strip("_") or "verified_source"
+
+
+def _preserve_confirmed_fixture_results(
+    season: str,
+    fixtures: list[dict[str, Any]],
+    clubs_by_slug: dict[str, dict[str, Any]],
+    clubs_by_fid: dict[str, dict[str, Any]],
+) -> dict[str, int]:
+    """Reconcile live snapshots with fallback and previously published confirmed scores.
+
+    A stale schedule is allowed to update dates and kickoff times, but cannot erase a
+    confirmed FT. Conflicting non-null scores fail the build so a bad source cannot
+    silently rewrite standings, form, or reports.
+    """
+    sources: dict[tuple[int, str, str], list[tuple[str, int, int]]] = defaultdict(list)
+
+    def add(identity: tuple[int, str, str] | None, source: str, home: Any, away: Any) -> None:
+        hg, ag = _parse_int(home), _parse_int(away)
+        if identity and hg is not None and ag is not None and source:
+            sources[identity].append((source, hg, ag))
+
+    # OpenFootball is the configured independent schedule mirror. Its result may
+    # fill a delayed FBref row, with source provenance carried into runtime JSON.
+    fallback_path = RAW_DIR / season / "openfootball_es1.json"
+    if fallback_path.exists():
+        try:
+            fallback = json.loads(fallback_path.read_text(encoding="utf-8"))
+            for item in fallback.get("matches", []):
+                if item.get("played"):
+                    add(_fixture_identity(item, clubs_by_slug, clubs_by_fid),
+                        _result_source_label(fallback.get("source") or "openfootball"),
+                        item.get("homeScore"), item.get("awayScore"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"[build_all] Ignoring unreadable OpenFootball fallback {fallback_path}: {exc}")
+
+    # Previously published reports are durable confirmed results. This is what
+    # prevents a rebuild from regressing after a delayed or stale schedule fetch.
+    detail_dir = PUBLIC_DATA_DIR / "match"
+    for report_path in detail_dir.glob("*.json"):
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if report.get("season") != season or report.get("status") != "played":
+            continue
+        provenance = report.get("provenance") or {}
+        score_source = _result_source_label(provenance.get("score"))
+        home, away = report.get("home") or {}, report.get("away") or {}
+        if not score_source or not home.get("slug") or not away.get("slug"):
+            continue
+        identity = (_parse_int(report.get("matchweek")), home["slug"], away["slug"])
+        add(identity if identity[0] is not None else None, score_source,
+            home.get("goals"), away.get("goals"))
+
+    # Validate every available prior/fallback result against current feed results.
+    # Never resolve a score conflict by guessing which provider is right.
+    index: dict[tuple[int, str, str], dict[str, Any]] = {}
+    for fixture in fixtures:
+        identity = (fixture["matchweek"], fixture["homeSlug"], fixture["awaySlug"])
+        index[identity] = fixture
+        current = (fixture.get("homeGoals"), fixture.get("awayGoals"))
+        candidates = list(sources.get(identity, []))
+        if current[0] is not None and current[1] is not None:
+            candidates.append((_result_source_label(fixture.get("resultSource") or "fixture_feed"),
+                              int(current[0]), int(current[1])))
+        if not candidates:
+            continue
+        score_pairs = {(hg, ag) for _, hg, ag in candidates}
+        if len(score_pairs) > 1:
+            detail = ", ".join(f"{src}={hg}-{ag}" for src, hg, ag in candidates)
+            raise ValueError(f"Conflicting confirmed scores for MW{identity[0]} {identity[1]}-{identity[2]}: {detail}")
+        hg, ag = next(iter(score_pairs))
+        fixture["status"] = "played"
+        fixture["homeGoals"], fixture["awayGoals"] = hg, ag
+        fixture["resultSource"] = "+".join(dict.fromkeys(src for src, _, _ in candidates))
+    return {
+        "fixtures": len(fixtures),
+        "preservedOrVerifiedResults": sum(f["status"] == "played" for f in fixtures),
+    }
+
+
+def _persist_reconciled_latest_fixtures(
+    fixtures: list[dict[str, Any]], clubs_by_slug: dict[str, dict[str, Any]],
+    clubs_by_fid: dict[str, dict[str, Any]],
+) -> None:
+    """Persist confirmed scores so later scheduled fetches and tactical retries see them."""
+    path = RAW_DIR / LATEST_SEASON / "fbref_fixtures.json"
+    if not path.exists():
+        return
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    index = {
+        (f["matchweek"], f["homeSlug"], f["awaySlug"]): f
+        for f in fixtures if f.get("status") == "played"
+    }
+    changed = False
+    for item in raw.get("matches", []):
+        identity = _fixture_identity(item, clubs_by_slug, clubs_by_fid)
+        confirmed = index.get(identity) if identity else None
+        if not confirmed:
+            continue
+        if (item.get("played") is not True or item.get("homeScore") != confirmed["homeGoals"]
+                or item.get("awayScore") != confirmed["awayGoals"]):
+            item["played"] = True
+            item["matchId"] = confirmed["id"]
+            item["homeScore"] = confirmed["homeGoals"]
+            item["awayScore"] = confirmed["awayGoals"]
+            item["score"] = f'{confirmed["homeGoals"]}–{confirmed["awayGoals"]}'
+            item["resultSource"] = confirmed.get("resultSource")
+            changed = True
+    if changed:
+        write_json(path, raw)
 
 
 def _compile_season(
@@ -943,6 +1090,12 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         fx, src_name = _load_season_fixtures(s, clubs_by_slug, clubs_by_fid)
         if not fx:
             continue
+        if s == LATEST_SEASON:
+            reconciliation = _preserve_confirmed_fixture_results(
+                s, fx, clubs_by_slug, clubs_by_fid
+            )
+            _persist_reconciled_latest_fixtures(fx, clubs_by_slug, clubs_by_fid)
+            print(f"[build_all] confirmed result reconciliation: {reconciliation}")
         season_sources[s] = src_name
         compiled_seasons[s] = _compile_season(
             s, fx, clubs_by_slug, xg_by_season.get(s, {}), now_iso
@@ -1634,7 +1787,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
             "referee": f["referee"],
             "status": "played",
             "provenance": {
-                "score": latest_fx_source,
+                "score": f.get("resultSource") or latest_fx_source,
                 "schedule": latest_fx_source,
                 "formation": "fbref" if (h_form or a_form) else None,
                 "h2h": "fbref+openfootball",

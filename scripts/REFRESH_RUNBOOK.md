@@ -29,7 +29,7 @@ This runbook documents the end-to-end Python data pipeline for **La Liga Stats**
 # Optional: set FIRECRAWL_API_KEY for fresh FBref HTML scrapes
 # export FIRECRAWL_API_KEY="fc-..."
 
-# 1. Full orchestrator (fetch -> understat -> tactical map -> build -> storylines -> merge -> validate)
+# 1. Full orchestrator (fetch -> understat -> reconcile/build -> retry detail + xG/tactical -> merge -> validate)
 python scripts/refresh.py --season 2026-2027
 
 # 2. Validation gate only (zero network)
@@ -41,12 +41,29 @@ python scripts/refresh.py --validate-only
 ```bash
 python scripts/fetch_fbref.py --season 2026-2027
 python scripts/fetch_understat.py --season 2026-2027
-python scripts/fetch_tactical.py --season 2026-2027
 python scripts/build_all.py --season 2026-2027
+python scripts/fetch_fbref_matches.py --season 2026-2027 --limit 25  # when FIRECRAWL_API_KEY is configured
+python scripts/fetch_tactical.py --season 2026-2027
 python scripts/build_storylines.py
 python scripts/merge_tactical.py --season 2026-2027
 python scripts/refresh.py --validate-only
 ```
+
+The scheduled refresh must run `scripts/refresh.py --season 2026-2027` for every
+eligible pass, including later passes with no newly finished fixtures. The builder
+reconciles each current fixture snapshot against the OpenFootball schedule mirror
+and previously published match reports before rebuilding league matchweeks, form,
+standings and club pages. It preserves confirmed scores when a live schedule is
+late, records score provenance, and stops on conflicting confirmed scores. It then
+retries up to 25 uncached FBref reports when `FIRECRAWL_API_KEY` is configured and
+retries FotMob/WhoScored match detail for every confirmed played fixture. Cached
+reports and tactical data are merged after retrieval, so missing detail and xG can
+arrive on a later pass without a new FT.
+
+For time-based run gating, compare the current instant and each candidate kickoff
+in `Europe/Madrid` (including daylight-saving time). A fixture is eligible only
+after its scheduled kickoff; a calendar-date comparison alone is insufficient.
+Keep running subsequent scheduled passes while reports or xG/detail are missing.
 
 ---
 

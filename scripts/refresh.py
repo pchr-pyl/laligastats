@@ -18,6 +18,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_all import build_all
 from fetch_fbref import fetch_historical_openfootball, fetch_season
+from fetch_fbref_matches import fetch_fbref_matches
 from fetch_fotmob_table import fetch_fotmob_table
 from fetch_tactical import fetch_tactical
 from fetch_understat import fetch_understat
@@ -31,6 +32,7 @@ from la_liga_config import (
     PUBLIC_LOGOS_DIR,
     load_clubs,
     load_dotenv_local,
+    env_flag,
 )
 from merge_fbref_matches import merge_fbref_matches
 from merge_laliga_match import merge_laliga_matches
@@ -278,23 +280,30 @@ def main() -> None:
             fm_summary = fetch_fotmob_table(args.season)
             print(f"fotmob_table available={fm_summary['available']} teams={len(fm_summary['teams'])}")
 
-        print(f"=== [3/5] Mapping tactical match IDs ({args.season}) ===")
-        tc_summary = fetch_tactical(args.season)
-        print(f"played={tc_summary['playedMatches']} mapped={tc_summary['mappedMatches']}")
-
-        print(f"=== [4/6] Building all runtime JSON datasets & logos ({args.season}) ===")
+        print(f"=== [3/7] Building all runtime JSON datasets & reconciling confirmed scores ({args.season}) ===")
         build_summary = build_all(args.season)
         print(json.dumps(build_summary, ensure_ascii=False))
 
-        print(f"=== [5/6] Merging cached FBref match reports ({args.season}) ===")
+        if env_flag("FIRECRAWL_API_KEY"):
+            print(f"=== [4/7] Retrying missing FBref match reports ({args.season}) ===")
+            fb_fetch_summary = fetch_fbref_matches(args.season, limit=25, delay=2.0)
+            print(json.dumps(fb_fetch_summary, ensure_ascii=False))
+        else:
+            print(f"=== [4/7] Skipping FBref report fetch (FIRECRAWL_API_KEY unavailable) ===")
+
+        print(f"=== [5/7] Retrying tactical/xG match details ({args.season}) ===")
+        tc_summary = fetch_tactical(args.season)
+        print(f"played={tc_summary['playedMatches']} mapped={tc_summary['mappedMatches']}")
+
+        print(f"=== [6/7] Merging cached FBref match reports ({args.season}) ===")
         fbm_summary = merge_fbref_matches(args.season)
         print(json.dumps(fbm_summary, ensure_ascii=False))
 
-        print(f"=== [6b/6] Merging LALIGA.com Opta match payloads ({args.season}) ===")
+        print(f"=== [6b/7] Merging LALIGA.com Opta match payloads ({args.season}) ===")
         ll_summary = merge_laliga_matches(args.season)
         print(json.dumps(ll_summary, ensure_ascii=False))
 
-        print(f"=== [6/6] Merging external tactical overlays ({args.season}) ===")
+        print(f"=== [7/7] Merging external tactical overlays ({args.season}) ===")
         mg_summary = merge_tactical(args.season)
         print(json.dumps(mg_summary, ensure_ascii=False))
 
