@@ -70,6 +70,7 @@ export const DICT = {
   "nav.comparePlayers": { en: "Compare players", th: "เทียบนักเตะ" },
   "nav.compareClubs": { en: "Compare clubs", th: "เทียบสโมสร" },
   "nav.tacticalBoard": { en: "Tactical Board", th: "กระดานแท็กติก" },
+  "nav.recap2026": { en: "2026 Recap", th: "สรุปปี 2026" },
   "nav.admin": { en: "Admin", th: "ผู้ดูแลระบบ" },
   "nav.switchClub": { en: "Jump to club...", th: "เลือกสโมสร..." },
   "nav.toggleTheme": { en: "Toggle dark/light mode", th: "สลับโหมดมืด/สว่าง" },

@@ -17,6 +17,7 @@ import {
 import { t } from "@/lib/i18n";
 import { useAppStore } from "@/store/useAppStore";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
+import { BestOf2026Modal } from "@/components/BestOf2026Modal";
 import { AllClubs } from "@/components/dx/AllClubs";
 import { Crest, ClubLink, Notice } from "@/components/dx/bits";
 import { Skeleton } from "@/components/dx/kit";
@@ -515,6 +516,9 @@ export default function HomePage() {
               : "Spanish Primera División analytics: latest scores, matchweek time-travel standings, expected goals (xG), and full club dossiers."}
           </p>
           <nav className="dx-hero-links" aria-label={lang === "th" ? "ทางลัดหน้าแรก" : "Quick jump"}>
+            <Link prefetch={false} href="/recap2026/" className="dx-hero-pill-recap">
+              {lang === "th" ? "สรุปที่สุดปี 2026" : "Best of 2026"}
+            </Link>
             <a href="#latest-results">{t(lang, "home.jumpResults")}</a>
             <a href="#standings">{t(lang, "home.jumpStandings")}</a>
             <a href="#fixtures">{t(lang, "home.jumpFixtures")}</a>
@@ -611,6 +615,9 @@ export default function HomePage() {
         onSelectMatch={handleSwitchMatch}
         onClose={handleCloseMatch}
       />
+
+      {/* Best of 2026 Calendar-Year Recap Modal (session-dismissible) */}
+      <BestOf2026Modal suppress={Boolean(activeMatchId)} />
     </div>
   );
 }

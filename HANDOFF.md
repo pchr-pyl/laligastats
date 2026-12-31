@@ -729,3 +729,15 @@
 - Pending: no code blocker. Worker-visible Orca automation access did not expose the parent-owned scheduled La Liga prompt (only an unrelated daily email task); cadence was left untouched. The existing prompt should invoke `python -X utf8 scripts/refresh.py --season 2026-2027` for each eligible pass, gate against the current kickoff instant in `Europe/Madrid`, and continue when details/xG are missing even if there is no new FT.
 - Next command: inspect the existing Orca prompt from the coordinator session and confirm it follows the runbook gate and command.
 - Cloudflare Pages metadata confirms deployment `6267a823-4ef4-493d-96eb-60e5ae4f8a2c` is Production on branch `main`, source commit `df56e4a`; no app-data changes were included in the follow-up HANDOFF-only commit `aaa7a89`.
+
+## Worker update - 2026-12-31 (Antigravity / Orca worker task_8cbfc0dfec5a: Best of 2026 modal + /recap2026 page)
+- Done:
+  - Added reproducible generator `scripts/build_recap2026.py` and verified static data module `src/data/recap2026.ts` computing all 2026 calendar-year La Liga club/match stats strictly from local `public/data/league-mw/2025-2026.json` + `2026-2027.json` (381 matches from 2026-01-02 to 2026-12-21, 1,111 goals, 2.92 goals/match, all 23 clubs reconciled to `2026-calendar-year-social-posts-th.md`, EuroStandings, and Cadena SER) alongside verified Attacking Kings and Biggest Team Carriers (G+A >= 12) tables.
+  - Added bilingual (TH/EN) session-dismissible homepage pop-up `src/components/BestOf2026Modal.tsx` (`sessionStorage` key `laligastats-recap2026-dismissed`, suppressed when `/?match=` is open), permanent navbar link (`src/components/Navbar.tsx`, `src/lib/i18n.ts`), homepage hero CTA pill (`src/app/page.tsx`), and sitemap registration (`src/app/sitemap.ts`).
+  - Built static-export-compatible `/recap2026/` page (`src/app/recap2026/layout.tsx`, `src/app/recap2026/page.tsx`) and scoped `.dx-pop-*` / `.dx-recap-*` styles (`src/app/redesign.css`) covering Attacking Kings 2026 (Goals, Assists, G+A with shared ranks), 23-club 2026 Calendar-Year League Table (All/Full-year/Part-year filters, Pts/PPG sorting, search, mobile Full Table toggle), Biggest Team Carriers 2026 (G+A >= 12 + transfer policy), Team & Match Highlights 2026 (clickable `/match/?id=` links), and Methodology & Sources footer.
+- Verified (local):
+  - `python -X utf8 scripts/refresh.py --validate-only`: passed 100% (297 JSON files, 13 seasons, 33 dossiers, 172 match details, 34 logos, 0 errors).
+  - `npm run typecheck` and `npm run build`: passed (311/311 static pages exported including `/recap2026/`).
+  - Local Playwright against `out/`: verified EN & TH, Light & Dark, desktop (1440px, 1280px) & mobile (390px) — modal open/dismiss/sessionStorage persistence/CTA navigation, all 23 table rows & filters, zero console/page errors, zero horizontal overflow.
+- Pending: final rebuild after modal width polish, commit, push to `origin/main`, Cloudflare Pages production deploy, and live production verification.
+- Next command: `npm.cmd run typecheck; npm.cmd run build`

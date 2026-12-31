@@ -16,6 +16,7 @@ import { AllClubs } from "@/components/dx/AllClubs";
 
 const NAV_ITEMS = [
   { href: "/", labelKey: "nav.allClubs" },
+  { href: "/recap2026/", labelKey: "nav.recap2026" },
   { href: "/europe/", labelKey: "nav.europe" },
   { href: "/insights/", labelKey: "nav.insights" },
   { href: "/players-compare/", labelKey: "nav.comparePlayers" },

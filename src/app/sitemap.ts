@@ -4,7 +4,7 @@ import { getStaticClubSlugs, hasClubRecords } from "@/lib/staticClubs";
 
 export const dynamic = "force-static";
 
-const publicPages = ["/", "/insights/", "/europe/", "/clubs-compare/", "/players-compare/", "/tactical-board/"];
+const publicPages = ["/", "/recap2026/", "/insights/", "/europe/", "/clubs-compare/", "/players-compare/", "/tactical-board/"];
 const clubSections = ["", "matches/", "season/", "attack/", "defense/", "misc/", "compare/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
