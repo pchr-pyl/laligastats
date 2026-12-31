@@ -92,8 +92,8 @@ export function BestOf2026Modal({ suppress = false }: { suppress?: boolean }) {
             </h2>
             <p id="best-of-2026-desc" className="dx-pop-lede">
               {lang === "th"
-                ? `รวมสถิติปีปฏิทิน ${formatInt(RECAP_2026.window.totalMatches)} นัด ${formatInt(RECAP_2026.window.totalGoals)} ประตู — ราชาเกมรุก ตารางคะแนน 23 สโมสร เดอะแบกประจำทีม และไฮไลต์จากผลแข่งจริง`
-                : `${formatInt(RECAP_2026.window.totalMatches)} league matches, ${formatInt(RECAP_2026.window.totalGoals)} goals — calendar-year standings, attacking kings, biggest team carriers & verified highlights.`}
+                ? `รวมสถิติปีปฏิทิน ${formatInt(RECAP_2026.window.totalMatches)} นัด ${formatInt(RECAP_2026.window.totalGoals)} ประตู — ราชาเกมรุก ตาราง 23 ทีม ความคม xG คัมแบ็ก สถิติต่อเนื่อง แจ็คผู้ฆ่ายักษ์ พลิกล็อก และแฮตทริก`
+                : `${formatInt(RECAP_2026.window.totalMatches)} league matches, ${formatInt(RECAP_2026.window.totalGoals)} goals — attacking kings, 23-club table, xG efficiency, comebacks, streaks, Giant Killers, upsets & hat-tricks.`}
             </p>
           </div>
 

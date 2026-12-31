@@ -24,6 +24,7 @@ import {
 import { clubVars } from "@/lib/dx/theme";
 import { ClubLink, Crest, MatchLink, Tabs } from "@/components/dx/bits";
 import { SearchBox } from "@/components/dx/kit";
+import { Recap2026DeepDive } from "@/components/recap2026/Recap2026DeepDive";
 import {
   RECAP_2026,
   type RecapClubRow,
@@ -36,10 +37,15 @@ type TableSort = "pts" | "ppg";
 
 const SECTIONS = [
   { id: "attacking-kings", en: "Attacking Kings", th: "ราชาเกมรุก" },
-  { id: "calendar-table", en: "2026 League Table", th: "ตารางปี 2026" },
-  { id: "team-carriers", en: "Team Carriers", th: "เดอะแบกประจำทีม" },
-  { id: "highlights", en: "Team & Match Highlights", th: "ไฮไลต์ทีมและแมตช์" },
-  { id: "methodology", en: "Methodology & Sources", th: "ระเบียบวิธีและแหล่งข้อมูล" },
+  { id: "calendar-table", en: "2026 Table", th: "ตารางปี 2026" },
+  { id: "team-carriers", en: "Team Carriers", th: "เดอะแบกทีม" },
+  { id: "highlights", en: "Highlights", th: "ไฮไลต์" },
+  { id: "xg-performance", en: "xG Efficiency", th: "ความคม xG" },
+  { id: "comebacks-drama", en: "Comebacks & Late", th: "คัมแบ็ก & ท้ายเกม" },
+  { id: "streaks-halves", en: "Streaks & H1/H2", th: "ต่อเนื่อง & ครึ่งปี" },
+  { id: "fortress-killers", en: "Home/Away & Killers", th: "เหย้า/เยือน & ยักษ์" },
+  { id: "upsets-discipline", en: "Upsets & Hat-Tricks", th: "พลิกล็อก & แฮตทริก" },
+  { id: "methodology", en: "Methodology", th: "ระเบียบวิธี" },
 ] as const;
 
 function seasonCode(s: string): string {
@@ -948,6 +954,9 @@ export default function Recap2026Page() {
           </div>
         </section>
 
+          {/* Expanded 5 Verified Deep-Dive Sections */}
+        <Recap2026DeepDive lang={lang} />
+
         {/* (e) Methodology & Sources */}
         <section id="methodology" className="dx-recap-meth" aria-labelledby="heading-methodology">
           <h2 id="heading-methodology">
@@ -966,11 +975,19 @@ export default function Recap2026Page() {
                 </li>
                 <li>
                   <strong>
-                    {lang === "th" ? "ตารางคะแนนและไฮไลต์ทีม/แมตช์:" : "Table & Match Highlights:"}
+                    {lang === "th" ? "ตารางคะแนน สถิติต่อเนื่อง เหย้า/เยือน มินิลีก และไฮไลต์:" : "Standings, Streaks, H1/H2, Home/Away & Mini-Leagues:"}
                   </strong>{" "}
                   {lang === "th"
-                    ? "คำนวณใหม่ทั้งหมดจากบันทึกผลการแข่งขันลาลีกาในคลังข้อมูลของเว็บ (2025/26 และ 2026/27) ครบ 23 สโมสร และตรวจสอบตัวเลขตรงกับ EuroStandings และ Cadena SER"
-                    : "Recomputed directly from local 2025/26 and 2026/27 La Liga fixture logs across all 23 clubs, reconciled against EuroStandings and Cadena SER year-end figures."}
+                    ? "คำนวณใหม่ทั้งหมดจากบันทึกผลการแข่งขันลาลีกาในคลังข้อมูลครบ 381/381 นัด (2025/26 และ 2026/27) ครบ 23 สโมสร และตรวจสอบตารางตรงกับ EuroStandings และ Cadena SER"
+                    : "Recomputed directly from all 381/381 local 2025/26 and 2026/27 La Liga fixture logs across all 23 clubs, reconciled against EuroStandings and Cadena SER year-end figures."}
+                </li>
+                <li>
+                  <strong>
+                    {lang === "th" ? "xG รายนัด คัมแบ็ก ประตูท้ายเกม แฮตทริก พลิกล็อก จุดโทษ & ใบเหลืองแดง:" : "Match xG, Comebacks, Late Goals, Hat-Tricks, Upsets & Cards:"}
+                  </strong>{" "}
+                  {lang === "th"
+                    ? `คำนวณตรงจากไฟล์รายงานแมตช์ละเอียดในคลังข้อมูลที่มีครบ ${formatInt(win.detailedMatches)}/${formatInt(win.totalMatches)} นัด (ครบ 100% ของครึ่งหลังปี 2026 ฤดูกาล 2026/27: xG จาก Sofascore ${formatInt(win.xgSofascore)} นัด + FotMob ${formatInt(win.xgFotmob)} นัด และไทม์ไลน์เหตุการณ์รายนาทีครบ 172 นัด; ช่วงครึ่งแรก 209 นัดของ 2025/26 ไม่มีข้อมูล xG/เหตุการณ์รายนาทีในระบบจึงไม่คาดเดาตัวเลข) ทั้งนี้ ยอดใบเหลือง/ใบแดงนับจากเหตุการณ์ผู้เล่นในสนาม (${formatInt(RECAP_2026.upsetsAndDiscipline.totalYellows)} เหลือง / ${formatInt(RECAP_2026.upsetsAndDiscipline.totalReds)} แดง) และรวมชื่อนักเตะที่สะกดต่างกันข้ามแหล่งข้อมูลแล้ว`
+                    : `Computed strictly from local detailed match reports covering ${formatInt(win.detailedMatches)}/${formatInt(win.totalMatches)} matches (100% of H2 2026 / 2026–27: ${formatInt(win.xgSofascore)} Sofascore + ${formatInt(win.xgFotmob)} FotMob xG overlays and 172 minute-by-minute event timelines; H1 2025/26 lacks local match-level xG/event logs, so no H1 figures are extrapolated). Card leaders use on-pitch player event logs (${formatInt(RECAP_2026.upsetsAndDiscipline.totalYellows)} yellows / ${formatInt(RECAP_2026.upsetsAndDiscipline.totalReds)} reds) with cross-provider name normalization.`}
                 </li>
                 <li>
                   <strong>
