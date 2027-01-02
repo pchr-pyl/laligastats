@@ -198,6 +198,9 @@ export const DICT = {
   "match.referee": { en: "Referee", th: "ผู้ตัดสิน" },
   "match.venue": { en: "Stadium", th: "สนามแข่งขัน" },
   "match.copyLink": { en: "Copy link", th: "คัดลอกลิงก์" },
+  "match.watchHighlights": { en: "Watch highlights", th: "ดูไฮไลต์" },
+  "match.findHighlights": { en: "Find highlights", th: "ค้นหาไฮไลต์" },
+  "match.highlightsAria": { en: "{label} on YouTube (opens in a new tab)", th: "{label}บน YouTube (เปิดในแท็บใหม่)" },
   "match.linkCopied": { en: "Link copied!", th: "คัดลอกลิงก์แล้ว" },
   "match.notFoundTitle": { en: "Match report not found", th: "ไม่พบรายงานแมตช์นี้" },
   "match.notFoundDesc": {

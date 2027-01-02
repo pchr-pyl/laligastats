@@ -1,6 +1,15 @@
 # HANDOFF
 
-## Latest verified state — 2027-01-02, Orca worker task_5048497c20bd (MW18 Rayo Vallecano 1–2 Atlético Madrid post-match refresh)
+## Latest state — 2027-01-02, Claude (Orca worker task_9afc551e6bce): YouTube highlights button
+- Added a dark red YouTube button to the left of "Copy link" in the match header bar (`/match/?id=` and the match modal), shown only for finished matches that have a report.
+  - `src/data/highlights.json`: verified videos as `{ "<match id>": "<https YouTube URL>" }`, currently empty. It is maintained by hand and the pipeline does not write to it. Filling it is a separate job.
+  - `src/lib/highlights.ts` validates URLs (https and YouTube hosts only) and otherwise builds a YouTube search. `src/components/dx/HighlightsButton.tsx` renders the button; labels are in `src/lib/i18n.ts`.
+  - `src/app/redesign.css`: button styles, plus a fix for an existing bug where the section nav stretched the match modal past the screen on phones and hid the header buttons. The previous/next arrows now wrap as a pair.
+- Coordinator decision: button only on existing match pages (2026-2027). Matches from 2014-2015 to 2025-2026 and 31 Copa del Rey matches have no report page, so they have no button.
+- Verified: `npm run typecheck`, `npm run build` (311/311 pages), `python -X utf8 scripts/refresh.py --validate-only` (0 errors), and browser checks in EN/TH at 1280, 390 and 320px. Screenshots: `C:/Users/DELL/AppData/Roaming/orca/chat-scratch/fad0f157821b062328ed6f98d2e81e29/highlights-*.png`.
+- Owner approved shipping with search links. Pending / next: push to `origin/main`, deploy with `npx wrangler pages deploy out --project-name laligastats --branch main`, then check the live site in Thai and English.
+
+## Previous verified state — 2027-01-02, Orca worker task_5048497c20bd (MW18 Rayo Vallecano 1–2 Atlético Madrid post-match refresh)
 - Verified actual FT status as of 2027-01-02 ~14:56 UTC (15:56 CET, Europe/Madrid) across three independent sources:
   - **LaLiga.com** (`102425`): `FullTime`, Rayo Vallecano `1–2` Atlético Madrid, `17` events, official lineups (`4-3-3` vs `4-4-2`), bench, formations, managers, `20` team stats, attendance `13,414`.
   - **FotMob** (`5868187`): `finished=True` (`gameEnded=02.01.2027 15:54:40` CET), `1–2`, verified xG `1.08–1.60` (xGOT `1.00–0.84`), `30` shots (`15–15`, `4–4` on target), `26` cumulative xG flow points (ending `1.08–1.60`), `94` momentum points, `boxTouches 24–37`, `passAcc 82%–82%`, `duelsWon 47–43`, `dribbles 7–11`, referee `Carlos Muñiz Muñoz`, and `45` player stat profiles (`23` home + `22` away).

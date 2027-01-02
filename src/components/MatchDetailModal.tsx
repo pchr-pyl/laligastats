@@ -18,6 +18,7 @@ import { useClubs } from "@/lib/dx/client";
 import { clubName, matchColors, matchHex } from "@/lib/dx/theme";
 import { Notice } from "@/components/dx/bits";
 import { Skeleton } from "@/components/dx/kit";
+import { HighlightsButton } from "@/components/dx/HighlightsButton";
 import { Scoreboard } from "@/components/dx/Scoreboard";
 import { goalsOf } from "@/components/dx/match/model";
 import { Events, Flow, Meetings, TeamStats, type Ctx } from "@/components/dx/match/parts";
@@ -181,19 +182,20 @@ export function MatchDetailModal({
           </button>
         )}
         <span className="dx-matchbar-end">
+          {!loading && data?.id === matchId && <HighlightsButton match={data} />}
           <button type="button" className="dx-btn" onClick={handleCopyLink} title={t(lang, "match.copyLink")}>
             {copied ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
             <span aria-live="polite">{copied ? t(lang, "match.linkCopied") : t(lang, "match.copyLink")}</span>
           </button>
           {matchIds && matchIds.length > 1 && onSelectMatch && (
-            <>
+            <span className="dx-matchbar-nav">
               <button type="button" className="dx-btn" disabled={!prevMatchId} onClick={() => prevMatchId && onSelectMatch(prevMatchId)} aria-label="Previous match">
                 <ChevronLeft size={17} aria-hidden />
               </button>
               <button type="button" className="dx-btn" disabled={!nextMatchId} onClick={() => nextMatchId && onSelectMatch(nextMatchId)} aria-label="Next match">
                 <ChevronRight size={17} aria-hidden />
               </button>
-            </>
+            </span>
           )}
         </span>
       </div>
