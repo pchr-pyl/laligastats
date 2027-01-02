@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { hasMatchPage } from "@/lib/data";
 import { useClubDossier } from "@/components/ClubShell";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { ResultMark } from "@/components/dx/bits";
@@ -154,7 +155,7 @@ export function MiscClient() {
   }, [defRow, filteredMatches, miscRow, resultFilter, seasonMatches.length, seasonRow, venueFilter]);
 
   const modalMatchIds = useMemo(
-    () => filteredMatches.filter((m) => m.hasDetail).map((m) => m.id),
+    () => filteredMatches.filter(hasMatchPage).map((m) => m.id),
     [filteredMatches]
   );
 
@@ -285,7 +286,7 @@ export function MiscClient() {
           id={(m) => m.id}
           head={tr(lang, "Date", "วันที่")}
           name={(m) =>
-            m.hasDetail ? (
+            hasMatchPage(m) ? (
               <button type="button" className="dx-link" onClick={() => openMatch(m.id)}>
                 {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
               </button>

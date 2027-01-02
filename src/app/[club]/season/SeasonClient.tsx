@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { hasMatchPage } from "@/lib/data";
 import { useClubDossier } from "@/components/ClubShell";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { ResultMark } from "@/components/dx/bits";
@@ -120,7 +121,7 @@ export function SeasonClient() {
   const hasSota = matchSeries.some((x) => x.sota !== null || x.saves !== null);
   const hasPoss = matchSeries.some((x) => x.poss !== null);
   const modalMatchIds = useMemo(
-    () => seasonMatches.filter((m) => m.hasDetail).map((m) => m.id),
+    () => seasonMatches.filter(hasMatchPage).map((m) => m.id),
     [seasonMatches]
   );
 
@@ -430,7 +431,7 @@ export function SeasonClient() {
           head={tr(lang, "Date (BKK)", "วันที่ (ไทย)")}
           newest
           name={(m) =>
-            m.hasDetail ? (
+            hasMatchPage(m) ? (
               <button type="button" className="dx-link" onClick={() => openMatch(m.id)}>
                 {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
               </button>

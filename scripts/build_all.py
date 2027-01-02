@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_basic_matches import main as build_basic_matches
 from build_storylines import build_storylines
 from generate_logos import generate_all_logos
 from la_liga_config import (
@@ -2477,6 +2478,7 @@ def build_all(target_season: str = LATEST_SEASON) -> dict[str, Any]:
         },
     )
     write_json(BUILT_DIR / "insights_built.json", insights_payload)
+    build_basic_matches()
 
     return {
         "latestSeason": LATEST_SEASON,

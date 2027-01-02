@@ -133,6 +133,7 @@ export interface RoundMatchSummary {
   attendance?: number | null;
   hasTactical?: boolean;
   hasDetail?: boolean;
+  round?: string | null;
 }
 
 export interface LeagueKpiSummary {
@@ -505,6 +506,9 @@ export interface MatchTacticalData {
 
 export interface MatchDetailData {
   id: string;
+  /** Built from the schedule alone: score and date, no report. */
+  basic?: boolean;
+  round?: string | null;
   season: string;
   matchweek: number | null;
   totalMatchweeks?: number | null;

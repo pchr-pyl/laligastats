@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { hasMatchPage } from "@/lib/data";
 import { useClubDossier } from "@/components/ClubShell";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { ResultMark, Tabs } from "@/components/dx/bits";
@@ -210,7 +211,7 @@ export function DefenseClient() {
   }, [dossier, selectedSeason]);
 
   const modalMatchIds = useMemo(
-    () => seasonMatches.filter((m) => m.hasDetail).map((m) => m.id),
+    () => seasonMatches.filter(hasMatchPage).map((m) => m.id),
     [seasonMatches]
   );
 
@@ -516,7 +517,7 @@ export function DefenseClient() {
           head={tr(lang, "Date", "วันที่")}
           newest
           name={(m) =>
-            m.hasDetail ? (
+            hasMatchPage(m) ? (
               <button type="button" className="dx-link" onClick={() => openMatch(m.id)}>
                 {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
               </button>

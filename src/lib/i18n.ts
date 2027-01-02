@@ -202,6 +202,11 @@ export const DICT = {
   "match.findHighlights": { en: "Find highlights", th: "ค้นหาไฮไลต์" },
   "match.highlightsAria": { en: "{label} on YouTube (opens in a new tab)", th: "{label}บน YouTube (เปิดในแท็บใหม่)" },
   "match.linkCopied": { en: "Link copied!", th: "คัดลอกลิงก์แล้ว" },
+  "match.noDetail": { en: "No detailed report for this match", th: "ไม่มีรายงานรายละเอียดสำหรับแมตช์นี้" },
+  "match.noDetailDesc": {
+    en: "Only the result and match date are available.",
+    th: "มีเฉพาะผลการแข่งขันและวันที่แข่งขัน",
+  },
   "match.notFoundTitle": { en: "Match report not found", th: "ไม่พบรายงานแมตช์นี้" },
   "match.notFoundDesc": {
     en: "This match ID does not exist or its detailed report has not been published yet.",

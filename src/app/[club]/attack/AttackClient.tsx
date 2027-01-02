@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { hasMatchPage } from "@/lib/data";
 import { useClubDossier } from "@/components/ClubShell";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { ResultMark, Tabs } from "@/components/dx/bits";
@@ -238,7 +239,7 @@ export function AttackClient() {
     [logVenue, seasonMatches]
   );
   const modalMatchIds = useMemo(
-    () => filteredLog.filter((m) => m.hasDetail).map((m) => m.id),
+    () => filteredLog.filter(hasMatchPage).map((m) => m.id),
     [filteredLog]
   );
 
@@ -565,7 +566,7 @@ export function AttackClient() {
           id={(m) => m.id}
           head={tr(lang, "Date", "วันที่")}
           name={(m) =>
-            m.hasDetail ? (
+            hasMatchPage(m) ? (
               <button type="button" className="dx-link" onClick={() => openMatch(m.id)}>
                 {formatBkkDate(m.date, lang, m.timeUtc, m.timeBkk)}
               </button>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Sparkles } from "lucide-react";
+import { hasMatchPage } from "@/lib/data";
 import { useClubDossier } from "@/components/ClubShell";
 import { MatchDetailModal } from "@/components/MatchDetailModal";
 import { Crest, ResultMark, Tabs } from "@/components/dx/bits";
@@ -99,7 +100,7 @@ export function MatchesClient() {
   }, [compMatches, resultFilter, searchQuery, sortOrder, venueFilter]);
 
   const modalMatchIds = useMemo(
-    () => filteredMatches.filter((m) => m.hasDetail).map((m) => m.id),
+    () => filteredMatches.filter(hasMatchPage).map((m) => m.id),
     [filteredMatches]
   );
 
@@ -246,9 +247,9 @@ export function MatchesClient() {
                   <button
                     type="button"
                     className="dx-list-a dx-games-btn"
-                    disabled={!m.hasDetail}
-                    title={m.hasDetail ? undefined : trKey(lang, "match.noDetail")}
-                    onClick={() => m.hasDetail && openMatch(m.id)}
+                    disabled={!hasMatchPage(m)}
+                    title={hasMatchPage(m) ? undefined : trKey(lang, "match.noDetail")}
+                    onClick={() => hasMatchPage(m) && openMatch(m.id)}
                   >
                     <span className="dx-games-d">
                       <time dateTime={m.date}>

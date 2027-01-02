@@ -3,7 +3,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, ExternalLink, Link2, X } from "lucide-react";
-import { fetchMatchDetail } from "@/lib/data";
+import { getCompLabel } from "@/lib/competitions";
+import { fetchMatchPage } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import {
   formatBkkDateTime,
@@ -68,7 +69,7 @@ export function MatchDetailModal({
     setLoading(true);
     setError(null);
 
-    fetchMatchDetail(matchId)
+    fetchMatchPage(matchId)
       .then((res) => {
         if (!cancelled) {
           setData(res);
@@ -284,9 +285,10 @@ function Report({ m, clubs, timeUtc, onClose }: {
         onClubClick={onClose}
         line={[
           m.date && formatBkkDateTime(m.date, lang, timeUtc, m.timeBkk),
-          m.competition || "La Liga",
+          m.basic && m.compGroup !== "europe" ? getCompLabel(m.compGroup, lang) : m.competition || "La Liga",
           m.season,
           m.matchweek != null && `${th ? "สัปดาห์ที่" : "Matchweek"} ${m.matchweek}${m.totalMatchweeks ? `/${m.totalMatchweeks}` : ""}`,
+          m.round,
           m.venue,
           m.attendance != null && (th ? `ผู้ชม ${formatInt(m.attendance)} คน` : `${formatInt(m.attendance)} in attendance`),
           m.behindClosedDoors && t(lang, "match.behindClosedDoors"),
@@ -294,6 +296,12 @@ function Report({ m, clubs, timeUtc, onClose }: {
           xg,
         ]}
       />
+      {m.basic ? (
+        <div className="dx-wrap">
+          <Notice title={t(lang, "match.noDetail")} body={t(lang, "match.noDetailDesc")} />
+        </div>
+      ) : (
+      <>
       <nav className="dx-subnav" aria-label={th ? "หัวข้อของนัดนี้" : "Match detail sections"}>
         <div>
           {SECTIONS.map(([k, en, thai]) => (
@@ -319,6 +327,8 @@ function Report({ m, clubs, timeUtc, onClose }: {
           ))}
         </p>
       </div>
+      </>
+      )}
     </>
   );
 }

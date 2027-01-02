@@ -1,13 +1,23 @@
 # HANDOFF
 
-## Latest state — 2027-01-02, Claude (Orca worker task_9afc551e6bce): YouTube highlights button
+## Latest state — 2027-01-02, Claude (Orca worker task_bf10200130c5): basic pages for finished matches without a report
+- Every finished match now opens a page with the header bar, highlights button, score, date, season, competition and a "no detailed report" note: 4,560 La Liga matches (2014-2015 to 2025-2026) and 31 Copa del Rey matches (2026-2027). Rows on the club pages and the home scoreboard open it.
+  - No page is generated per match. `/match/?id=` falls back from `public/data/match/<id>.json` to the season schedule (`fetchMatchPage` in `src/lib/data.ts`).
+  - Copa matches are only in the club dossiers, so `scripts/build_basic_matches.py` indexes them in `public/data/basic-matches.json`. `build_all.py` runs it, and the validation gate fails if the file is out of date.
+- Match ids, which also key `src/data/highlights.json`:
+  - La Liga without a report: `<startyear><endyear>-mw<week>-<home 3 letters>-<away 3 letters>-<number>`, for example `20142015-mw38-rea-get-380`. Copy the id from the data; the letters are not unique (`rea` is Real Madrid, Real Betis or Real Sociedad).
+  - Copa del Rey without a report: the FBref match id, for example `e923a384`. If a detailed Copa report is added later, `build_all.py` replaces the id with the report's id, and a highlight link must be moved to the new id.
+- Known data issue, not changed: `venue` in the 2014-2015 to 2025-2026 schedules is the home club's current stadium, not the match venue (Atlético Madrid 2014-2015 shows Riyadh Air Metropolitano). Basic pages leave it out; the home scoreboard still shows it.
+- Verified locally: typecheck, build (311/311 pages, 1,249 files; the Cloudflare Pages limit is 20,000), validation gate (0 errors), and browser checks of every old season, Copa, home and club pages in Thai and English.
+- Pending / next: push, deploy with `npx wrangler pages deploy out --project-name laligastats --branch main`, then check the live site.
+
+## Previous state — 2027-01-02, Claude (Orca worker task_9afc551e6bce): YouTube highlights button
 - Added a dark red YouTube button to the left of "Copy link" in the match header bar (`/match/?id=` and the match modal), shown only for finished matches that have a report.
   - `src/data/highlights.json`: verified videos as `{ "<match id>": "<https YouTube URL>" }`, currently empty. It is maintained by hand and the pipeline does not write to it. Filling it is a separate job.
   - `src/lib/highlights.ts` validates URLs (https and YouTube hosts only) and otherwise builds a YouTube search. `src/components/dx/HighlightsButton.tsx` renders the button; labels are in `src/lib/i18n.ts`.
   - `src/app/redesign.css`: button styles, plus a fix for an existing bug where the section nav stretched the match modal past the screen on phones and hid the header buttons. The previous/next arrows now wrap as a pair.
-- Coordinator decision: button only on existing match pages (2026-2027). Matches from 2014-2015 to 2025-2026 and 31 Copa del Rey matches have no report page, so they have no button.
 - Verified: `npm run typecheck`, `npm run build` (311/311 pages), `python -X utf8 scripts/refresh.py --validate-only` (0 errors), and browser checks in EN/TH at 1280, 390 and 320px. Screenshots: `C:/Users/DELL/AppData/Roaming/orca/chat-scratch/fad0f157821b062328ed6f98d2e81e29/highlights-*.png`.
-- Owner approved shipping with search links. Pending / next: push to `origin/main`, deploy with `npx wrangler pages deploy out --project-name laligastats --branch main`, then check the live site in Thai and English.
+- Shipped: commit `a46e809`, deployment https://dfccbe1a.laligastats.pages.dev. Checked on the live site in Thai and English at 1280 and 390px.
 
 ## Previous verified state — 2027-01-02, Orca worker task_5048497c20bd (MW18 Rayo Vallecano 1–2 Atlético Madrid post-match refresh)
 - Verified actual FT status as of 2027-01-02 ~14:56 UTC (15:56 CET, Europe/Madrid) across three independent sources:

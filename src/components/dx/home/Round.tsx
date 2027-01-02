@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Sparkles } from "lucide-react";
-import { fetchMatchDetail } from "@/lib/data";
+import { fetchMatchDetail, hasMatchPage } from "@/lib/data";
 import { t as tr } from "@/lib/i18n";
 import { formatBkkDate, formatBkkTime, formatDecimal, formatInt, resolveKickoffDate } from "@/lib/format";
 import { useT } from "@/lib/dx/client";
@@ -51,7 +51,7 @@ export function Results({ round, clubsMap, onOpen, bar }: {
   const [sel, setSel] = useState<string | null>(null);
   const m = list.find((x) => x.id === sel) ?? list[0];
   const [detail, setDetail] = useState<MatchDetailData | null>(null);
-  const ids = list.filter((x) => x.hasDetail === true).map((x) => x.id);
+  const ids = list.filter(hasMatchPage).map((x) => x.id);
   const goals = round.results.reduce((a, x) => a + (x.homeGoals ?? 0) + (x.awayGoals ?? 0), 0);
   const detailId = m?.hasDetail ? m.id : null;
 
@@ -93,13 +93,9 @@ export function Results({ round, clubsMap, onOpen, bar }: {
             m.fotmobXg && `${tr(lang, "match.fotmobXg")} ${formatDecimal(m.fotmobXg.home)} – ${formatDecimal(m.fotmobXg.away)}`,
           ]}
           action={
-            m.hasDetail ? (
-              <button type="button" className="dx-btn dx-btn-solid" onClick={() => onOpen(m.id, ids)}>
-                {t("Open match", "ดูรายละเอียดนัดนี้")}
-              </button>
-            ) : (
-              <small>{t("No detailed report for this match", "ไม่มีรายงานรายละเอียดสำหรับแมตช์นี้")}</small>
-            )
+            <button type="button" className="dx-btn dx-btn-solid" onClick={() => onOpen(m.id, ids)}>
+              {t("Open match", "ดูรายละเอียดนัดนี้")}
+            </button>
           }
         />
       )}

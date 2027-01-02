@@ -17,6 +17,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_all import build_all
+from build_basic_matches import collect_basic_matches
 from fetch_fbref import fetch_historical_openfootball, fetch_season
 from fetch_fbref_matches import fetch_fbref_matches
 from fetch_fotmob_table import fetch_fotmob_table
@@ -225,6 +226,8 @@ def validate_all(season: str = LATEST_SEASON) -> tuple[bool, list[str], dict[str
                     stats["matchDetailsChecked"] += 1
 
     # 5. Check required top-level datasets
+    if parsed_cache.get(PUBLIC_DATA_DIR / "basic-matches.json") != collect_basic_matches():
+        errors.append("basic-matches.json is out of date: run python scripts/build_basic_matches.py")
     for rel in [
         "clubs.json",
         "insights.json",
