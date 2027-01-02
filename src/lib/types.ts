@@ -965,6 +965,7 @@ export interface FeedbackRecord {
   category: "bug" | "suggestion" | "other";
   message: string;
   email: string | null;
+  hasScreenshot?: boolean;
   screenshotDataUrl: string | null;
   pagePath: string;
   lang: string;

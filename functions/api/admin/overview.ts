@@ -26,7 +26,7 @@ interface FeedbackDbRow {
   category: "bug" | "suggestion" | "other";
   message: string;
   email: string | null;
-  screenshot_data_url: string | null;
+  has_screenshot: number;
   page_path: string;
   lang: string;
   status: "open" | "resolved" | "archived";
@@ -36,7 +36,7 @@ interface FeedbackDbRow {
 }
 
 export const onRequestGet: PagesFunction = async (context) => {
-  const authError = requireAdminAuth(context);
+  const authError = await requireAdminAuth(context);
   if (authError) return authError;
 
   const db = context.env.DB;
@@ -106,7 +106,9 @@ export const onRequestGet: PagesFunction = async (context) => {
         validStatus
           ? db
               .prepare(
-                `SELECT id, category, message, email, screenshot_data_url, page_path, lang, status, admin_note, created_at, updated_at
+                `SELECT id, category, message, email,
+                        CASE WHEN screenshot_data_url IS NOT NULL AND length(screenshot_data_url) > 0 THEN 1 ELSE 0 END AS has_screenshot,
+                        page_path, lang, status, admin_note, created_at, updated_at
                  FROM feedback
                  WHERE status = ?
                  ORDER BY created_at DESC
@@ -116,7 +118,9 @@ export const onRequestGet: PagesFunction = async (context) => {
               .all<FeedbackDbRow>()
           : db
               .prepare(
-                `SELECT id, category, message, email, screenshot_data_url, page_path, lang, status, admin_note, created_at, updated_at
+                `SELECT id, category, message, email,
+                        CASE WHEN screenshot_data_url IS NOT NULL AND length(screenshot_data_url) > 0 THEN 1 ELSE 0 END AS has_screenshot,
+                        page_path, lang, status, admin_note, created_at, updated_at
                  FROM feedback
                  ORDER BY created_at DESC
                  LIMIT 100`
@@ -136,7 +140,8 @@ export const onRequestGet: PagesFunction = async (context) => {
       category: item.category,
       message: item.message,
       email: item.email,
-      screenshotDataUrl: item.screenshot_data_url,
+      hasScreenshot: Boolean(item.has_screenshot),
+      screenshotDataUrl: null,
       pagePath: item.page_path,
       lang: item.lang,
       status: item.status,

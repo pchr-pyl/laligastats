@@ -1,4 +1,4 @@
-import { jsonResponse } from "./_auth";
+import { getClientIp, jsonResponse, sanitizePagePath } from "./_auth";
 import type { PagesFunction } from "./_types";
 
 type FeedbackCategory = "bug" | "suggestion" | "other";
@@ -14,11 +14,17 @@ interface FeedbackPayload {
 
 const VALID_CATEGORIES = new Set<FeedbackCategory>(["bug", "suggestion", "other"]);
 const MAX_SCREENSHOT_BYTES = 2_500_000;
+const MAX_FEEDBACK_BODY_BYTES = 3_000_000;
 const RASTER_DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_SEC = 600;
 
 export const onRequestPost: PagesFunction = async (context) => {
+  const contentLength = context.request.headers.get("Content-Length");
+  if (contentLength && Number(contentLength) > MAX_FEEDBACK_BODY_BYTES) {
+    return jsonResponse({ ok: false, error: "Payload exceeds maximum size limit" }, 413);
+  }
+
   let body: FeedbackPayload = {};
   try {
     body = (await context.request.json()) as FeedbackPayload;
@@ -53,14 +59,7 @@ export const onRequestPost: PagesFunction = async (context) => {
       : null;
 
   if (context.env.CACHE_KV) {
-    const clientIp = (
-      context.request.headers.get("CF-Connecting-IP") ||
-      context.request.headers.get("X-Forwarded-For") ||
-      "anon"
-    )
-      .split(",")[0]
-      .trim()
-      .slice(0, 64);
+    const clientIp = getClientIp(context.request);
     const rateKey = `rl:feedback:${clientIp}`;
     try {
       const currentRaw = await context.env.CACHE_KV.get(rateKey, { type: "text" });
@@ -94,11 +93,7 @@ export const onRequestPost: PagesFunction = async (context) => {
     screenshotDataUrl = body.screenshotDataUrl;
   }
 
-  const rawPagePath = typeof body.pagePath === "string" ? body.pagePath.trim() : "/";
-  const pagePath = (rawPagePath.startsWith("/") ? rawPagePath : `/${rawPagePath}`).slice(
-    0,
-    300
-  );
+  const pagePath = sanitizePagePath(body.pagePath);
   const lang = body.lang === "th" ? "th" : "en";
   const userAgent = (context.request.headers.get("User-Agent") || "").slice(0, 300);
 

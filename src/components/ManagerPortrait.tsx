@@ -2,6 +2,7 @@
 
 import { UserRound } from "lucide-react";
 import manifest from "../../public/data/manager-photos.json";
+import { isSafeExternalUrl } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { Lang } from "@/store/useAppStore";
 
@@ -22,8 +23,16 @@ export function ManagerPortrait({ name, lang }: Props) {
       )}
       {photo ? (
         <figcaption className="manager-portrait__credit">
-          <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>{" · "}
-          <a href={photo.licenseUrl} target="_blank" rel="license noreferrer">{photo.license}</a>{" · "}
+          {isSafeExternalUrl(photo.source) ? (
+            <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a>
+          ) : (
+            <span>{photo.author}</span>
+          )}{" · "}
+          {isSafeExternalUrl(photo.licenseUrl) ? (
+            <a href={photo.licenseUrl} target="_blank" rel="license noopener noreferrer">{photo.license}</a>
+          ) : (
+            <span>{photo.license}</span>
+          )}{" · "}
           {t(lang, "manager.photoChanged")}
         </figcaption>
       ) : (

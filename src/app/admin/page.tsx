@@ -42,6 +42,7 @@ type AuthErrorKind =
   | null
   | { code: 503; detail?: string }
   | { code: 401; detail?: string }
+  | { code: 429; detail?: string }
   | { code: 404; detail?: string }
   | { code: "network"; detail?: string };
 
@@ -61,6 +62,8 @@ export default function AdminDashboardPage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [busyId, setBusyId] = useState<number | null>(null);
   const [noteDrafts, setNoteDrafts] = useState<Record<number, string>>({});
+  const [loadedScreenshots, setLoadedScreenshots] = useState<Record<number, string>>({});
+  const [loadingScreenshotId, setLoadingScreenshotId] = useState<number | null>(null);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const lightboxCloseRef = React.useRef<HTMLButtonElement | null>(null);
@@ -130,6 +133,14 @@ export default function AdminDashboardPage() {
           setVerified(false);
           setOverview(null);
           setAuthError({ code: 401, detail: payload?.error });
+          return false;
+        }
+
+        if (res.status === 429) {
+          const payload = isJson ? await res.json().catch(() => null) : null;
+          setVerified(false);
+          setOverview(null);
+          setAuthError({ code: 429, detail: payload?.error });
           return false;
         }
 
@@ -219,8 +230,69 @@ export default function AdminDashboardPage() {
     setTokenInput("");
     setAuthError(null);
     setActionError(null);
+    setLoadedScreenshots({});
+    setLoadingScreenshotId(null);
     setLightboxSrc(null);
     setConfirmDeleteId(null);
+  };
+
+  const handleOpenScreenshot = async (
+    item: FeedbackRecord,
+    triggerEl: HTMLElement | null
+  ) => {
+    lightboxTriggerRef.current = triggerEl;
+    const cached = loadedScreenshots[item.id] || item.screenshotDataUrl;
+    if (cached) {
+      setLightboxSrc(cached);
+      return;
+    }
+    if (!activeToken || loadingScreenshotId === item.id) return;
+
+    setLoadingScreenshotId(item.id);
+    setActionError(null);
+    try {
+      const res = await fetch(
+        `/api/admin/feedback?id=${encodeURIComponent(String(item.id))}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${activeToken}`,
+            Accept: "application/json",
+          },
+          cache: "no-store",
+        }
+      );
+
+      if (res.status === 401 || res.status === 503 || res.status === 429) {
+        handleSignOut();
+        setAuthError({ code: res.status as 401 | 503 | 429 });
+        return;
+      }
+
+      const payload = (await res.json().catch(() => null)) as
+        | { ok?: boolean; screenshotDataUrl?: string | null; error?: string }
+        | null;
+
+      if (!res.ok || !payload?.ok || !payload.screenshotDataUrl) {
+        setActionError(
+          payload?.error ||
+            (lang === "th"
+              ? "ไม่สามารถโหลดภาพหน้าจอได้"
+              : "Failed to load feedback screenshot")
+        );
+        return;
+      }
+
+      setLoadedScreenshots((prev) => ({
+        ...prev,
+        [item.id]: payload.screenshotDataUrl as string,
+      }));
+      setLightboxSrc(payload.screenshotDataUrl);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to load screenshot");
+    } finally {
+      setLoadingScreenshotId(null);
+    }
   };
 
   const handleFilterChange = (nextFilter: StatusFilter) => {
@@ -420,6 +492,30 @@ export default function AdminDashboardPage() {
                   {lang === "th"
                     ? "กรุณาตรวจสอบโทเค็นแล้วลองใหม่อีกครั้ง"
                     : "Please verify your operator token and try again."}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {authError?.code === 429 && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border p-3.5 text-xs"
+              style={{
+                backgroundColor: "var(--warning-soft)",
+                borderColor: "var(--warning)",
+                color: "var(--text)",
+              }}
+            >
+              <ShieldAlert size={16} className="mt-0.5 shrink-0" style={{ color: "var(--warning-text)" }} aria-hidden="true" />
+              <div>
+                <div className="font-bold" style={{ color: "var(--warning-text)" }}>
+                  {lang === "th" ? "ลองเข้าสู่ระบบผิดพลาดหลายครั้งเกินไป (HTTP 429)" : "Too many attempts (HTTP 429)"}
+                </div>
+                <p className="mt-0.5 text-[var(--text-secondary)]">
+                  {lang === "th"
+                    ? "กรุณารอสักครู่แล้วลองใหม่อีกครั้ง"
+                    : "Authentication is temporarily rate-limited. Please wait and try again."}
                 </p>
               </div>
             </div>
@@ -940,25 +1036,45 @@ export default function AdminDashboardPage() {
                       {item.message}
                     </p>
 
-                    {item.screenshotDataUrl && (
+                    {(item.hasScreenshot || item.screenshotDataUrl) && (
                       <button
                         type="button"
+                        disabled={loadingScreenshotId === item.id}
                         onClick={(e) => {
-                          lightboxTriggerRef.current = e.currentTarget;
-                          setLightboxSrc(item.screenshotDataUrl);
+                          void handleOpenScreenshot(item, e.currentTarget);
                         }}
-                        className="group relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border cursor-pointer"
-                        style={{ borderColor: "var(--border)" }}
-                        title={lang === "th" ? "คลิกเพื่อขยายภาพหน้าจอ" : "Click to preview screenshot"}
+                        className="group relative flex h-20 w-32 shrink-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border cursor-pointer disabled:opacity-60"
+                        style={{
+                          borderColor: "var(--border)",
+                          backgroundColor: "var(--surface)",
+                        }}
+                        title={lang === "th" ? "คลิกเพื่อโหลดและดูภาพหน้าจอ" : "Click to load and preview screenshot"}
                       >
-                        <img
-                          src={item.screenshotDataUrl}
-                          alt={`Feedback #${item.id} screenshot`}
-                          className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                        />
-                        <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[10px] font-semibold text-white">
-                          {lang === "th" ? "ดูภาพใหญ่" : "Preview"}
-                        </span>
+                        {loadedScreenshots[item.id] || item.screenshotDataUrl ? (
+                          <>
+                            <img
+                              src={loadedScreenshots[item.id] || item.screenshotDataUrl || ""}
+                              alt={`Feedback #${item.id} screenshot`}
+                              className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                            />
+                            <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[10px] font-semibold text-white">
+                              {lang === "th" ? "ดูภาพใหญ่" : "Preview"}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Eye size={16} className="text-[var(--text-muted)]" aria-hidden="true" />
+                            <span className="px-2 text-center text-[11px] font-semibold text-[var(--text-secondary)]">
+                              {loadingScreenshotId === item.id
+                                ? lang === "th"
+                                  ? "กำลังโหลด..."
+                                  : "Loading..."
+                                : lang === "th"
+                                ? "ดูภาพหน้าจอ"
+                                : "Load screenshot"}
+                            </span>
+                          </>
+                        )}
                       </button>
                     )}
                   </div>

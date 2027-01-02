@@ -1,6 +1,19 @@
 # HANDOFF
 
-## Latest verified state — 2026-12-17, Orca worker task_01c2edf051fb (Copa del Rey R32 Dec 15–16 + FotMob xG refresh)
+## Latest verified state — 2027-01-02, Orca worker task_d0a1bb9a142c (Security audit remediation)
+- Remediated security audit findings (M1, M2, M3, L2, L4):
+  - **M1 (Security headers & CSP)**: Added `public/_headers` with `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Content-Security-Policy` (`frame-ancestors 'none'`, exact Cloudflare Web Analytics allowlists for `https://static.cloudflareinsights.com/beacon.min.js` in `script-src` and `https://cloudflareinsights.com/cdn-cgi/rum` in `connect-src`, plus Next.js static export hydration / inline style / `data:` / `blob:` support). Added `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy` to `jsonResponse()` in `functions/api/_auth.ts`.
+  - **M2 (`POST /api/track` abuse hardening)**: Added strict `Origin`/`Referer` allowlist (`https://laligastats.pages.dev` and preview `*.laligastats.pages.dev` subdomains, returning `403` for untrusted/missing origins), 4 KB request size limit (`413`), and KV-backed IP rate limiting (`60` req / `60s`, returning `429`).
+  - **M3 (Admin overview screenshot separation)**: Omitted `screenshot_data_url` from `GET /api/admin/overview` (returning boolean `hasScreenshot` instead), added authenticated `GET /api/admin/feedback?id=<id>` to load individual screenshots on demand, updated `src/app/admin/page.tsx` and `src/lib/types.ts` for lazy on-demand screenshot loading, and added pre-parse `Content-Length` enforcement (`3 MB`) on `POST /api/feedback`.
+  - **L2 & L4 (Low hardening)**: Added KV-backed failed-auth throttling (`10` failures / `15 min` -> `429`) in `requireAdminAuth()` (preserving fail-closed `503`/`401`), normalized `path`/`pagePath` via `sanitizePagePath()` to prevent protocol-relative `//` values, added `isSafeExternalUrl()` + `noopener noreferrer` in `src/components/ManagerPortrait.tsx`, added `^[a-zA-Z0-9_-]+$` segment validation in `tools/apply_batch.py`, and disallowed `/admin/` in `src/app/robots.ts`.
+- Verified locally:
+  - `python -X utf8 scripts/refresh.py --validate-only`: passed 100% (`297` JSON files, `13` seasons, `33` dossiers, `172` match details, `34` logos, `0` errors).
+  - `npm run typecheck`: passed, `0` errors.
+  - `npm run build`: passed (`311/311` static pages exported to `out/`, `out/_headers` verified).
+  - `python -m py_compile tools/apply_batch.py`: passed.
+- Pending / next: push to `origin/main`, deploy `out/` to Cloudflare Pages production (`laligastats`), and run live verification checks on `/` and `/recap2026/`.
+
+## Previous verified state — 2026-12-17, Orca worker task_01c2edf051fb (Copa del Rey R32 Dec 15–16 + FotMob xG refresh)
 - Verified all tracked competitions as of 2026-12-17 09:10 ICT (02:10 UTC):
   - **La Liga (`2026-2027`)**: 162/380 played through MW16 (unchanged; MW17 kicks off Dec 19). All 162 played matches remain 100% complete (events, stats, lineups, players, tactical, xG).
   - **FotMob La Liga xG table**: refreshed `data/raw/2026-2027/fotmob_table.json` (Espanyol xG 17.74→17.73 / xGA 21.01→20.95 / xPTS 20.04→20.07; Celta Vigo xG 18.65→18.59 / xGA 24.42→24.41 / xPTS 18.73→18.70).

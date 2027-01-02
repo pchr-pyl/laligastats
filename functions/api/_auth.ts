@@ -10,9 +10,34 @@ export function jsonResponse(
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
       ...extraHeaders,
     },
   });
+}
+
+export function getClientIp(request: Request): string {
+  return (
+    request.headers.get("CF-Connecting-IP") ||
+    request.headers.get("X-Forwarded-For") ||
+    "anon"
+  )
+    .split(",")[0]
+    .trim()
+    .slice(0, 64);
+}
+
+/**
+ * Normalizes a page path to a single leading slash so protocol-relative paths
+ * like `//evil.com` cannot be stored.
+ */
+export function sanitizePagePath(raw: unknown): string {
+  if (typeof raw !== "string") return "/";
+  const trimmed = raw.trim();
+  if (!trimmed) return "/";
+  return `/${trimmed.replace(/^\/+/, "")}`.slice(0, 300);
 }
 
 /**
@@ -55,13 +80,17 @@ export function extractAdminToken(request: Request): string | null {
   return null;
 }
 
+const ADMIN_AUTH_MAX_FAILURES = 10;
+const ADMIN_AUTH_WINDOW_SEC = 900;
+
 /**
- * Strictly FAIL-CLOSED admin authentication guard.
+ * Strictly FAIL-CLOSED admin authentication guard with KV-backed failure throttling.
  * - If `env.ADMIN_TOKEN` is unset or empty, ALWAYS returns 503 Service Unavailable.
+ * - If the client IP exceeded failed auth attempts, returns 429 Too Many Requests.
  * - If the request lacks a valid matching token, ALWAYS returns 401 Unauthorized.
  * - Returns `null` only when authenticated.
  */
-export function requireAdminAuth(context: PagesContext): Response | null {
+export async function requireAdminAuth(context: PagesContext): Promise<Response | null> {
   const configuredToken = context.env.ADMIN_TOKEN?.trim();
   if (!configuredToken) {
     return jsonResponse(
@@ -73,8 +102,41 @@ export function requireAdminAuth(context: PagesContext): Response | null {
     );
   }
 
+  const kv = context.env.CACHE_KV;
+  const rateKey = `rl:admin-auth:${getClientIp(context.request)}`;
+  let failedCount = 0;
+
+  if (kv) {
+    try {
+      const rawCount = await kv.get(rateKey, { type: "text" });
+      failedCount = rawCount ? Number(rawCount) || 0 : 0;
+      if (failedCount >= ADMIN_AUTH_MAX_FAILURES) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: "Too many failed authentication attempts. Please try again later.",
+          },
+          429,
+          { "Retry-After": String(ADMIN_AUTH_WINDOW_SEC) }
+        );
+      }
+    } catch {
+      // Continue fail-closed token verification if KV is temporarily unavailable
+    }
+  }
+
   const providedToken = extractAdminToken(context.request);
   if (!providedToken || !timingSafeEqual(providedToken, configuredToken)) {
+    if (kv) {
+      context.waitUntil(
+        kv
+          .put(rateKey, String(failedCount + 1), {
+            expirationTtl: ADMIN_AUTH_WINDOW_SEC,
+          })
+          .catch(() => undefined)
+      );
+    }
+
     return jsonResponse(
       {
         ok: false,
@@ -83,6 +145,10 @@ export function requireAdminAuth(context: PagesContext): Response | null {
       401,
       { "WWW-Authenticate": 'Bearer realm="laligastats-admin"' }
     );
+  }
+
+  if (kv && failedCount > 0) {
+    context.waitUntil(kv.delete(rateKey).catch(() => undefined));
   }
 
   return null;

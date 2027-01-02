@@ -10,8 +10,58 @@ interface PatchPayload {
   adminNote?: unknown;
 }
 
+interface ScreenshotRow {
+  id: number;
+  screenshot_data_url: string | null;
+}
+
+export const onRequestGet: PagesFunction = async (context) => {
+  const authError = await requireAdminAuth(context);
+  if (authError) return authError;
+
+  const db = context.env.DB;
+  if (!db) {
+    return jsonResponse({ ok: false, error: "Database binding DB is not configured" }, 503);
+  }
+
+  const url = new URL(context.request.url);
+  const id = Number(url.searchParams.get("id"));
+  if (!Number.isInteger(id) || id <= 0) {
+    return jsonResponse({ ok: false, error: "Valid feedback id is required" }, 400);
+  }
+
+  try {
+    const row = await db
+      .prepare(`SELECT id, screenshot_data_url FROM feedback WHERE id = ?`)
+      .bind(id)
+      .first<ScreenshotRow>();
+
+    if (!row) {
+      return jsonResponse({ ok: false, error: "Feedback item not found" }, 404);
+    }
+
+    return jsonResponse(
+      {
+        ok: true,
+        id: row.id,
+        screenshotDataUrl: row.screenshot_data_url ?? null,
+      },
+      200
+    );
+  } catch (err) {
+    console.error("GET /api/admin/feedback error:", err);
+    return jsonResponse(
+      {
+        ok: false,
+        error: "Failed to load feedback screenshot",
+      },
+      500
+    );
+  }
+};
+
 export const onRequestPatch: PagesFunction = async (context) => {
-  const authError = requireAdminAuth(context);
+  const authError = await requireAdminAuth(context);
   if (authError) return authError;
 
   const db = context.env.DB;
@@ -86,7 +136,7 @@ export const onRequestPatch: PagesFunction = async (context) => {
 };
 
 export const onRequestDelete: PagesFunction = async (context) => {
-  const authError = requireAdminAuth(context);
+  const authError = await requireAdminAuth(context);
   if (authError) return authError;
 
   const db = context.env.DB;
