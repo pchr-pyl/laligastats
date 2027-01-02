@@ -1,6 +1,22 @@
 # HANDOFF
 
-## Latest verified state — 2027-01-02, Orca worker task_d0a1bb9a142c (Security audit remediation)
+## Latest verified state — 2027-01-02, Orca worker task_5048497c20bd (MW18 Rayo Vallecano 1–2 Atlético Madrid post-match refresh)
+- Verified actual FT status as of 2027-01-02 ~14:56 UTC (15:56 CET, Europe/Madrid) across three independent sources:
+  - **LaLiga.com** (`102425`): `FullTime`, Rayo Vallecano `1–2` Atlético Madrid, `17` events, official lineups (`4-3-3` vs `4-4-2`), bench, formations, managers, `20` team stats, attendance `13,414`.
+  - **FotMob** (`5868187`): `finished=True` (`gameEnded=02.01.2027 15:54:40` CET), `1–2`, verified xG `1.08–1.60` (xGOT `1.00–0.84`), `30` shots (`15–15`, `4–4` on target), `26` cumulative xG flow points (ending `1.08–1.60`), `94` momentum points, `boxTouches 24–37`, `passAcc 82%–82%`, `duelsWon 47–43`, `dribbles 7–11`, referee `Carlos Muñiz Muñoz`, and `45` player stat profiles (`23` home + `22` away).
+  - **Opta Analyst** (`8jv0l9jpje8d5dhwadm9u3j84`): `status=Played`, `ft: 1–2`. Other Jan 2 MW18 fixtures (Levante–Valencia 15:15 UTC, Real Sociedad–Osasuna 17:30 UTC, Espanyol–Barcelona 20:00 UTC) remain `Fixture` (not yet kicked off).
+- Updated raw & runtime datasets:
+  - Refreshed `data/raw/2026-2027/fotmob_table.json` (`20` teams, Atlético Madrid `MP=19` xG `32.89` / xGA `22.08` / xPTS `32.78`; Rayo Vallecano `MP=18` xG `24.88` / xGA `28.44` / xPTS `22.58`).
+  - Added `data/raw/2026-2027/analyst-matchday-18-jan02.json`, `data/raw/laliga_matches/2026-2027/20262027-mw18-ray-atm-173.json`, and `data/raw/2026-2027/tactical/20262027-mw18-ray-atm-173.json`; updated `data/raw/2026-2027/fbref_fixtures.json`.
+  - Built `public/data/match/20262027-mw18-ray-atm-173.json` (`11+11` lineups, `12+11` bench, `17` events — 21' Julián Álvarez, 45' Álvaro García [assist Adrià Pedrosa], 68' Giuliano Simeone + 4 yellows + 10 subs — `20` team stats, `32` player rows, `30` shots, `26` xG flow pts, `94` momentum pts) and reconciled standings (#3 Atlético Madrid `19 MP / 41 pts`, #11 Rayo Vallecano `18 MP / 21 pts`), form, club dossiers, and storylines (`173/380` played, `latestMatchweek=18`).
+  - Known source gaps for `20262027-mw18-ray-atm-173`: pass network (`passNetwork: null`, FotMob pass-network endpoint unavailable) and FBref match report not yet published upstream (provenance `laliga` + `fotmob`).
+- Verified locally:
+  - `python -X utf8 scripts/refresh.py --validate-only`: passed 100% (`298` JSON files, `13` seasons, `33` dossiers, `173` match details, `34` logos, `0` errors).
+  - `npm run typecheck`: passed, `0` errors.
+  - `npm run build`: passed (`311/311` static pages exported to `out/`, `public/_headers` and `out/_headers` preserved).
+- Pending / next: commit validated data updates, push to `origin/main`, deploy `out/` to Cloudflare Pages production (`laligastats`), and verify live production (`https://laligastats.pages.dev/`) in Thai and English.
+
+## Previous verified state — 2027-01-02, Orca worker task_d0a1bb9a142c (Security audit remediation)
 - Remediated security audit findings (M1, M2, M3, L2, L4):
   - **M1 (Security headers & CSP)**: Added `public/_headers` with `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Content-Security-Policy` (`frame-ancestors 'none'`, exact Cloudflare Web Analytics allowlists for `https://static.cloudflareinsights.com/beacon.min.js` in `script-src` and `https://cloudflareinsights.com/cdn-cgi/rum` in `connect-src`, plus Next.js static export hydration / inline style / `data:` / `blob:` support). Added `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy` to `jsonResponse()` in `functions/api/_auth.ts`.
   - **M2 (`POST /api/track` abuse hardening)**: Added strict `Origin`/`Referer` allowlist (`https://laligastats.pages.dev` and preview `*.laligastats.pages.dev` subdomains, returning `403` for untrusted/missing origins), 4 KB request size limit (`413`), and KV-backed IP rate limiting (`60` req / `60s`, returning `429`).
