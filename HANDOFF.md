@@ -9,7 +9,8 @@
   - Copa del Rey without a report: the FBref match id, for example `e923a384`. If a detailed Copa report is added later, `build_all.py` replaces the id with the report's id, and a highlight link must be moved to the new id.
 - Known data issue, not changed: `venue` in the 2014-2015 to 2025-2026 schedules is the home club's current stadium, not the match venue (Atlético Madrid 2014-2015 shows Riyadh Air Metropolitano). Basic pages leave it out; the home scoreboard still shows it.
 - Verified locally: typecheck, build (311/311 pages, 1,249 files; the Cloudflare Pages limit is 20,000), validation gate (0 errors), and browser checks of every old season, Copa, home and club pages in Thai and English.
-- Pending / next: push, deploy with `npx wrangler pages deploy out --project-name laligastats --branch main`, then check the live site.
+- Shipped: commit `eba3f20`, deployment https://de9dc1cc.laligastats.pages.dev. Checked on the live site in Thai and English at 1280 and 390px: 2025-2026, 2014-2015 and Copa del Rey pages, the home scoreboard, a club page, a full report and an unplayed match.
+- Pending / next: fill `src/data/highlights.json` with verified links (separate job). No command required.
 
 ## Previous state — 2027-01-02, Claude (Orca worker task_9afc551e6bce): YouTube highlights button
 - Added a dark red YouTube button to the left of "Copy link" in the match header bar (`/match/?id=` and the match modal), shown only for finished matches that have a report.
